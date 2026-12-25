@@ -54,7 +54,7 @@ const mapValues = <T, U>(record: Readonly<Record<string, T>>, change: (value: T)
 
 export function createPageInfo(options: PageOptions): PageInfo {
   const { language, page, shared, category, drafts, atlas, spoilers } = options;
-  const anchors = new Set<string>();
+  const anchors = new Map<string, 'entry' | 'heading'>();
   const pictures = new Set<string>();
   const titles = new Map<EntryId, string>();
   const from = pagePath(page, language);
@@ -91,11 +91,12 @@ export function createPageInfo(options: PageOptions): PageInfo {
       pictures.add(file);
       return relativeUrl(from, picturePath(file));
     },
-    claim(anchor) {
+    anchors,
+    claim(anchor, kind) {
       if (anchors.has(anchor)) {
         throw new Error(`${page} 页里锚点 ${anchor} 用了两次。`);
       }
-      anchors.add(anchor);
+      anchors.set(anchor, kind);
     },
   };
 }

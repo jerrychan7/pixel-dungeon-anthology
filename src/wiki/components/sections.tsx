@@ -17,7 +17,7 @@ const InsideEntry = createContext(false);
 export function Entry(props: { id: EntryId; children: JSX.Element }) {
   const page = usePage();
   const { anchor } = anchorOf(props.id);
-  page.claim(anchor);
+  page.claim(anchor, 'entry');
   return (
     <section id={anchor}>
       <h2>{page.title(props.id)}</h2>
@@ -37,7 +37,7 @@ export function Heading(props: { anchor?: string; depth?: number; children: JSX.
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(anchor)) {
       throw new Error(`锚点 ${anchor} 要写成小写字母、数字和连字符。`);
     }
-    page.claim(anchor);
+    page.claim(anchor, 'heading');
   }
   const level = Math.min(2 + (props.depth ?? 0), 5) + (useContext(InsideEntry) ? 1 : 0);
   const Tag = dynamic(() => `h${level}`);

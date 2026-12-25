@@ -17,7 +17,9 @@ import { WandOfSlowness } from '@logic/items/wands/WandOfSlowness';
 import { writableGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { setLanguage } from '@shared/i18n';
+import { elementsOf } from '../core/body';
 import { CATEGORIES } from '../core/categories';
+import { textOfMarkup } from '../core/markup';
 import { buffState, castWand, cellAt, putTarget, upgradeTo } from '../core/measure';
 import type { BuffSource } from '../core/types';
 import { Hunger } from '@logic/actors/buffs/Hunger';
@@ -239,7 +241,9 @@ describe('来源', () => {
     expect(page).toContain('戴元素之戒时缩短');
     expect(page).toContain('5–7');
     // 强度整列都没有值，不显示这一列。
-    expect(page).not.toContain('<th>强度</th>');
+    const heads = elementsOf(page, 'th').map(({ inside }) => textOfMarkup(inside));
+    expect(heads).toContain('持续时间');
+    expect(heads).not.toContain('强度');
   });
 
   it('重复挂上的算法和元素戒指', () => {

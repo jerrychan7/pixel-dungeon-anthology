@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '@shared/i18n';
 import { anchorOf, ANCHORS } from './anchors';
+import { elementsOf } from './body';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
 import { rulesProblems } from './markdown';
@@ -59,6 +60,31 @@ function markdownOf(category: Category): Record<string, string> {
       .map((file) => [file, readFileSync(dir + file, 'utf8')]),
   );
 }
+
+/** 锚点是 anchor 的那个条目的 HTML，给分类的测试查正文用。 */
+export function entryOf(html: string, anchor: string): string {
+  const found = elementsOf(html, 'section').find(({ tag }) => tag.includes(` id="${anchor}"`));
+  if (found === undefined) {
+    throw new Error(`页面上没有条目 ${anchor}。`);
+  }
+  return found.inside;
+}
+
+/** 页首总表的 HTML。 */
+export function overviewOf(html: string): string {
+  const found = elementsOf(html, 'details').find(({ tag }) => /class="[^"]*\boverview\b/.test(tag));
+  if (found === undefined) {
+    throw new Error('页面上没有总表。');
+  }
+  return found.inside;
+}
+
+/** 表格各行的 HTML。 */
+export const rowsOf = (html: string): string[] => elementsOf(html, 'tr').map((row) => row.inside);
+
+/** 一行里各格的 HTML，表头的格也算。 */
+export const cellsOf = (row: string): string[] =>
+  elementsOf(row, 'th', 'td').map((cell) => cell.inside);
 
 export function testCategory(category: Category): void {
   describe(category.name, () => {

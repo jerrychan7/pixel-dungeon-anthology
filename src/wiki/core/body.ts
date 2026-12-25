@@ -9,19 +9,73 @@ export interface ContentsItem {
   readonly level: number;
 }
 
-const CONTENTS =
-  /<section id="([^"]+)">\s*<h2>([\s\S]*?)<\/h2>|<h([2-6]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\3>/g;
+export interface Element {
+  readonly name: string;
+  /** 开头的标签，包括属性。 */
+  readonly tag: string;
+  /** 里面的 HTML。 */
+  readonly inside: string;
+  /** 开头的标签在正文的哪里。 */
+  readonly at: number;
+}
+
+/** 正文里叫这几个名字的元素，按开头标签的次序。标签多了属性、里面多包一层都照样认得。 */
+export function elementsOf(body: string, ...names: readonly string[]): Element[] {
+  const open: { name: string; tag: string; at: number }[] = [];
+  const found: Element[] = [];
+  for (const { 0: tag, index } of body.matchAll(TAG)) {
+    const [, closing, name = ''] = /^<(\/?)([\w-]+)/.exec(tag) ?? [];
+    if (!names.includes(name)) {
+      continue;
+    }
+    if (closing === '') {
+      open.push({ name, tag, at: index });
+      continue;
+    }
+    const start = open.pop();
+    if (start?.name !== name) {
+      throw new Error(`正文里的 ${tag} 没有对应的开头。`);
+    }
+    found.push({ ...start, inside: body.slice(start.at + start.tag.length, index) });
+  }
+  return found.toSorted((a, b) => a.at - b.at);
+}
+
+const attributeOf = (tag: string, name: string): string | undefined =>
+  new RegExp(`\\s${name}(?:="([^"]*)")?(?=[\\s/>])`).exec(tag)?.[1];
+
+const hasAttribute = (tag: string, name: string): boolean =>
+  new RegExp(`\\s${name}(?=[\\s=/>])`).test(tag);
+
+const HEADINGS = ['h2', 'h3', 'h4', 'h5', 'h6'] as const;
+
+// 带 id 的 <section> 是一个条目，见 components/sections.tsx 的 Entry。里面第一个 h2 是它的名字。
+function entriesOf(body: string): (Element & { anchor: string; title: string; rest: string })[] {
+  return elementsOf(body, 'section').flatMap((section) => {
+    const anchor = attributeOf(section.tag, 'id');
+    if (anchor === undefined) {
+      return [];
+    }
+    const [name] = elementsOf(section.inside, 'h2');
+    if (name === undefined) {
+      throw new Error(`条目 ${anchor} 没有写名字的 h2。`);
+    }
+    const end = name.at + name.tag.length + name.inside.length + '</h2>'.length;
+    return [{ ...section, anchor, title: name.inside, rest: section.inside.slice(end) }];
+  });
+}
 
 /** 从页面正文里按出现次序取目录：每个条目，和带锚点的小标题。 */
 export function contentsOf(body: string): ContentsItem[] {
-  return [...body.matchAll(CONTENTS)].map((match) => {
-    const [, entry, name, level = '2', anchor = '', title = ''] = match;
-    return {
-      anchor: entry ?? anchor,
-      title: textOfMarkup(name ?? title),
-      level: Number(level),
-    };
+  const headings = elementsOf(body, ...HEADINGS).flatMap(({ name, tag, inside, at }) => {
+    const anchor = attributeOf(tag, 'id');
+    return anchor === undefined
+      ? []
+      : [{ at, anchor, title: inside, level: Number(name.slice(1)) }];
   });
+  return [...entriesOf(body).map((entry) => ({ ...entry, level: 2 })), ...headings]
+    .toSorted((a, b) => a.at - b.at)
+    .map(({ anchor, title, level }) => ({ anchor, title: textOfMarkup(title), level }));
 }
 
 /**
@@ -29,9 +83,16 @@ export function contentsOf(body: string): ContentsItem[] {
  * 它们不是小标题，不进页首目录。
  */
 export function listedOf(body: string): ContentsItem[] {
-  return [...body.matchAll(/<li id="([^"]+)" data-find>[\s\S]*?<bdi>([\s\S]*?)<\/bdi>/g)].map(
-    ([, anchor = '', title = '']) => ({ anchor, title: textOfMarkup(title), level: 2 }),
-  );
+  return elementsOf(body, 'li')
+    .filter(({ tag }) => hasAttribute(tag, 'data-find'))
+    .map(({ tag, inside }) => {
+      const anchor = attributeOf(tag, 'id');
+      const [name] = elementsOf(inside, 'bdi');
+      if (anchor === undefined || name === undefined) {
+        throw new Error(`写了 data-find 的 <li> 要有 id，里面要有写名字的 <bdi>：${tag}`);
+      }
+      return { anchor, title: textOfMarkup(name.inside), level: 2 };
+    });
 }
 
 /**
@@ -45,31 +106,51 @@ export function headingTexts(html: string): string[] {
   );
 }
 
+// 里面没有文字，也没有图。光有空标签也算空的。
+const isBlank = (html: string): boolean =>
+  html.replaceAll(TAG, (tag) => (/^<(span|img|svg|input)\b/.test(tag) ? '图' : '')).trim() === '';
+
+/** 一页写了哪些锚点，各是条目还是小标题的。由 Entry 和 Heading 登记。 */
+export type Anchors = ReadonlyMap<string, 'entry' | 'heading'>;
+
 /**
- * 正文里的条目写错时抛错：没有正文；条目里的小标题和条目同级（写在条目外面算好了才放进来的）。
- * 收起的通用规则没有正文、小标题没有字时也抛错。
+ * 正文写错时抛错：条目没有正文；条目里的小标题和条目同级（写在条目外面算好了才放进来的）；收起的通用
+ * 规则、小标题、段落、列表、表格是空的。
+ * 登记过的锚点在正文里认不出来时也抛错：那样目录、搜索和上面几项检查都会漏掉它，说明改了 Entry 或
+ * Heading 的标签，这个文件没有跟着改。
  */
-export function checkBody(body: string): void {
-  for (const [, anchor = '', inside = ''] of body.matchAll(
-    /<section id="([^"]+)">([\s\S]*?)<\/section>/g,
-  )) {
-    const rest = inside.replace(/^\s*<h2>[\s\S]*?<\/h2>/, '');
-    if (rest.trim() === '') {
+export function checkBody(body: string, anchors: Anchors): void {
+  const entries = entriesOf(body);
+  const known = new Set(entries.map(({ anchor }) => anchor));
+  const listed = new Set(contentsOf(body).map(({ anchor }) => anchor));
+  for (const [anchor, kind] of anchors) {
+    if (!(kind === 'entry' ? known : listed).has(anchor)) {
+      throw new Error(`正文里认不出锚点 ${anchor}，core/body.ts 要跟着标签的写法改。`);
+    }
+  }
+  for (const { anchor, rest } of entries) {
+    if (isBlank(rest)) {
       throw new Error(`条目 ${anchor} 的正文是空的。`);
     }
-    const heading = /<h2\b[^>]*>([\s\S]*?)<\/h2>/.exec(rest);
-    if (heading !== null) {
+    const [heading] = elementsOf(rest, 'h2');
+    if (heading !== undefined) {
       throw new Error(
-        `条目 ${anchor} 里的小标题「${textOfMarkup(heading[1] ?? '')}」级别不对：<Heading> 要直接写在 <Entry> 里，不能先存进变量。`,
+        `条目 ${anchor} 里的小标题「${textOfMarkup(heading.inside)}」级别不对：<Heading> 要直接写在 <Entry> 里，不能先存进变量。`,
       );
     }
   }
-  const blank = /<h[2-6]\b[^>]*>\s*<\/h[2-6]>/.exec(body);
-  if (blank !== null) {
-    throw new Error(`有一个小标题没有字：${blank[0]}`);
+  for (const { tag, inside } of elementsOf(body, 'details')) {
+    const [summary] = elementsOf(inside, 'summary');
+    const end = summary === undefined ? 0 : inside.indexOf('</summary>') + '</summary>'.length;
+    if (isBlank(inside.slice(end))) {
+      throw new Error(`收起的一栏是空的：${tag}`);
+    }
   }
-  if (/<details class="rules">\s*<summary>[\s\S]*?<\/summary>\s*<\/details>/.test(body)) {
-    throw new Error('页首的通用规则是空的。');
+  const blank = elementsOf(body, ...HEADINGS, 'p', 'ul', 'ol', 'tbody').find(({ inside }) =>
+    isBlank(inside),
+  );
+  if (blank !== undefined) {
+    throw new Error(`有一个 ${blank.tag} 里面没有内容。条件要写在标签外面。`);
   }
 }
 

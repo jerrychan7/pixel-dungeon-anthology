@@ -5,7 +5,7 @@ import { contentsOf } from '../core/body';
 import { createPageInfo } from '../core/page-info';
 import { textOfMarkup } from '../core/markup';
 import { openScene } from '../core/scene';
-import { TEST_ATLAS, testCategory } from '../core/testing';
+import { cellsOf, entryOf, overviewOf, rowsOf, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { equipment } from '.';
 import { MELEE_IDS, MISSILE_IDS } from './collect';
@@ -46,12 +46,7 @@ describe('句子里用文字写的数', () => {
 });
 
 // 一行里各格显示出来的文字。
-const cellsOf = (row: string): string[] =>
-  [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) =>
-    textOfMarkup((cell[1] ?? '').replaceAll(/\s+/g, ' ')),
-  );
-const rowsOf = (html: string): string[] =>
-  [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) => row[1] ?? '');
+const textsOf = (row: string): string[] => cellsOf(row).map(textOfMarkup);
 
 describe('武器页的总表', () => {
   openScene();
@@ -66,13 +61,11 @@ describe('武器页的总表', () => {
     atlas: TEST_ATLAS,
   });
   const html = equipment.restore(data).render('weapons', info);
-  const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
+  const top = overviewOf(html);
   const row = (id: string): string[] =>
-    cellsOf(rowsOf(top).find((one) => one.includes(`href="#${anchorOf(id).anchor}"`)) ?? '');
-  const entry = (id: string): string[][] => {
-    const from = html.indexOf(`<section id="${anchorOf(id).anchor}">`);
-    return rowsOf(html.slice(from, html.indexOf('</section>', from))).map(cellsOf);
-  };
+    textsOf(rowsOf(top).find((one) => one.includes(`href="#${anchorOf(id).anchor}"`)) ?? '');
+  const section = (id: string): string => entryOf(html, anchorOf(id).anchor);
+  const entry = (id: string): string[][] => rowsOf(section(id)).map(textsOf);
   const fact = (id: string, label: string): string | undefined =>
     entry(id).find(([first]) => first === label)?.[1];
   const order = [...top.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
@@ -106,9 +99,7 @@ describe('武器页的总表', () => {
     // 条目「命中时」一行里指到的状态，和总表这一格的相同。
     const statuses = (source: string): string[] =>
       [...source.matchAll(/href="([^"]*effects[^"]*)"/g)].map((match) => match[1] ?? '');
-    const from = html.indexOf(`<section id="${anchorOf(id).anchor}">`);
-    const section = html.slice(from, html.indexOf('</section>', from));
-    const hit = rowsOf(section).find((one) => cellsOf(one)[0] === 'On a hit') ?? '';
+    const hit = rowsOf(section(id)).find((one) => textsOf(one)[0] === 'On a hit') ?? '';
     const cell = rowsOf(top).find((one) => one.includes(`href="#${anchorOf(id).anchor}"`)) ?? '';
     expect(statuses(cell)).toEqual(statuses(hit));
   });
@@ -121,7 +112,7 @@ describe('武器页的总表', () => {
   it('各组按力量需求从低到高', () => {
     for (const body of top.split('<tbody>').slice(1)) {
       const strengths = rowsOf(body.split('</tbody>')[0] ?? '').map((one) =>
-        Number(cellsOf(one)[1]),
+        Number(textsOf(one)[1]),
       );
       expect(strengths).toEqual(strengths.toSorted((a, b) => a - b));
     }

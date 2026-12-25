@@ -24,6 +24,7 @@ import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { HighGrass } from '@logic/levels/features/HighGrass';
 import { answerQuestion } from '@logic/questions';
 import { setLanguage } from '@shared/i18n';
+import { contentsOf } from '../core/body';
 import { createPageInfo } from '../core/page-info';
 import { cellAt, putTarget } from '../core/measure';
 import { seededRandom, withRandom } from '../core/random';
@@ -84,7 +85,7 @@ describe('页面', () => {
       atlas: TEST_ATLAS,
     });
     const html = storedCollect(heroes).render('heroes', info);
-    expect([...html.matchAll(/<h[2-5] id="([^"]+)"/g)].map((match) => match[1])).toEqual([
+    expect(contentsOf(html).map(({ anchor }) => anchor)).toEqual([
       'compare',
       'subclasses',
       'warrior',

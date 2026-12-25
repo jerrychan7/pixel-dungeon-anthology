@@ -11,7 +11,7 @@ import { createPageInfo } from '../core/page-info';
 import { textOfMarkup } from '../core/markup';
 import { Generator } from '@logic/items/Generator';
 import { seededRandom, withRandom } from '../core/random';
-import { TEST_ATLAS, testCategory } from '../core/testing';
+import { cellsOf, entryOf, overviewOf, rowsOf, TEST_ATLAS, testCategory } from '../core/testing';
 import { putTarget } from '../core/measure';
 import { openScene, place, settle } from '../core/scene';
 import { collect, type MonsterRow } from './collect';
@@ -169,24 +169,19 @@ describe('怪物页的总表', () => {
     atlas: TEST_ATLAS,
   });
   const html = monsters.restore(data).render('monsters', info);
-  const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
+  const top = overviewOf(html);
   const text = (source: string): string =>
     textOfMarkup(source.replaceAll(/<small>[\s\S]*?<\/small>/g, '').replaceAll(/\s+/g, ' '));
-  const cellsOf = (row: string): string[] =>
-    [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => text(cell[1] ?? ''));
-  const rowsOf = (source: string): string[] =>
-    [...source.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) => row[1] ?? '');
+  const textsOf = (row: string): string[] => cellsOf(row).map(text);
   const anchor = (one: MonsterRow): string => anchorOf(one.id).anchor;
   const row = (one: MonsterRow): string[] =>
-    cellsOf(rowsOf(top).find((line) => line.includes(`href="#${anchor(one)}"`)) ?? '');
-  const entry = (one: MonsterRow): string[][] => {
-    const from = html.indexOf(`<section id="${anchor(one)}">`);
-    return rowsOf(html.slice(from, html.indexOf('</section>', from))).map(cellsOf);
-  };
+    textsOf(rowsOf(top).find((line) => line.includes(`href="#${anchor(one)}"`)) ?? '');
+  const entry = (one: MonsterRow): string[][] => rowsOf(entryOf(html, anchor(one))).map(textsOf);
   // 只取名字那一格的链接；活化石像的伤害格里还有一个。
-  const order = [...top.matchAll(/<th scope="row">\s*<a href="#([^"]+)"/g)].map(
-    (match) => match[1],
-  );
+  const order = rowsOf(top).flatMap((line) => {
+    const [name = ''] = cellsOf(line);
+    return /href="#([^"]+)"/.exec(name)?.[1] ?? [];
+  });
 
   it('每种怪一行，稀有变种紧跟常见种', () => {
     expect(order).toHaveLength(data.monsters.length);

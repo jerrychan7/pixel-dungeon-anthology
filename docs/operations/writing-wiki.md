@@ -177,8 +177,8 @@ function Luck(props: { rows: Data['luck'] }) {
 
 - **名字。** 组件写成大写开头的名词，说清它显示什么，例如 `Sources`、`LevelTable`。只在一个分类里用的组件放在那个分类的目录里；三个分类以上写法相同时才放进 `components/`，由派任务的代理安排。
 - **参数。** 写成 `props.rows`，不在参数列表里解构，和游戏里一样。`children` 只能读一次，读一次就算一遍里面的组件：写 `props.children !== undefined && <div>{props.children}</div>` 会算两遍，里面有带锚点的小标题时报“锚点用了两次”。要判断有没有内容时，先 `const text = props.children`，再用 `text`；里面可能有小标题的不能这样提前取，改成由调用的地方决定写不写。
-- **小标题直接写在 `<Entry>` 里面**，或者写在 `<Entry>` 里用到的组件里。先存进变量再放进去，变量在进入条目以前就算好了，级别会高一级。没写 `depth` 的会抛错并指出是哪个标题；写了 `depth` 的查不出来，页面上静静地错一级，要自己看。链接、图、表格可以先存进变量。
-- **列表用 `.map()`，有条件的部分用 `&&` 或者 `? :`。** 不用 `<For>` 和 `<Show>`，它们是给会变化的列表和条件用的。条件要是真假值，`{count > 0 && …}`，不写 `{count && …}`。一整块可能没有内容时，组件返回 `条件 && (…)`。
+- **小标题直接写在 `<Entry>` 里面**，或者写在 `<Entry>` 里用到的组件里。先存进变量再放进去，变量在进入条目以前就算好了，级别会高一级。没写 `depth` 的，生成时抛错并指出是哪个标题；写了 `depth` 的查不出来，页面上静静地错一级，要自己看。链接、图、表格可以先存进变量。
+- **列表用 `.map()`，有条件的部分用 `&&` 或者 `? :`。** 不用 `<For>` 和 `<Show>`，它们是给会变化的列表和条件用的。条件要是真假值，`{count > 0 && …}`，不写 `{count && …}`。一整块可能没有内容时，组件返回 `条件 && (…)`，条件写在标签外面：段落、列表、表格、小标题里什么都没有时生成会抛错。
 - **名字填进句子里。** 句子在草稿里，链接作占位符的值：`ctx.text('smith', { smith: <EntryLink id="…" /> })`。不要把一句话拆成几段拼起来，各语言的词序不同。
 - **行内元素之间的空格。** 换行和缩进在组件里不算空格，这和 HTML 不同。两个行内元素（链接、数、加粗、图标）之间要有空格时，写在同一行，或者在行尾写 `{' '}`；`pnpm run fmt` 折行时会自动补上。段落、表格、列表之间不用管。
 - **属性。** 写 HTML 里的名字：`class`、`colspan`、`for`、`aria-label`。值是 `undefined` 或 `false` 时不写出这个属性，`true` 只写名字。要写出文字 `false` 的（`aria-current`、`spellcheck`）给字符串。样式变量写 `style={{ '--名字': 值 }}`。
@@ -196,7 +196,7 @@ function Luck(props: { rows: Data['luck'] }) {
 
 - 查整页时用分类的 `render` 得到 HTML 文字，和生成页面走同一条路：`分类.restore(data).render('页面名', createPageInfo({ … }))`。
 - 单独查一个组件时写成 `.test.tsx`，用 `markupIn(createPageInfo({ … }), () => <组件 />)`，例子见 `core/render.test.tsx`。
-- 从 HTML 里取文字用 `textOfMarkup`。组件里的 `<br />` 输出成 `<br>`，文字里的 `>`、`'` 不转义，测试里的正则式照这个写。
+- 从 HTML 里取元素用 `core/testing.ts` 的 `entryOf`、`overviewOf`、`rowsOf`、`cellsOf` 和 `core/body.ts` 的 `elementsOf`，不要写死 `<section id="…">`、`<th>` 这样的标签：标签多一个属性就对不上，`not.toContain` 会永远通过。取文字用 `textOfMarkup`。组件里的 `<br />` 输出成 `<br>`，文字里的 `>`、`'` 不转义，测试里的正则式照这个写。
 
 ## 含剧透的页面
 

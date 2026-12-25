@@ -54,7 +54,7 @@ interface Item {
   readonly icon?: SpriteRef | undefined;
 }
 
-// 编号列表的每一条和后面「有时才出现的」几条。能搜到的条目 id 要写在 data-find 前面。
+// 编号列表的每一条和后面「有时才出现的」几条。
 function ListItem(props: { item: Item }) {
   const { item } = props;
   return (

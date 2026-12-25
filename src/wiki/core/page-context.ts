@@ -4,6 +4,7 @@
 import type { LanguageCode } from '@shared/languages';
 import type { JSX } from '@solidjs/web';
 import { createContext, useContext } from 'solid-js';
+import type { Anchors } from './body';
 import type { CommonKey } from './draft';
 import { markupOf } from './markup';
 import type { PageId } from './pages';
@@ -39,8 +40,10 @@ export interface PageInfo {
   picture(file: string): string;
   /** 用到的 wiki 自己的图。 */
   readonly pictures: ReadonlySet<string>;
-  /** 记下本页写了这个锚点。同一页写了两次时抛错。 */
-  claim(anchor: string): void;
+  /** 记下本页写了这个锚点，是条目的还是小标题的。同一页写了两次时抛错。 */
+  claim(anchor: string, kind: 'entry' | 'heading'): void;
+  /** 记下的锚点。 */
+  readonly anchors: Anchors;
 }
 
 const PageContext = createContext<PageInfo>();

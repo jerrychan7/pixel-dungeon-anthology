@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { Intro, ItemIntro, MobIntro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
-import { EntryLinks, Names } from '../components/List';
+import { EntryLinks, List, Names } from '../components/List';
 import { Markdown } from '../components/Markdown';
 import { ltr, percent, range, signed, Turns } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { Facts, Table } from '../components/Table';
-import { checkBody, contentsOf, emphasize } from './body';
+import { checkBody, contentsOf, emphasize, listedOf } from './body';
 import { common } from './draft';
 import { digestOf, draftProblems } from './draft-format';
 import { fill } from './fill';
@@ -232,27 +232,27 @@ describe('小标题的级别和目录', () => {
     expect(() => english(() => <Heading anchor="Bad Anchor">x</Heading>)).toThrow('小写');
   });
 
-  it('条目没有正文、先算好小标题再放进条目、通用规则没有正文时抛错', () => {
-    const id = 'items.potions.PotionOfMight';
-    expect(() => {
-      checkBody(english(() => <Entry id={id}>{''}</Entry>));
-    }).toThrow('空');
-    expect(() => {
-      checkBody(
-        english(() => {
-          const early = <Heading>early</Heading>;
-          return <Entry id={id}>{early}</Entry>;
-        }),
-      );
-    }).toThrow('early');
-    expect(() => {
-      checkBody(english(() => <Rules title="x">{null}</Rules>));
-    }).toThrow('通用规则');
-    expect(() => {
-      checkBody(english(() => <Heading anchor="x">{''}</Heading>));
-    }).toThrow('没有字');
-    checkBody(
-      english(() => (
+  // 生成一段并做生成页面时的检查。
+  const checked = (view: Parameters<typeof markupIn>[1]) => (): void => {
+    const page = createPageInfo(options('en'));
+    checkBody(markupIn(page, view), page.anchors);
+  };
+  const id = 'items.potions.PotionOfMight';
+
+  it('条目没有正文、先算好小标题再放进条目、别的东西是空的时抛错', () => {
+    expect(checked(() => <Entry id={id}>{''}</Entry>)).toThrow('空');
+    expect(
+      checked(() => {
+        const early = <Heading>early</Heading>;
+        return <Entry id={id}>{early}</Entry>;
+      }),
+    ).toThrow('early');
+    expect(checked(() => <Rules title="x">{null}</Rules>)).toThrow('收起的一栏');
+    expect(checked(() => <Heading anchor="x">{''}</Heading>)).toThrow('没有内容');
+    expect(checked(() => <p>{false}</p>)).toThrow('<p>');
+    expect(checked(() => <List items={[]} />)).toThrow('<ul>');
+    expect(
+      checked(() => (
         <>
           <Rules title="x">y</Rules>
           <Entry id={id}>
@@ -260,7 +260,39 @@ describe('小标题的级别和目录', () => {
           </Entry>
         </>
       )),
+    ).not.toThrow();
+  });
+
+  it('标签多了属性、换了次序、多包一层，目录和检查照样认得', () => {
+    const entry = (rest: string): string =>
+      `<section class="a > b" id="x"><div><h2 class="name">X</h2></div>${rest}</section>`;
+    const anchors = new Map([['x', 'entry']] as const);
+    expect(contentsOf(`${entry('<h3 class="c" id="y">Y</h3>')}<h2 data-sub id="z">Z</h2>`)).toEqual(
+      [
+        { anchor: 'x', title: 'X', level: 2 },
+        { anchor: 'y', title: 'Y', level: 3 },
+        { anchor: 'z', title: 'Z', level: 2 },
+      ],
     );
+    expect(() => {
+      checkBody(entry('<div class="rest"> </div>'), anchors);
+    }).toThrow('正文是空的');
+    expect(() => {
+      checkBody(entry('<h2 class="d">early</h2>'), anchors);
+    }).toThrow('early');
+    const items =
+      '<li data-find class="k" id="p">1 <b><bdi dir="auto">P</bdi></b></li><li id="q">Q</li>';
+    expect(listedOf(items)).toEqual([{ anchor: 'p', title: 'P', level: 2 }]);
+    expect(() => listedOf('<li data-find><bdi>P</bdi></li>')).toThrow('data-find');
+  });
+
+  it('登记过的锚点在正文里认不出来时抛错', () => {
+    expect(() => {
+      checkBody('<div id="x"><h2>X</h2>y</div>', new Map([['x', 'entry']] as const));
+    }).toThrow('认不出锚点 x');
+    expect(() => {
+      checkBody('<p id="y">Y</p>', new Map([['y', 'heading']] as const));
+    }).toThrow('认不出锚点 y');
   });
 
   it('机制说明的标题没写锚点、重复、两种语言不同时报', () => {

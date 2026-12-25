@@ -66,7 +66,7 @@ export function defineCategory<Data>(spec: CategorySpec<Data>): Category {
     shared: spec.shared?.(data) ?? {},
     render(page, info) {
       const body = markupIn(info, () => spec.render(page, data));
-      checkBody(body);
+      checkBody(body, info.anchors);
       return body;
     },
   });
