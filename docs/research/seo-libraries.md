@@ -8,12 +8,14 @@
 
 调研分两轮。第一轮按现在拼字符串的写法查。之后使用者定下 wiki 改用 SolidJS 组件写，打包时渲染成静态 HTML，读者的浏览器里不带 Solid。第二轮按这个前提重查，见[改用 SolidJS 组件以后](#改用-solidjs-组件以后)。两轮的结论相同，下表对两种写法都成立。
 
+使用者看过以后定下的做法和两处改动（装 schema-dts，照各家搜索引擎的文档核对）写在 [wiki 的搜索引擎优化怎么做](../architecture/wiki-seo.md)，本文相应的地方已经改过。
+
 ## 结论
 
 | 部分 | 建议 | 原因 |
 |---|---|---|
 | 标题、描述、分享用的标签 | 自己写成一个 Solid 组件 | 约 30 行。用 Solid 官方的 @solidjs/meta 写是 31 行，还会漏掉一条语言标签 |
-| 结构化数据 | 自己写，也不装类型包 | 只剩面包屑一种，约 15 行。放进 `<script>` 的文字要自己转义，Solid 不管 |
+| 结构化数据 | 自己写，用 schema-dts 作类型（只作开发依赖） | 只剩面包屑一种，约 15 行。类型只管字段名，搜索引擎的要求另由打包时的检查核对。放进 `<script>` 的文字要自己转义，Solid 不管 |
 | 站点地图 | 自己写 | 约 8 行。专门的 Vite 插件在我们的地址下写出的结果是错的 |
 | 各页标签的核对 | 自己写，加在 [built.ts](../../scripts/wiki/built.ts) 里 | 约 60 行。「哪些语言该收录」只有我们自己知道 |
 | HTML 结构的检查 | **用 html-validate**，只作开发依赖 | 试用时在 54 个页面里查出三处真的结构错误，现有的检查都没发现。自己写要先有一个 HTML 解析器 |
@@ -65,7 +67,7 @@ unhead 不需要框架，`unhead/server` 可以在打包时直接调用。它维
 
 schema-dts 在 TypeScript 7.1.2 下能用，检查时多用约 50 MB 内存，时间几乎不变。属性名写错时它会报错并给出正确的名字。但它只照 schema.org 的词汇表查：面包屑少了谷歌要求的 `name`、只有一项、网址写成相对地址，它都不报错。
 
-我们只剩一种固定样子的结构化数据，写错的机会在内容里，不在属性名里，所以不装。以后要写很多种时再考虑，它只有类型，不进产物。
+**使用者定了装它，只作开发依赖。** 它只有类型，不进产物，能让字段名写错的代码编译不过。它管不到的那些（必填的字段、项数、网址是不是完整的）由打包时的检查按搜索引擎的文档核对。schema.org 的词汇比各家搜索引擎用到的多得多，所以类型通过不等于写对了，见[各家搜索引擎的要求](#各家搜索引擎的要求)。
 
 ## 站点地图
 
@@ -227,7 +229,7 @@ export function SeoHead(props: Seo) {
 ### 结构化数据
 
 - **放进 `<script>` 的文字，Solid 不转义。** 写成子内容或 `innerHTML` 都一样，数据里有 `</script>` 时标签会提前结束。普通标签的文字和属性它会转义。所以要像上面的 `scriptJson` 那样，先把 `<` 换成 `\u003c`。@solidjs/meta 的 `<Script>` 会自己换。
-- schema-dts 能给组件的属性当类型，TypeScript 7.1.2 下写错属性名会报错。前面不装它的理由没有变。
+- schema-dts 能给组件的属性当类型，TypeScript 7.1.2 下写错属性名会报错。
 - 没有找到支持 Solid 2、专门写结构化数据的组件包。
 
 ### 现成的整套方案
@@ -300,7 +302,7 @@ Astro 用同一个 `SeoHead` 组件，一次打包 536 页约 1.5 秒，内存�
 
 谷歌说在页面里写、在站点地图里写、在响应头里写[三种办法效果一样](https://developers.google.com/search/docs/specialty/international/localized-versions)，同时用几种没有好处，只是更难维护。页面里已经写了，站点地图只列网址。
 
-`lastmod` 只有一直准确时谷歌才用，我们没有每页的修改时间，不写。`priority` 和 `changefreq` 谷歌不看，也不写。
+`lastmod` 只有一直准确时谷歌才用，必应则[很看重它](https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/)，同时叮嘱不要写成打包的时间。我们现在没有每页的修改时间，第一次发布先不写。`priority` 和 `changefreq` 这两家都不看，不写。
 
 ### 站点地图怎样让谷歌知道
 
@@ -319,7 +321,7 @@ Astro 用同一个 `SeoHead` 组件，一次打包 536 页约 1.5 秒，内存�
 - **`VideoGame` 和 `WebApplication` 不写。** 谷歌[不为只写了 `VideoGame` 的页面显示特别的样式](https://developers.google.com/search/docs/appearance/structured-data/software-app)。两种一起写时，还必须有评分或评论。我们没有真的评分，编造评分违反[它的规定](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)。
 - **`BreadcrumbList` 照写。** [文档](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)要求至少两项，只在电脑的搜索结果里显示。它建议按读者实际走的路写，不照搬网址的层次，所以写「首页 › wiki 首页 › 本页」，不放 `/wiki/`。
 
-以后要看别的搜索引擎或工具用不用 `VideoGame`，可以在游戏页手写一段，不影响上面的结论。
+别的搜索引擎里，Yandex 的文档写明支持 `VideoGame`，见[各家搜索引擎的要求](#各家搜索引擎的要求)。
 
 ### 标题的长度
 
@@ -349,10 +351,50 @@ Astro 用同一个 `SeoHead` 组件，一次打包 536 页约 1.5 秒，内存�
 
 标题、描述和图只写 Open Graph 的一份，另加一个 `twitter:card`。X 在没有自己的标签时改用 Open Graph 的，这一条来自第三方的说明，X 的官方文档没能打开，没有核实。
 
+## 各家搜索引擎的要求
+
+谷歌以外，按我们的语言看，有关的是必应（各种语言）、Yandex（俄语、乌克兰语、白俄语等）、百度（简体中文）、Naver（韩语）和 Seznam（捷克语）。现在能收录的只有中文简体和英文，所以后三家里先只有百度有关，Yandex、Naver 和 Seznam 要等那几种语言译完。
+
+访问日期都是 2026-12-25。写「没有找到」的，是看过它的帮助目录或搜过也没看到。
+
+| | 标题和描述 | 规范网址 | 语言 |
+|---|---|---|---|
+| 谷歌 | [标题](https://developers.google.com/search/docs/appearance/title-link)和[描述](https://developers.google.com/search/docs/appearance/snippet)都不限长度，太长截断；每页要不同；标题要和正文同一种语言 | [网址要完整](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)，规范网址所在的页面自己也要写 | 看正文认语言，不看 `lang`。[`hreflang`](https://developers.google.com/search/docs/specialty/international/localized-versions) 要互相指、列出自己 |
+| 必应 | 缺少、重复或太短会影响收录（[帮助](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)，看的是摘要） | 用来处理重复的页面，[各种信号要一致](https://blogs.bing.com/webmaster/2025/12/Does-Duplicate-Content-Hurt-SEO-and-AI-Search-Visibility/) | 2025-12-19 的[博客](https://blogs.bing.com/webmaster/2025/12/Does-Duplicate-Content-Hurt-SEO-and-AI-Search-Visibility/)建议写 `hreflang`，并说几乎相同的各语言页面算重复。第三方文章说它更看 `content-language`，没有找到现在的官方说法 |
+| Yandex | [标题](https://yandex.com/support/webmaster/en/search-results/title)写网站名，用符号隔开；[描述](https://yandex.com/support/webmaster/en/indexing-options/description.html)把要紧的放在前面，不要只有几个词；重复时在站长工具里提醒 | [只是建议](https://yandex.com/support/webmaster/en/robot-workings/canonical)，内容差得多时不听；要写完整网址，不能跨域名 | [支持 `hreflang`](https://yandex.com/support/webmaster/en/yandex-indexing/locale-pages.html)，要求每个版本是完整准确的译文。**不再支持写在站点地图里的语言版本** |
+| 百度 | [标题](https://ziyuan.baidu.com/college/articleinfo?id=1264)（2019-10-23）不超过 60 个字节，多出的丢掉；要紧的放最前面；每页不同。[描述](https://ziyuan.baidu.com/college/documentinfo?id=193&page=3)（2014-12-12）不影响排名，可能用作摘要，每页不同 | 没有找到 | 没有找到 |
+| Naver | [标题](https://searchadvisor.naver.com/guide/markup-content)不限字数，不要重复关键词；描述一两句，不要和标题相同，也不要各页相同 | [要写完整网址](https://searchadvisor.naver.com/guide/markup-structure) | 没有找到 |
+| Seznam | 只有一般的写作建议 | [内容不够像时不听](https://o-seznam.cz/napoveda/vyhledavani/seznambot/kanonicke-url/)；指向自己的会忽略，写了没有坏处 | [按各种语言文字的多少](https://o-seznam.cz/napoveda/vyhledavani/optimalizace/)认主要语言 |
+
+| | `noindex` | 站点地图 | 结构化数据和预览图 |
+|---|---|---|---|
+| 谷歌 | [支持](https://developers.google.com/search/docs/crawling-indexing/block-indexing) | [支持](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)，在 Search Console 提交或写进 `robots.txt` | [面包屑](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)至少两项，每项有 `position`、`name`，除最后一项都要有 `item` |
+| 必应 | [支持](https://www.bing.com/webmasters/help/robots-meta-tags-and-attributes-that-bing-supports-5198d240)（看的是摘要）。[`data-nosnippet`](https://blogs.bing.com/webmaster/2025/10/Bing-Introduces-Support-for-the-data-nosnippet-HTML-Attribute/) 也支持，内容照样收录 | 只列规范网址，要准确的 [`lastmod`](https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/) | 要和看得见的内容一致（看的是摘要）；支持哪些类型没有查到 |
+| Yandex | [支持](https://yandex.com/support/webmaster/en/controlling-robot/metatags) | [支持](https://yandex.com/support/webmaster/en/controlling-robot/sitemap.html) | [面包屑](https://yandex.ru/support/webmaster/en/supported-schemas/navigation-links)每项写 `name`、`url`、`position`，建议不超过三项；中间一项少于四个字符时可能被去掉 |
+| 百度 | 没有找到 | 有提交的入口，要先验证网站 | 没有查 |
+| Naver | [支持](https://searchadvisor.naver.com/guide/markup-structure) | [支持](https://searchadvisor.naver.com/guide/request-feed)，在站长工具提交 | [面包屑](https://searchadvisor.naver.com/guide/structured-data-breadcrumb)的 `name` 必填，不要写「首页」这类笼统的词。[预览图](https://searchadvisor.naver.com/guide/markup-content)大于 150×150、不小于 5000 字节、宽高比不超过 3:1，全站共用一张时可能不用 |
+| Seznam | [支持](https://o-seznam.cz/napoveda/vyhledavani/seznambot/meta-tag-robots/)，不认写在响应头里的 | [只从 `robots.txt` 里找](https://o-seznam.cz/napoveda/vyhledavani/seznambot/sitemap-xml/) | [用 schema.org 和 Open Graph](https://o-seznam.cz/napoveda/vyhledavani/strukturovana-data/)，列出的类型里没有面包屑，也没有游戏 |
+
+**游戏的结构化数据。** 只有 Yandex 写明支持 [`VideoGame`](https://yandex.com/support/webmaster/en/supported-schemas/software.html)：`description` 必填，另外至少两个可选的字段，价格是 0 时显示免费。它也说不保证显示，操作系统的取值里没有浏览器。
+
+**IndexNow** 是主动通知搜索引擎「这些网址改了」的办法。[名单](https://www.indexnow.org/faq)里有必应、Naver、Seznam、Yandex、Yep 和亚马逊，通知一家，别家也收到。名单里没有谷歌和百度。它要在网站上放一个写着密钥的文件，[可以不放在域名的根下](https://www.indexnow.org/documentation)，这时只能通知和密钥同一个目录以下的网址，正好合我们的子路径。[Seznam](https://o-seznam.cz/napoveda/vyhledavani/seznambot/protokol-indexnow/) 和 [Naver](https://searchadvisor.naver.com/guide/indexnow-about) 都写明，通知了不保证收录。
+
+**在站长工具里登记网站。** 我们在 github.io 的子路径下，各家不一样：
+
+- 谷歌可以[登记子路径](https://support.google.com/webmasters/answer/34592)。
+- 必应可以[从 Search Console 导入](https://blogs.bing.com/webmaster/september-2019/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools)。子路径能不能导入没有查到。
+- Naver [只能登记整个域名](https://searchadvisor.naver.com/guide/seo-basic-intro)，写明不收子路径。
+- Yandex 的[验证文件](https://yandex.com/support/webmaster/en/service/rights)要放在域名根下，或把标签写进域名的首页。
+- Seznam 要在域名根下的 `robots.txt` 里写站点地图。
+
+所以后三家要么有域名根下的文件，要么只靠 IndexNow。
+
 ## 没有核实的事
 
 - 没有用谷歌的富媒体搜索结果测试和 Schema 标记校验器试过，它们要联网提交网页。发布以后各查一页。
 - 没有查本项目的域名根下现在有没有 `robots.txt`。
-- 没有查必应和别的搜索引擎对 `noindex`、语言列表和站点地图的规定。
+- 必应的帮助页面靠脚本显示，直接取不到正文。表里关于它的几条，来自它的博客原文，或搜索结果对帮助页的摘要，后一种在表里注明了。
+- 百度、Naver、Seznam 对 `hreflang` 的规定没有找到。百度对规范网址和 `noindex` 的规定也没有找到。
+- 百度的爬虫现在能不能访问 github.io 没有查，只看到 2019 年的一篇博客说不能。
 - TanStack Start、prerender-crawler、vike-solid 和 SolidStart 没有试，写的是它们的说明、登记的条件和代码。
 - 没有试 Takumi、Unlighthouse、@seomator/seo-audit 和 seo-crawl-audit，写的只是它们自己的说明和登记处里的数据。

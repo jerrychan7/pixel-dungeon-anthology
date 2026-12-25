@@ -24,6 +24,7 @@
 | [architecture/renderer.md](architecture/renderer.md) | 画图接口和它的实现：接口的约定、模块边界、换一种画法要做什么、WebGL2 怎样实现每种画面效果 |
 | [architecture/wiki.md](architecture/wiki.md) | 内置 wiki 的设计：页面清单、数值从代码里怎样取、怎样生成、测试、分工 |
 | [architecture/wiki-interface-guide.md](architecture/wiki-interface-guide.md) | wiki 里讲游戏界面的几页怎么做，界面上每样东西是什么、点了会怎样，放几页，标编号的图怎样做，说明怎样和代码保持一致 |
+| [architecture/wiki-seo.md](architecture/wiki-seo.md) | wiki 的搜索引擎优化，还没有实现：已定的做法，每次打包自动查的全部规则，每个页面的标题和描述，次序，只有使用者能做的事 |
 | [research/shared-tools.md](research/shared-tools.md) | 共享小工具的原版行为：`Point`、`PointF`、`Rect`、`Graph`、`Signal`、`Callback`、`BArray` 各成员做什么、容易写错的地方 |
 | [research/random-and-math.md](research/random-and-math.md) | 随机数、颜色与数学运算、稀疏数组、时钟的原版行为：`Random`、`ColorMath`、`GameMath`、`SparseArray`、`SystemTime`，以及网页版怎么放、怎么拆 |
 | [research/bundle.md](research/bundle.md) | 存档容器的原版行为：`Bundle`、`Bundlable` 怎么读写各种数据、怎么恢复对象、出错时返回什么，以及网页版怎么放、怎么拆 |
@@ -73,7 +74,7 @@
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
 | [research/version-1-9-2a.md](research/version-1-9-2a.md) | 原版从 1.9.1 到 1.9.2a 改了什么、对应哪些代码、怎样分工，依据是官方安装包的字节码 |
 | [research/existing-wikis.md](research/existing-wikis.md) | 现有的像素地牢 wiki 和四个同类游戏的 wiki 是什么样的，和我们逐类页面对照，建议、说法不同的地方和各站许可 |
-| [research/seo-libraries.md](research/seo-libraries.md) | 搜索引擎用的标签、结构化数据、站点地图、检查和预览图，哪些用第三方库、哪些自己写，试用结果；改用 SolidJS 组件以后怎样，Astro 这类框架值不值得换；对照谷歌文档要改的地方 |
+| [research/seo-libraries.md](research/seo-libraries.md) | 搜索引擎用的标签、结构化数据、站点地图、检查和预览图，哪些用第三方库、哪些自己写，试用结果；改用 SolidJS 组件以后怎样，Astro 这类框架值不值得换；谷歌、必应、Yandex、百度、Naver、Seznam 各有什么要求 |
 | [research/variants.md](research/variants.md) | 原版以外各变体移植前的调研：来历、和原版的差距、移植阻碍、许可、工作量和建议的次序 |
 | [drafts/sharing-code.md](drafts/sharing-code.md) | 草稿，没有定：几个游戏怎样共用代码，讨论过的各种做法和问题、判断的标准、目录和步骤的倾向 |
 | [drafts/original-vs-espd.md](drafts/original-vs-espd.md) | 草稿，没有定：按功能对照原版和 espd，哪些一样、哪些不同、难点在哪里 |
