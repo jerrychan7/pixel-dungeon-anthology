@@ -1,4 +1,4 @@
-// 标题页语言按钮的图标：从 espd 的图标图里切出那一块，做成 data: 网址编进主程序脚本。新写的。
+// 标题页和首页语言按钮的图标：从 espd 的图标图里切出那一块，做成 data: 网址编进用到它的各个脚本。新写的。
 // 页面从 `virtual:language-icon` 拿到网址。源文件的出处和许可见 assets/README.md。
 
 import { readFileSync } from 'node:fs';

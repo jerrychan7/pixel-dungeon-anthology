@@ -34,7 +34,7 @@
 
 页面按「部署的根路径 + `original-assets/` + 文件名」取产物。部署根怎样算见[页面和部署根](#页面和部署根)。
 
-标题页和首页语言按钮的图标来自 Easier Sprouted PD，源文件是 `assets/espd/icons.png`，不进大图，也不走下面的生成器：[language-icon.plugin.ts](/scripts/language-icon.plugin.ts) 切出那一块 16×16，做成 `data:` 网址编进主程序脚本，页面从 `virtual:language-icon` 拿到。
+标题页和首页语言按钮的图标来自 Easier Sprouted PD，源文件是 `assets/espd/icons.png`，不进大图，也不走下面的生成器：[language-icon.plugin.ts](/scripts/language-icon.plugin.ts) 切出那一块 16×16，做成 `data:` 网址编进用到它的各个脚本（游戏和首页是两个入口，各有一份），页面从 `virtual:language-icon` 拿到。
 
 ### 生成和缓存
 

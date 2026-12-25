@@ -1,5 +1,6 @@
 // 画面的默认倍数怎么算。游戏的场景和 HTML 页面用它，首页的语言按钮也用它，首页不能引入 src/render/。
 // 对应 [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#MIN_WIDTH_P,MIN_HEIGHT_P,MIN_WIDTH_L,MIN_HEIGHT_L,create:63-101)。
+// 宽大于高算横屏，对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#landscape:218-220)。
 
 /** 竖屏时，画布至少要能看到多少地牢像素。 */
 export const MIN_WIDTH_P = 128;

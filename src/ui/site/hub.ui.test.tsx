@@ -88,7 +88,8 @@ function problems(scope: Element): string[] {
 function cornerProblems(viewport: Viewport, rtl: boolean): string[] {
   const { width, height, density } = viewport;
   const zoom = defaultZoomFor(width * density, height * density, density, appSettings.scaleUp());
-  const px = zoom / density;
+  // 一个原版像素最多 3 个 CSS 像素。
+  const px = Math.min(zoom / density, 3);
   const button = element('.hub-lang').getBoundingClientRect();
   const icon = element('.hub-lang > .hub-icon').getBoundingClientRect();
   const found: string[] = [];
@@ -121,7 +122,8 @@ function cornerProblems(viewport: Viewport, rtl: boolean): string[] {
   return found;
 }
 
-test.each(VIEWPORTS)(
+// 大桌面窗口上游戏的倍数超过按钮的上限。
+test.each([...VIEWPORTS, { width: 1920, height: 1080, density: 1 }])(
   '$width×$height 上每种语言都放得下',
   async (viewport) => {
     await setViewport(viewport);

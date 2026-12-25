@@ -83,7 +83,7 @@
 
 - 来源：[Easier Sprouted PD](https://gitlab.com/K.W.W.T/espd) 的 `app/src/main/assets/icons.png`，提交 `a370e2d785e630e8eeab4d96a7c5199d70431b6b`，GPLv3。
 - 版本库里放的是整张原样文件 [assets/espd/icons.png](../assets/README.md#espd)，sha256 是 `6b273778a29c584c8ffede05864a799db42f6d1a2676dc445f34fc998222bb10`。
-- 打包产物里只有其中一块 16×16 的图标（espd 的 `Icons.LANGS`，左上角在横 78、纵 16），像素没有改，做成 `data:` 网址编在主程序脚本里，见 [language-icon.plugin.ts](../scripts/language-icon.plugin.ts)。
+- 打包产物里只有其中一块 16×16 的图标（espd 的 `Icons.LANGS`，左上角在横 78、纵 16），像素没有改，做成 `data:` 网址编在用到它的各个脚本里（游戏和首页），见 [language-icon.plugin.ts](../scripts/language-icon.plugin.ts)。
 - 这个图标很可能改自 [Shattered Pixel Dungeon](https://github.com/00-Evan/shattered-pixel-dungeon)（GPLv3）：它的提交 `e27c0fba113de04bb49751c04095168d43fe013d`（Evan Debenham，2016-01-28）的 `assets/icons.png` 在横 95、纵 42 处有几乎相同的图标，84 个不透明像素有 71 个颜色相同。espd 到 2017-03-08 的提交 `78c182d4` 才加入这个图标，当时放在同一个位置，`Icons.LANGS` 用的坐标也和 Shattered Pixel Dungeon 的相同；2017-09-20 的提交 `e0b9f971` 把它挪到现在的位置。
 - 没有确认：图标最初是谁画的；上面写的是提交记录里的作者。
 

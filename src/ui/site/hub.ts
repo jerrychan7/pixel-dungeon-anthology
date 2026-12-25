@@ -129,12 +129,15 @@ export function startHub(): () => void {
     const code = shownLanguage();
     applyUiScale(root, zoom, density);
     applyUiFonts(root, zoom, density, code, hubPixelLanguage(code));
-    // 语言按钮和游戏标题页的一样大，用游戏的倍数，不用首页自己的。
-    const corner = defaultZoomFor(
-      window.innerWidth * density,
-      window.innerHeight * density,
-      density,
-      appSettings.scaleUp(),
+    // 语言按钮和游戏标题页的一样大，用游戏的倍数。大窗口上游戏的倍数会很大，按钮最多放到首页自己的上限。
+    const corner = Math.min(
+      defaultZoomFor(
+        window.innerWidth * density,
+        window.innerHeight * density,
+        density,
+        appSettings.scaleUp(),
+      ),
+      Math.floor(LARGEST_PIXEL * density),
     );
     root.style.setProperty('--corner-px', `${uiPixel(corner, density)}px`);
   };
