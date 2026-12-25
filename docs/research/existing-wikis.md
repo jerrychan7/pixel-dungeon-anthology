@@ -4,22 +4,22 @@
 
 访问日期都是 2026-12-25。说到本项目页面的地方，都指当天打包的那一份，主要看简体中文版；以后页面改了，以页面为准。各站的内容只转述，没有抄进来。
 
-写法约定：没有特别标明的，是打开页面后直接看到或量到的，或者从代码读到的。标「推断」的是由此推出来的，没有别的证据。Fandom 的页面不是写本文的代理看的，是主会话在使用者自己的 Chrome 里打开看过、转述下来的，本文照转述写。
+写法约定：没有特别标明的，是打开页面后直接看到或量到的，或者从代码读到的。标「推断」的是由此推出来的，没有别的证据。Fandom 的页面经使用者授权，在使用者自己的 Chrome 里打开看，没有登录。
 
 ## 结论
 
-- **Fandom 上的像素地牢 wiki 仍是原版资料最多的一个**：看过的站里只有它有成套的原版武器、状态、首领和英雄页。它拒绝自动访问，页面是主会话在使用者的浏览器里看的，只看了电脑宽度。对照代码，它的规则大多对，有七处错或过时。
+- **Fandom 上的像素地牢 wiki 仍是原版资料最多的一个**：看过的站里只有它有成套的原版武器、状态、首领和英雄页。它拒绝自动访问，页面是经使用者授权在使用者的 Chrome 里看的，只看了电脑宽度。对照代码，它的规则大多对，也有十来处错或过时。
 - 接替它的社区 wiki 是 <https://pixeldungeon.wiki/>，首页写明 2025-06-28 建立，用来取代 Fandom 上的那个。
 - **接替的站以破碎版为主，原版几乎是空的**：原版名下只有 9 个页面，首页指向原版英雄、敌人、地牢的三个入口都是还没建的页面。原版的资料，本项目那一份比它多得多。
 - **没有找到像素地牢的中文专门 wiki**。萌娘百科有一篇介绍，里面混进了破碎版的内容。
 - 和别人差距最明显的是**武器和怪物没有一张总表**。pixeldungeon.wiki、NetHack、DCSS 和泰拉瑞亚的 wiki 都有这种表；Fandom 的原版武器页和我们一样没有。我们的条目数值更全，但只能一条一条往下翻。
-- 对照中发现我们自己的几处问题：商店里买不到的物品也写了商店价；很多已有的内容搜不到；升级卷轴只按区域写数量，自己相加会得到错的总数；没有写复活后饱食恢复；树肤没有写起始强度是多少。
+- 对照中发现我们自己的几处问题：商店里买不到的物品也写了商店价；很多已有的内容搜不到；升级卷轴只按区域写数量，自己相加会得到错的总数；没有写复活后饱食恢复；树肤没有写起始强度是多少；没有写怪物多久补充一只，也没有写夜里会加快。
 
 ## 看了哪些站
 
 | 站 | 讲什么 | 结果 |
 |---|---|---|
-| <https://pixeldungeon.fandom.com/> | 原版和各变体 | 拒绝自动访问。主会话在使用者的 Chrome 里看了六页，只有电脑宽度 |
+| <https://pixeldungeon.fandom.com/> | 原版和各变体 | 拒绝自动访问。经使用者授权，在使用者的 Chrome 里看了十几页，只有电脑宽度 |
 | <https://pixeldungeon.wiki/> | 破碎版为主，原版另放 | 能看，电脑和手机宽度都看了 |
 | <https://wiki.nyrds.net/> | Remixed | 能看，电脑和手机宽度都看了 |
 | <https://zh.moegirl.org.cn/像素地牢> | 原版介绍，中文 | 能看，只有一篇 |
@@ -36,15 +36,19 @@
 
 ### Fandom 上的那个
 
-主会话 2026-12-25 在使用者的 Chrome 里看过的页面，没有登录，也没有出现人机验证：[首页](https://pixeldungeon.fandom.com/wiki/Main_Page)、[武器](https://pixeldungeon.fandom.com/wiki/Weapons)、[增益状态](https://pixeldungeon.fandom.com/wiki/Buffs)、[粘咕](https://pixeldungeon.fandom.com/wiki/Goo)、[战士](https://pixeldungeon.fandom.com/wiki/Warrior)、[破碎版的武器](https://pixeldungeon.fandom.com/wiki/Shattered_Pixel_Dungeon/Weapons)。窗口宽约 1230 和 1570 像素。
+看过的页面：[首页](https://pixeldungeon.fandom.com/wiki/Main_Page)、[武器](https://pixeldungeon.fandom.com/wiki/Weapons)、[武器怎样计算](https://pixeldungeon.fandom.com/wiki/Game_mechanics/Weapons)、[机制目录](https://pixeldungeon.fandom.com/wiki/Game_mechanics)、[装备磨损](https://pixeldungeon.fandom.com/wiki/Game_mechanics/Degrading)、[增益状态](https://pixeldungeon.fandom.com/wiki/Buffs)、[敌人](https://pixeldungeon.fandom.com/wiki/Enemies)、[老鼠](https://pixeldungeon.fandom.com/wiki/Marsupial_rat)、[粘咕](https://pixeldungeon.fandom.com/wiki/Goo)、[治疗药剂](https://pixeldungeon.fandom.com/wiki/Potion_of_Healing)、[战士](https://pixeldungeon.fandom.com/wiki/Warrior)、[攻略目录](https://pixeldungeon.fandom.com/wiki/Dungeon_guide)、[破碎版的武器](https://pixeldungeon.fandom.com/wiki/Shattered_Pixel_Dungeon/Weapons)。没有出现人机验证。
 
 - **导航**：顶部五个菜单，分别是探索、地牢、物品、角色、代码。首页把原版和变体分成左右两栏；原版有地牢、英雄、敌人、物品、附魔、状态、攻略七个带图的入口，变体是一排图标。页头写有 761 页。有切换语言的地方。
 - **怎样分开变体**：原版的页面名不带前缀，变体的放在自己的名字下面，例如 `Shattered_Pixel_Dungeon/Weapons`，标题带变体名，上方有回到变体首页的链接。搜索结果里另有 `Mod-Sprouted_Pixel_Dungeon/Bosses` 这种写法。推断：读者从搜索引擎进来，容易把变体的数值当成原版的。
-- **武器页**：先是占满一屏多的目录，然后按层级分节。每把武器有图、游戏内说明、一句平均伤害，再放一张只有一行的表，列是层级、力量、伤害、命中、延迟、买价、卖价。没有把全部武器放在一起的表。末尾有生成规则、小贴士、版本历史；怎样计算另放一页。破碎版的武器页多一节数值比较，没有看内容。
-- **状态页**：增益和减益分成两页，各是图、名字、说明三列的表。英雄的、敌人的、已经从游戏里删掉的分开放。照明一项有几种来源的持续时间写着问号。
+- **武器页**：先是占满一屏多的目录，然后按层级分节。每把武器有图、游戏内说明、一句平均伤害，再放一张只有一行的表，列是层级、力量、伤害、命中、延迟、买价、卖价。没有把全部武器放在一起的表。末尾有生成规则、小贴士、版本历史；怎样计算另放一页，那一页给每把武器列出 0 到 +13 级的最小、平均、最大伤害。破碎版的武器页多一节数值比较，没有看内容。
+- **状态页**：增益和减益分成两页，各是图、名字、说明三列的表。英雄的、敌人的、已经从游戏里删掉的分开放。照明一项的十种来源里，火把以外都是着火的各种原因，其中七种的持续时间写着问号。
 - **首领页**：粘咕有信息框，然后是描述、能力、战斗、小贴士、趣闻、版本历史。小贴士约占全页一半，里面留着标明已经失效的打法。另有一篇单独的粘咕攻略。
 - **英雄页**：战士先照抄游戏里的五条特点，再补具体数字；然后是两个专精、两个专精怎么选、职业护甲、小贴士、版本历史。
-- **广告和版面**：刚载入时，标题离页面顶部约 280 到 340 像素，上面是一块广告位，看的时候是空的。两侧有 Fandom 自己的导航、推荐别的 wiki 的一栏、注册框和最近的图片。左下角弹出问卷，盖住一块正文，可以关。使用者指出很多广告可以折叠；折叠以后能让出多少地方没有量，所以不能只凭刚载入的样子说它难读。
+- **样子**：深灰底，页面背景是地牢墙砖，小标题和导航条是暗红色，链接是黄色，正文是 16 像素的无衬线字体，不用像素字体。首页的入口是凸起的灰色方块，中间放像素图，下面一行黄字。游戏内说明放在照游戏窗口画的框里。状态页把持续时间等数字标成绿色，放大的图标在左，一眼能找到数。粘咕的图放大到约两百像素宽，格子分明，占信息框的整个上部；我们的条目图小得多，放在右上角。
+- **广告和版面**：窗口宽 1231、高 892 像素时，刚载入的武器页顶部是一块高 293 像素的广告位，看的时候是空的，标题在 523 像素处；目录高 946 像素，正文从 1980 像素处开始。目录有收起的链接。正文宽 706 像素，右边一栏宽 324 像素，放注册框、最近的图片和广告；正文中间每隔一段有一条 43 像素高的广告位。左下角的问卷会盖住一块正文，点叉就关掉了。滚下去再滚回来，顶部的广告位还在，也没有找到收起它的按钮。使用者指出很多广告可以折叠，不同时候载入的广告可能不同，所以这里只是这一次看到的样子。窗口宽 1568 像素时，左边另外展开一栏推荐，里面混着别的游戏的 wiki，栏边有收起的箭头，没有点。
+- **敌人页**：按区域分节，每种怪物有图、游戏内说明和一张小表（生命、给经验的最高等级、经验、掉落），再链到自己的条目；没有伤害，也没有总表。单独的老鼠页有完整的信息框，普通的和白化的用两个标签切换。
+- **物品页**：治疗药剂有信息框、获得、用法、怎样不喝就认出它、在哪里刷。价格四项都写着未知，提示里混进了破碎版才有的怪物。
+- **机制和攻略**：机制目录列了几十项，不少标着待写。攻略目录链到五个区域、五个首领的攻略和几条专题；它给出的界面说明，按链接的名字去打开时没有页面。
 - **别的**：有评论区，不登录看不到内容。有的页面只能看源码，不能编辑。
 
 ### pixeldungeon.wiki
@@ -159,6 +163,7 @@
 - 英雄页：<https://zh.moegirl.org.cn/像素地牢> 收了开局装备、特长、开局认识的物品和专精。只参考收哪些内容，数值有错。
 - 打法：CrawlWiki 的[兽人祭司](https://crawl.chaosforge.org/Orc_priest)和泰拉瑞亚的[永夜刃](https://terraria.wiki.gg/wiki/Night%27s_Edge)都把建议单独成节，和事实分开。
 - 英雄页的结构：Fandom 的战士页在游戏原有的特点后面补具体数字，并专门用一节比较两个专精怎么选。
+- 界面说明：看过的站里没有找到可以参考的。Fandom 的攻略目录留了入口，但按那个名字打开没有页面。
 - 剧透提醒：<https://nethackwiki.com/wiki/Main_Page> 写在首页显眼的地方，并给想自己摸索的人另指一页。
 
 ### 其余的建议
@@ -182,7 +187,9 @@
 
 架构文档写着原定的内容[做完就发布，不再加内容](../architecture/wiki.md#范围和已定的事)。使用者放宽了这一条，加上了前一小节的几件事；第 2 到 9 条也是加东西，放不放在发布前要另外决定。第 1 条是改错。
 
-另有一处小改：状态页的树肤写出起始强度，数见[下面](#fandom-的原版页面)。
+另有一处样子上的小改可以考虑：首领和怪物的图放大一些，参考 Fandom 的粘咕页。
+
+还有三处补内容，数都见[下面](#fandom-的原版页面)：楼层页写出怪物多久补充一只、夜里和拿到护符以后加快；状态页的树肤写出起始强度；职业护甲写明不要用损坏的护甲去改。第一处最值得先做。
 
 看过以后不建议做的：
 
@@ -219,9 +226,9 @@
 
 正在补的，见[使用者已经定下的](#使用者已经定下的)：
 
-- **打法**：首页有攻略入口，武器、首领、英雄页都有小贴士，粘咕另有单独的攻略。
+- **打法**：五个区域和五个首领各有一篇攻略，另有几条专题；武器、怪物、首领、物品页都有小贴士。
 - **英雄和专精的页面**，包括两个专精怎么选。
-- **徽章和挑战**：猜的地址 `Badges` 没有页面，菜单里有没有别的没有查；要做这两页的理由是使用者的要求，不是 Fandom 有。
+- **徽章和挑战**：Fandom 的原版部分也没有这样的页面。菜单里没有，站内搜索只找到一个变体的页面。
 
 没有计划的：
 
@@ -230,7 +237,7 @@
 - **趣闻**。
 - **评论和编辑**：按已定的范围不做编辑。
 
-一张表比较全部武器或怪物，Fandom 的原版武器页也没有，是别的站有，见建议第 7 条。
+一张表比较全部武器或怪物，Fandom 的原版武器页和敌人页也没有，是别的站有，见建议第 7 条。
 
 ## 和我们说法不同的地方
 
@@ -247,6 +254,11 @@
 | 粘咕蓄力的概率是 1 | 能攻击时三分之一（[Goo.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Goo.java#doAttack)） | 我们对 |
 | 粘咕在水里每移动一步回 1 点生命；进场后楼梯就消失 | 站在水里每次行动都回，不必移动；它第一次移动时楼梯才消失（[Goo.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Goo.java#act,move)） | 我们对 |
 | 英勇之跃消耗当前生命的一半，眩晕 2 回合 | 消耗三分之一，麻痹 3 回合，1.9.1 和 1.9.2a 相同（[WarriorArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/WarriorArmor.java#leaper,SHOCK_TIME)） | 我们对 |
+| 近战伤害在最小和最大之间均匀分布 | 不是均匀的，中间的数出现得多（[KindOfWeapon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/KindOfWeapon.java#damageRoll)、[Random.java](/pd.ignore/original/PD-classes/com/watabou/utils/Random.java#NormalIntRange)） | 我们对，命中与伤害页写了 |
+| 长剑平均伤害 15（武器怎样计算那一页） | 伤害 4–22，平均 13。它的武器页写的就是 13，两页不一致 | 我们对 |
+| 白化老鼠一定掉神秘的肉（敌人页） | 白化老鼠没有自己的掉落（[Albino.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Albino.java)）。它的老鼠页写的是什么都不掉 | 我们对 |
+| 老鼠出现时有三十分之一是白化的 | 只有进层以后补充的怪物才会换成稀有变种，一开始就在的不会（[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#respawner)） | 我们对 |
+| 治疗药剂每回合回复一些，并解除全部负面状态 | 一次回满，只解除中毒、残废、虚弱、流血（[PotionOfHealing.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfHealing.java#heal)） | 我们对 |
 
 说得不够准的两处：
 
@@ -257,7 +269,10 @@
 
 - **树肤的起始强度**：守望者踩到植物或高草时是生命上限的三分之一（[Plant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Plant.java)、[HighGrass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/features/HighGrass.java)），吃冷冻生肉片时是四分之一（[FrozenCarpaccio.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/food/FrozenCarpaccio.java)）。我们只写了随生命上限变。
 
-核对过、和代码一致的：其余武器和投掷武器的平均伤害、力量、命中和延迟，列出的买价和卖价；命中 20 次鉴定；升级、磨损、力量富余和投掷武器力量的规则；植被护甲、草药疗养、火把、气体免疫、漂浮和灵视的数值；豺狼暴徒激怒；粘咕的其余数值；狂暴的界限；狂战士被围住时攻击加快，这一条是 1.9.2a 才有的（[Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackDelay)）。
+- **怪物补充的快慢**：它在治疗药剂页提到夜里刷怪更快。代码里怪物不够数时每 50 回合补一只，夜里和拿到护符以后每 25 回合（[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#respawner,TIME_TO_RESPAWN)）；夜里指设备时间早于 7 点（[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#switchLevel)）。我们只写了会陆续补充，没有写多久，全站没有提到夜里。游戏进入楼层时会提醒夜里更危险，读者很可能来查。
+- **把护甲配件包用在损坏的护甲上**：减伤按损坏时的数固定下来，以后修不回来（[ClassArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/ClassArmor.java#upgrade)）。我们写的是照搬当时的减伤，没有点明损坏时会吃亏。
+
+核对过、和代码一致的：其余武器和投掷武器的平均伤害、力量、命中和延迟，列出的买价和卖价；命中 20 次鉴定；升级、磨损、力量富余和投掷武器力量的规则；装备磨损页的各项次数、损坏后的效果和修理办法；附魔的抽取比例和触发概率；植被护甲、草药疗养、火把、气体免疫、漂浮和灵视的数值；豺狼暴徒激怒；粘咕的其余数值；狂暴的界限；狂战士被围住时攻击加快，这一条是 1.9.2a 才有的（[Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackDelay)）。
 
 ### pixeldungeon.wiki 的原版页面
 
@@ -312,7 +327,7 @@
 
 ## 没有查清的
 
-- Fandom：手机上的样子；广告和侧栏折叠以后能让出多少地方；敌人、物品、附魔、攻略、怎样计算这些页面；有没有徽章和挑战的页面；照明一项列的十种来源各是什么。代码里直接给照明的只有火把和燃烧。
+- Fandom：手机上的样子；广告在别的时候载入是什么样、能不能折叠；附魔页、各篇攻略的正文、破碎版武器页里的数值比较。装备磨损页说电脑版退出再进游戏会修好全部损坏的物品，没有核对。
 - 各站的打开速度：只在一台机器上看，缓存有影响，没有列数字。
 - Remixed 的 wiki 和 pixeldungeon.wiki 破碎版页面的数值对不对。
 - 只用脚本读了结构、没有截图看版面的：NetHackWiki 的失明页和命中页，CrawlWiki 的减速、护甲值和斧类页，泰拉瑞亚的防御页，杀戮尖塔的易伤页和机制页，Remixed 除首页、敌人页和物品页以外的页面。各站手机宽度只看了一到三页。
