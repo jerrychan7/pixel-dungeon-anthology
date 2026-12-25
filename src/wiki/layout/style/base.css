@@ -25,10 +25,23 @@
   --menu: #1b1e24;
   --field: #1b1e24;
   --field-line: #717784;
+  /*
+   * 页名和条目名的大小。像素字体只在整数倍时清楚：读者没有改字号时页名三倍、条目名两倍，改了就跟着换成
+   * 最近的整数倍。认不出 round() 的浏览器不跟着变。
+   */
+  --h1: calc(var(--title-size, 12px) * 3);
+  --h2: calc(var(--title-size, 12px) * 2);
   /* 宽屏时页面列表、间隔、正文各多宽。 */
   --nav: 12rem;
   --gap: 2rem;
   --main: 52rem;
+}
+
+@supports (width: round(nearest, 1rem, 1px)) {
+  :root {
+    --h1: round(nearest, calc(var(--title-rem, 0.75rem) * 3), var(--title-size, 12px));
+    --h2: round(nearest, calc(var(--title-rem, 0.75rem) * 2), var(--title-size, 12px));
+  }
 }
 
 * {
@@ -125,7 +138,7 @@ dd {
 }
 
 /*
- * 像素字体只在整数倍时清楚：页名三倍，条目名两倍。更小的标题改用正文字体，靠粗细和颜色分级。
+ * 页名和条目名用像素字体，更小的标题改用正文字体，靠粗细和颜色分级。
  * 字体里带着一圈黑边，在深底上发糊，在羊皮纸上糊成一团，用 --plain 换成透明的（见 index.ts）。
  */
 h1,
@@ -141,10 +154,10 @@ h2 {
   margin: 0;
 }
 h1 {
-  font-size: calc(var(--title-size, 12px) * 3);
+  font-size: var(--h1);
 }
 h2 {
-  font-size: calc(var(--title-size, 12px) * 2);
+  font-size: var(--h2);
 }
 main h2 {
   margin-block-start: 2.75rem;
@@ -290,6 +303,7 @@ td > h3 {
   border-block-end: 1px solid var(--line);
 }
 .facts :is(th, td) {
+  min-width: 0;
   padding: 0.375rem 0;
   border: 0;
 }
@@ -306,9 +320,6 @@ main:has(.overview) .contents {
 }
 .overview .scroll {
   margin-block: 0.5rem 1.5rem;
-}
-.overview caption small {
-  display: block;
 }
 .overview :is(th, td) {
   padding-inline: 0.125rem 0.25rem;
@@ -336,7 +347,9 @@ main:has(.overview) .contents {
   flex-direction: column;
   align-items: flex-start;
 }
+/* 格子里的标签（远程、稀有变种、第几层）各占一行，不和前后的数连在一起读。 */
 .overview small {
+  display: block;
   color: var(--muted);
   font-size: 0.75rem;
 }
@@ -429,10 +442,10 @@ summary {
   white-space: nowrap;
 }
 
-/* 页首。窄屏上第一行随页面滚走，页面列表、搜索框、外观和语言这一行留在顶上。 */
+/* 页首。窄屏上两个链接随页面滚走，页面列表、搜索框、外观和语言这一行留在顶上。 */
 header {
   position: sticky;
-  inset-block-start: -2.5rem;
+  inset-block-start: 0;
   z-index: 5;
   background: var(--bar);
   color: var(--bar-text);
@@ -445,16 +458,13 @@ header {
 header :is(a, button, input) {
   scroll-margin-block: -4.25rem 4.25rem;
 }
-/* 用键盘走到第一行的链接时，整个页首都显示出来。 */
-header:has(.crumbs :focus-visible) {
-  inset-block-start: 0;
-}
 .crumbs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  height: 2.5rem;
   margin: 0;
-  white-space: nowrap;
+  padding: 0.125rem 1rem 0;
+  background: var(--bar);
 }
 .crumbs a {
   padding-block: 0.375rem;
@@ -561,6 +571,7 @@ header:has(.crumbs :focus-visible) {
   color: var(--link);
 }
 .spoiler-tag {
+  white-space: nowrap;
   color: var(--muted);
   font-size: 0.75rem;
 }
@@ -575,6 +586,7 @@ nav .spoiler-tag {
   position: fixed;
   inset-block: 0;
   inset-inline: 0 auto;
+  align-self: stretch;
   width: min(20rem, 86vw);
   height: auto;
   max-height: none;
@@ -936,11 +948,23 @@ footer a {
     grid-column: full;
     padding-inline: var(--side-space);
   }
-  header {
+  /* 两个链接和那一行按钮并成一行，都停在顶上。 */
+  .crumbs {
+    grid-area: 1 / full;
+    justify-self: start;
+    position: sticky;
     inset-block-start: 0;
+    z-index: 6;
+    height: 3.5rem;
+    margin-inline-start: var(--side-space);
+    padding: 0;
+    background: none;
+  }
+  header {
+    grid-row: 1;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     height: 3.5rem;
   }
   .tools {
@@ -999,6 +1023,57 @@ footer a {
   }
 }
 
+/*
+ * 不认识 popover 的浏览器里，外观、语言和页面列表一直摊开着：按钮没有用，不显示；页首不停在顶上，
+ * 免得盖住正文；窄屏时页面列表排到正文后面。
+ */
+@supports not selector(:popover-open) {
+  .tool {
+    display: none;
+  }
+  header,
+  .crumbs {
+    position: static;
+  }
+  header {
+    display: block;
+    height: auto;
+    padding-block-end: 1rem;
+  }
+  .tools:has(search[hidden]) {
+    display: none;
+  }
+  :root:not([data-switchable]) #look-list {
+    display: none;
+  }
+  #language-list {
+    width: auto;
+    margin-block-start: 1rem;
+  }
+  @media (max-width: 61.99rem) {
+    .layout {
+      display: flex;
+      flex-direction: column;
+    }
+    .side {
+      order: 1;
+      padding: 1rem;
+    }
+    .layout > footer {
+      order: 2;
+    }
+  }
+  @media (min-width: 62rem) {
+    header {
+      padding-block-start: 3.5rem;
+    }
+    .side {
+      inset-block-start: 0;
+      max-height: 100vh;
+    }
+  }
+}
+
 /* 强制配色去掉底色和阴影，靠底色分开的几块另画边线。 */
 @media (forced-colors: active) {
   .slot,
@@ -1029,6 +1104,7 @@ footer a {
     --advice: #000000;
     --bar-muted: #333333;
   }
+  .crumbs,
   header,
   .side,
   .top,

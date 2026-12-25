@@ -23,7 +23,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
 
   beforeAll(async () => {
     server = await serveWiki({
-      categories: ['layout', 'equipment', 'bosses-characters'],
+      categories: ['layout', 'equipment', 'monsters', 'bosses-characters'],
       languages: ['en', 'zh-Hans', 'ar'],
       special(_path, html, response) {
         if (html === undefined || hold === null) {
@@ -276,6 +276,127 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
       const list = await page.locator('.side').boundingBox();
       const title = await page.locator('.overview').boundingBox();
       expect((list?.x ?? 0) + (list?.width ?? 0), name).toBeLessThan(title?.x ?? 0);
+    }
+  });
+
+  it('打开页面列表以后窗口变宽（平板转成横屏）：仍在窗口里，收起后停在旁边', async () => {
+    const page = await open({ width: 800 });
+    await page.goto(`${base}${WEAPONS}`);
+    await page.getByRole('button', { name: '全部页面' }).click();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    expect(await page.locator('.side').boundingBox()).toMatchObject({ y: 0, height: 800 });
+    await page.keyboard.press('Escape');
+    expect((await page.locator('.side').boundingBox())?.y).toBeGreaterThan(100);
+  });
+
+  it('总表格子里的标签各占一行，390 像素宽时整张表不用横向滚动', async () => {
+    const page = await open();
+    await page.goto(`${base}wiki/original/zh-Hans/monsters/`);
+    // 萨满的伤害：近战一行，远程和它的数另起一行。
+    const damage = page.locator('.overview tr:has(a[href="#shaman"]) td').nth(2);
+    for (const { name } of LOOKS) {
+      const seen = await page.evaluate((look) => {
+        document.documentElement.dataset['look'] = look;
+        const scroll = document.querySelector('.overview .scroll');
+        return {
+          labels: [...document.querySelectorAll('.overview small')].map(
+            (one) => getComputedStyle(one).display,
+          ),
+          extra: (scroll?.scrollWidth ?? 0) - (scroll?.clientWidth ?? 0),
+        };
+      }, name);
+      expect(new Set(seen.labels), name).toEqual(new Set(['block']));
+      expect(seen.extra, name).toBeLessThanOrEqual(0);
+      expect((await damage.innerText()).split('\n').length, name).toBeGreaterThan(1);
+    }
+  });
+
+  it('夜读的宽屏上目录总是展开，用 Tab 走不到收起它的那一行', async () => {
+    const page = await open({ width: 1400 });
+    await page.goto(`${base}wiki/original/zh-Hans/monsters/`);
+    await choose(page, '夜读');
+    const contents = page.locator('.contents');
+    expect(await contents.locator('details').getAttribute('open')).toBeNull();
+    expect(await contents.getByRole('link', { name: '豺狼萨满' }).isVisible()).toBe(true);
+    expect(await contents.locator('summary').isVisible()).toBe(false);
+  });
+
+  /** 假装浏览器不认识一样东西：把页面和样式表里写到它的地方换掉。 */
+  async function pretend(page: Page, change: (text: string) => string): Promise<void> {
+    await page.route(/\/$|\.css$/, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: change(await response.text()) });
+    });
+  }
+
+  it('不认识 ::details-content 的浏览器里，夜读宽屏的目录点得开', async () => {
+    const page = await open({ width: 1400 });
+    await pretend(page, (text) => text.replaceAll('::details-content', '::unknown-part'));
+    await page.goto(`${base}wiki/original/zh-Hans/monsters/`);
+    await choose(page, '夜读');
+    const link = page.locator('.contents').getByRole('link', { name: '豺狼萨满' });
+    expect(await link.isVisible()).toBe(false);
+    await page.locator('.contents summary').click();
+    expect(await link.isVisible()).toBe(true);
+  });
+
+  it('不认识 popover 的浏览器里，摊开的几栏不盖住正文，页首不停在顶上', async () => {
+    for (const width of [390, 1280]) {
+      const page = await open({ width });
+      await pretend(page, (text) =>
+        text
+          .replaceAll(' popover="auto"', '')
+          .replaceAll('not selector(:popover-open)', 'selector(:hover)')
+          .replaceAll(':popover-open', ':unknown-state'),
+      );
+      await page.goto(`${base}${WEAPONS}`);
+      for (const { name } of LOOKS) {
+        const seen = await page.evaluate((look) => {
+          document.documentElement.dataset['look'] = look;
+          scrollTo(0, 0);
+          const box = (selector: string) =>
+            document.querySelector(selector)?.getBoundingClientRect() ?? new DOMRect();
+          const result = {
+            covered: box('main').top - box('header').bottom,
+            languages: box('#language-list').width,
+            extra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          };
+          scrollTo(0, 3000);
+          return { ...result, stuck: box('header').bottom };
+        }, name);
+        const where = `${width} ${name}`;
+        expect(seen.covered, where).toBeGreaterThanOrEqual(0);
+        expect(seen.languages, where).toBeGreaterThan(300);
+        expect(seen.extra, where).toBeLessThanOrEqual(0);
+        expect(seen.stuck, where).toBeLessThan(0);
+      }
+      expect(await page.locator('.side a[href="../bosses/"]').isVisible()).toBe(true);
+    }
+  });
+
+  it('读者把字号调大一倍：标题跟着变大，仍是整数倍，窄屏不用横向滚动', async () => {
+    const page = await open();
+    for (const path of ['weapons/', 'zh-Hans/bosses/', 'ar/']) {
+      await page.goto(`${base}wiki/original/${path}`);
+      for (const { name } of LOOKS) {
+        const seen = await page.evaluate((look) => {
+          const root = document.documentElement;
+          root.dataset['look'] = look;
+          root.style.fontSize = '200%';
+          document.querySelector('.spoiler')?.setAttribute('data-shown', '');
+          const size = (selector: string) =>
+            Number.parseFloat(getComputedStyle(document.querySelector(selector) ?? root).fontSize);
+          return {
+            extra: root.scrollWidth - root.clientWidth,
+            heading: size('main h2'),
+            unit: Number.parseFloat(getComputedStyle(root).getPropertyValue('--title-size')),
+          };
+        }, name);
+        const where = `${path} ${name}`;
+        expect(seen.extra, where).toBeLessThanOrEqual(0);
+        expect(seen.heading, where).toBeGreaterThan(32);
+        expect(seen.heading % seen.unit, where).toBe(0);
+      }
     }
   });
 

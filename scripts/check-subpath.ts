@@ -231,7 +231,7 @@ async function wikiButton(page: Page, address: string, language: string): Promis
   await page.waitForURL(address);
   const shown = await page.evaluate(() => document.documentElement.lang);
   check(shown === language, `wiki 页面的语言是 ${shown}，应当是 ${language}`);
-  await page.locator('header > a').first().click();
+  await page.locator('.crumbs a').first().click();
   await page.waitForURL(base);
 }
 

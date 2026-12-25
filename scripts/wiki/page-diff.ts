@@ -87,7 +87,7 @@ function inside(element: Element | null, test: (one: Element) => boolean): boole
 }
 
 /**
- * 样式表（src/wiki/layout/style.ts）和剧透提示（layout/spoiler）里写了 display: flex 或 grid 的元素：
+ * 样式表（src/wiki/layout/style/base.css）和剧透提示（layout/spoiler）里写了 display: flex 或 grid 的元素：
  * 直接写在它们里面的元素各占一块，之间的空白不显示。样式改了这里跟着改。
  */
 function arranges(element: Element | null): boolean {
@@ -97,7 +97,9 @@ function arranges(element: Element | null): boolean {
   const { name, parent } = element;
   return (
     name === 'header' ||
-    ['tiles', 'icon', 'top', 'spoiler-choices'].some((one) => hasClass(element, one)) ||
+    ['crumbs', 'tools', 'tiles', 'icon', 'top', 'spoiler-choices'].some((one) =>
+      hasClass(element, one),
+    ) ||
     (name === 'li' && hasClass(parent, 'tiles')) ||
     (name === 'a' &&
       parent?.name === 'th' &&

@@ -30,6 +30,7 @@
     --gap: 1rem;
 
     /* 石板上的东西用浅字。 */
+    .crumbs,
     header,
     .side,
     .skip {
@@ -109,7 +110,7 @@
       justify-content: flex-start;
     }
     .facts .long th {
-      flex: 0 0 auto;
+      flex: 0 1 auto;
     }
     .facts .long th::after {
       min-width: 2rem;
@@ -130,9 +131,14 @@
     .scroll tbody tr:hover > * {
       background: #cdc39c;
     }
-    .overview tbody .sprite {
+    /* 正文和表里的小图是照深色的底画的，浅色的压在纸上看不清，垫上物品格的底色。 */
+    .body .sprite {
       background-color: var(--slot);
       box-shadow: 0 0 0 2px var(--slot);
+    }
+    .body :is(.slot, .icon, .kind) .sprite {
+      background-color: transparent;
+      box-shadow: none;
     }
 
     .contents ul {
@@ -213,6 +219,15 @@
           linear-gradient(#17151199, #171511b3),
           var(--floor-0) 0 0 / 64px var(--page);
         image-rendering: pixelated;
+      }
+    }
+    /* 纸的两边占去一点宽度，总表收紧些才放得下。 */
+    @media (max-width: 39.99rem) {
+      .layout > main {
+        padding-inline: 0.5rem;
+      }
+      .overview :is(th, td) {
+        padding-inline: 0.125rem;
       }
     }
     @media (min-width: 40rem) {

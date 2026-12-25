@@ -171,19 +171,28 @@
         margin: 0;
         font-size: 0.875rem;
       }
-      /* 目录在这里总是展开的，不能收起。 */
-      .contents details::details-content {
-        content-visibility: visible;
-        display: block;
-        block-size: auto;
-      }
-      .contents summary {
-        list-style: none;
-        pointer-events: none;
-        padding-block-start: 0;
-      }
-      .contents summary::-webkit-details-marker {
-        display: none;
+      /*
+       * 目录在这里总是展开的，不能收起：收起用的那一行不显示，免得用 Tab 走到它却没有反应，标题另写。
+       * 认不出 ::details-content 的浏览器里没法强制展开，照平常那样点开。
+       */
+      @supports selector(::details-content) {
+        .contents details::details-content {
+          content-visibility: visible;
+          display: block;
+          block-size: auto;
+        }
+        .contents summary {
+          display: none;
+        }
+        .contents::before {
+          content: attr(aria-label);
+          /* 读屏器已经念过这一栏的名字。 */
+          content: attr(aria-label) / '';
+          color: var(--muted);
+        }
+        .contents ul {
+          margin-block-start: 0.5rem;
+        }
       }
       .contents ul {
         flex-direction: column;

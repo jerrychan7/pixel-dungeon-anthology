@@ -12,6 +12,7 @@ export const common = {
   wiki: { en: 'Wiki', 'zh-Hans': 'Wiki' },
   home: { en: 'Home', 'zh-Hans': '首页' },
   contents: { en: 'On this page', 'zh-Hans': '本页内容' },
+  overview: { en: 'At a glance', 'zh-Hans': '一览' },
   languages: { en: 'Language', 'zh-Hans': '语言' },
   source: { en: 'Source code', 'zh-Hans': '源代码' },
   licences: { en: 'Licences', 'zh-Hans': '许可' },

@@ -98,9 +98,9 @@ function OneTable(props: { table: OverviewTable }) {
   );
 }
 
-/** 代替页首目录的一栏，默认展开，可以收起。标题用页首目录的那个。 */
+/** 代替页首目录的一栏，默认展开，可以收起。 */
 export function Overview(props: { tables: readonly OverviewTable[] }) {
-  const label = usePage().common('contents');
+  const label = usePage().common('overview');
   const rows = props.tables.flatMap(({ groups }) => groups.flatMap((group) => group.rows));
   return (
     <nav aria-label={plainText(label)}>

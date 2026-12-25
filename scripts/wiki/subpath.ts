@@ -108,7 +108,7 @@ async function directPage(browser: Browser, base: string): Promise<void> {
   check(registered === 0, 'wiki 页面注册了 service worker。');
   check(problems.length === 0, `wiki 页面有问题：\n${problems.join('\n')}`);
 
-  await page.locator('header > a').first().click();
+  await page.locator('.crumbs a').first().click();
   await page.waitForURL(base);
 
   await page.goto(`${base}wiki/original/potions?keep=1`);

@@ -10,7 +10,7 @@ import { markupOf, TAG } from '../core/markup';
 import { markupIn, type PageInfo, usePage } from '../core/page-context';
 import type { ShellInput } from '../core/shell';
 import { draft } from './draft';
-import { Header, LanguageLinks, PageList } from './Header';
+import { Crumbs, Header, LanguageLinks, PageList } from './Header';
 import { DEFAULT_LOOK, LookHead } from './looks';
 import { regionOf, Scene } from './Scene';
 import { Spoiler, SpoilerHead } from './spoiler';
@@ -187,7 +187,8 @@ function PageBody(props: { page: ShellInput; siteName: string }) {
         {own('skip')}
       </a>
       <div class="layout">
-        <Header page={page} siteName={props.siteName} />
+        <Crumbs page={page} siteName={props.siteName} />
+        <Header page={page} />
         <PageList pages={page.pages} />
         <main id="main">
           <Scene title={page.title} spoils={spoiler !== undefined} />

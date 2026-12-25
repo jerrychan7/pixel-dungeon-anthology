@@ -175,7 +175,7 @@ function setUpSearch(box: HTMLElement): void {
 document.querySelector('a.top')?.addEventListener('click', (event) => {
   event.preventDefault();
   scrollTo(0, 0);
-  document.querySelector<HTMLElement>('header a')?.focus({ preventScroll: true });
+  document.querySelector<HTMLElement>('.crumbs a')?.focus({ preventScroll: true });
 });
 
 const box = document.querySelector<HTMLElement>('search[data-url]');

@@ -1,6 +1,7 @@
 // 页首：两个链接，和一行按钮：页面列表、搜索框、外观、语言。
 // 三栏都用 popover：不用脚本就能打开、点别处或按 Esc 收起，焦点由浏览器还给按钮。页面列表和按钮在
-// 不同的地方，因为它在宽屏时停在正文左边。不认识 popover 的旧浏览器里，这几栏一直摊开着。
+// 不同的地方，因为它在宽屏时停在正文左边。不认识 popover 的旧浏览器里，这几栏一直摊开着，页首不停在
+// 顶上，页面列表排到正文后面，见 base.css 末尾。
 
 import { ENGLISH_LANGUAGE_WORD, LANGUAGES, type LanguageCode } from '@shared/languages';
 import type { JSX } from '@solidjs/web';
@@ -13,8 +14,8 @@ import type { ShellInput } from '../core/shell';
 import { draft } from './draft';
 import { GROUPS } from './groups';
 import { LookChoices } from './looks';
-
 import { pageIcon } from './Scene';
+
 const PAGE_LIST = 'page-list';
 const LOOK_LIST = 'look-list';
 const LANGUAGE_LIST = 'language-list';
@@ -182,17 +183,25 @@ function Search(props: { language: LanguageCode; dataUrl: string; homeUrl: strin
   );
 }
 
-export function Header(props: { page: ShellInput; siteName: string }) {
+/** 页面最上面的两个链接：网站首页和 wiki 首页。它不停在顶上，所以不在 <header> 里。 */
+export function Crumbs(props: { page: ShellInput; siteName: string }) {
+  const { page } = props;
+  return (
+    <p class="crumbs" id="top">
+      <a href={page.siteHomeUrl}>{draftText(common.home, page.language)}</a>
+      <a class="brand" href={page.homeUrl}>
+        {props.siteName}
+      </a>
+    </p>
+  );
+}
+
+/** 停在顶上的一行按钮，和它们打开的几栏。页面列表另放，见 PageList。 */
+export function Header(props: { page: ShellInput }) {
   const { page } = props;
   const { language } = page;
   return (
-    <header id="top">
-      <p class="crumbs">
-        <a href={page.siteHomeUrl}>{draftText(common.home, language)}</a>
-        <a class="brand" href={page.homeUrl}>
-          {props.siteName}
-        </a>
-      </p>
+    <header>
       <div class="tools">
         <button type="button" class="tool pages-button" popovertarget={PAGE_LIST}>
           <Icon>
