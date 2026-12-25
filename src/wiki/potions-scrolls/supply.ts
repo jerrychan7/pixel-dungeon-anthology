@@ -1,6 +1,5 @@
 // 从哪里来：各区域一定出现的数量、商店固定卖的、种子炼出来的。
 
-import { itemChances } from '@content/item-chances';
 import { Heap } from '@logic/items/Heap';
 import { HeapType } from '@logic/items/HeapType';
 import { Dungeon } from '@logic/Dungeon';
@@ -21,6 +20,8 @@ import { seededRandom, withRandom } from '../core/random';
 import { openScene } from '../core/scene';
 import type { Range } from '../core/types';
 import { chanceThat, walk } from '../core/walk';
+import { POTION_IDS, SHOP_DEPTHS } from './potions';
+import { SCROLL_IDS } from './scrolls';
 
 export const REGIONS: readonly (readonly [from: number, to: number])[] = [
   [1, 4],
@@ -154,10 +155,13 @@ export function quota(kind: Quota, discarding: readonly number[]) {
   });
 }
 
-/** 一家商店里一定有的药水和卷轴：画很多次商店房间，每种取最少的个数。 */
+/** 每家商店里一定有的药水和卷轴：把各层的商店房间画很多次，每种取最少的个数。 */
 export function shopStock() {
-  const perRun = Array.from({ length: 40 }, (_, seed) => {
-    const scene = openScene({ depth: 6 });
+  const shops = SHOP_DEPTHS.flatMap((depth) =>
+    Array.from({ length: 40 }, (_, seed) => ({ depth, seed })),
+  );
+  const perRun = shops.map(({ depth, seed }) => {
+    const scene = openScene({ depth });
     const room = new Room();
     room.set(2, 2, 14, 12);
     room.type = RoomType.SHOP;
@@ -175,17 +179,17 @@ export function shopStock() {
     }
     return found;
   });
-  const of = (ids: readonly { readonly id: string }[]) => {
-    const each = ids.map(({ id }) => ({
+  const of = (ids: readonly string[]) => {
+    const each = ids.map((id) => ({
       id,
       count: Math.min(...perRun.map((found) => found.get(id) ?? 0)),
     }));
     const [first = new Map<string, number>()] = perRun;
-    const all = ids.reduce((sum, { id }) => sum + (first.get(id) ?? 0), 0);
+    const all = ids.reduce((sum, id) => sum + (first.get(id) ?? 0), 0);
     const fixed = each.reduce((sum, { count }) => sum + count, 0);
     return { each, random: all - fixed };
   };
-  return { potions: of(itemChances.POTION), scrolls: of(itemChances.SCROLL) };
+  return { potions: of(POTION_IDS), scrolls: of(SCROLL_IDS) };
 }
 
 const SEED_IDS = Object.keys(ANCHORS).filter((id) => /^plants\.\w+\.Seed$/.test(id));

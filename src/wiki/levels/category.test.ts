@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { Marked, SacrificialFire } from '@logic/actors/blobs/SacrificialFire';
 import { Buff } from '@logic/actors/buffs/Buff';
+import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { Rat } from '@logic/actors/mobs/Rat';
+import { Dungeon } from '@logic/Dungeon';
+import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
+import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
+import { Terrain } from '@logic/levels/Terrain';
 import { storedClasses } from '@logic/register-all';
 import { Bundle } from '@platform/Bundle';
+import { castWand } from '../core/measure';
 import { openScene, place, type Scene, WikiLevel } from '../core/scene';
 import { testCategory } from '../core/testing';
 import { collect as potionsScrolls } from '../potions-scrolls/collect';
@@ -66,14 +72,63 @@ describe('献祭之火给出奖励以后', () => {
   });
 
   // 原版 SacrificialFire 不存 pos，浓度为 0 时读档后是 0。
-  it('读档以后给的卷轴落在第 0 格', () => {
-    const { scene, die } = rewarded();
+  function reload(scene: Scene): void {
     const bundle = new Bundle();
     scene.level.storeInBundle(bundle);
     const restored = new WikiLevel();
     restored.restoreFromBundle(bundle);
     scene.level.blobs = restored.blobs;
+  }
+
+  it('读档以后给的卷轴落在第 0 格', () => {
+    const { scene, die } = rewarded();
+    reload(scene);
     die(scene.center + 4);
     expect(count(scene, 0)).toBe(1);
+  });
+
+  it('第 0 格是深坑时，读档以后给的卷轴掉到下一层', () => {
+    const { scene, die } = rewarded();
+    reload(scene);
+    scene.level.map[0] = Terrain.CHASM;
+    die(scene.center + 4);
+    expect(count(scene, 0)).toBe(0);
+    const fallen = Dungeon.droppedItems.get(Dungeon.depth + 1) ?? [];
+    expect(fallen.map((item) => item.constructor)).toEqual([ScrollOfWipeOut]);
+  });
+
+  it('火熄灭以后，站上去不再带标记', () => {
+    const { scene, cell } = rewarded();
+    const rat = place(new Rat(), cell);
+    scene.level.blobOf(SacrificialFire)?.act();
+    expect(rat.buff(Marked)).toBeNull();
+  });
+});
+
+describe('带着标记的英雄怎样把标记传出去', () => {
+  function mage() {
+    const scene = openScene({ heroClass: HeroClass.MAGE, depth: 2 });
+    const { hero } = scene;
+    const wand = new WandOfMagicMissile();
+    wand.identify();
+    hero.belongings.weapon = wand;
+    Buff.prolong(hero, Marked, Marked.DURATION);
+    const rat = place(new Rat(), scene.center + 1);
+    rat.HP = rat.HT = 1000;
+    return { scene, hero, wand, rat };
+  }
+
+  // 原版 Hero.attackProc 先打标记，再看手里拿的是什么。
+  it('拿法杖当近战武器打中，会传', () => {
+    const { hero, rat } = mage();
+    hero.attackProc(rat, 1);
+    expect(rat.buff(Marked)).not.toBeNull();
+  });
+
+  it('施放法杖打中，不传', () => {
+    const { scene, wand, rat } = mage();
+    castWand(scene, wand, rat.pos);
+    expect(rat.HP).toBeLessThan(rat.HT);
+    expect(rat.buff(Marked)).toBeNull();
   });
 });

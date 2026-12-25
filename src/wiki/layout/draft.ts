@@ -24,7 +24,7 @@ export const draft = {
   },
   version: {
     en: 'This wiki describes the original {game}, version {version}, not its variants.',
-    'zh-Hans': '本 Wiki 讲的是原版 {game} {version}，不包括各种变体版本。',
+    'zh-Hans': '本 Wiki 讲的是原版 {game} {version}，不包括其他改版。',
   },
   groupItems: { en: 'Items', 'zh-Hans': '物品' },
   groupCreatures: { en: 'Creatures and effects', 'zh-Hans': '生物和状态' },

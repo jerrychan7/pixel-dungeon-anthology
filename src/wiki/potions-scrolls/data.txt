@@ -1573,6 +1573,10 @@
         {
           "id": "items.scrolls.ScrollOfEnchantment",
           "count": 0
+        },
+        {
+          "id": "items.scrolls.ScrollOfWipeOut",
+          "count": 0
         }
       ],
       "random": 1

@@ -64,12 +64,12 @@ export const common = {
   },
   // 升级卷轴和力量药剂的累计数，药水页、卷轴页、楼层页都用。
   placedTitle: {
-    en: 'Total set aside and placed by the floors, counting from the start of a run:',
-    'zh-Hans': '从开局算起，楼层专门安排并放下的累计个数：',
+    en: 'How many the floors have placed since the start of the run:',
+    'zh-Hans': '从开局到这一层，一共会放下几个：',
   },
   placedNote: {
-    en: 'Only what floor generation is guaranteed to place. Other ways to get one (a well of transmutation, alchemy and so on) are not included.',
-    'zh-Hans': '只算楼层生成时专门安排放下的；蜕变之泉、炼金等别的来路不算在内。',
+    en: 'Other sources, such as a well of transmutation or alchemy, are not counted.',
+    'zh-Hans': '不算蜕变之泉、炼金等别的来路。',
   },
   upToFloor: { en: 'By floor {depth}', 'zh-Hans': '到第 {depth} 层为止' },
   wholeRun: { en: 'Whole run', 'zh-Hans': '整局' },
