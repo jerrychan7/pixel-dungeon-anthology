@@ -2,11 +2,12 @@
 
 import { afterEach, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { defaultZoomFor } from '@shared/default-zoom';
 import { LANGUAGE_CODES, type LanguageCode, languageInfo } from '@shared/languages';
 import index from '../../../index.html?raw';
 import { appSettings } from '../app-settings';
 import { setViewport } from '../testing/set-viewport';
-import { VIEWPORTS } from '../testing/viewports';
+import { type Viewport, VIEWPORTS } from '../testing/viewports';
 import { FONT_WAIT, startHub } from './hub';
 import './hub.css';
 
@@ -83,6 +84,43 @@ function problems(scope: Element): string[] {
   return found;
 }
 
+/** 语言按钮不在游戏里的位置和大小上，或者和标题、游戏卡片叠在一起。 */
+function cornerProblems(viewport: Viewport, rtl: boolean): string[] {
+  const { width, height, density } = viewport;
+  const zoom = defaultZoomFor(width * density, height * density, density, appSettings.scaleUp());
+  const px = zoom / density;
+  const button = element('.hub-lang').getBoundingClientRect();
+  const icon = element('.hub-lang > .hub-icon').getBoundingClientRect();
+  const found: string[] = [];
+  const near = (name: string, actual: number, expected: number) => {
+    if (Math.abs(actual - expected) > 0.5) {
+      found.push(`${name} ${actual}，应是 ${expected}`);
+    }
+  };
+  const inline = (box: DOMRect) => (rtl ? width - box.right : box.left);
+  near('按钮离上边', button.top, 0);
+  near('按钮离行首边', inline(button), 0);
+  near('图标离上边', icon.top, px);
+  near('图标离行首边', inline(icon), 2 * px);
+  near('图标宽', icon.width, 16 * px);
+  near('图标高', icon.height, 16 * px);
+  if (button.width < 47.99 || button.height < 47.99) {
+    found.push(`太小 ${button.width}×${button.height}`);
+  }
+  for (const selector of ['h1', '.hub-game']) {
+    const box = element(selector).getBoundingClientRect();
+    if (
+      box.left < button.right &&
+      box.right > button.left &&
+      box.top < button.bottom - 0.5 &&
+      box.bottom > button.top
+    ) {
+      found.push(`和 ${selector} 叠在一起`);
+    }
+  }
+  return found;
+}
+
 test.each(VIEWPORTS)(
   '$width×$height 上每种语言都放得下',
   async (viewport) => {
@@ -95,6 +133,8 @@ test.each(VIEWPORTS)(
         languageInfo(code).direction,
       ]);
       expect([code, problems(document.body)]).toEqual([code, []]);
+      const rtl = languageInfo(code).direction === 'rtl';
+      expect([code, cornerProblems(viewport, rtl)]).toEqual([code, []]);
       element('.hub-lang').click();
       await document.fonts.ready;
       const dialog = element('.hub-languages');
@@ -155,8 +195,28 @@ test('语言按钮上标着自己的语言', async () => {
 
 test('键盘焦点看得见', async () => {
   await open();
-  await userEvent.tab();
-  const focused = document.activeElement;
-  expect(focused?.getAttribute('href')).toBe('original/');
-  expect(focused === null ? '' : getComputedStyle(focused).outlineStyle).toBe('solid');
+  // 次序和看到的一样：先是左上角的语言按钮，再是开始游戏。
+  for (const selector of ['.hub-lang', 'a[href="original/"]']) {
+    await userEvent.tab();
+    const focused = document.activeElement;
+    expect(focused).toBe(element(selector));
+    expect(focused === null ? '' : getComputedStyle(focused).outlineStyle).toBe('solid');
+  }
+});
+
+test('关掉语言列表后焦点回到语言按钮', async () => {
+  await open();
+  const button = element('.hub-lang');
+  button.focus();
+  await userEvent.keyboard('{Enter}');
+  expect(element<HTMLDialogElement>('.hub-languages').open).toBe(true);
+  await userEvent.keyboard('{Escape}');
+  await vi.waitFor(() => {
+    expect(document.activeElement).toBe(button);
+  });
+  await userEvent.keyboard('{Enter}');
+  element('.hub-list bdi[lang="de"]').click();
+  await vi.waitFor(() => {
+    expect(document.activeElement).toBe(button);
+  });
 });

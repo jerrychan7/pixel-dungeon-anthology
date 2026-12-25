@@ -22,6 +22,10 @@
     链接和英文文字直接写在这里，src/ui/site/ 的脚本只做翻译和换样子。data-t 是那段脚本认的词条。
   -->
   <body class="hub">
+    <!-- 和游戏标题页一样放在左上角（从右往左的语言在右上角），只有图标，名称由脚本按语言写。 -->
+    <button type="button" class="hub-lang" aria-label="Language" aria-haspopup="dialog" hidden>
+      <span class="hub-icon" aria-hidden="true"></span>
+    </button>
     <main class="hub-main">
       <h1 data-t="title">Pixel Dungeon Anthology: Web Edition</h1>
       <ul class="hub-games">
@@ -35,10 +39,6 @@
           <a class="hub-button frame--button hub-wiki" href="wiki/original/" data-t="wiki">Wiki</a>
         </li>
       </ul>
-      <button type="button" class="hub-button frame--button hub-lang" aria-haspopup="dialog" hidden>
-        <span class="hub-icon" aria-hidden="true"></span>
-        <span data-t="language">Language</span>
-      </button>
     </main>
     <footer class="hub-footer">
       <p data-t="unofficial">

@@ -47,7 +47,7 @@ export async function checkHubShown(page: Page, language: keyof typeof TEXTS): P
       play: play.textContent,
       wiki: document.querySelector('.hub-wiki')?.textContent,
       wikiAddress: document.querySelector('.hub-wiki')?.getAttribute('href'),
-      button: document.querySelector('.hub-lang:not([hidden])')?.textContent.trim() ?? null,
+      button: document.querySelector('.hub-lang:not([hidden])')?.getAttribute('aria-label') ?? null,
       chrome: getComputedStyle(play).borderImageSource,
       fontLoaded: faces.some((face) => face.family === family && face.status === 'loaded'),
       failed: faces.filter((face) => face.status === 'error').map((face) => face.family),
@@ -62,7 +62,7 @@ export async function checkHubShown(page: Page, language: keyof typeof TEXTS): P
     shown.wikiAddress === `wiki/original/${language}/`,
     `首页的 wiki 按钮指到了 ${shown.wikiAddress}`,
   );
-  check(shown.button === texts.Hub.language, `首页的语言按钮是 ${shown.button}`);
+  check(shown.button === `${texts.Hub.language} (Language)`, `首页的语言按钮是 ${shown.button}`);
   check(shown.chrome.startsWith('url('), '首页没有装上原版的按钮外框。');
   check(shown.fontLoaded, '首页的字体没有载入。');
   check(shown.failed.length === 0, `首页字体载入失败：${shown.failed.join('、')}`);

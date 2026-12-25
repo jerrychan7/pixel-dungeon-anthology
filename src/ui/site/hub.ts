@@ -2,6 +2,7 @@
 // 不引入 src/logic/、src/render/，不下载游戏的大图、声音和词条。新写的。
 
 import { GAME_INFO } from '@content/game-info';
+import { defaultZoomFor } from '@shared/default-zoom';
 import { hubFontFile, hubPixelLanguage } from '@shared/hub-font';
 import { language as shownLanguage, textDirection } from '@shared/i18n';
 import {
@@ -23,7 +24,7 @@ import { ASSET_PATH } from '../asset-path';
 import { applyUiFonts, bitmapFontFamily, bitmapFontFile } from '../bitmap-font-css';
 import { deployUrl } from '../deploy-url';
 import { cutChrome } from '../widgets/chrome-patches';
-import { applyUiScale } from '../widgets/scale';
+import { applyUiScale, uiPixel } from '../widgets/scale';
 import { t } from './i18n';
 import { MESSAGES } from './messages';
 
@@ -128,6 +129,14 @@ export function startHub(): () => void {
     const code = shownLanguage();
     applyUiScale(root, zoom, density);
     applyUiFonts(root, zoom, density, code, hubPixelLanguage(code));
+    // 语言按钮和游戏标题页的一样大，用游戏的倍数，不用首页自己的。
+    const corner = defaultZoomFor(
+      window.innerWidth * density,
+      window.innerHeight * density,
+      density,
+      appSettings.scaleUp(),
+    );
+    root.style.setProperty('--corner-px', `${uiPixel(corner, density)}px`);
   };
 
   const translate = () => {

@@ -163,21 +163,44 @@
   outline-offset: 2px;
 }
 
+/*
+ * 语言按钮和游戏标题页的相同：贴着左上角（从右往左时右上角）的 16×16 图标，没有外框。
+ * --corner-px 是游戏里一个原版像素的长度，由脚本设。首页能滚动，按钮随页面滚走，不固定在窗口上。
+ */
+.hub-lang {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  width: max(48px, var(--corner-px) * 20);
+  height: max(48px, var(--corner-px) * 18);
+  border: 0;
+  padding: 0;
+  padding-block-start: var(--corner-px);
+  padding-inline-start: calc(var(--corner-px) * 2);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.hub-lang:active {
+  filter: brightness(1.5);
+}
+
+/* 焦点框画在按钮里面，画在外面会被窗口边缘裁掉。 */
+.hub button.hub-lang:focus-visible {
+  outline-width: var(--corner-px);
+  outline-offset: calc(var(--corner-px) * -1);
+}
+
 .hub-icon {
   flex: none;
-  width: calc(var(--px) * 16);
-  height: calc(var(--px) * 16);
+  width: calc(var(--corner-px) * 16);
+  height: calc(var(--corner-px) * 16);
   background-size: 100% 100%;
-}
-
-/* 图标的图案在 16 像素见方的框里偏上 1.5 个像素，往下挪到和文字对齐。阿拉伯语字体的字本身偏上，不挪。 */
-.hub-icon {
-  position: relative;
-  top: calc(var(--px) * 1.5);
-}
-
-.hub:lang(ar) .hub-icon {
-  top: 0;
 }
 
 .hub-footer {
@@ -242,8 +265,9 @@
   padding-inline: var(--px);
 }
 
-/* 脚本跑起来以后换成游戏的字体。 */
+/* 脚本跑起来以后换成游戏的字体，上边给语言按钮让出地方，标题不和它叠在一起。 */
 .hub-scripted {
+  padding-top: max(48px, var(--corner-px) * 18);
   font: var(--text-paragraph);
 }
 

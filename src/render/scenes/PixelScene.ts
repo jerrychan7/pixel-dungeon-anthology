@@ -6,6 +6,13 @@
 // fitCanvas 是新写的，原版没有：浏览器窗口随时会改变大小。
 
 import { Game } from '@platform/Game';
+import {
+  defaultZoomFor,
+  MIN_HEIGHT_L,
+  MIN_HEIGHT_P,
+  MIN_WIDTH_L,
+  MIN_WIDTH_P,
+} from '@shared/default-zoom';
 import { GameMath } from '@shared/GameMath';
 import { Camera } from '../noosa/Camera';
 import { Scene } from '../noosa/Scene';
@@ -14,12 +21,10 @@ import { alignToZoom, fitCamera, PixelCamera } from './PixelCamera';
 
 /** 用画布画的场景。网页版只有地牢用它。 */
 export class PixelScene extends Scene {
-  /** 竖屏时，画布至少要能看到多少地牢像素。 */
-  public static readonly MIN_WIDTH_P = 128;
-  public static readonly MIN_HEIGHT_P = 224;
-  /** 横屏时的。 */
-  public static readonly MIN_WIDTH_L = 224;
-  public static readonly MIN_HEIGHT_L = 160;
+  public static readonly MIN_WIDTH_P = MIN_WIDTH_P;
+  public static readonly MIN_HEIGHT_P = MIN_HEIGHT_P;
+  public static readonly MIN_WIDTH_L = MIN_WIDTH_L;
+  public static readonly MIN_HEIGHT_L = MIN_HEIGHT_L;
 
   /** 按画布大小算出的倍数，一个地牢像素等于这么多画布像素。场景建好以前是 0。 */
   public static defaultZoom = 0;
@@ -110,25 +115,8 @@ export class PixelScene extends Scene {
     PixelScene.maxZoom = PixelScene.defaultZoom * 2;
   }
 
-  /**
-   * 默认倍数。width、height 是画布像素，density 是屏幕密度，scaleUp 是设置里的「放大」。
-   * 不用建场景就能算，HTML 页面按它定自己的缩放。
-   */
+  /** 默认倍数，参数见 default-zoom.ts。 */
   static defaultZoomFor(width: number, height: number, density: number, scaleUp: boolean): number {
-    const landscape = width > height;
-    const minWidth = landscape ? PixelScene.MIN_WIDTH_L : PixelScene.MIN_WIDTH_P;
-    const minHeight = landscape ? PixelScene.MIN_HEIGHT_L : PixelScene.MIN_HEIGHT_P;
-
-    let zoom = Math.ceil(density * 2.5);
-    while ((width / zoom < minWidth || height / zoom < minHeight) && zoom > 1) {
-      zoom -= 1;
-    }
-
-    if (scaleUp) {
-      while (width / (zoom + 1) >= minWidth && height / (zoom + 1) >= minHeight) {
-        zoom += 1;
-      }
-    }
-    return zoom;
+    return defaultZoomFor(width, height, density, scaleUp);
   }
 }
