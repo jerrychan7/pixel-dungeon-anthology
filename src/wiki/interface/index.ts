@@ -1,10 +1,10 @@
 import { defineCategory } from '../core/category';
 import { collect } from './collect';
-import { renderControls } from './controls';
+import { ControlsPage } from './controls';
 import { draft } from './draft';
-import { renderScreen } from './screen';
+import { ScreenPage } from './screen';
 import { sites } from './sites';
-import { renderWindows } from './windows';
+import { WindowsPage } from './windows';
 
 export const interfaceGuide = defineCategory({
   name: 'interface',
@@ -13,10 +13,10 @@ export const interfaceGuide = defineCategory({
   draft,
   sites,
   collect,
-  render: (page, data, ctx) => {
+  render: (page, data) => {
     if (page === 'interface/screen') {
-      return renderScreen(data, ctx);
+      return ScreenPage({ data });
     }
-    return page === 'interface/controls' ? renderControls(data, ctx) : renderWindows(data, ctx);
+    return page === 'interface/controls' ? ControlsPage({ data }) : WindowsPage({ data });
   },
 });
