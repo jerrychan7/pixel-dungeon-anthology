@@ -3,6 +3,7 @@
 
 import { page, userEvent } from 'vitest/browser';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
+import { SAVE_FORMAT_VERSION } from '@platform/SaveStorage';
 import { FakeLocks, FakeServer } from '@platform/testing/saves';
 import { setViewport } from './testing/set-viewport';
 
@@ -10,7 +11,7 @@ const reload = vi.hoisted(() => vi.fn());
 vi.mock('@platform/refresh', () => ({ reloadForNewVersion: reload }));
 
 const server = new FakeServer();
-const SAVE = '{"duration":3,"saveFormat":2}';
+const SAVE = `{"duration":3,"saveFormat":${SAVE_FORMAT_VERSION + 1}}`;
 const locks = new FakeLocks();
 
 beforeAll(async () => {
@@ -76,6 +77,15 @@ test('启动时只出现要玩家刷新的窗口，读屏软件能读到，外�
   shownAndAlone();
 });
 
+test('标题页的音乐不放', async () => {
+  const { music } = await import('./audio');
+  // 曲子要等短声音下载完才开始下载，多等一会儿。
+  await new Promise((resolve) => {
+    setTimeout(resolve, 3000);
+  });
+  expect(music.isPlaying()).toBe(false);
+});
+
 test('Esc、连按 Esc、点外面、Tab、游戏快捷键、脚本直接关：窗口都还在', async () => {
   for (const keys of ['{Escape}', '{Escape}{Escape}{Escape}', '{Tab}', '{Shift>}{Tab}{/Shift}']) {
     await userEvent.keyboard(keys);
@@ -103,4 +113,6 @@ test('按钮调用换到新版本再刷新，只调用一次，数据库原样�
   expect(get('.pd-newer button').getAttribute('aria-busy')).toBe('true');
   expect([...server.rows]).toEqual([['warrior.dat', SAVE]]);
   expect(locks.released).toBe(1);
+  // 查新版本要等一阵，按钮下面有忙碌图标。
+  expect(get('.pd-newer .pd-busy').getBoundingClientRect().height).toBeGreaterThan(0);
 });

@@ -19,6 +19,8 @@ export interface SaveEnvironment {
   /** 浏览器没有这个接口时是 undefined。 */
   readonly locks: LockRequester | undefined;
   readonly indexedDB: DatabaseFactory | undefined;
+  /** 页面现在是不是隐藏着。 */
+  readonly hidden?: () => boolean;
   /** 第一次打开成功时调用一次。 */
   onOpened(saves: SaveStorage): void;
 }
@@ -87,6 +89,7 @@ export class SaveOpener {
       saveDatabaseName(game),
       new Leftovers(this.environment.localStorage, gameKey(game, 'backup:')),
       crypto.randomUUID(),
+      this.environment.hidden,
     );
     const saves = new SaveStorage(this.backend);
     try {

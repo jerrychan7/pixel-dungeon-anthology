@@ -68,14 +68,19 @@ export function verdict(
   return isNewer(leftover, current) ? 'apply' : 'drop';
 }
 
-// 内容不全（例如写到一半被截断）或者不对时返回 null。
-function parse(text: string): Leftover | null {
+// 内容不全（不是完整的 JSON，例如写到一半被截断）时返回 'unfinished'。是完整的 JSON 但写法认不出时
+// 返回 'unknown'：只有新版本的代码会写出这样的备份。
+function parse(text: string): Leftover | 'unfinished' | 'unknown' {
   let data: unknown;
   try {
     data = JSON.parse(text);
   } catch {
-    return null;
+    return 'unfinished';
   }
+  return shaped(data) ?? 'unknown';
+}
+
+function shaped(data: unknown): Leftover | null {
   if (
     typeof data !== 'object' ||
     data === null ||
@@ -109,6 +114,11 @@ function parseFiles(files: unknown[]): Map<string, string | null> | null {
   return entries;
 }
 
+export interface FoundLeftover {
+  readonly key: string;
+  readonly leftover: Leftover;
+}
+
 /** localStorage 读写出错（浏览器禁止存储、空间满了）时不抛错。 */
 export class Leftovers {
   private readonly store: LeftoverStore | null;
@@ -140,33 +150,39 @@ export class Leftovers {
     return true;
   }
 
-  /** 全部备份。读不出来的直接删掉；keepUnreadable 时只跳过，localStorage 里一个字节也不改。 */
-  read({ keepUnreadable = false } = {}): { key: string; leftover: Leftover }[] {
-    const found: { key: string; leftover: Leftover }[] = [];
+  /**
+   * 全部备份，只读不改。unfinished 是内容不全的那些键，由调用方决定删不删；unknown 是有没有
+   * 写法认不出的备份。
+   */
+  read(): { found: FoundLeftover[]; unfinished: string[]; unknown: boolean } {
+    const found: FoundLeftover[] = [];
+    const unfinished: string[] = [];
+    let unknown = false;
     try {
       const { store } = this;
-      if (store === null) {
-        return found;
-      }
-      // 先列出全部键再处理：删掉一个以后序号会变。
-      const keys = Array.from({ length: store.length }, (_, index) => store.key(index));
+      // 先列出全部键再处理。
+      const keys = Array.from({ length: store?.length ?? 0 }, (_, index) => store?.key(index));
       for (const key of keys) {
-        if (key === null || !key.startsWith(this.prefix)) {
+        if (typeof key !== 'string' || !key.startsWith(this.prefix)) {
           continue;
         }
-        const text = store.getItem(key);
-        const leftover = text === null ? null : parse(text);
-        if (leftover !== null) {
+        const text = store?.getItem(key);
+        if (typeof text !== 'string') {
+          continue;
+        }
+        const leftover = parse(text);
+        if (leftover === 'unknown') {
+          unknown = true;
+        } else if (leftover === 'unfinished') {
+          unfinished.push(key);
+        } else {
           found.push({ key, leftover });
-        } else if (!keepUnreadable) {
-          console.error(`存档的备份读不出来，删掉：${key}`);
-          this.remove(key);
         }
       }
     } catch (error) {
       console.error('读不了 localStorage 里的存档备份', error);
     }
-    return found;
+    return { found, unfinished, unknown };
   }
 
   /** 返回删掉没有。 */

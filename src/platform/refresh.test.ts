@@ -1,7 +1,12 @@
 // 存档是新版本写的时的刷新：先让 service worker 换到最新版。新写的代码，没有对应的 Java。
 
 import { afterEach, expect, test, vi } from 'vitest';
-import { reloadForNewVersion, type Registrations, UPDATE_TIMEOUT_MS } from './refresh';
+import {
+  ACTIVATE_TIMEOUT_MS,
+  reloadForNewVersion,
+  type Registrations,
+  UPDATE_TIMEOUT_MS,
+} from './refresh';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -66,6 +71,47 @@ test('一直装不完：到时间照样刷新', async () => {
   await vi.advanceTimersByTimeAsync(UPDATE_TIMEOUT_MS - 1);
   expect(reload).not.toHaveBeenCalled();
   await vi.advanceTimersByTimeAsync(1);
+  await done;
+  expect(reload).toHaveBeenCalledTimes(1);
+});
+
+test('装得慢、装好以后又过很久才启用：两段分开计时', async () => {
+  vi.useFakeTimers();
+  const worker = new Worker();
+  const { reload, done } = setUp(() => Promise.resolve(), worker);
+  await vi.advanceTimersByTimeAsync(UPDATE_TIMEOUT_MS - 1);
+  worker.become('installed');
+  await vi.advanceTimersByTimeAsync(ACTIVATE_TIMEOUT_MS - 1);
+  expect(reload).not.toHaveBeenCalled();
+  worker.become('activated');
+  await done;
+  expect(reload).toHaveBeenCalledTimes(1);
+});
+
+test('装好以后一直不启用：到时间照样刷新', async () => {
+  vi.useFakeTimers();
+  const worker = new Worker();
+  const { reload, done } = setUp(() => Promise.resolve(), worker);
+  worker.state = 'installed';
+  await vi.advanceTimersByTimeAsync(ACTIVATE_TIMEOUT_MS - 1);
+  expect(reload).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  await done;
+  expect(reload).toHaveBeenCalledTimes(1);
+});
+
+test('新版本早已装好在等着启用：等它启用', async () => {
+  const worker = new Worker();
+  worker.state = 'installed';
+  const reload = vi.fn();
+  const registration = { installing: null, waiting: worker, update: () => Promise.resolve() };
+  const done = reloadForNewVersion(
+    { getRegistration: () => Promise.resolve(registration) },
+    reload,
+  );
+  await tick();
+  expect(reload).not.toHaveBeenCalled();
+  worker.become('activated');
   await done;
   expect(reload).toHaveBeenCalledTimes(1);
 });

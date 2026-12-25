@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { isNewer, Leftovers, type Leftover, verdict } from './leftovers';
 
 const at = (session: string, seq: number) => ({ session, seq });
@@ -36,15 +36,13 @@ test('读入时数据库从没写过：仍然没写过时要并，别人写过�
   expect(isNewer(first, at('c', 1))).toBe(false);
 });
 
-test.each(['', '{', 'null', '{"stamp":1}', '{"stamp":{"session":"a","seq":1},"base":null}'])(
-  '内容不对的备份删掉：%s',
-  (text) => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    const items = new Map([
-      ['x:one', text],
-      ['别的键', '1'],
-    ]);
-    const store = {
+function oneBackup(text: string): Leftovers {
+  const items = new Map([
+    ['x:one', text],
+    ['别的键', '1'],
+  ]);
+  return new Leftovers(
+    {
       get length() {
         return items.size;
       },
@@ -54,9 +52,18 @@ test.each(['', '{', 'null', '{"stamp":1}', '{"stamp":{"session":"a","seq":1},"ba
       removeItem: (key: string) => {
         items.delete(key);
       },
-    };
-    expect(new Leftovers(store, 'x:').read()).toEqual([]);
-    expect([...items.keys()]).toEqual(['别的键']);
-    vi.restoreAllMocks();
+    },
+    'x:',
+  );
+}
+
+test.each(['', '{'])('不完整的备份单独列出来：%s', (text) => {
+  expect(oneBackup(text).read()).toEqual({ found: [], unfinished: ['x:one'], unknown: false });
+});
+
+test.each(['null', '{"stamp":1}', '{"stamp":{"session":"a","seq":1},"base":null}'])(
+  '完整而认不出写法的备份不当作不完整：%s',
+  (text) => {
+    expect(oneBackup(text).read()).toEqual({ found: [], unfinished: [], unknown: true });
   },
 );

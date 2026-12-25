@@ -477,6 +477,7 @@ async function newerSave(
   deployment.slow = PAGE_TIMEOUT_MS + 2000;
   await mark(page);
   await page.locator(NEWER).click();
+  await page.locator('.pd-newer .pd-busy').waitFor();
   await page.waitForFunction(() => Reflect.get(window, 'pdMarker') !== true);
   await page.locator(NEWER).waitFor();
   check((await running(page)) === entryOf(second), '点刷新以后拿到的还是缓存里的旧页面。');

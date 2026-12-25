@@ -38,6 +38,7 @@ html:has(.pd-newer) {
   grid-template-columns: minmax(0, 1fr);
   /* 放不下时只有文字滚动，按钮一直看得见。 */
   grid-template-rows: minmax(0, 1fr) auto;
+  grid-auto-rows: auto;
   gap: calc(var(--px, 3px) * 4);
   max-height: 100dvh;
   padding: calc(var(--px, 3px) * 2);
@@ -57,4 +58,20 @@ html:has(.pd-newer) {
 
 .pd-newer .pd-button {
   min-height: max(48px, var(--px, 3px) * 16);
+}
+
+.pd-newer-frame > progress {
+  justify-self: center;
+}
+
+/* 忙碌图标原来定位在地牢界面的角上，这里排在按钮下面。 */
+.pd-newer .pd-busy {
+  position: static;
+  justify-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-newer .pd-busy {
+    animation: none;
+  }
 }

@@ -1,6 +1,6 @@
 // 用 IndexedDB 存取存档文件。数据库由构造时传入，测试时换成内存里的假实现。
 
-import { isStamp, type Leftovers, type Stamp, verdict } from './leftovers';
+import { type FoundLeftover, isStamp, type Leftovers, type Stamp, verdict } from './leftovers';
 import { isNewerSave, SaveNewerError, SaveOpenError } from './SaveStorage';
 import type { SaveBackend, Unmerged } from './SaveStorage';
 
@@ -147,8 +147,17 @@ export class IndexedDbBackend implements SaveBackend {
   private absorbed: string[] = [];
   private pending: Unmerged | null = null;
 
-  // session 每次页面运行都不同。
-  constructor(factory: DatabaseFactory, name: string, leftovers: Leftovers, session: string) {
+  private readonly hidden: () => boolean;
+
+  // session 每次页面运行都不同。hidden 返回页面现在是不是隐藏着。
+  constructor(
+    factory: DatabaseFactory,
+    name: string,
+    leftovers: Leftovers,
+    session: string,
+    hidden: () => boolean = () => false,
+  ) {
+    this.hidden = hidden;
     this.factory = factory;
     this.name = name;
     this.leftovers = leftovers;
@@ -160,19 +169,24 @@ export class IndexedDbBackend implements SaveBackend {
   async loadAll(): Promise<ReadonlyMap<string, string>> {
     let database = await this.connectInTime();
     let { files, writer } = await this.readAll(database);
-    // 只看不删：读不出来的备份要等确认没有新版本的内容以后再清理。
-    const backups = this.leftovers.read({ keepUnreadable: true });
-    if (backups.some(({ leftover }) => anyNewer(leftover.files))) {
+    // 备份只读这一次，查过的和并进去的是同一份。
+    const { found, unfinished, unknown } = this.leftovers.read();
+    if (unknown || found.some(({ leftover }) => anyNewer(leftover.files))) {
       this.sealed = true;
       this.forget(database);
       database.close();
       throw newerError();
     }
+    // 确认没有新版本的内容以后才清理不完整的备份。
+    for (const key of unfinished) {
+      console.error(`存档的备份不完整，删掉：${key}`);
+      this.leftovers.remove(key);
+    }
     // 把离开页面时留的备份并进去，有备份时重新读一遍。
     let failure: Error | null = null;
     let changed = false;
     try {
-      changed = await this.merge(database);
+      changed = await this.merge(database, found);
     } catch (error) {
       // 例如空间不够。不能因此进不了游戏：下面照常读，备份并进内存。
       console.error('存档的备份没能并进数据库', error);
@@ -185,7 +199,7 @@ export class IndexedDbBackend implements SaveBackend {
     this.base = isStamp(writer) ? writer : null;
     this.written = this.base;
     this.absorbed = [];
-    this.pending = failure === null ? null : this.absorb(files, failure);
+    this.pending = failure === null ? null : this.absorb(files, failure, found);
     this.disconnected = false;
     this.empty = false;
     this.limit = LOAD_TIMEOUT_MS;
@@ -239,11 +253,15 @@ export class IndexedDbBackend implements SaveBackend {
     return pending;
   }
 
-  private absorb(files: Map<string, string>, error: Error): Unmerged | null {
+  private absorb(
+    files: Map<string, string>,
+    error: Error,
+    found: readonly FoundLeftover[],
+  ): Unmerged | null {
     const empty = files.size === 0;
     let current = this.base;
     const names = new Set<string>();
-    for (const { key, leftover } of this.leftovers.read()) {
+    for (const { key, leftover } of found) {
       if (verdict(leftover, current, empty) !== 'apply') {
         // 对照数据库本身也用不上的当场删掉，不然库单独丢失以后会并进这份旧内容。
         // 只是因为前面并了另一份才用不上的留着：那一份还没写进数据库。
@@ -283,8 +301,7 @@ export class IndexedDbBackend implements SaveBackend {
 
   // 并进数据库的事务成功以后才删备份。中间页面没了的话，下次再读到它，编号已经记过，只删不并。
   // 返回有没有备份要处理。
-  private async merge(database: Database): Promise<boolean> {
-    const found = this.leftovers.read();
+  private async merge(database: Database, found: readonly FoundLeftover[]): Promise<boolean> {
     if (found.length === 0) {
       return false;
     }
@@ -369,9 +386,17 @@ export class IndexedDbBackend implements SaveBackend {
     everything: () => ReadonlyMap<string, string>,
   ): Promise<void> {
     const stamp = this.nextStamp();
-    const { losses } = this;
+    let { losses } = this;
     await this.transaction('readwrite', (transaction) => {
-      return this.checkedWrite(transaction, stamp, () => (this.empty ? everything() : changes));
+      // 发现旧连接断了、换了新连接时，从这里数起，这次写成就算连上了。
+      ({ losses } = this);
+      const files = (): ReadonlyMap<string, string | null> => (this.empty ? everything() : changes);
+      // 页面隐藏以后等回调的那一步可能一直轮不到，当场发完请求。连接没断过时，独占锁一直在本页面
+      // 手里，别的标签页写不了数据库，和 leave 不检查是一个道理。
+      if (this.hidden() && !this.disconnected) {
+        return this.write(transaction, stamp, files());
+      }
+      return this.checkedWrite(transaction, stamp, files);
     });
     // 事务没有成功时不能改，下一次还要写全部文件。
     this.empty = false;
@@ -400,10 +425,12 @@ export class IndexedDbBackend implements SaveBackend {
     if (changes.size === 0 && !this.disconnected && !this.empty) {
       return;
     }
-    // 连接没开着时开不出事务，只能靠备份：打开数据库要等。
+    // 连接没开着时开不出事务，只能靠备份：打开数据库要等。断过、还没写成功过时也只留备份：
+    // 这时数据库里可能是别处写的内容，这里等不了回调去查，下次打开时查过版本再按编号决定并不并。
     let transaction: Transaction | null = null;
     try {
-      transaction = this.database === null ? null : begin(this.database, 'readwrite');
+      transaction =
+        this.database === null || this.disconnected ? null : begin(this.database, 'readwrite');
     } catch (error) {
       console.error(error);
     }
@@ -462,7 +489,7 @@ export class IndexedDbBackend implements SaveBackend {
 
   // 页面开着时的写事务。记着的编号不是本页面认得的，说明别处写过：在同一个事务里读一遍全部
   // 文件，有新版本写的就整个作废，以后也不写。正常情况下独占锁让别的标签页写不了。
-  // leave 不用它：pagehide 里要当场把写请求全部发出，不能等回调；那时锁还在本页面手里。
+  // leave 和页面隐藏时的写入不用它：要当场把写请求全部发出，不能等回调，见调用处。
   private async checkedWrite(
     transaction: Transaction,
     stamp: Stamp,
@@ -533,7 +560,7 @@ export class IndexedDbBackend implements SaveBackend {
       this.refuseAfterLeave(mode);
       let transaction = begin(database, mode);
       if (transaction === null) {
-        this.forget(database);
+        this.lose(database);
         database = await this.connect();
         this.refuseAfterLeave(mode);
         transaction = begin(database, mode);

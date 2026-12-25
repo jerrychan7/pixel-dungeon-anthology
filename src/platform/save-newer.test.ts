@@ -1,6 +1,6 @@
 // 存档是比现在的代码新的版本写的时，数据库和 localStorage 备份一个字节也不改。新写的代码，没有对应的 Java。
 
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { Bundle } from './Bundle';
 import type { LeftoverStore } from './leftovers';
 import { SaveOpener } from './SaveOpener';
@@ -49,6 +49,10 @@ class FakeStorage implements LeftoverStore {
 const backup = (files: [string, string | null][], base: unknown = null): string =>
   JSON.stringify({ stamp: { session: 'old', seq: 9 }, base, full: true, files });
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 async function settle(): Promise<void> {
   for (let round = 0; round < 30; round += 1) {
     await new Promise((resolve) => {
@@ -67,6 +71,8 @@ class Site {
     this.server.rows = new Map(Object.entries(files));
   }
 
+  hidden = false;
+
   opener(): SaveOpener {
     this.locks = new FakeLocks();
     return new SaveOpener({
@@ -74,6 +80,7 @@ class Site {
       localStorage: this.storage,
       locks: this.locks,
       indexedDB: this.server,
+      hidden: () => this.hidden,
       onOpened: () => {},
     });
   }
@@ -259,5 +266,96 @@ test('重新打开时数据库版本号变大了：不写，不留备份', async
   const { opener, saves } = await site.open();
   site.server.disconnect(true);
   site.server.openError = new DOMException('版本低了', 'VersionError');
+  await writeRefused(site, opener, saves);
+});
+
+const UNKNOWN_SHAPES = [
+  // 文件换了写法。
+  JSON.stringify({
+    stamp: { session: 'new', seq: 1 },
+    base: null,
+    full: true,
+    files: { 'warrior.dat': file(2, NEWER) },
+  }),
+  JSON.stringify({ version: 2, entries: [] }),
+  JSON.stringify([['warrior.dat', file(2, NEWER)]]),
+  'null',
+];
+
+test.each(UNKNOWN_SHAPES)('备份是完整的 JSON、写法认不出：当作新版本，不删 %s', async (text) => {
+  const site = new Site({ 'warrior.dat': file(1) });
+  site.storage.items.set(BACKUP_KEY, text);
+  await refused(site);
+});
+
+test('不完整的备份照旧删掉', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const site = new Site({ 'warrior.dat': file(1) });
+  site.storage.items.set(BACKUP_KEY, backup([['warrior.dat', file(2)]]).slice(0, -5));
+  await site.open();
+  expect(site.storage.length).toBe(0);
+});
+
+test('备份第一次读出错：不会并进没查过版本的备份', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const site = new Site({ 'warrior.dat': file(1) });
+  site.storage.items.set(BACKUP_KEY, backup([['warrior.dat', file(2, NEWER)]]));
+  const getItem = site.storage.getItem.bind(site.storage);
+  vi.spyOn(site.storage, 'getItem')
+    .mockImplementationOnce(() => {
+      throw new Error('读不了');
+    })
+    .mockImplementation(getItem);
+  const before = site.contents();
+  await site.open();
+  expect(site.contents()).toEqual(before);
+});
+
+async function until(condition: () => boolean): Promise<void> {
+  while (!condition()) {
+    await new Promise((resolve) => {
+      setTimeout(resolve, 0);
+    });
+  }
+}
+
+test.each([true, false])(
+  '连接断过（发了事件：%s）、重新连上后还在检查时离开：离开时不写数据库',
+  async (notified) => {
+    const site = new Site({ 'warrior.dat': file(1) });
+    const { opener, saves } = await site.open();
+    site.server.disconnect(notified);
+    writeElsewhere(site, NEWER);
+    const rows = [...site.server.rows];
+    const meta = [...site.server.meta];
+    const before = site.server.transactions.length;
+    saves.write('warrior.dat', new Bundle());
+    await until(() => site.server.transactions.length > before);
+    opener.leave();
+    await settle();
+    expect([[...site.server.rows], [...site.server.meta]]).toEqual([rows, meta]);
+  },
+);
+
+test.each([
+  [true, true],
+  [false, false],
+])('页面隐藏（%s）时写事务当场提交（%s）', async (hidden, atOnce) => {
+  const site = new Site({ 'warrior.dat': file(1) });
+  const { saves } = await site.open();
+  site.hidden = hidden;
+  const before = site.server.transactions.length;
+  saves.write('warrior.dat', new Bundle());
+  await until(() => site.server.transactions.length > before);
+  expect(site.server.transactions.at(-1)?.committed).toBe(atOnce);
+  await saves.flush();
+});
+
+test('页面隐藏但连接断过：照样先查', async () => {
+  const site = new Site({ 'warrior.dat': file(1) });
+  const { opener, saves } = await site.open();
+  site.hidden = true;
+  site.server.disconnect(true);
+  writeElsewhere(site, NEWER);
   await writeRefused(site, opener, saves);
 });

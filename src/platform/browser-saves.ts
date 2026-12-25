@@ -31,6 +31,7 @@ export function openBrowserSaves(game: string): Promise<SaveStorage | null> {
       locks: navigator.locks,
       indexedDB: window.indexedDB,
       localStorage: browserStorage(),
+      hidden: () => document.visibilityState === 'hidden',
       onOpened,
     });
     opener = created;

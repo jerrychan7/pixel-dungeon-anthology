@@ -199,8 +199,8 @@ export default function App() {
       },
       loadImages: async (onProgress) => {
         await loadLook(images, onProgress, () => languageFailure.load());
-        // 这以后注册 service worker。NewerSave 载完不调用它：注册和发给旧 service worker 的消息
-        // 碰上刷新按钮正在装新版本时，Chrome 可能一直不启用新版本，刷新出来的页面打不开。
+        // 这以后注册 service worker。NewerSave 载完不调用它：新版本刚装好时旧的 service worker
+        // 收到注册后发的消息，Chrome 要多等大约 30 秒才启用新版本，刷新按钮就得多等这么久。
         screenShown();
       },
     },

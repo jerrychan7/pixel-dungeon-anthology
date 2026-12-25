@@ -3,6 +3,7 @@
 
 import { page, userEvent } from 'vitest/browser';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
+import { SAVE_FORMAT_VERSION } from '@platform/SaveStorage';
 import { FakeLocks, FakeServer } from '@platform/testing/saves';
 import { setViewport } from './testing/set-viewport';
 
@@ -63,9 +64,13 @@ test('进地牢以后别处写进新版本存档，再存档时只剩要玩家�
   await userEvent.keyboard('{Escape}');
   await vi.waitFor(() => get('dialog[open] .pd-window-frame'), WAIT);
 
-  server.rows.set('badges.dat', '{"saveFormat":2}');
+  server.rows.set('badges.dat', `{"saveFormat":${SAVE_FORMAT_VERSION + 1}}`);
   server.meta.set('writer', { session: 'other', seq: 1 });
   const before = [...server.rows];
+  const { music } = await import('./audio');
+  await vi.waitFor(() => {
+    expect(music.isPlaying()).toBe(true);
+  }, WAIT);
   const { GameInput } = await import('@logic/GameInput');
   GameInput.save();
   await vi.waitFor(() => get('.pd-newer[open]'), WAIT);
@@ -80,6 +85,8 @@ test('进地牢以后别处写进新版本存档，再存档时只剩要玩家�
   await userEvent.keyboard('{Escape}{Escape}i.');
   expect(document.querySelectorAll('dialog')).toHaveLength(1);
   expect(get('.pd-newer').matches(':modal')).toBe(true);
+
+  expect(music.isPlaying()).toBe(false);
 
   // 离开页面时也不写，由 save-newer.test.ts 查：这里发 pagehide 会把测试页面刷新掉。
   expect([...server.rows]).toEqual(before);

@@ -3,8 +3,10 @@
 // 为什么这样做见 [格式版本号](/docs/research/dungeon-and-badges.md#格式版本号)。
 
 import { reloadForNewVersion } from '@platform/refresh';
-import { createSignal, onSettled } from 'solid-js';
+import { createSignal, onSettled, Show } from 'solid-js';
 import { appSettings } from './app-settings';
+import { music } from './audio';
+import { BusyIndicator } from './hud/BusyIndicator';
 import { t } from './i18n';
 import { fitPageScale } from './page-scale';
 import { Button } from './widgets/Button';
@@ -17,6 +19,8 @@ export function NewerSave(props: {
 }) {
   let dialog!: HTMLDialogElement;
   const [busy, setBusy] = createSignal(false);
+  // 图片载好没有。忙碌图标要从图片里切，载好以前用进度条。
+  const [looks, setLooks] = createSignal(false);
   const focus = (): void => {
     dialog.querySelector('button')?.focus();
   };
@@ -33,12 +37,15 @@ export function NewerSave(props: {
         focus();
       }
     };
+    // 标题页或地牢的曲子停掉。短声音都不循环播放，不用管。
+    music.mute();
     window.addEventListener('keydown', keys, true);
     dialog.showModal();
     focus();
     props
       .loadLook()
       .then(() => {
+        setLooks(true);
         fit();
         window.addEventListener('resize', fit);
       })
@@ -91,6 +98,12 @@ export function NewerSave(props: {
         <Button onClick={refresh} busy={busy()}>
           {t('App.refresh')}
         </Button>
+        {/* 查新版本、等它启用可能要几十秒。 */}
+        <Show when={busy()}>
+          <Show when={looks()} fallback={<progress aria-hidden="true" />}>
+            <BusyIndicator />
+          </Show>
+        </Show>
       </div>
     </dialog>
   );
