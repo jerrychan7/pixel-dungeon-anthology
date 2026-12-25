@@ -1,81 +1,91 @@
 # 交接：像素地牢重写项目
 
-给接手的新会话用，记录当前进度和接下来的做法。项目的规则和事实在 `docs/` 里，这里只写进度。最后更新：2026-12-24。
+给接手的新会话用。这里只写进度、接下来的次序和使用者定过的事；项目的规则和事实在 [docs/](docs/README.md)，先读 [AGENTS.md](AGENTS.md)。最后更新：2026-12-25。进行中的分支随时在变，动手前用 `git log` 和 `git status` 核对。
 
 ## 现在到哪了
 
-目标：用 TypeScript 从零重写像素地牢，先做原版 1.9.2a 的网页版。路线图在第 8 步「批量移植」。
+目标：用 TypeScript 重写像素地牢，第一款是原版 1.9.2a 的网页版。仓库已经公开，还没有发布过版本：`package.json` 是 `0.0.0`，没有标签，GitHub Pages 设好了但没有部署过。
 
 | 部分 | 状态 |
 |---|---|
-| 引擎（场景树、图片动画、地图文字、粒子、输入、主循环） | 已推送，在真实浏览器里验证过 |
-| WebGL2 画图模块（独立模块，换画法看 `docs/architecture/renderer.md`） | 已推送，浏览器里核对过像素 |
-| 存档（IndexedDB）、声音、素材载入、应用入口 | 已推送。声音没在浏览器里听过 |
-| 全部规则代码（英雄、怪物、首领、物品、关卡、状态、换层、徽章） | 已推送，和 Java 逐行对照审过 |
-| 整局测试 | 四个职业走完第 1 到 6 层，能打怪、捡物、存读档。英雄设成打不死，没有打首领 |
-| 地牢画面：镜头、地砖、迷雾、等待编号 | 已推送 |
-| 全部精灵和特效 | 已推送 |
-| 地牢场景、点格子、血条 | 已推送。浏览器里验证过走动、开门、打怪、下楼、刷新后接着玩 |
-| HTML 界面：全部窗口、状态栏和工具栏、全部页面 | 已提交。`windows`、`ui`、`scenes` 三个原版包逐个对照过并改正了不一致的地方；文字用原版的像素字体；标题页火把会动 |
+| 游戏 | 原版已移植并从 1.9.1 升到 1.9.2a（[改了什么](docs/research/version-1-9-2a.md)）；界面 26 种语言 |
+| 网站 | 合集首页 `/`，游戏 `/original/`，wiki `/wiki/original/`；能装成应用，游戏断网能玩 |
+| wiki 页面 | 物品、怪物、状态、附魔和刻印、楼层和房间、英雄、徽章、挑战、打法、讲界面的三页（[wiki.md](docs/architecture/wiki.md)、[界面说明](docs/architecture/wiki-interface-guide.md)）。游戏的物品和怪物窗口能链到 wiki |
+| wiki 做法 | 打包时用 Solid 渲染成静态 HTML，浏览器里不带框架；首领、徽章、挑战和打法的两页进去前先提示剧透 |
+| wiki 外观 | 三种，读者能换，默认「走进地牢」，另两种是「夜读」「羊皮纸」（[wiki-looks.md](docs/architecture/wiki-looks.md)） |
+| 存档 | 每个文件带格式版本号（现在是 1）；存档比程序新时弹出不能关的刷新窗口；离开页面时保住进度，有退出按钮。见[格式版本号](docs/research/dungeon-and-badges.md#格式版本号) |
 
-移植进度（`pnpm run porting status`，2026-12-24）：已移植 100.00%，未开始 0；有测试的方法 2007 / 3450（58.17%）。没被测试执行过的成员用 `pnpm run untested` 列。
+### 合入了但没推送
 
-## 多语言
+本地 `main` 是 `7a20e182`，比 `origin/main`（`61201fd8`，CI 通过）多 20 个提交：wiki 的三种外观、各分类开头的数值表、每个页面给搜索引擎看的标题和描述。这些提交还没有跑过整套测试（lint、打包、`check:subpath` 通过过）。
 
-- 26 种语言（含英文）不缺键。浏览器语言是其中之一时默认显示。除英文和简体中文外，语言列表里这些语言的名字后面有星号，列表最后说明部分译文未经母语者审校。
-- 阿拉伯语、希伯来语的界面整个左右翻过来，地牢画布不翻；做法见 `docs/architecture/i18n.md`「从右往左」。希伯来语用像素字体 Pixelated Elegance，阿拉伯语用 Arabixel Adventure。
-- 做法在 `docs/architecture/i18n.md` 和 `docs/operations/translating.md`，剩下的事在 `docs/roadmap.md`「多语言的实现次序」。
-- 术语表在 `scripts/lib/i18n/glossary.json`，`pnpm run glossary` 列出不符合的地方。有词形变化的语言按词干找，报出来的不一定是错。
-- 后加的 16 种语言还没有在浏览器里逐个看版面和换行。版面用界面扫描查，见 `docs/conventions/ui-testing.md`。
+### 开着的分支
 
-## 现在能玩到什么程度
+| 分支（检出在 `plans.ignore/` 下） | 做了什么 | 还差什么 |
+|---|---|---|
+| `wiki-i18n` | wiki 的中英文句子搬进各分类的 `i18n/`，一种语言一个文件；`check-i18n` 能查 wiki | 写这份文档时还有代理在改；改完审核、合入 |
+| `wiki-terms` | 把 wiki 的术语补进术语表 | 还没有提交 |
+| `seo` | 描述和分享标签、面包屑、没译全的语言不收录、站点地图、分享预览图 | 按 [wiki-seo.md 的次序](docs/architecture/wiki-seo.md#次序)还缺：加 html-validate 并修它查出的结构错误、写检查程序和它的测试、接到打包上、更新文档、发布前手工跑一次 agentic-seo-check。整个分支还没审核；写这份文档时还有没提交的改动 |
 
-`pnpm dev` 打开页面到标题页，从选职业、介绍、地牢、换层过场，到死亡、走到地面、护身符、排行榜，整条流程的页面都有了。
+其他没合入的本地分支（`site-plan`、`site-save`、`site-next`、`wiki-look`、`he-layout-backup`）是过程中用过的旧分支或试验，不要合并。
 
-- 浏览器里走通过：走动、打怪、换层、刷新接着玩；背包、快捷栏、卷轴、药水、投镖；穿脱、买卖、领奖、重铸、复活；英雄、图鉴、日志簿、查看、设置；标题、排行榜、徽章、关于、结局各页。场景多半是用脚本摆的。
-- 没验证过的：Firefox、手机真机（触摸、震动）、声音实际听起来怎样、首领战、信标返回、部分任务分支（幽灵领武器和玫瑰、法杖匠的种子和鱼、小恶魔的武僧、铁匠的蝙蝠血、重铸戒指）。Safari 只看过几页。
-- 像素字体和原版仍有的差别：按钮文字高出一两个原版像素；换行的文字从第二个词起靠左一个字距。
-- 有意和原版不同、为了不丢进度的：换层开头和复活以后马上存档，切换标签页不算放弃复活，坏的存档和排行榜文件先另存，关掉音乐以后还在载入的曲子不再播放。
+## 接下来的次序
 
-## 打包时生成的东西
+1. 合入 `wiki-i18n`：新写的文字按语言分文件。
+2. 合入 `wiki-terms`：术语表补齐 wiki 用到的词（做法见 [i18n.md 的术语对照表](docs/architecture/i18n.md#术语对照表)）。
+3. 翻译 wiki。脚本是 `plans.ignore/wiki-translate/workflow.js`，只空跑过。每种语言先定写法和术语，再分 9 组翻译，最后交叉检查：查的代理只改自己那组，对照相邻一组，定不了的分歧上报。不另设统稿步骤。开跑前从合入后的 `main` 建检出 `wiki-translate`，按脚本开头写的参数启动，24 种语言分成 4 个 workflow。脚本的分组里有机制说明和打法的 `i18n/`，这两类页面现在只出中英文，启动前核对要不要译。做法见 [translating.md](docs/operations/translating.md) 和 [writing-wiki.md](docs/operations/writing-wiki.md)。
+4. 做完搜索引擎优化（`seo` 分支）。使用者同意它和翻译同时做。
+5. 跑整套 `pnpm test`，通过后推送，看 CI。
+6. 发布 `v0.1.0`（带音乐）。**使用者撤回过发布授权，必须等他们重新明确同意，之前不改版本号、不打标签。** 步骤见 [releasing.md](docs/operations/releasing.md)。用不用自己的域名最好在这之前定。
 
-原版的图片和声音源文件在版本库的 `assets/original/pixel-dungeon/`。大图和坐标表、声音包、界面字体、像素字体子集不提交，打包和开发时生成，带磁盘缓存。做法和核对方法见 `docs/architecture/tech-stack.md`「原版的图片和声音从哪里来」和「声音」。
+## 使用者定过的事
 
-- 手机真机、部署到子路径的正式环境没有试过。
-- 分支 `sprite-atlas` 是做过的另一版（把大图提交进版本库），历史里带大图，不要合并。
+派代理：
 
-## 局域网访问默认开
+- 主会话只协调。实现用 Sonnet 5.6 medium；实现的审核用 Opus 5.6 low，每个单元 1 到 2 个、最多 1 到 2 轮；方案和调研的审核用 Opus 5.6 xhigh。翻译时定写法用 Opus xhigh，翻译用 Sonnet medium，交叉检查用 Opus low。
+- 互不依赖的事分给不同的代理同时做，不用顾虑用量。和子代理可以用英文，文档写中文。
 
-`pnpm dev` 和 `pnpm preview` 默认在局域网地址上接 `https`，同一网络里的人都能打开。关掉用 `PD_LAN=off`。细节见 `README.md`。
+测试和提交：
 
-## 剩下的事
+- 改了什么就只跑和它有关的测试；整套只在推送或发布前跑一次，子代理不跑整套。
+- 不为证明稳定把同一套测试连跑很多次。偶发失败要找原因。
+- 分支变基到 `main` 后快进合入，大改动可以保留合并提交；合完核对提交都在远端 `main` 里再删分支。
+- 不用 `--no-verify`。
 
-- 原版的行为问题：A 类和 B26 等用户定。清单和每条的建议在 `docs/research/original-behavior-issues.md`，用户回编号就改，一条一笔提交。
-- 手机上试触摸和震动，实际听一遍声音。
-- 正式打包和部署。
+写法和取舍：
 
-用户说了不需要从头到尾玩通一局。
+- 不造词，写完整的直白句子。
+- 两种做法都行的小事自己定，做完说一声。发布、打标签、有意改原版规则、重启使用者叫停过的事、删别人的东西，仍要先问。
+- 先用 github.io。网站的网址只写在 [project-url.ts](src/shared/project-url.ts) 一处，方便以后一次换掉。
+- [原版行为的问题清单](docs/research/original-behavior-issues.md)里提给使用者的 19 条不修。
+- wiki 的翻译我们自己做，语言名后面加星号，说明部分译文未经母语者审校。中文里也叫「Wiki」。
+- 网页版和原版界面冲突时以原版为准。做界面改动前查一下现在的网页做法。
+- 几个游戏怎样共用代码只是[草稿](docs/drafts/sharing-code.md)，没有认可，等使用者重新提起。插件以后主推 JS/TS，Lua 只为兼容 Remixed 已有的插件，试验没有得到同意。
 
-## 怎么做事（用户定的）
+## 要问使用者的
 
-- 我只协调，不写具体代码。方案和实现派 Sonnet 5.6、medium；审核派 Opus 5.6、low，每个单元 1 到 2 个，最多 1 到 2 轮。
-- 按可以审核的单元边做边提交，提交后可以推送，可以用 worktree。
-- 留意周额度，每周三 03:00 重置。快用完时先收尾，不开新任务。
-- 移植不改变行为；要改原版行为就单独提交，写明改了什么、为什么。
-- 不查安卓和 Java 标准库的源码。查原版用 codegraph，见 `AGENTS.md`。
-- 移植步骤看 `docs/operations/porting-a-unit.md`，规则代码的写法看 `docs/architecture/logic-core.md`，逻辑和画面怎样配合看 `docs/research/logic-to-view-calls.md`。
+- 状态 Rage 的中文现在是「狂怒致盲」（[zh-Hans.ts](src/logic/actors/buffs/i18n/zh-Hans.ts)），建议改成「激怒」，改不改。
+- 以后用不用自己的域名。换域名后旧存档看不到，见 [releasing.md 的换域名](docs/operations/releasing.md#换域名)和 [wiki-seo.md](docs/architecture/wiki-seo.md#只有使用者能做的事)。
+
+## 没验证过的
+
+手机真机（触摸、震动、从游戏点开 wiki）、Safari、Firefox、读屏软件、装成应用以后、正式部署出来的网站。声音实际听起来怎样也没有核对过。
 
 ## 几个坑
 
-- 推送前的钩子只跑类型检查和 `pnpm run test:quick`，不跑完整测试。合入 `main` 前自己跑一次 `pnpm test`。
-- 推送前的钩子检查整个工作区。工作区里有写到一半的代码时，从只含已提交内容的 worktree 推送，检查照样跑。
-- 规则代码的各个单元互相引用，不能单独拿出一个提交，静态检查会因为缺文件报错。要把整批文件都放好，再分笔 `git add`。
-- 子代理说「写好了」不等于文件在磁盘上，派下一步之前先用 `ls` 核对。
-- 临时目录里不要把 `node_modules` 链接到仓库，pnpm 会改写主仓库的脚本。
-- 本机的协调文件在 `plans.ignore/`（不进版本库）：`STATUS.md`、`brief.md`（给子代理的共同说明）、`decisions.md`，以及提交脚本 `commit-batch.py`、推送脚本 `push.sh`。换机器后没有这些，按上面两条自己做。
+- **不要用 `git stash`。** 所有检出共用一个 stash 栈，出过两个代理换走对方改动的事。要搁置就做临时提交。
+- 这台机器 16 GB 内存、8 个核，代理多时会很卡。整套测试、打包等命令经过排队脚本，不要用 `pnpm exec vitest` 绕过它跑整套，见[排队](docs/conventions/testing.md#几个检出同时跑测试时排队)。
+- 推送前的钩子只跑类型检查和 `pnpm run test:quick`。整套要自己跑。
+- `pnpm run wiki:compare` 的参照放在 `~/.cache/pixel-dungeon-anthology/wiki-reference`，几个检出共用。`main` 上的页面改过（合入以后）要重新存：`pnpm run wiki:compare save --replace`。
+- 子代理说写好了不等于提交了，派下一步之前用 `git log`、`git status` 核对。合入前也核对它有没有带进别人的文件。
+- 在临时目录里不要把 `node_modules` 链接到仓库，pnpm 会改写主仓库的脚本。删检出前先摘掉里面链接的 `pd.ignore`、`node_modules`。
+- 使用者自己开着 5173 的开发服务器，不要停它。
+- `plans.ignore/` 不进版本库，里面的代码和记录只在这台电脑上：`NEXT.md`（主会话的流水记录，后面的行覆盖前面的）、`wiki-translate/workflow.js`、`wiki-review/`（审核原文）、`push.sh`（从 `plans.ignore/commit-tree` 检出推送 `main`）。其中的 `STATUS.md`、`brief.md` 已经过时。
 
-## 换一台机器
+## 换一台电脑接着做
 
-1. 克隆 `git@github.com:jerrychan7/pixel-dungeon-anthology.git`，用 `.nvmrc` 里的 Node 版本，跑 `pnpm install`。
-2. 按 `README.md`「目录」一节在 `pd.ignore/` 下准备上游仓库，提交钉在 `upstream.lock.json`，codegraph 索引要重建。
-3. 跑 `pnpm run typecheck`、`pnpm test`、`pnpm run lint`、`pnpm run fmt:check`，都通过再开始。
+1. 在旧电脑上先把没推送的 `main` 和开着的分支推上去（要使用者同意），没提交的改动先提交。需要的话把 `plans.ignore/wiki-translate/` 和 `NEXT.md` 拷走。
+2. 克隆 `git@github.com:jerrychan7/pixel-dungeon-anthology.git`，用 `.nvmrc` 里的 Node 版本，跑 `pnpm install`。
+3. 按 [README.md](README.md) 的「目录」一节在 `pd.ignore/` 下准备上游仓库，提交钉在 [upstream.lock.json](upstream.lock.json)，重建 codegraph 索引。
+4. 界面测试要用到浏览器，见[界面测试在哪里跑](docs/conventions/ui-testing.md#在哪里跑)。
+5. 跑 `pnpm run typecheck`、`pnpm test`、`pnpm run lint`、`pnpm run fmt:check`，都通过再开始。
