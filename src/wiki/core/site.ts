@@ -184,6 +184,11 @@ export function siteName(page: PageId | null, language: LanguageCode): string {
   return page === null ? seoText('anthology.short', language) : pageTitle('', language);
 }
 
+/** 面包屑第一项写的整个网站的名字。 */
+export function rootName(language: LanguageCode): string {
+  return seoText('anthology.full', language);
+}
+
 /** 除标题和描述以外每一页都一样的几项。 */
 function sharedSeo(siteUrl: string, language: LanguageCode) {
   return {
@@ -211,7 +216,7 @@ function pageSeoOf(
   const heading = seoText(`${name}.title`, language);
   const canonical = pageUrl(pagePath(page, language), siteUrl);
   const crumbs = [
-    { name: seoText('anthology.full', language), url: pageUrl('', siteUrl) },
+    { name: rootName(language), url: pageUrl('', siteUrl) },
     { name: wikiName, url: pageUrl(pagePath('', language), siteUrl) },
     ...(page === '' ? [] : [{ name: pageTitle(page, language), url: canonical }]),
   ];
@@ -303,7 +308,7 @@ function directorySeo(build: Build, language: LanguageCode): PageSeo {
             .filter(({ code }) => isIndexed(null, code, translated))
             .map(({ code }) => ({ language: code, url: pageUrl(directoryPath(code), siteUrl) })),
           breadcrumb: breadcrumbList([
-            { name: seoText('anthology.full', language), url: pageUrl('', siteUrl) },
+            { name: rootName(language), url: pageUrl('', siteUrl) },
             { name: draftText(common.wiki, language), url: canonical },
           ]),
         }

@@ -3,7 +3,8 @@
 
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import { type Problem, seoProblems } from './seo/check.ts';
+import { seoProblems } from './seo/check.ts';
+import type { Problem } from './seo/page.ts';
 import { expectedPages, filesIn } from './seo/manifest.ts';
 import { validateHtml } from './seo/validate.ts';
 import { loadSite } from './wiki/load.ts';

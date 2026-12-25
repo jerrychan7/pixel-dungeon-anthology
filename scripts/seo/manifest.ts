@@ -4,31 +4,59 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { LANGUAGE_CODES, type LanguageCode } from '../../src/shared/languages.ts';
 import { SITE_URL } from '../../src/shared/project-url.ts';
+import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { routes } from '../../src/wiki/core/pages.ts';
 import { PAGES } from '../pages.plugin.ts';
 import type { SiteModule } from '../wiki/load.ts';
-import type { Expected, ExpectedPage, Files } from './check.ts';
+import type { Expected, ExpectedPage, Files } from './page.ts';
+import { INDEXED_LANGUAGES } from './indexed-languages.ts';
 
-/** languages 是生成了哪些语言的 wiki，打包时是全部语言。 */
+/**
+ * languages 是生成了哪些语言的 wiki，打包时是全部语言。translated 是 wiki 文字译全的语言，listed 是版本库
+ * 里写的收录语言。
+ */
 export function expectedPages(
   module: SiteModule,
   languages: readonly LanguageCode[] = LANGUAGE_CODES,
   translated: readonly LanguageCode[] = module.translatedLanguages(),
+  listed: readonly LanguageCode[] = INDEXED_LANGUAGES,
 ): Expected {
-  const wiki = routes(languages).map(({ path, language, page }): ExpectedPage => ({
+  const all = routes(languages);
+  const homes = new Map(
+    all.filter((one) => one.page === '').map((one) => [one.language, `${one.path}index.html`]),
+  );
+  const wiki = all.map(({ path, language, page }): ExpectedPage => ({
     file: `${path}index.html`,
     kind: 'wiki',
     language,
     indexed: module.isIndexed(page, language, translated),
     group: page === null ? '(directory)' : page,
     siteName: module.siteName(page, language),
+    rootName: module.rootName(language),
+    // 分类页的面包屑中间还有一项：同一种语言的 wiki 首页。
+    parent: page === null || page === '' ? null : (homes.get(language) ?? null),
     wikiHome: page === '',
     core: page === '' && (language === 'en' || language === 'zh-Hans'),
     spoiler: page !== null && module.SPOILER_PAGES.has(page),
+    entries: new Set(
+      Object.values(ANCHORS)
+        .filter(([owner]) => owner === page)
+        .map(([, anchor]) => anchor),
+    ),
   }));
-  const handWritten = { language: 'en', group: null, siteName: '', wikiHome: false } as const;
+  const handWritten = {
+    language: 'en',
+    group: null,
+    siteName: module.rootName('en'),
+    rootName: module.rootName('en'),
+    parent: null,
+    wikiHome: false,
+    entries: new Set<string>(),
+  } as const;
   return {
     siteUrl: SITE_URL,
+    translated,
+    listed,
     pages: [
       ...wiki,
       ...Object.values(PAGES).map((file): ExpectedPage => ({

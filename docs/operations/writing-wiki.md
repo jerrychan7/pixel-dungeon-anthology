@@ -275,6 +275,8 @@ spoiler: { en: 'This page shows …', 'zh-Hans': '这一页写明了……' },
 
 一个代理译一种语言。术语、语气、怎样绕开名字的词形变化和逐项核对的清单见[翻译的步骤](translating.md)，这里只写文件、占位符和命令。
 
+**译全以后让搜索引擎收录。** 一种语言的 wiki 词条全部译好时，打包会失败一次，让你看过译文以后把语言代码加进 [indexed-languages.ts](../../scripts/seo/indexed-languages.ts)。已经在表里的语言缺了词条，打包也失败。原因见 [wiki-seo.md](../architecture/wiki-seo.md#每次打包都查什么)。
+
 **要写的文件。** 每个有 `en.ts` 的词条目录写两个文件，`src/wiki/example/` 只在本地预览里用，不用译。目录用 `find src/wiki -name en.ts -path '*i18n*'` 列出。
 
 ```ts
