@@ -1,6 +1,10 @@
 // 本项目发布的网址和公开的源码仓库。首页、关于页和产物里的许可记录用它。新写的。
 
-/** 网站发布后的完整网址，以 / 结尾。只用在必须写完整网址的地方：canonical、404.html。取文件不用它。 */
+/**
+ * 网站发布后的完整网址，以 / 结尾。换域名只改这一处，还要做的事见 docs/operations/releasing.md 的「换域名」。
+ * 只用在必须写完整网址的地方：canonical、hreflang、404.html。取文件不用它。
+ * HTML 页面和 public/ 下的文件里写占位符，由 scripts/lib/site-address.ts 的 fillSite 换掉。
+ */
 export const SITE_URL = 'https://jerrychan7.github.io/pixel-dungeon-anthology/';
 
 export const SOURCE_URL = 'https://github.com/jerrychan7/pixel-dungeon-anthology';

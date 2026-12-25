@@ -3,6 +3,7 @@
 // VITE_SOURCE_REF 要和打包时设的一样。
 // 首页另查：打开它不下载游戏；脚本起了作用（换成浏览器的语言、原版外框和字体）；换了语言后进游戏是同一种。
 // 不存在的网址另查：回的是 404.html。
+// 网站地址另查：产物里没有没换掉的占位符，本站的网址都以 SITE_URL 开头，见 lib/site-address.ts。
 // 服务器见 lib/subpath-server.ts。断网能不能玩、发布新版本以后怎样换，见 check-offline.ts。
 // wiki：打包出的文件见 wiki/built.ts，在浏览器里的行为见 wiki/subpath.ts。
 // 另查浏览器缓存着旧版游戏页、它指的脚本已经被删掉时页面怎么办，见 original/index.html 里的处理。
@@ -14,6 +15,7 @@ import { LICENSE_GROUPS, PROJECT_LICENSE } from '../src/shared/license-list.ts';
 import { LICENSES_PATH, SITE_URL, sourceUrl } from '../src/shared/project-url.ts';
 import { checkOffline } from './check-offline.ts';
 import { checkHubShown, checkNoProblems, watchPage } from './lib/hub-check.ts';
+import { addressProblems } from './lib/site-address.ts';
 import { check, type Deployment, listen, PREFIX, TIMEOUT } from './lib/subpath-server.ts';
 import { wantsBundled } from './lib/test-browser.ts';
 import { wikiProblems } from './wiki/built.ts';
@@ -66,6 +68,11 @@ async function icons(page: Page, base: string): Promise<void> {
   for (const key of ['id', 'name', 'short_name', 'display', 'theme_color', 'background_color']) {
     check(typeof manifest[key] === 'string' && manifest[key] !== '', `manifest 里没有 ${key}`);
   }
+  const { pathname } = new URL(SITE_URL);
+  check(
+    manifest['id'] === pathname,
+    `manifest 的 id 是 ${String(manifest['id'])}，应当是 ${pathname}`,
+  );
   for (const key of ['start_url', 'scope']) {
     const target = new URL(String(manifest[key]), url).href;
     check(target === base, `manifest 的 ${key} 指到了 ${target}`);
@@ -321,6 +328,8 @@ async function main(): Promise<void> {
   const server = await listen(deployment);
   const { base } = server;
   const { origin } = new URL(base);
+  const addresses = addressProblems(dist);
+  check(addresses.length === 0, `打包产物里的网站地址有问题：\n${addresses.join('\n')}`);
   const inFiles = wikiProblems(dist);
   check(inFiles.length === 0, `打包产物里的 wiki 有问题：\n${inFiles.join('\n')}`);
   const browser = await chromium.launch({ channel: wantsBundled() ? 'chromium' : 'chrome' });

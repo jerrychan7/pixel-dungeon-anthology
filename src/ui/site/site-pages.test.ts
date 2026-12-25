@@ -1,10 +1,10 @@
-// 首页和 404 页面里手写的内容：网站地址、英文文字、和游戏界面相同的那几条词条。新写的。
+// 首页和 404 页面里手写的内容：网站地址的占位符、英文文字、和游戏界面相同的那几条词条。新写的。
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { LANGUAGE_CODES } from '@shared/languages';
-import { SITE_URL, SOURCE_URL } from '@shared/project-url';
+import { SOURCE_URL } from '@shared/project-url';
 import { en } from './i18n/en';
 
 const root = join(import.meta.dirname, '../../..');
@@ -27,9 +27,9 @@ const SHOWN: Readonly<Record<string, string>> = {
 };
 
 test.each([
-  ['index.html', SITE_URL],
-  ['original/index.html', `${SITE_URL}original/`],
-])('%s 的规范地址是这一页的完整网址', (file, address) => {
+  ['index.html', '__SITE_URL__'],
+  ['original/index.html', '__SITE_URL__original/'],
+])('%s 的规范地址写占位符加这一页的路径', (file, address) => {
   const found = [...read(file).matchAll(/<link rel="canonical" href="([^"]*)"/g)];
   expect(found.map(([, url]) => url)).toEqual([address]);
 });
@@ -51,7 +51,7 @@ test('不跑脚本时看到的英文和词条一致', () => {
 describe('404.html', () => {
   test('链接写完整的网站地址，不引用别的文件', () => {
     const links = [...notFound.matchAll(/\s(?:href|src)="([^"]*)"/g)].map(([, url]) => url);
-    expect(links).toEqual(['data:,', SITE_URL]);
+    expect(links).toEqual(['data:,', '__SITE_URL__']);
     expect(notFound).not.toMatch(/url\(|@import|<script/);
   });
 });

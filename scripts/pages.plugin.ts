@@ -1,10 +1,13 @@
-// 本项目有哪几个页面，开发服务器、预览服务器对页面目录的处理，以及打包时哪些页面的脚本不许带哪些代码。新写的。
+// 本项目有哪几个页面，开发服务器、预览服务器对页面目录的处理，打包时哪些页面的脚本不许带哪些代码，
+// 以及把页面和 public/ 下文件里的网站地址占位符换成 SITE_URL。新写的。
 // 每个网址是一个真实目录，里面有 index.html，源文件放在和网址一样的位置。
 // 不带结尾斜杠的页面目录要转到带斜杠的地址，和 GitHub Pages 一样：页面里的相对地址按带斜杠的地址算。
 
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import type { Plugin } from 'vite';
+import { FILLED_PUBLIC_FILES, fillSite } from './lib/site-address.ts';
 
 /** 入口名 → HTML 文件（从仓库根起）。脚本文件名以入口名开头。 */
 export const PAGES = {
@@ -97,10 +100,23 @@ export function pages(): Plugin {
   });
   const isPage = (path: string): boolean => directories.includes(path);
   let root = '';
+  let out = '';
   return {
     name: 'pages',
     configResolved(config) {
       ({ root } = config);
+      // outDir 可以是绝对路径。
+      out = resolve(root, config.build.outDir);
+    },
+    transformIndexHtml: { order: 'pre', handler: fillSite },
+    // public/ 下的文件这时已经复制过来。写法是同步的，排在最后生成 sw.js 的插件读到的是换好的内容。
+    writeBundle() {
+      for (const file of Object.keys(FILLED_PUBLIC_FILES)) {
+        const path = join(out, file);
+        if (existsSync(path)) {
+          writeFileSync(path, fillSite(readFileSync(path, 'utf8')));
+        }
+      }
     },
     generateBundle(_options, bundle) {
       const found = forbiddenModules(root, bundle);
@@ -109,7 +125,22 @@ export function pages(): Plugin {
       }
     },
     configureServer(server) {
-      server.middlewares.use(slashRedirect(server.config.base, isPage));
+      const { base, publicDir } = server.config;
+      server.middlewares.use(slashRedirect(base, isPage));
+      // 开发服务器原样给出 public/ 下的文件，写了占位符的几个在它之前换好给出。
+      server.middlewares.use((request, response, next) => {
+        const [url = ''] = (request.url ?? '').split('?');
+        const file = url.startsWith(base) ? url.slice(base.length) : '';
+        const type = Object.hasOwn(FILLED_PUBLIC_FILES, file)
+          ? FILLED_PUBLIC_FILES[file]
+          : undefined;
+        const path = join(publicDir, file);
+        if (type === undefined || !existsSync(path)) {
+          next();
+          return;
+        }
+        response.writeHead(200, { 'Content-Type': type }).end(fillSite(readFileSync(path, 'utf8')));
+      });
     },
     configurePreviewServer(server) {
       server.middlewares.use(slashRedirect(server.config.base, isPage));

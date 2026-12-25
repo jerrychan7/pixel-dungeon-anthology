@@ -1,6 +1,7 @@
 // 开发服务器和预览服务器：页面目录的重定向、不存在的路径。打包：首页带进游戏代码时失败。
+// 网站地址的占位符在开发服务器和打包产物里都换掉。
 
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -12,6 +13,7 @@ import {
   type ViteDevServer,
 } from 'vite';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { SITE_URL } from '../src/shared/project-url.ts';
 import { pages } from './pages.plugin.ts';
 
 const root = mkdtempSync(join(tmpdir(), 'pd-pages-'));
@@ -23,6 +25,8 @@ beforeAll(async () => {
     mkdirSync(join(root, directory), { recursive: true });
     writeFileSync(join(root, directory, 'index.html'), `<p>page:${directory}</p>`);
   }
+  mkdirSync(join(root, 'public'));
+  writeFileSync(join(root, 'public/404.html'), '<a href="__SITE_URL__">');
   const shared: InlineConfig = {
     root,
     base: './',
@@ -124,4 +128,29 @@ describe('首页不许带游戏代码', () => {
   ])('%s时打包失败，列出模块', async (_how, code, module) => {
     await expect(bundle(code)).rejects.toThrow(`hub: ${module}`);
   });
+});
+
+test('开发服务器给出的页面和 404.html 里，网站地址的占位符换掉了', async () => {
+  writeFileSync(join(root, 'original/index.html'), '<link rel="canonical" href="__SITE_URL__" />');
+  for (const path of ['/original/', '/404.html']) {
+    const text = await (await fetch(`${originOf(dev.httpServer)}${path}`)).text();
+    expect(text, path).toContain(`href="${SITE_URL}"`);
+  }
+});
+
+test('打包产物里的页面和 404.html 里，网站地址的占位符换掉了', async () => {
+  const project = mkdtempSync(join(tmpdir(), 'pd-pages-site-'));
+  mkdirSync(join(project, 'public'));
+  writeFileSync(join(project, 'index.html'), '<link rel="canonical" href="__SITE_URL__" />');
+  writeFileSync(join(project, 'public/404.html'), '<a href="__SITE_URL__">');
+  try {
+    await build({ root: project, configFile: false, logLevel: 'silent', plugins: [pages()] });
+    for (const file of ['index.html', '404.html']) {
+      expect(readFileSync(join(project, 'dist', file), 'utf8'), file).toContain(
+        `href="${SITE_URL}"`,
+      );
+    }
+  } finally {
+    rmSync(project, { recursive: true, force: true });
+  }
 });

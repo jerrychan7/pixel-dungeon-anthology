@@ -111,6 +111,23 @@ wiki 的页面是打包时生成的，死链接、缺的页内锚点和标题字
 
 GitHub Pages 不能自定义响应头，页面不能依赖自定义的响应头。
 
+## 换域名
+
+网站的完整网址只写在 [project-url.ts](../../src/shared/project-url.ts) 的 `SITE_URL`。首页、游戏页、404 页面、manifest 和 wiki 的页面里的网址都从它来。别的文件写了域名时 [site-address.test.ts](../../scripts/lib/site-address.test.ts) 失败，`check:subpath` 另查打包产物。
+
+浏览器里的存档、设置和徽章属于旧网址，在新网址上看不到。设了自定义域名以后旧的 github.io 网址预计会转到新域名，玩家就打不开旧网址上的页面了（GitHub 的文档没有写这一点，换之前要实测）。所以转移存档的办法（例如导出和导入）要在换域名之前做好并发布，让玩家先有时间导出。
+
+按下面的顺序做：
+
+1. 仓库所有者在域名服务商处添加指向 `jerrychan7.github.io` 的记录：子域名用 `CNAME`，顶级域名用 `ALIAS`、`ANAME` 或 GitHub 文档列出的 `A`、`AAAA` 记录。建议先按 GitHub 的说明验证域名归属。
+2. 把 `SITE_URL` 改成新网址，以 `/` 结尾，提交后发布一个版本。
+3. 仓库所有者在 GitHub 的 Settings → Pages → Custom domain 填新域名，证书签好以后勾选 Enforce HTTPS。这一步只有仓库所有者能做。第 2 步和这一步之间页面里写的网址和实际网址不一致，两步要接着做。
+4. 不用在仓库里放 `CNAME` 文件：这里用 GitHub Actions 部署，[GitHub 的文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)写明这种部署方式忽略它。
+5. 在各搜索引擎的站长工具（例如 Google Search Console、Bing Webmaster Tools）登记新域名，提交站点地图（有的话）；旧网址登记过的，在那里报告搬家。
+6. 改掉文档和 README 里写的旧网址。
+
+网站放在域名根下时页面里的相对地址照样能用。`check:subpath` 仍然把产物放在 `/pixel-dungeon-anthology/` 子目录下查。
+
 ## GitHub 上要设置的
 
 - 仓库是公开的。
