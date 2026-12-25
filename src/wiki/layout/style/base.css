@@ -950,10 +950,16 @@ footer a {
     grid-template-columns:
       [full-start] minmax(1.5rem, 1fr) [nav-start] var(--nav) [nav-end] var(--gap)
       [main-start] minmax(0, var(--main)) [main-end] minmax(1.5rem, 1fr) [full-end];
+    grid-template-rows: auto 1fr auto;
   }
-  .layout > :is(header, footer) {
+  .layout > header {
     grid-column: full;
     padding-inline: var(--side-space);
+  }
+  /* 页脚只占正文那一栏：旁边的页面列表停在屏幕里、和屏幕一样高，滚到页底时会压到整行宽的页脚上。 */
+  .layout > footer {
+    grid-area: 3 / main;
+    padding-inline: 0;
   }
   /* 两个链接和那一行按钮并成一行，都停在顶上。 */
   .crumbs {
@@ -995,7 +1001,7 @@ footer a {
     columns: 3;
   }
   .side {
-    grid-area: 2 / nav;
+    grid-area: 2 / nav / span 2;
     display: block;
     position: sticky;
     inset: 3.5rem auto auto;
