@@ -156,6 +156,7 @@
   ],
   "buffSprites": {
     "0": {
+      "name": "buff-mind-vision",
       "sheet": "buffs.png",
       "x": 0,
       "y": 0,
@@ -163,6 +164,7 @@
       "height": 7
     },
     "1": {
+      "name": "buff-levitation",
       "sheet": "buffs.png",
       "x": 7,
       "y": 0,
@@ -170,6 +172,7 @@
       "height": 7
     },
     "2": {
+      "name": "buff-fire",
       "sheet": "buffs.png",
       "x": 14,
       "y": 0,
@@ -177,6 +180,7 @@
       "height": 7
     },
     "3": {
+      "name": "buff-poison",
       "sheet": "buffs.png",
       "x": 21,
       "y": 0,
@@ -184,6 +188,7 @@
       "height": 7
     },
     "4": {
+      "name": "buff-paralysis",
       "sheet": "buffs.png",
       "x": 28,
       "y": 0,
@@ -191,6 +196,7 @@
       "height": 7
     },
     "5": {
+      "name": "buff-hunger",
       "sheet": "buffs.png",
       "x": 35,
       "y": 0,
@@ -198,6 +204,7 @@
       "height": 7
     },
     "6": {
+      "name": "buff-starvation",
       "sheet": "buffs.png",
       "x": 42,
       "y": 0,
@@ -205,6 +212,7 @@
       "height": 7
     },
     "7": {
+      "name": "buff-slow",
       "sheet": "buffs.png",
       "x": 49,
       "y": 0,
@@ -212,6 +220,7 @@
       "height": 7
     },
     "8": {
+      "name": "buff-ooze",
       "sheet": "buffs.png",
       "x": 56,
       "y": 0,
@@ -219,6 +228,7 @@
       "height": 7
     },
     "9": {
+      "name": "buff-amok",
       "sheet": "buffs.png",
       "x": 63,
       "y": 0,
@@ -226,6 +236,7 @@
       "height": 7
     },
     "10": {
+      "name": "buff-terror",
       "sheet": "buffs.png",
       "x": 70,
       "y": 0,
@@ -233,6 +244,7 @@
       "height": 7
     },
     "11": {
+      "name": "buff-roots",
       "sheet": "buffs.png",
       "x": 77,
       "y": 0,
@@ -240,6 +252,7 @@
       "height": 7
     },
     "12": {
+      "name": "buff-invisible",
       "sheet": "buffs.png",
       "x": 84,
       "y": 0,
@@ -247,6 +260,7 @@
       "height": 7
     },
     "13": {
+      "name": "buff-shadows",
       "sheet": "buffs.png",
       "x": 91,
       "y": 0,
@@ -254,6 +268,7 @@
       "height": 7
     },
     "14": {
+      "name": "buff-weakness",
       "sheet": "buffs.png",
       "x": 98,
       "y": 0,
@@ -261,6 +276,7 @@
       "height": 7
     },
     "15": {
+      "name": "buff-frost",
       "sheet": "buffs.png",
       "x": 105,
       "y": 0,
@@ -268,6 +284,7 @@
       "height": 7
     },
     "16": {
+      "name": "buff-blindness",
       "sheet": "buffs.png",
       "x": 112,
       "y": 0,
@@ -275,6 +292,7 @@
       "height": 7
     },
     "17": {
+      "name": "buff-combo",
       "sheet": "buffs.png",
       "x": 119,
       "y": 0,
@@ -282,6 +300,7 @@
       "height": 7
     },
     "18": {
+      "name": "buff-fury",
       "sheet": "buffs.png",
       "x": 0,
       "y": 7,
@@ -289,6 +308,7 @@
       "height": 7
     },
     "19": {
+      "name": "buff-healing",
       "sheet": "buffs.png",
       "x": 7,
       "y": 7,
@@ -296,6 +316,7 @@
       "height": 7
     },
     "20": {
+      "name": "buff-armor",
       "sheet": "buffs.png",
       "x": 14,
       "y": 7,
@@ -303,6 +324,7 @@
       "height": 7
     },
     "21": {
+      "name": "buff-heart",
       "sheet": "buffs.png",
       "x": 21,
       "y": 7,
@@ -310,6 +332,7 @@
       "height": 7
     },
     "22": {
+      "name": "buff-light",
       "sheet": "buffs.png",
       "x": 28,
       "y": 7,
@@ -317,6 +340,7 @@
       "height": 7
     },
     "23": {
+      "name": "buff-cripple",
       "sheet": "buffs.png",
       "x": 35,
       "y": 7,
@@ -324,6 +348,7 @@
       "height": 7
     },
     "24": {
+      "name": "buff-barkskin",
       "sheet": "buffs.png",
       "x": 42,
       "y": 7,
@@ -331,6 +356,7 @@
       "height": 7
     },
     "25": {
+      "name": "buff-immunity",
       "sheet": "buffs.png",
       "x": 49,
       "y": 7,
@@ -338,6 +364,7 @@
       "height": 7
     },
     "26": {
+      "name": "buff-bleeding",
       "sheet": "buffs.png",
       "x": 56,
       "y": 7,
@@ -345,6 +372,7 @@
       "height": 7
     },
     "27": {
+      "name": "buff-mark",
       "sheet": "buffs.png",
       "x": 63,
       "y": 7,
@@ -352,6 +380,7 @@
       "height": 7
     },
     "28": {
+      "name": "buff-deferred",
       "sheet": "buffs.png",
       "x": 70,
       "y": 7,
@@ -359,6 +388,7 @@
       "height": 7
     },
     "29": {
+      "name": "buff-vertigo",
       "sheet": "buffs.png",
       "x": 77,
       "y": 7,
@@ -366,6 +396,7 @@
       "height": 7
     },
     "30": {
+      "name": "buff-rage",
       "sheet": "buffs.png",
       "x": 84,
       "y": 7,
@@ -373,6 +404,7 @@
       "height": 7
     },
     "31": {
+      "name": "buff-sacrifice",
       "sheet": "buffs.png",
       "x": 91,
       "y": 7,
@@ -380,6 +412,7 @@
       "height": 7
     },
     "32": {
+      "name": "buff-disguise",
       "sheet": "buffs.png",
       "x": 98,
       "y": 7,
@@ -479,6 +512,7 @@
     ]
   },
   "exampleWeapon": {
+    "name": "item-sword",
     "sheet": "items.png",
     "x": 64,
     "y": 32,

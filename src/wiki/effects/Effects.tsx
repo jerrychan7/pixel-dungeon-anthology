@@ -1,6 +1,5 @@
 // 状态页：页首折叠着重复挂上和元素之戒的通用规则，再按状态一节一节列数值、提前解除的办法、免疫和来源。
 
-import { Assets } from '@content/Assets';
 import { Intro } from '../components/Intro';
 import { EntryLink } from '../components/links';
 import { EntryLinks, marksOf } from '../components/List';
@@ -9,23 +8,12 @@ import { Entry, Heading, Rules } from '../components/sections';
 import { Facts, Table } from '../components/Table';
 import { must } from '../core/must';
 import { usePage } from '../core/page-context';
-import type { EntryId, SpriteRef } from '../core/types';
+import { largeBuffSprite } from '../core/png';
+import type { EntryId } from '../core/types';
 import { EndsEarly, Sources } from './causes';
 import type { BUFF_IDS } from './collect';
 import { type Data, DETAILS, FACTS } from './details';
 import { type AttachSite, attachSites } from './sources';
-
-const ICON = 16;
-const ICONS_PER_ROW = 8;
-
-/** 状态的图标。icon 是第几个。 */
-const statusIcon = (icon: number): SpriteRef => ({
-  sheet: Assets.BUFFS_LARGE,
-  x: (icon % ICONS_PER_ROW) * ICON,
-  y: Math.floor(icon / ICONS_PER_ROW) * ICON,
-  width: ICON,
-  height: ICON,
-});
 
 /** 页首折叠起来的通用规则：重复挂上时怎样算，元素之戒管什么。 */
 function CommonRules(props: { data: Data }) {
@@ -71,7 +59,7 @@ function Status(props: { data: Data; id: EntryId; sites: readonly AttachSite[] }
   const facts = FACTS[id]?.(data, ctx) ?? [];
   return (
     <Entry id={id}>
-      <Intro picture={statusIcon(must(data.iconOf[id]))} />
+      <Intro picture={largeBuffSprite(must(data.iconOf[id]))} />
       {facts.length > 0 && <Facts rows={facts} />}
       {!DETAILS_SAY_IT.has(id) && <p>{ctx.text(aboutKey(id))}</p>}
       {DETAILS[id]?.(data, ctx)}

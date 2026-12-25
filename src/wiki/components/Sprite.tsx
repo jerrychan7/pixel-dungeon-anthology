@@ -2,12 +2,15 @@ import { Mob } from '@logic/actors/mobs/Mob';
 import { itemOf, objectOf } from '../core/game';
 import { usePage } from '../core/page-context';
 import { itemSprite, mobSprite } from '../core/png';
-import { spriteCorner } from '../core/sprite-atlas';
+import { spriteCorner, type SpriteScale } from '../core/sprite-atlas';
 import type { EntryId, SpriteRef } from '../core/types';
 
-/** 从整张图里切出一块显示，按整数倍放大，默认两倍。没有名字的图只是装饰：它是没有文字的空标签，读屏器本来就不念。 */
-export function Sprite(props: { of: SpriteRef; name?: string; scale?: number }) {
-  const { atlas, atlasUrl } = usePage();
+/**
+ * 从整张图里切出一块显示，按整数倍放大，默认两倍。页面里只写类名，从大图的哪里切写在样式表里
+ * （layout/style/sprites.ts）。没有名字的图只是装饰：它是没有文字的空标签，读屏器本来就不念。
+ */
+export function Sprite(props: { of: SpriteRef; name?: string; scale?: SpriteScale }) {
+  const ctx = usePage();
   const { under, ...top } = props.of;
   if (under !== undefined) {
     return (
@@ -17,25 +20,16 @@ export function Sprite(props: { of: SpriteRef; name?: string; scale?: number }) 
       </span>
     );
   }
-  const { sheet, width, height } = props.of;
-  const [x, y] = spriteCorner(atlas, props.of);
+  // 超出原图时抛错。
+  spriteCorner(ctx.atlas, props.of);
+  ctx.useSprite(props.of);
   const scale = props.scale ?? 2;
   const name = props.name ?? '';
-  const px = (value: number): string => `${value * scale}px`;
-  // data-sheet 写明切的是哪张原图，打包后的检查（scripts/wiki/built.ts）按它核对图块没有出界。
   return (
     <span
-      class="sprite"
-      data-sheet={sheet}
+      class={`sprite ${props.of.name}${scale === 2 ? '' : ` x${scale}`}`}
       role={name === '' ? undefined : 'img'}
       aria-label={name === '' ? undefined : name}
-      style={{
-        width: px(width),
-        height: px(height),
-        'background-image': `url(${atlasUrl})`,
-        'background-position': `-${px(x)} -${px(y)}`,
-        'background-size': `${px(atlas.width)} ${px(atlas.height)}`,
-      }}
     />
   );
 }

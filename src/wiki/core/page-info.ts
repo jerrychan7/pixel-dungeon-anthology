@@ -23,6 +23,8 @@ export interface PageOptions {
   /** 含剧透的页面。 */
   readonly spoilers?: ReadonlySet<PageId>;
   readonly atlas: SpriteAtlas;
+  /** 画过的图块记在这里，类名 → 图块。全站共用一个；不给时只记本页。 */
+  readonly sprites?: Map<string, SpriteRef>;
 }
 
 const isRange = (value: unknown): value is { min: unknown; max: unknown } =>
@@ -49,11 +51,30 @@ function valueOf(param: TextParam): JSX.Element {
   return 'entry' in param ? EntryLink({ id: param.entry }) : range(param.min, param.max);
 }
 
+// 一块图在哪里、多大，和叫什么无关。
+const blockOf = ({ sheet, x, y, width, height, under }: SpriteRef): string =>
+  JSON.stringify([sheet, x, y, width, height, under && [under.sheet, under.x, under.y]]);
+
+const CLASS_NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+
+function addSprite(sprites: Map<string, SpriteRef>, ref: SpriteRef): void {
+  if (!CLASS_NAME.test(ref.name)) {
+    throw new Error(`图块的名字 ${JSON.stringify(ref.name)} 不能当类名。`);
+  }
+  const known = sprites.get(ref.name);
+  if (known === undefined) {
+    sprites.set(ref.name, ref);
+  } else if (blockOf(known) !== blockOf(ref)) {
+    throw new Error(`两块不同的图都叫 ${ref.name}。`);
+  }
+}
+
 const mapValues = <T, U>(record: Readonly<Record<string, T>>, change: (value: T) => U) =>
   Object.fromEntries(Object.entries(record).map(([name, value]) => [name, change(value)]));
 
 export function createPageInfo(options: PageOptions): PageInfo {
   const { language, page, shared, category, drafts, atlas, spoilers } = options;
+  const sprites = options.sprites ?? new Map<string, SpriteRef>();
   const anchors = new Map<string, 'entry' | 'heading'>();
   const pictures = new Set<string>();
   const entryPictures = new Map<string, SpriteRef>();
@@ -76,7 +97,9 @@ export function createPageInfo(options: PageOptions): PageInfo {
     page,
     shared,
     atlas,
-    atlasUrl: relativeUrl(from, atlas.path),
+    useSprite(ref) {
+      addSprite(sprites, ref);
+    },
     textFrom,
     text: (key, values) => textFrom({ draft: category, key }, values),
     common: (key, values = {}) =>
@@ -105,7 +128,7 @@ export function createPageInfo(options: PageOptions): PageInfo {
       entryPictures.set(anchor, picture);
     },
     standing,
-    stand(anchor, picture, kind = JSON.stringify(picture)) {
+    stand(anchor, picture, kind = blockOf(picture)) {
       if (!standing.has(kind)) {
         standing.set(kind, { anchor, picture });
       }

@@ -4,23 +4,27 @@
     "x": 40,
     "y": 7,
     "width": 21,
-    "height": 25
+    "height": 25,
+    "name": "tool-examine"
   },
   "interface/controls": {
     "sheet": "icons.png",
     "x": 0,
     "y": 13,
     "width": 16,
-    "height": 16
+    "height": 16,
+    "name": "icon-target"
   },
   "interface/windows": {
     "sheet": "icons.png",
     "x": 58,
     "y": 0,
     "width": 10,
-    "height": 10
+    "height": 10,
+    "name": "icon-backpack"
   },
   "heroes": {
+    "name": "avatar-warrior",
     "sheet": "avatars.png",
     "x": 0,
     "y": 0,
@@ -28,6 +32,7 @@
     "height": 28
   },
   "weapons": {
+    "name": "item-sword",
     "sheet": "items.png",
     "x": 64,
     "y": 32,
@@ -35,6 +40,7 @@
     "height": 16
   },
   "armor": {
+    "name": "item-armor-plate",
     "sheet": "items.png",
     "x": 64,
     "y": 48,
@@ -42,6 +48,7 @@
     "height": 16
   },
   "potions": {
+    "name": "item-potion-crimson",
     "sheet": "items.png",
     "x": 16,
     "y": 112,
@@ -49,6 +56,7 @@
     "height": 16
   },
   "scrolls": {
+    "name": "item-scroll-sowilo",
     "sheet": "items.png",
     "x": 16,
     "y": 80,
@@ -56,6 +64,7 @@
     "height": 16
   },
   "wands": {
+    "name": "item-wand-magic-missile",
     "sheet": "items.png",
     "x": 48,
     "y": 0,
@@ -63,6 +72,7 @@
     "height": 16
   },
   "rings": {
+    "name": "item-ring-amethyst",
     "sheet": "items.png",
     "x": 64,
     "y": 64,
@@ -70,6 +80,7 @@
     "height": 16
   },
   "food": {
+    "name": "item-ration",
     "sheet": "items.png",
     "x": 64,
     "y": 0,
@@ -77,6 +88,7 @@
     "height": 16
   },
   "other-items": {
+    "name": "item-iron-key",
     "sheet": "items.png",
     "x": 16,
     "y": 16,
@@ -84,6 +96,7 @@
     "height": 16
   },
   "monsters": {
+    "name": "mob-rat",
     "sheet": "rat.png",
     "x": 0,
     "y": 0,
@@ -91,6 +104,7 @@
     "height": 15
   },
   "characters": {
+    "name": "mob-shopkeeper",
     "sheet": "shopkeeper.png",
     "x": 14,
     "y": 0,
@@ -98,6 +112,7 @@
     "height": 14
   },
   "effects": {
+    "name": "buff-poison",
     "sheet": "buffs.png",
     "x": 21,
     "y": 0,
@@ -105,6 +120,7 @@
     "height": 7
   },
   "enchantments": {
+    "name": "item-scroll-gyfu",
     "sheet": "items.png",
     "x": 64,
     "y": 80,
@@ -112,6 +128,7 @@
     "height": 16
   },
   "floors": {
+    "name": "terrain-sewers-exit",
     "sheet": "tiles0.png",
     "x": 128,
     "y": 0,
@@ -119,6 +136,7 @@
     "height": 16
   },
   "rooms": {
+    "name": "terrain-sewers-door",
     "sheet": "tiles0.png",
     "x": 80,
     "y": 0,
@@ -126,6 +144,7 @@
     "height": 16
   },
   "mechanics/combat": {
+    "name": "item-dagger",
     "sheet": "items.png",
     "x": 48,
     "y": 32,
@@ -133,6 +152,7 @@
     "height": 16
   },
   "mechanics/hunger": {
+    "name": "item-pasty",
     "sheet": "items.png",
     "x": 0,
     "y": 224,
@@ -140,6 +160,7 @@
     "height": 16
   },
   "mechanics/levelling": {
+    "name": "item-potion-magenta",
     "sheet": "items.png",
     "x": 80,
     "y": 112,
@@ -147,6 +168,7 @@
     "height": 16
   },
   "mechanics/identification": {
+    "name": "item-scroll-mannaz",
     "sheet": "items.png",
     "x": 112,
     "y": 80,
@@ -154,6 +176,7 @@
     "height": 16
   },
   "tactics/start": {
+    "name": "item-vial",
     "sheet": "items.png",
     "x": 0,
     "y": 240,
@@ -161,6 +184,7 @@
     "height": 16
   },
   "tactics/classes": {
+    "name": "item-mastery",
     "sheet": "items.png",
     "x": 32,
     "y": 160,

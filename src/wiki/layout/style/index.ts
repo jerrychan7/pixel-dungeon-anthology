@@ -3,7 +3,10 @@
 
 import { readFileSync } from 'node:fs';
 import { LANGUAGE_CODES } from '@shared/languages';
+import type { SpriteAtlas } from '../../core/sprite-atlas';
+import type { SpriteRef } from '../../core/types';
 import { headingFont, headingFontCss } from '../fonts';
+import { spriteStyle } from './sprites';
 
 // 三种样子的次序不影响结果：每种只在自己的 [data-look] 下生效。
 const FILES = ['art', 'base', 'switch', 'dungeon', 'night', 'parchment'] as const;
@@ -25,8 +28,12 @@ function plainPalette(): string {
 /** 行首的缩进和空行去掉。 */
 const compact = (css: string): string => css.replaceAll(/\n\s*/g, '\n').trim();
 
-export function stylesheet(): string {
-  return [headingFontCss(), plainPalette(), ...FILES.map((name) => compact(readStyle(name)))].join(
-    '\n',
-  );
+/** atlas 是图块从哪张大图上切，sprites 是页面里画过的每种图块。 */
+export function stylesheet(atlas: SpriteAtlas, sprites: Iterable<SpriteRef>): string {
+  return [
+    headingFontCss(),
+    plainPalette(),
+    ...FILES.map((name) => compact(readStyle(name))),
+    spriteStyle(atlas, sprites),
+  ].join('\n');
 }

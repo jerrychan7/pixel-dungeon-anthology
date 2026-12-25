@@ -1,9 +1,9 @@
 // wiki 首页：按类别列出各页，每页配一个游戏里的图和条目数。
 
+import { BuffIcon } from '@content/BuffIcon';
 import { GAME_INFO } from '@content/game-info';
-import { Icons } from '@content/Icons';
-import { TOOLBAR_SPRITES } from '@content/interface-values';
 import { Char } from '@logic/actors/Char';
+import { Terrain } from '@logic/levels/Terrain';
 import { PageLink } from '../components/links';
 import { Section } from '../components/sections';
 import { Sprite } from '../components/Sprite';
@@ -11,7 +11,15 @@ import { ANCHORS } from '../core/anchors';
 import { itemOf, objectOf } from '../core/game';
 import { usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
-import { heroSprite, itemSprite, mobSprite } from '../core/png';
+import {
+  buffSprite,
+  heroSprite,
+  iconSprite,
+  itemSprite,
+  mobSprite,
+  terrainSprite,
+  toolSprite,
+} from '../core/png';
 import type { SpriteRef } from '../core/types';
 import { GROUPS } from './groups';
 import { pageIcon } from './Scene';
@@ -26,21 +34,12 @@ function creature(id: string): SpriteRef {
   return mobSprite(made.spriteId);
 }
 
-/** 整张图第一行里的第几格。 */
-const tile = (sheet: string, column: number, size: number): SpriteRef => ({
-  sheet,
-  x: column * size,
-  y: 0,
-  width: size,
-  height: size,
-});
-
 /** 各页用哪个图代表。含剧透的页面不列，用锁着的门，见 Scene.tsx 的 pageIcon。 */
 export function collect(): Partial<Record<PageId, SpriteRef>> {
   return {
-    'interface/screen': TOOLBAR_SPRITES.examine,
-    'interface/controls': Icons.TARGET,
-    'interface/windows': Icons.BACKPACK,
+    'interface/screen': toolSprite('examine'),
+    'interface/controls': iconSprite('TARGET'),
+    'interface/windows': iconSprite('BACKPACK'),
     heroes: heroSprite('WARRIOR'),
     weapons: item('items.weapon.melee.Sword'),
     armor: item('items.armor.PlateArmor'),
@@ -53,11 +52,11 @@ export function collect(): Partial<Record<PageId, SpriteRef>> {
     monsters: creature('actors.mobs.Rat'),
     characters: creature('actors.mobs.npcs.Shopkeeper'),
     // 原版 buffs.png 里中毒的图标。
-    effects: tile('buffs.png', 3, 7),
+    effects: buffSprite(BuffIcon.POISON),
     enchantments: item('items.scrolls.ScrollOfEnchantment'),
     // 原版地形图里向下的楼梯和门。
-    floors: tile('tiles0.png', 8, 16),
-    rooms: tile('tiles0.png', 5, 16),
+    floors: terrainSprite(Terrain.EXIT),
+    rooms: terrainSprite(Terrain.DOOR),
     'mechanics/combat': item('items.weapon.melee.Dagger'),
     'mechanics/hunger': item('items.food.Pasty'),
     'mechanics/levelling': item('items.potions.PotionOfExperience'),

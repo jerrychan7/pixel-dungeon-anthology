@@ -5,7 +5,7 @@ import { Terrain } from '@logic/levels/Terrain';
 import { mobPicture, Sprite } from '../components/Sprite';
 import { anchorOf } from '../core/anchors';
 import { usePage } from '../core/page-context';
-import { itemSprite, standingHero } from '../core/png';
+import { standingHero, terrainSprite } from '../core/png';
 import type { EntryId } from '../core/types';
 
 /** 一格图块：[地形编号, 第几列, 第几行]。第 0 行是贴着地板的那排墙，窄屏上放不下的列被裁掉。 */
@@ -160,7 +160,7 @@ export function Vista(props: { view: View }) {
             class={terrain >= Terrain.WATER_TILES ? 'water' : undefined}
             style={`--column:${column};--row:${row}`}
           >
-            <Sprite of={itemSprite(terrain, `tiles${region}.png`)} scale={SCALE} />
+            <Sprite of={terrainSprite(terrain, region)} scale={SCALE} />
           </span>
         ))}
       </div>
@@ -172,7 +172,7 @@ export function Vista(props: { view: View }) {
           <a href={`${ctx.urlOf(page)}#${anchor}`} tabindex={-1} title={ctx.title(id)}>
             {base !== undefined && (
               <span class="base">
-                <Sprite of={itemSprite(base, `tiles${region}.png`)} scale={SCALE} />
+                <Sprite of={terrainSprite(base, region)} scale={SCALE} />
               </span>
             )}
             <Sprite of={mobPicture(id)} scale={SCALE} />

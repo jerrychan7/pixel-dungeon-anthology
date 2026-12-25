@@ -3,9 +3,7 @@
 import { LANGUAGES } from '@shared/languages';
 import { Assets } from '@content/Assets';
 import { BuffIcon } from '@content/BuffIcon';
-import { Icons } from '@content/Icons';
 import { MENU_SPRITE, STATUS_GLYPHS } from '@content/interface-values';
-import { gridRect } from '@content/sheets';
 import { t as hud } from '@ui/hud/i18n';
 import { t as windows } from '@ui/windows/i18n';
 import type { JSX } from '@solidjs/web';
@@ -14,7 +12,9 @@ import { Heading, Section } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { marksOf } from '../components/List';
 import { plainText } from '../core/markup';
+import type { SpriteScale } from '../core/sprite-atlas';
 import { type PageInfo, usePage } from '../core/page-context';
+import { buffSprite, iconSprite, named, toolSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
 import { type InterfaceData, LOG_KINDS } from './collect';
 import { LISTED, type Listed } from './icons';
@@ -22,7 +22,7 @@ import { areas, badges, BADGE, type PartId, STRIP } from './parts';
 import { pictureFile, readPictureData } from './picture';
 
 /** 画在文字旁边的小图，读屏软件不念。 */
-function Mark(props: { of: SpriteRef; scale?: number }) {
+function Mark(props: { of: SpriteRef; scale?: SpriteScale }) {
   return (
     <span class="mark" aria-hidden="true">
       <Sprite of={props.of} scale={props.scale ?? 2} />
@@ -30,19 +30,23 @@ function Mark(props: { of: SpriteRef; scale?: number }) {
   );
 }
 
-const avatar: SpriteRef = { sheet: Assets.WARRIOR, x: 12, y: 0, width: 12, height: 15 };
+// 状态栏上画的英雄：战士图里站着的另一帧。
+const avatar = named('status-hero', { sheet: Assets.WARRIOR, x: 12, y: 0, width: 12, height: 15 });
+const depthGlyph = named('glyph-depth', STATUS_GLYPHS.depth);
+const keyGlyph = named('glyph-keys', STATUS_GLYPHS.keys);
+const menuButton = named('menu-button', MENU_SPRITE);
 
 function glyph(data: InterfaceData, name: Listed['icon']): SpriteRef {
   if (name === 'depth-glyph') {
-    return STATUS_GLYPHS.depth;
+    return depthGlyph;
   }
   if (name === 'key-glyph') {
-    return STATUS_GLYPHS.keys;
+    return keyGlyph;
   }
   if (name === 'menu') {
-    return MENU_SPRITE;
+    return menuButton;
   }
-  return isTool(data, name) ? data.tools[name] : Icons[name];
+  return isTool(data, name) ? toolSprite(name) : iconSprite(name);
 }
 
 const isTool = (data: InterfaceData, name: string): name is keyof InterfaceData['tools'] =>
@@ -101,7 +105,7 @@ function parts(data: InterfaceData): Readonly<Record<PartId, (ctx: PageInfo) => 
   const own = (label: () => string) => (): JSX.Element => label();
   return {
     hero: part('hero', words('name.hero'), words('part.hero'), avatar),
-    compass: part('compass', words('name.compass'), words('part.compass'), Icons.COMPASS),
+    compass: part('compass', words('name.compass'), words('part.compass'), iconSprite('COMPASS')),
     level: part('level', words('name.level'), words('part.level')),
     experience: part('experience', words('name.experience'), words('part.experience')),
     health: part(
@@ -115,21 +119,21 @@ function parts(data: InterfaceData): Readonly<Record<PartId, (ctx: PageInfo) => 
       (ctx) => ctx.text('part.statusIcons', { tab: windows('WndHero.buffs') }),
       data.buffSprites[String(BuffIcon.HUNGER)],
     ),
-    depth: part('depth', words('name.depth'), words('part.depth'), STATUS_GLYPHS.depth),
-    keys: part('keys', words('name.keys'), words('part.keys'), STATUS_GLYPHS.keys),
+    depth: part('depth', words('name.depth'), words('part.depth'), depthGlyph),
+    keys: part('keys', words('name.keys'), words('part.keys'), keyGlyph),
     menu: part(
       'menu',
       own(() => hud('StatusPane.menu')),
       words('part.menu'),
-      MENU_SPRITE,
+      menuButton,
     ),
-    enemies: part('enemies', words('name.enemies'), words('part.enemies'), Icons.SKULL),
+    enemies: part('enemies', words('name.enemies'), words('part.enemies'), iconSprite('SKULL')),
     pickup: part('pickup', words('name.pickup'), words('part.pickup')),
     resume: part(
       'resume',
       own(() => hud('ResumeButton.resume')),
       words('part.resume'),
-      Icons.RESUME,
+      iconSprite('RESUME'),
     ),
     attack: part('attack', words('name.attack'), words('part.attack')),
     messages: part('messages', words('name.messages'), words('part.messages')),
@@ -137,37 +141,37 @@ function parts(data: InterfaceData): Readonly<Record<PartId, (ctx: PageInfo) => 
       'wait',
       own(() => hud('Toolbar.wait')),
       words('part.wait'),
-      data.tools.wait,
+      toolSprite('wait'),
     ),
     search: part(
       'search',
       own(() => hud('Toolbar.search')),
       (ctx) => ctx.text('part.search', { n: data.searchTurns }),
-      data.tools.search,
+      toolSprite('search'),
     ),
     examine: part(
       'examine',
       own(() => hud('Toolbar.examine')),
       words('part.examine'),
-      data.tools.examine,
+      toolSprite('examine'),
     ),
     backpack: part(
       'backpack',
       words('name.backpack'),
       words('part.backpack'),
-      data.tools.inventory,
+      toolSprite('inventory'),
     ),
     'second-quickslot': part(
       'second-quickslot',
       words('name.secondQuickslot'),
       words('part.secondQuickslot'),
-      data.tools.quickslot,
+      toolSprite('quickslot'),
     ),
     quickslot: part(
       'quickslot',
       words('name.quickslot'),
       words('part.quickslot'),
-      data.tools.quickslot,
+      toolSprite('quickslot'),
     ),
   };
 }
@@ -216,12 +220,17 @@ function Numbered(props: { data: InterfaceData }) {
   const image = readPictureData();
   const { direction } = LANGUAGES[ctx.language];
   const extra: readonly Item[] = [
-    { id: 'busy', name: ctx.text('name.busy'), text: ctx.text('part.busy'), icon: Icons.BUSY },
+    {
+      id: 'busy',
+      name: ctx.text('name.busy'),
+      text: ctx.text('part.busy'),
+      icon: iconSprite('BUSY'),
+    },
     {
       id: 'prompt',
       name: ctx.text('name.prompt'),
       text: ctx.text('part.prompt'),
-      icon: Icons.CLOSE,
+      icon: iconSprite('CLOSE'),
     },
     { id: 'gold', name: ctx.text('name.gold'), text: ctx.text('part.gold') },
     { id: 'banners', name: ctx.text('name.banners'), text: ctx.text('part.banners') },
@@ -275,7 +284,7 @@ function FindByIcon(props: { data: InterfaceData }) {
           </Tile>
         ))}
         {props.data.buffs.map(({ icon, id }) => (
-          <Tile of={gridRect(Assets.BUFFS_SMALL, 7, icon)}>
+          <Tile of={buffSprite(icon)}>
             {/* 饥饿的两个图标指同一个条目，饿坏了的那个写自己的名字。 */}
             <EntryLink id={id}>
               {icon === STARVING ? ctx.text('name.starving') : undefined}
@@ -315,9 +324,14 @@ function Marks() {
           id="asleep"
           name="name.asleep"
           text="mark.asleep"
-          shown={<Mark of={Icons.SLEEP} />}
+          shown={<Mark of={iconSprite('SLEEP')} />}
         />
-        <MapMark id="alert" name="name.alert" text="mark.alert" shown={<Mark of={Icons.ALERT} />} />
+        <MapMark
+          id="alert"
+          name="name.alert"
+          text="mark.alert"
+          shown={<Mark of={iconSprite('ALERT')} />}
+        />
         <MapMark
           id="target-health"
           name="name.targetHealth"
@@ -328,7 +342,7 @@ function Marks() {
           id="crosshair"
           name="name.crosshair"
           text="mark.crosshair"
-          shown={<Mark of={Icons.TARGET} />}
+          shown={<Mark of={iconSprite('TARGET')} />}
         />
         <MapMark
           id="searched"

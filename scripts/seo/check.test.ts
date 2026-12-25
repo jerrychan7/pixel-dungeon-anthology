@@ -471,7 +471,7 @@ const DAMAGES: { readonly [R in RuleName]: Readonly<Record<Condition<R>, Damage>
     link: remove(fileLike(/^assets\/wiki-.*\.css$/), POTIONS),
     img: addToBody(POTIONS, '<img src="nowhere.png" alt="">'),
     script: remove(fileLike(/^assets\/wiki-.*\.js$/), POTIONS),
-    'style-url': remove(fileLike(/^original-assets\//), POTIONS),
+    'style-url': addToBody(POTIONS, '<span style="background:url(nowhere.png)"></span>'),
     'css-url': {
       get page() {
         return fileLike(/\.css$/)();

@@ -35,13 +35,13 @@ import {
 import { createPageInfo } from './page-info';
 import { openScene } from './scene';
 import type { SpriteAtlas } from './sprite-atlas';
-import type { CategoryName, SharedData } from './types';
+import type { CategoryName, SharedData, SpriteRef } from './types';
 
 export { digestOf } from './draft-format';
 export { isIndexed, translatedLanguages } from './indexing';
 export { picturePath } from './pages';
 export type { SpriteAtlas } from './sprite-atlas';
-export { headingFont, stylesheet };
+export { headingFont };
 
 export const STYLESHEET = 'assets/wiki-style.css';
 /** 浏览器脚本：源文件和产物路径。打包由调用方做。 */
@@ -109,6 +109,8 @@ interface Build {
   readonly pictures: Set<string>;
   /** wiki 的文字一条不缺的语言。 */
   readonly translated: readonly LanguageCode[];
+  /** 生成过的页面里画过的图块，类名 → 图块。 */
+  readonly sprites: Map<string, SpriteRef>;
   /** 各页各语言能搜到的小标题和列表项，键是“语言 页面”。 */
   readonly findable: Map<string, readonly ContentsItem[]>;
 }
@@ -148,6 +150,7 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
     drafts,
     atlas,
     spoilers: SPOILER_PAGES,
+    sprites: build.sprites,
   });
   const body = build.collected.get(category.name)?.render(page, info);
   if (body === undefined) {
@@ -389,12 +392,15 @@ const TITLE_FONTS: ReadonlySet<string> = new Set(
   ),
 );
 
-/** 样式表里只能指到标题字体，和直接写在里面的几小块原版图片（layout/style/art.css）。 */
-export function styleProblems(css: string): string[] {
+/** 样式表里只能指到标题字体、图块用的那张大图，和直接写在里面的几小块原版图片（layout/style/art.css）。 */
+export function styleProblems(css: string, atlasPath: string): string[] {
   return [...css.matchAll(/url\(['"]?([^'")]+)/g)]
     .map((match) => match[1] ?? '')
-    .filter((url) => !TITLE_FONTS.has(url) && !url.startsWith('data:image/webp;'))
-    .map((url) => `样式表里的 ${url} 不是标题字体，也不是写在样式表里的图`);
+    .filter(
+      (url) =>
+        url !== `../${atlasPath}` && !TITLE_FONTS.has(url) && !url.startsWith('data:image/webp;'),
+    )
+    .map((url) => `样式表里的 ${url} 不是标题字体、大图，也不是写在样式表里的图`);
 }
 
 /** 取一次数以后，页面可以一页一页地生成。开发服务器按请求调用，打包和命令行用 generate。 */
@@ -403,6 +409,8 @@ export interface SiteBuilder {
   page(page: PageId, language: LanguageCode): PageOutput | null;
   directory(language: LanguageCode): PageOutput;
   search(language: LanguageCode): string;
+  /** 样式表。里面要有全部页面画过的图块，所以先把英文的页面都生成一遍。 */
+  stylesheet(): string;
   /** 用到的 wiki 自己的图，src/wiki/interface/ 下的文件名。 */
   readonly pictures: ReadonlySet<string>;
   generate(): Site;
@@ -433,10 +441,31 @@ export function createSite(options: SiteOptions): SiteBuilder {
     drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
     pictures: new Set(),
     findable: new Map(),
+    sprites: new Map(),
     translated: options.translated ?? translatedLanguages(),
   };
 
+  // 开发服务器按请求生成页面，取样式表时可能一页都还没生成过。图块和语言无关，生成一种语言的就全了。
+  let drawn = false;
+  const drawAll = (): void => {
+    if (drawn) return;
+    for (const category of selected) {
+      for (const page of category.pages) {
+        try {
+          buildPage(build, category, page, pageLanguage(page, 'en'));
+        } catch {
+          // 这一页自己被请求时会报错。别的页面的样式不能跟着没了。
+        }
+      }
+    }
+    drawn = true;
+  };
+
   return {
+    stylesheet() {
+      drawAll();
+      return stylesheet(options.atlas, build.sprites.values());
+    },
     page(page, language) {
       const category = selected.find((one) => one.pages.includes(page));
       return category === undefined || pageLanguage(page, language) !== language
@@ -457,7 +486,7 @@ export function generateSite(options: SiteOptions): Site {
 function generateAll(build: Build): Site {
   const { options, selected } = build;
   const pages: PageOutput[] = [];
-  const files = new Map<string, string>([[STYLESHEET, stylesheet()]]);
+  const files = new Map<string, string>();
   for (const { code } of options.languages) {
     for (const category of selected) {
       for (const page of category.pages) {
@@ -469,6 +498,9 @@ function generateAll(build: Build): Site {
     files.set(searchPath(code), searchOf(build, code));
   }
   pages.push(...options.languages.map(({ code }) => directoryPage(build, code)));
+  // 全部页面生成完了，画过哪些图块才知道全。
+  const css = stylesheet(options.atlas, build.sprites.values());
+  files.set(STYLESHEET, css);
 
   const problems = linkProblems(build, pages, files);
   return {
@@ -478,7 +510,7 @@ function generateAll(build: Build): Site {
     problems: [
       ...problems,
       ...sharedProblems(build.shared, build.drafts),
-      ...styleProblems(stylesheet()),
+      ...styleProblems(css, options.atlas.path),
     ],
   };
 }

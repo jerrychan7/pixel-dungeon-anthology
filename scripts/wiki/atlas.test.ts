@@ -8,6 +8,7 @@ import type { RawImage } from '../../src/shared/encode-png.ts';
 import { decodeWebp } from '../../src/shared/webp.ts';
 import { decodePng } from '../lib/bitmap-font/png.ts';
 import { spriteAtlas } from './atlas.ts';
+import { spriteStyleOf } from './built.ts';
 import { loadSite } from './load.ts';
 
 const root = fileURLToPath(new URL('../..', import.meta.url)).replace(/[/\\]$/, '');
@@ -38,22 +39,27 @@ test('首页和各分类页里的图块切到的就是原版图片里那一块',
     sheets.set(name, known);
     return known;
   };
-  const style =
-    /data-sheet="([^"]*)"[^>]*?style="width:(\d+)px;height:(\d+)px;[^"]*?background-position:-(\d+)px -(\d+)px;background-size:(\d+)px/g;
+  const site = builder.generate();
+  const style = spriteStyleOf(site.files.get(module.STYLESHEET) ?? '');
+  expect(style.problems).toEqual([]);
   const checked = new Set<string>();
-  for (const { html } of builder.generate().pages) {
-    for (const [, name = '', ...numbers] of html.matchAll(style)) {
-      const [width = 0, height = 0, x = 0, y = 0, full = 0] = numbers.map(Number);
-      const scale = full / atlas.width;
-      const [left = 0, top = 0] = atlas.images[name] ?? [];
-      const [w, h] = [width / scale, height / scale];
-      const shown = cut(whole, x / scale, y / scale, w, h);
-      const wanted = cut(sheet(name), x / scale - left, y / scale - top, w, h);
-      checked.add(name);
-      expect([name, x, y, Buffer.from(shown).equals(wanted)]).toEqual([name, x, y, true]);
-      // 透明的图块说明位置算错了。
-      expect([name, x, y, shown.some((value) => value !== 0)]).toEqual([name, x, y, true]);
+  const used = new Set<string>();
+  for (const { html } of site.pages) {
+    for (const [, name = ''] of html.matchAll(/class="sprite ([a-z0-9-]+)/g)) {
+      used.add(name);
     }
+  }
+  expect([...used].filter((name) => !style.rules.has(name))).toEqual([]);
+  for (const name of used) {
+    const rule = style.rules.get(name);
+    if (rule === undefined) continue;
+    const { x, y, width, height } = rule;
+    const shown = cut(whole, rule.left + x, rule.top + y, width, height);
+    const wanted = cut(sheet(rule.sheet), x, y, width, height);
+    checked.add(rule.sheet);
+    expect([name, Buffer.from(shown).equals(wanted)]).toEqual([name, true]);
+    // 透明的图块说明位置算错了。
+    expect([name, shown.some((value) => value !== 0)]).toEqual([name, true]);
   }
   expect(checked.size).toBeGreaterThan(30);
 });

@@ -2,7 +2,6 @@
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { Assets } from '@content/Assets';
 import { BuffIcon } from '@content/BuffIcon';
 import {
   LONG_PRESS_MS,
@@ -10,11 +9,10 @@ import {
   TIME_TO_SEARCH,
   TOOLBAR_SPRITES,
 } from '@content/interface-values';
-import { gridRect } from '@content/sheets';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { ANCHORS } from '../core/anchors';
 import { itemOf, objectOf } from '../core/game';
-import { itemSprite } from '../core/png';
+import { buffSprite, itemSprite } from '../core/png';
 import type { EntryId, SpriteRef } from '../core/types';
 import { OPERATIONS } from './operations';
 import { GAME_MENU, SETTINGS_IN_GAME, SETTINGS_TITLE } from './menus';
@@ -94,9 +92,7 @@ export function collect() {
       ]),
     ),
     buffs: buffIcons(),
-    buffSprites: Object.fromEntries(
-      buffIcons().map(({ icon }) => [icon, gridRect(Assets.BUFFS_SMALL, 7, icon)]),
-    ),
+    buffSprites: Object.fromEntries(buffIcons().map(({ icon }) => [icon, buffSprite(icon)])),
     tools: TOOLBAR_SPRITES,
     // 下面两项给浏览器里的检查读：它不能引用 wiki 的代码，只读存下的这份结果。
     operations: Object.values(OPERATIONS).flatMap((rows) => rows.map(([id]) => id)),

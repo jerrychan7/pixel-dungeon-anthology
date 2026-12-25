@@ -26,9 +26,7 @@ const BOSS_IDS: readonly EntryId[] = [
 ];
 
 export function BadgeIcon(props: { badge: Badge }) {
-  return (
-    <Sprite of={badgeSprite(Badge.image(props.badge))} name={Badge.description(props.badge)} />
-  );
+  return <Sprite of={badgeSprite(props.badge)} name={Badge.description(props.badge)} />;
 }
 
 type Scope = 'run' | 'across';
@@ -57,7 +55,7 @@ const kindOf = (badge: Badge): string => badge.replace(/(_\d+)?(_ALL_(SUB)?CLASS
 function BadgeTitle(props: { badge: Badge }) {
   const anchor = anchorFor(props.badge);
   const page = usePage();
-  const picture = badgeSprite(Badge.image(props.badge));
+  const picture = badgeSprite(props.badge);
   page.depict(anchor, picture);
   page.stand(anchor, picture, kindOf(props.badge));
   return (

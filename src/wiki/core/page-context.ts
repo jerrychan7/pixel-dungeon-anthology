@@ -22,8 +22,6 @@ export interface PageInfo {
   readonly shared: SharedData;
   /** 图从哪张大图上切。 */
   readonly atlas: SpriteAtlas;
-  /** 从本页到大图的相对地址。 */
-  readonly atlasUrl: string;
   /** 本分类词条里的一句话，占位符用 values 填。 */
   text(key: string, values?: TextValues): JSX.Element;
   /** 别的分类词条里的一句话。 */
@@ -40,6 +38,8 @@ export interface PageInfo {
   picture(file: string): string;
   /** 用到的 wiki 自己的图。 */
   readonly pictures: ReadonlySet<string>;
+  /** 记下页面里画了一种图块，样式表给画过的每种写一条规则。同一个名字指到两块时抛错。 */
+  useSprite(ref: SpriteRef): void;
   /** 记下本页写了这个锚点，是条目的还是小标题的。同一页写了两次时抛错。 */
   claim(anchor: string, kind: 'entry' | 'heading'): void;
   /** 记下的锚点。 */

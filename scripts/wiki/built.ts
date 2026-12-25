@@ -1,6 +1,6 @@
 // 查打包产物里的 wiki：页面齐不齐，每页的语言、网址、样式表和脚本对不对，链接和锚点指到的东西在不在，
-// 有没有用到游戏的文件（图标和那张大图除外）、空文件和没人引用的文件，页面里的每个图块是不是从大图里它
-// 那张原图的范围内切的，搜索数据全不全，离线清单里有没有 wiki 的文件，大小有没有超出上限。只读文件，不开
+// 有没有用到游戏的文件（图标和那张大图除外）、空文件和没人引用的文件，页面里的每个图块在样式表里有没有规则、
+// 规则切的是不是大图里它那张原图的范围内，搜索数据全不全，离线清单里有没有 wiki 的文件，大小有没有超出上限。只读文件，不开
 // 浏览器。新写的。
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -12,11 +12,11 @@ import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { type Route, routes } from '../../src/wiki/core/pages.ts';
 
 /**
- * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 48 MB，最大的一页约 134 KB，
+ * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 37 MB，最大的一页约 120 KB，
  * 最大的字体约 35 KB。超出时先看是什么变大了，有理由再改这里。
  */
 export const LIMITS = {
-  total: 60 * 1024 * 1024,
+  total: 40 * 1024 * 1024,
   page: 200 * 1024,
   font: 80 * 1024,
   /** 讲地牢画面的那两张图，现在每张约 6 KB。 */
@@ -139,63 +139,239 @@ function problemOf(site: Site, from: string, { url, kind }: Reference): string |
   return null;
 }
 
-// 页面里的图块：切的是哪张原图、大小、大图的地址、背景位置和背景大小。
-const SPRITE =
-  /<span\s+class="sprite"\s+data-sheet="([^"]*)"[^>]*?style="width:(\d+)px;height:(\d+)px;background-image:url\(([^)]*)\);background-position:-(\d+)px -(\d+)px;background-size:(\d+)px (\d+)px"/g;
+// 样式表里和图块有关的规则，写法见 src/wiki/layout/style/sprites.ts：.sprite 这一条写大图的地址、尺寸和
+// 换算公式；每张原图一条，写它在大图里左上角的位置和从它上面切的图块；每种图块一条，写在原图里的位置。
+const BASE_RULE =
+  /^\.sprite\{--s:2;--x:0;--y:0;--w:16;--h:16;width:calc\(var\(--w\)\*var\(--s\)\*1px\)!important;height:calc\(var\(--h\)\*var\(--s\)\*1px\)!important;background-image:url\(([^)]*)\)!important;background-position:calc\(\(var\(--l\) \+ var\(--x\)\)\*var\(--s\)\*-1px\) calc\(\(var\(--t\) \+ var\(--y\)\)\*var\(--s\)\*-1px\)!important;background-size:calc\((\d+)px\*var\(--s\)\) calc\((\d+)px\*var\(--s\)\)!important\}$/;
+const SCALE_RULE = /^\.sprite\.x(\d+)\{--s:(\d+)\}$/;
+const SHEET_RULE = /^\.a-(\w+)((?:,\.[a-z0-9-]+)+)\{--l:(\d+);--t:(\d+)\}$/;
+const SPRITE_RULE = /^\.([a-z][a-z0-9-]*)\{--x:(\d+);--y:(\d+)(?:;--w:(\d+))?(?:;--h:(\d+))?\}$/;
 
-/** 一个图块有什么问题，没有问题时返回 null。 */
-function spriteProblem(
-  atlas: AtlasManifest,
-  from: string,
-  [, sheet = '', width, height, url = '', x, y, fullWidth, fullHeight]: RegExpExecArray,
-): string | null {
-  const path = targetOf(from, url)?.path;
-  if (path !== `${ASSET_PATH}${atlas.image}`) {
-    return `图块的背景是 ${url}，不是大图`;
+/** 一种图块：切哪张原图、它在大图里左上角的位置、图块在原图里的位置和大小。 */
+export interface SpriteRule {
+  readonly sheet: string;
+  readonly left: number;
+  readonly top: number;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface SpriteStyle {
+  /** 写着换算公式的那一条里的大图地址和尺寸；没有或写法不对时是 null。 */
+  readonly image: { url: string; width: number; height: number } | null;
+  readonly scales: ReadonlySet<number>;
+  /** 类名 → 图块。只有既写了位置、又归在某张原图下的才在里面。 */
+  readonly rules: ReadonlyMap<string, SpriteRule>;
+  readonly problems: readonly string[];
+}
+
+interface Reading {
+  image: SpriteStyle['image'];
+  readonly scales: Set<number>;
+  /** 类名 → 它归在哪张原图下。 */
+  readonly sheets: Map<string, { sheet: string; left: number; top: number }>;
+  /** 类名 → 在原图里的位置和大小。 */
+  readonly places: Map<string, Pick<SpriteRule, 'x' | 'y' | 'width' | 'height'>>;
+  readonly problems: string[];
+}
+
+// 样式表里图块的每种规则占一整行，按写法认。
+const READERS: readonly (readonly [RegExp, (into: Reading, found: RegExpExecArray) => void])[] = [
+  [
+    BASE_RULE,
+    (into, [, url = '', width, height]) => {
+      into.image = { url, width: Number(width), height: Number(height) };
+    },
+  ],
+  [
+    SCALE_RULE,
+    (into, [, name, value]) => {
+      if (name !== value) into.problems.push(`放大 ${name} 倍的规则写的是 ${value} 倍`);
+      into.scales.add(Number(name));
+    },
+  ],
+  [
+    SHEET_RULE,
+    (into, [, stem = '', names = '', left, top]) => {
+      for (const name of names.slice(2).split(',.')) {
+        if (into.sheets.has(name)) into.problems.push(`图块 ${name} 归在了两张原图下`);
+        into.sheets.set(name, { sheet: `${stem}.png`, left: Number(left), top: Number(top) });
+      }
+    },
+  ],
+  [
+    SPRITE_RULE,
+    (into, [, name = '', x, y, width = '16', height = '16']) => {
+      if (into.places.has(name)) into.problems.push(`图块 ${name} 有两条规则`);
+      const place = { x: Number(x), y: Number(y), width: Number(width), height: Number(height) };
+      into.places.set(name, place);
+    },
+  ],
+];
+
+// 读一行，不是图块的规则时返回 false。
+function readRule(into: Reading, line: string): boolean {
+  return READERS.some(([pattern, take]) => {
+    const found = pattern.exec(line);
+    if (found !== null) take(into, found);
+    return found !== null;
+  });
+}
+
+// 两种规则合起来才知道一种图块切哪里。
+function joinRules({ sheets, places, problems }: Reading): Map<string, SpriteRule> {
+  const rules = new Map<string, SpriteRule>();
+  for (const name of new Set([...sheets.keys(), ...places.keys()])) {
+    const sheet = sheets.get(name);
+    const place = places.get(name);
+    if (sheet === undefined) problems.push(`图块 ${name} 没有写切哪张原图`);
+    else if (place === undefined) problems.push(`图块 ${name} 没有写切哪一块`);
+    else rules.set(name, { ...sheet, ...place });
   }
-  const scale = Number(fullWidth) / atlas.width;
-  if (!Number.isInteger(scale) || scale < 1 || Number(fullHeight) !== atlas.height * scale) {
-    return `图块的背景大小 ${fullWidth}×${fullHeight} 不是大图的整数倍`;
+  return rules;
+}
+
+/** 图块以外的规则留在 rest 里。 */
+function readSpriteStyle(css: string): SpriteStyle & { readonly rest: string } {
+  const reading: Reading = {
+    image: null,
+    scales: new Set([2]),
+    sheets: new Map(),
+    places: new Map(),
+    problems: [],
+  };
+  const rest = css.split('\n').filter((line) => !readRule(reading, line));
+  const rules = joinRules(reading);
+  const { image, scales, problems } = reading;
+  return { image, scales, rules, problems, rest: rest.join('\n') };
+}
+
+/** 样式表里的每个声明和包着它的各层选择器。引号和括号里的分号、花括号不算。 */
+function declarations(css: string): { selectors: readonly string[]; text: string }[] {
+  const found: { selectors: readonly string[]; text: string }[] = [];
+  const selectors: string[] = [];
+  let text = '';
+  // 引号和括号整段取走，剩下的分号和花括号才是分隔。
+  for (const [piece] of css.matchAll(/"[^"]*"|'[^']*'|\([^()]*\)|[{};]|[\s\S]/g)) {
+    if (piece === '{') {
+      selectors.push(text.trim());
+    } else if (piece === ';' || piece === '}') {
+      if (text.trim() !== '') found.push({ selectors: [...selectors], text: text.trim() });
+      if (piece === '}') selectors.pop();
+    } else {
+      text += piece;
+      continue;
+    }
+    text = '';
   }
-  const rect = atlas.images[sheet];
-  if (rect === undefined) {
-    return `大图里没有 ${sheet}`;
+  return found;
+}
+
+// 图块的规则以外的声明：不许用 !important 写决定图块画哪一块的那几个属性；也不许设换算用的变量，默认值
+// 不写进页面，别的规则改了它们图块就错位，!important 拦不住。.shot 是讲地牢画面的那张图，它用同名的变量。
+const GUARDED =
+  /^(width|height|inline-size|block-size|background(-image|-position(-[xy])?|-size)?|all)\s*:[\s\S]*!\s*important$/i;
+const VARIABLE = /^--[sxywhlt]\s*:/;
+
+function otherRuleProblems(css: string): string[] {
+  return declarations(css).flatMap(({ selectors, text }) => {
+    const where = `样式表里 ${selectors.at(-1) ?? ''} 的 ${text}`;
+    if (GUARDED.test(text)) return [`${where} 会盖掉图块的样子`];
+    const shot = selectors.some((selector) => /\.shot(?![\w-])/.test(selector));
+    return VARIABLE.test(text) && !shot ? [`${where} 会让图块错位`] : [];
+  });
+}
+
+/** 样式表里和图块有关的内容。atlas.test.ts 也用它读各图块切哪里。 */
+export function spriteStyleOf(css: string): SpriteStyle {
+  const { rest, ...style } = readSpriteStyle(css);
+  return { ...style, problems: [...style.problems, ...otherRuleProblems(rest)] };
+}
+
+// 样式表和大图的坐标表对不对得上。
+function styleSheetProblems(atlas: AtlasManifest, path: string, style: SpriteStyle): string[] {
+  const problems = [...style.problems];
+  const { image } = style;
+  if (image === null) {
+    problems.push('没有写着图块换算公式的 .sprite 规则');
+  } else {
+    if (targetOf(path, image.url)?.path !== `${ASSET_PATH}${atlas.image}`) {
+      problems.push(`图块的背景是 ${image.url}，不是大图`);
+    }
+    if (image.width !== atlas.width || image.height !== atlas.height) {
+      problems.push(`图块的背景大小 ${image.width}×${image.height} 不是大图的尺寸`);
+    }
   }
-  const [left, top, sheetWidth, sheetHeight] = rect;
-  const [cellX, cellY] = [Number(x) / scale - left, Number(y) / scale - top];
-  const inside =
-    [cellX, cellY].every((value) => Number.isInteger(value) && value >= 0) &&
-    cellX + Number(width) / scale <= sheetWidth &&
-    cellY + Number(height) / scale <= sheetHeight;
-  return inside ? null : `图块超出了 ${sheet}：背景位置 -${x}px -${y}px，大小 ${width}×${height}`;
+  for (const [name, rule] of style.rules) {
+    const rect = atlas.images[rule.sheet];
+    if (rect === undefined) {
+      problems.push(`大图里没有 ${rule.sheet}`);
+      continue;
+    }
+    const [left, top, width, height] = rect;
+    if (rule.left !== left || rule.top !== top) {
+      problems.push(
+        `${rule.sheet} 在大图里的位置是 ${left},${top}，样式表写的是 ${rule.left},${rule.top}`,
+      );
+    }
+    if (rule.x + rule.width > width || rule.y + rule.height > height) {
+      problems.push(`图块 ${name} 超出了 ${rule.sheet}`);
+    }
+  }
+  return problems.map((problem) => `${path}：${problem}`);
+}
+
+// 页面里的图块只写类名。
+const SPRITE = /<span\s+class="sprite ([a-z][a-z0-9-]*)(?: x(\d+))?"([^>]*)>/g;
+
+// 一页里的图块。用到的类名记进 used；返回页面里写了几个图块和发现的问题。
+function pageSprites(html: string, style: SpriteStyle, used: Set<string>) {
+  const problems: string[] = [];
+  const found = [...html.matchAll(SPRITE)];
+  // 页面里的图块都要认得出来，否则下面的检查漏掉它。
+  const written = countOf(html, /class="sprite[ "]/g);
+  if (found.length !== written) {
+    problems.push(`有 ${written} 个图块，认得出的只有 ${found.length} 个`);
+  }
+  for (const [, name = '', scale = '2', others = ''] of found) {
+    used.add(name);
+    if (!style.rules.has(name)) problems.push(`样式表里没有图块 ${name} 的规则`);
+    if (!style.scales.has(Number(scale))) problems.push(`样式表里没有放大 ${scale} 倍的规则`);
+    if (/\sstyle=|\sclass=/.test(others)) problems.push(`图块 ${name} 另写了 style 或 class`);
+  }
+  return { written, problems };
 }
 
 function spriteProblems(site: Site): string[] {
   const problems: string[] = [];
+  const stylePath = [...site.files].find((path) => /^assets\/wiki-style\..*css$/.test(path));
+  const style = spriteStyleOf(stylePath === undefined ? '' : site.read(stylePath));
+  const used = new Set<string>();
+  let total = 0;
   for (const path of site.files) {
-    if (!path.startsWith('wiki/') || !path.endsWith('.html')) {
-      continue;
+    if (path.startsWith('wiki/') && path.endsWith('.html')) {
+      const page = pageSprites(site.read(path), style, used);
+      total += page.written;
+      problems.push(...page.problems.map((one) => `${path}：${one}`));
     }
-    const html = site.read(path);
-    const found = [...html.matchAll(SPRITE)];
-    // 页面里的图块都要认得出来，否则下面的检查漏掉它。
-    const written = countOf(html, /class="sprite"/g);
-    if (found.length !== written) {
-      problems.push(`${path}：有 ${written} 个图块，认得出的只有 ${found.length} 个`);
-    }
-    const { atlas } = site;
-    if (atlas === null) {
-      if (written > 0) problems.push(`${path}：产物里没有图片坐标表`);
-      continue;
-    }
-    problems.push(
-      ...found
-        .map((match) => spriteProblem(atlas, path, match))
-        .filter((problem) => problem !== null)
-        .map((problem) => `${path}：${problem}`),
-    );
   }
-  return problems;
+  if (total === 0) {
+    return problems;
+  }
+  if (site.atlas === null) {
+    return [...problems, '产物里没有图片坐标表'];
+  }
+  if (stylePath === undefined) {
+    return [...problems, '产物里没有样式表'];
+  }
+  const unused = [...style.rules.keys()].filter((name) => !used.has(name));
+  return [
+    ...problems,
+    ...styleSheetProblems(site.atlas, stylePath, style),
+    ...unused.map((name) => `${stylePath}：没有页面用到图块 ${name} 的规则`),
+  ];
 }
 
 // 原版图片不另带一份，页面里从大图上切。不是原版图片的图（例如界面截图 assets/wiki-screen-*.webp）可以带。

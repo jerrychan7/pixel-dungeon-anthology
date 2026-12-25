@@ -63,9 +63,9 @@ describe('generateSite', () => {
     expect(one.pages.find((p) => p.path.includes('example'))?.headings).toContain(
       'Wand of Lightning',
     );
-    const sheets = [...html.matchAll(/data-sheet="([^"]*)"/g)].map((match) => match[1]);
-    // 战士站在页首画面里，不是条目的图。
-    expect(new Set(sheets)).toEqual(new Set(['items.png', 'statue.png', 'warrior.png']));
+    const sprites = [...html.matchAll(/class="sprite (\w+)-/g)].map((match) => match[1]);
+    // 页面列表和正文里是物品和怪物的图，战士站在页首画面里。
+    expect(new Set(sprites)).toEqual(new Set(['item', 'mob', 'hero']));
   });
 
   it('不认识的分类名抛错', () => {
@@ -82,13 +82,17 @@ describe('headingTexts', () => {
 });
 
 describe('styleProblems', () => {
+  it('图块用的大图放行', () => {
+    expect(styleProblems('a{background-image:url(../a/atlas.webp)}', 'a/atlas.webp')).toEqual([]);
+  });
+
   it('标题字体放行，编号写错和没登记的图片要报', () => {
     const css = (url: string) => `a { src: url('${url}'); }`;
     for (const id of ['en', 'zh-Hans', 'pt-BR', 'he', 'ar']) {
-      expect(styleProblems(css(`../fonts/wiki-title-${id}.woff2`))).toEqual([]);
+      expect(styleProblems(css(`../fonts/wiki-title-${id}.woff2`), 'a/atlas.webp')).toEqual([]);
     }
     for (const url of ['../fonts/wiki-title-zh.woff2', '../fonts/zh-Hans-12.woff2', 'wiki-x.png']) {
-      expect(styleProblems(css(url))).toHaveLength(1);
+      expect(styleProblems(css(url), 'a/atlas.webp')).toHaveLength(1);
     }
   });
 });

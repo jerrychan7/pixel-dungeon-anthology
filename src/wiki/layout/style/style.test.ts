@@ -3,7 +3,9 @@
 
 import { describe, expect, it } from 'vitest';
 import { LOOKS } from '../looks';
+import { TEST_ATLAS } from '../../core/testing';
 import { readStyle, stylesheet } from '.';
+import { spriteStyle } from './sprites';
 
 type Colors = ReadonlyMap<string, string>;
 
@@ -126,10 +128,33 @@ describe('拼出的样式表', () => {
   });
 
   it('没有注释，每种外观只管屏幕', () => {
-    const css = stylesheet();
+    const css = stylesheet(TEST_ATLAS, []);
     expect(css).not.toContain('/*');
     for (const { name } of LOOKS) {
       expect(css).toContain(`@media screen {\n[data-look='${name}'] {`);
     }
+  });
+});
+
+describe('图块的规则', () => {
+  const atlas = { ...TEST_ATLAS, images: { 'items.png': [100, 200, 128, 112] as const } };
+  const ref = { name: 'item-a', sheet: 'items.png', x: 32, y: 16, width: 16, height: 16 };
+
+  it('大图地址和尺寸写一次，原图的位置每张一条，图块只写原图里的位置和不是 16 的宽高', () => {
+    const lines = spriteStyle(atlas, [{ ...ref, name: 'item-b', height: 15 }, ref]).split('\n');
+    expect(lines[0]).toContain(`background-image:url(../${atlas.path})!important`);
+    expect(lines[0]).toContain(`calc(${atlas.width}px*var(--s))`);
+    expect(lines.slice(1)).toEqual([
+      '.sprite.x1{--s:1}',
+      '.sprite.x3{--s:3}',
+      '.sprite.x4{--s:4}',
+      '.a-items,.item-a,.item-b{--l:100;--t:200}',
+      '.item-a{--x:32;--y:16}',
+      '.item-b{--x:32;--y:16;--h:15}',
+    ]);
+  });
+
+  it('大图里没有的原图抛错', () => {
+    expect(() => spriteStyle(atlas, [{ ...ref, sheet: 'x.png' }])).toThrow('大图里没有 x.png');
   });
 });

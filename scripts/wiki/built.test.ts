@@ -25,8 +25,17 @@ const ATLAS = {
   height: 512,
   images: { 'items.png': [100, 200, 128, 112], 'rat.png': [0, 0, 100, 100] },
 };
-const sprite = (up: string): string =>
-  `<span\n  class="sprite"\n  data-sheet="items.png"\n  role="img"\n  aria-label=""\n  style="width:32px;height:32px;background-image:url(${up}${IMAGE});background-position:-264px -432px;background-size:1024px 1024px"\n></span>`;
+// 页面里的标签可能分几行写。
+const sprite = `<span\n  class="sprite item-short-sword x1"\n  role="img"\n  aria-label=""\n></span>`;
+const SPRITE_STYLE = [
+  `.sprite{--s:2;--x:0;--y:0;--w:16;--h:16;width:calc(var(--w)*var(--s)*1px)!important;height:calc(var(--h)*var(--s)*1px)!important;background-image:url(../${IMAGE})!important;background-position:calc((var(--l) + var(--x))*var(--s)*-1px) calc((var(--t) + var(--y))*var(--s)*-1px)!important;background-size:calc(512px*var(--s)) calc(512px*var(--s))!important}`,
+  '.sprite.x1{--s:1}',
+  '.a-items,.item-short-sword{--l:100;--t:200}',
+  '.item-short-sword{--x:32;--y:16}',
+  // 画地牢画面的那张图用同名的变量，不算。
+  '.screen > .shot {\n--s: 3px;\n}',
+  '.shot img{max-width:1px!important}',
+].join('\n');
 const ICON = 'icons/favicon-32.png';
 const search = (code: LanguageCode): string => `assets/wiki-search-${code}.0000000000.json`;
 
@@ -44,7 +53,7 @@ function pageOf(route: Route): string {
     `<link rel="stylesheet" href="${up}${STYLE}" />`,
     route.page === null ? '' : `<script type="module" src="${up}${SCRIPT}"></script>`,
     `</head><body><a href="${up}">home</a>`,
-    sprite(up),
+    sprite,
     route.page === null ? '' : `<search data-url="${up}${search(route.language)}"></search>`,
     '</body></html>',
   ].join('\n');
@@ -57,7 +66,7 @@ beforeAll(() => {
   for (const route of ALL) {
     write(good, `${route.path}index.html`, pageOf(route));
   }
-  write(good, STYLE, `@font-face{src:url(../${FONT})}`);
+  write(good, STYLE, `@font-face{src:url(../${FONT})}\n${SPRITE_STYLE}`);
   write(good, SCRIPT, 'console.log(1)');
   write(good, FONT, 'font');
   write(good, IMAGE, 'webp');
@@ -112,25 +121,52 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
   ['删字体', drop(FONT), '指到的文件不存在'],
   ['删大图', drop(IMAGE), '指到的文件不存在'],
   ['删坐标表', drop(MANIFEST), '产物里没有图片坐标表'],
-  [
-    '页面指到别的大图',
-    edit(JA, 'atlas-0000000000000000', 'atlas-1111111111111111'),
-    '指到的文件不存在',
-  ],
-  [
-    '图块的位置漏了原图在大图里的位置',
-    edit(JA, '-264px -432px', '-64px -32px'),
-    '图块超出了 items.png',
-  ],
-  ['图块超出原图', edit(JA, '-264px -432px', '-456px -432px'), '图块超出了 items.png'],
+  ['图块超出原图', edit(STYLE, '--x:32;', '--x:120;'), '图块 item-short-sword 超出了 items.png'],
   [
     '坐标表里原图的位置变了',
     put(MANIFEST, JSON.stringify({ ...ATLAS, images: { 'items.png': [300, 200, 128, 112] } })),
-    '图块超出了 items.png',
+    'items.png 在大图里的位置是 300,200',
   ],
-  ['原图不在大图里', edit(JA, 'data-sheet="items.png"', 'data-sheet="x.png"'), '大图里没有 x.png'],
-  ['背景大小错', edit(JA, '1024px 1024px', '128px 112px'), '不是大图的整数倍'],
-  ['图块写法认不出', edit(JA, 'width:32px', 'width:2em'), '认得出的只有 0 个'],
+  ['原图的位置写错', edit(STYLE, '--l:100;', '--l:0;'), 'items.png 在大图里的位置是 100,200'],
+  ['原图不在大图里', edit(STYLE, '.a-items,', '.a-x,'), '大图里没有 x.png'],
+  ['样式表里的大图地址错', edit(STYLE, `url(../${IMAGE})`, `url(../${FONT})`), '不是大图'],
+  [
+    '背景大小错',
+    edit(STYLE, 'calc(512px*var(--s)) calc', 'calc(256px*var(--s)) calc'),
+    '不是大图的尺寸',
+  ],
+  ['换算公式改了', edit(STYLE, '*-1px)!important', '*1px)!important'), '没有写着图块换算公式'],
+  ['放大倍数不是那个数', edit(STYLE, '{--s:1}', '{--s:3}'), '放大 1 倍的规则写的是 3 倍'],
+  ['没有放大倍数的规则', edit(STYLE, '.sprite.x1{--s:1}', ''), '没有放大 1 倍的规则'],
+  ['图块没有规则', edit(STYLE, '.item-short-sword{--x:32;--y:16}', ''), '没有写切哪一块'],
+  [
+    '页面里的图块样式表里没有',
+    edit(JA, 'item-short-sword', 'item-dagger'),
+    '样式表里没有图块 item-dagger 的规则',
+  ],
+  [
+    '多出没用到的图块规则',
+    edit(
+      STYLE,
+      '.a-items,.item-short-sword{',
+      '.item-mace{--x:0;--y:0}\n.a-items,.item-short-sword,.item-mace{',
+    ),
+    '没有页面用到图块 item-mace 的规则',
+  ],
+  ['同一种图块两条规则', edit(STYLE, /$/, '\n.item-short-sword{--x:0;--y:0}'), '有两条规则'],
+  [
+    '别的规则给宽写了 !important',
+    edit(STYLE, /$/, '\n@media print {\n.icon > * {\nwidth: 1px !important;\n}\n}'),
+    '会盖掉图块的样子',
+  ],
+  [
+    '别的规则用简写盖背景',
+    edit(STYLE, /$/, '\n.a{content:";}";background:none!important}'),
+    '会盖掉图块的样子',
+  ],
+  ['别的规则改了换算用的变量', edit(STYLE, /$/, '\n.body .x {\n--x: 3;\n}'), '会让图块错位'],
+  ['图块另写了 style', edit(JA, 'role="img"', 'style="width:1px"'), '另写了 style 或 class'],
+  ['图块写法认不出', edit(JA, ' x1"', ' y1"'), '认得出的只有 0 个'],
   ['带了原版图片', put('assets/wiki-items.0000000000.png', 'png'), 'wiki 不应当带原版图片的副本'],
   [
     '带了转了格式的原版图片',

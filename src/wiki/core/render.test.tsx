@@ -165,11 +165,11 @@ describe('几个分类都用的写法', () => {
   it('条目开头：图在前，说明在后，说明可以换；标题已经写着名字，图不带名字', () => {
     const potion = english(() => <ItemIntro id="items.potions.PotionOfMight" />);
     expect(potion).toMatch(
-      /^<span class="slot"><span class="sprite"[^>]*><\/span><\/span><p class="about">/,
+      /^<span class="slot"><span class="sprite item-potion-\w+"[^>]*><\/span><\/span><p class="about">/,
     );
     expect(potion).not.toContain('aria-');
     const rat = english(() => <MobIntro id="actors.mobs.Rat">x</MobIntro>);
-    expect(rat).toMatch(/data-sheet="rat.png".*<\/span><p class="about">x<\/p>$/);
+    expect(rat).toMatch(/class="sprite mob-rat".*<\/span><p class="about">x<\/p>$/);
     expect(english(() => <Intro>x</Intro>)).toBe('<p class="about">x</p>');
     expect(() => english(() => <MobIntro id="items.potions.PotionOfMight" />)).toThrow('不是怪物');
   });
@@ -464,7 +464,7 @@ describe('机制说明', () => {
     const asides = { fact: '规则', advice: '建议' };
     const out = english(() => <Markdown source={text} values={{}} asides={asides} />);
     // 建议前面的木牌是装饰。
-    expect(out.replaceAll(/<span class="sprite"[^>]*><\/span>/g, '#')).toBe(
+    expect(out.replaceAll(/<span class="sprite [^>]*><\/span>/g, '#')).toBe(
       '<p>前面</p><div class="pair">' +
         '<div class="fact"><p class="kind">规则</p><ul><li>甲</li></ul></div>' +
         '<div class="advice"><p class="kind">#建议</p><ul><li>乙</li></ul><p>丙</p></div></div>' +
@@ -584,17 +584,21 @@ describe('链到别的页的某一节', () => {
 });
 
 describe('图从大图上切', () => {
-  const ref = { sheet: 'items.png', x: 32, y: 16, width: 16, height: 16 };
+  const ref = { name: 'item-a', sheet: 'items.png', x: 32, y: 16, width: 16, height: 16 };
 
-  it('背景位置是原图在大图里的位置加图块在原图里的位置，背景大小按整张大图放大', () => {
-    const atlas = { ...TEST_ATLAS, images: { 'items.png': [100, 200, 128, 112] as const } };
-    const page = createPageInfo({ ...options('en'), atlas });
-    const out = markupIn(page, () => <Sprite of={ref} />);
-    expect(out).toMatch(/^<span class="sprite" data-sheet="items.png" style="/);
-    expect(out).toContain('background-image:url(../../../original-assets/atlas-test.webp)');
-    expect(out).toContain('background-position:-264px -432px');
-    expect(out).toContain(`background-size:${atlas.width * 2}px ${atlas.height * 2}px`);
-    expect(out).toContain('width:32px;height:32px');
+  it('页面里只写类名，放大倍数不是两倍时另写一个', () => {
+    const page = createPageInfo(options('en'));
+    expect(markupIn(page, () => <Sprite of={ref} />)).toBe('<span class="sprite item-a"></span>');
+    expect(markupIn(page, () => <Sprite of={ref} scale={1} name="A" />)).toBe(
+      '<span class="sprite item-a x1" role="img" aria-label="A"></span>',
+    );
+  });
+
+  it('同一个名字指到两块图、名字不能当类名时抛错', () => {
+    const page = createPageInfo(options('en'));
+    markupIn(page, () => <Sprite of={ref} />);
+    expect(() => markupIn(page, () => <Sprite of={{ ...ref, x: 0 }} />)).toThrow('都叫 item-a');
+    expect(() => markupIn(page, () => <Sprite of={{ ...ref, name: 'Item A' }} />)).toThrow('类名');
   });
 
   it('大图里没有的原图、超出原图的图块都抛错', () => {

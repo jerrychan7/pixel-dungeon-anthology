@@ -45,7 +45,7 @@
 | 某件事的概率 | `chanceThat(distribution, test)` |
 | 随层数变的值 | `over(DEPTHS, take)`，`varies(series)` |
 | 命中率 | `hit-chance.ts` 的 `hitChance`、`referenceScene(depth)`（没有装备和戒指的战士，等级等于层数）、`firstDepth(id)`（没有固定层数的返回 `null`，用页面那一行写的层数） |
-| 名字、说明、图 | 渲染时向对象取：`game.ts` 的 `itemOf`、`objectOf`，`png.ts` 的 `itemSprite`、`mobSprite` |
+| 名字、说明、图 | 渲染时向对象取：`game.ts` 的 `itemOf`、`objectOf`，`png.ts` 的 `itemSprite`、`mobSprite`。页面里的图块只写类名，取图函数给每块起名；页面自己从原图上切的零散一块用 `named(名字, 位置)`，名字全站不能重 |
 
 注意：
 

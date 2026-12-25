@@ -226,15 +226,17 @@ describe('生成出的整站', () => {
       );
       const doors = new Set<string>();
       for (const { inside } of icons) {
-        const picture = /<span class="sprite"[^>]*background-position:([^;"]*)/.exec(inside)?.[1];
+        const picture = /<span class="sprite ([^"]*)"/.exec(inside)?.[1];
         expect(picture, textOfMarkup(inside)).toBeDefined();
         if (inside.includes('class="spoiler-tag"')) {
-          expect(inside).toContain('data-sheet="tiles0.png"');
           doors.add(picture ?? '');
         }
       }
       // 列表里是一倍，格子里是两倍，各是同一扇门。
-      expect(doors.size).toBe(2);
+      expect([...doors].toSorted((a, b) => a.localeCompare(b))).toEqual([
+        'terrain-sewers-locked-door',
+        'terrain-sewers-locked-door x1',
+      ]);
     });
 
     it('页首画面里先只有一扇门，首领放在要选了才显示的一层里', () => {
@@ -242,13 +244,13 @@ describe('生成出的整站', () => {
         const html = page(path);
         const from = html.indexOf('<div class="cast"');
         const inside = html.slice(from, html.indexOf('</div>', from));
-        return [...inside.matchAll(/data-sheet="([^"]*)"/g)].map((match) => match[1]);
+        return [...inside.matchAll(/class="sprite ([a-z0-9-]+)/g)].map((match) => match[1]);
       };
       expect(page('zh-Hans/bosses/')).toMatch(
-        /<div class="cast"[^>]*><span class="sprite" data-sheet="tiles0.png"[^>]*><\/span><span class="cast-spoiler" data-nosnippet[^>]*><a href="#goo"/,
+        /<div class="cast"[^>]*><span class="sprite terrain-sewers-locked-door x3"><\/span><span class="cast-spoiler" data-nosnippet[^>]*><a href="#goo"/,
       );
-      expect(cast('zh-Hans/monsters/').slice(0, 2)).toEqual(['rat.png', 'rat.png']);
-      expect(cast('zh-Hans/potions/')).toEqual(['warrior.png', 'items.png']);
+      expect(cast('zh-Hans/monsters/').slice(0, 2)).toEqual(['mob-rat', 'mob-albino']);
+      expect(cast('zh-Hans/potions/')).toEqual(['hero-warrior', 'item-potion-crimson']);
     });
   });
 

@@ -28,3 +28,7 @@ export function spriteCorner(atlas: SpriteAtlas, ref: SpriteRef): [x: number, y:
   }
   return [left + ref.x, top + ref.y];
 }
+
+/** 图块能放大几倍。两倍是默认值，页面里不写；别的写成类名 x1、x3、x4。 */
+export const SPRITE_SCALES = [1, 2, 3, 4] as const;
+export type SpriteScale = (typeof SPRITE_SCALES)[number];

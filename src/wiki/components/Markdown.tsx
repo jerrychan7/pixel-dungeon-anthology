@@ -1,8 +1,9 @@
 // 把机制说明的 Markdown 变成页面。认哪几种写法见 core/markdown.ts 开头。
 
+import { Terrain } from '@logic/levels/Terrain';
 import type { JSX } from '@solidjs/web';
 import { headingOf, headings } from '../core/markdown';
-import { tileSprite } from '../core/png';
+import { terrainSprite } from '../core/png';
 import type { TextValues } from '../core/page-context';
 import { isPage } from '../core/pages';
 import { EntryLink, PageLink } from './links';
@@ -166,7 +167,7 @@ function grouped(parts: readonly Part[]): Part[][] {
 }
 
 /** 游戏里写着提示的木牌。 */
-const SIGN = tileSprite(29);
+const SIGN = terrainSprite(Terrain.SIGN);
 
 // 不含表格的一段。
 function Text(props: { source: string; values: TextValues; asides: AsideLabels | undefined }) {

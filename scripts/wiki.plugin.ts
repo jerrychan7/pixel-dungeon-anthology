@@ -91,7 +91,7 @@ async function respond(
       : { type: 'text/html; charset=utf-8', body: withClient(page.html, base) };
   }
   if (path === module.STYLESHEET) {
-    return { type: 'text/css; charset=utf-8', body: module.stylesheet() };
+    return { type: 'text/css; charset=utf-8', body: builder.stylesheet() };
   }
   if (path === module.CLIENT_SCRIPT) {
     const result = await server.transformRequest(`/${module.CLIENT_ENTRY}`);

@@ -53,6 +53,8 @@ export interface Distribution<T> {
 
 /** 整张图里的一块，坐标以图片像素计。sheet 是 assets/original/pixel-dungeon/ 下的文件名。 */
 export interface SpriteRef {
+  /** 页面里写的类名，同一个名字只能指同一块。起法见 core/png.ts。 */
+  readonly name: string;
   readonly sheet: string;
   readonly x: number;
   readonly y: number;

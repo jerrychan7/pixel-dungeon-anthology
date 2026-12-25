@@ -1,12 +1,13 @@
 // 页名和它的画面：标题在暗处，本页的东西站在一条地板上。画面只有走进地牢显示，别的外观只显示页名。
 
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { Terrain } from '@logic/levels/Terrain';
 import { capitalizeShown } from '@shared/i18n';
 import { Sprite } from '../components/Sprite';
 import { must } from '../core/must';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
-import { standingHero, tileSprite } from '../core/png';
+import { named, standingHero, terrainSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
 import type { ShellInput } from '../core/shell';
 
@@ -23,14 +24,20 @@ export function regionOf(page: PageId): number {
   return REGIONS.find(([pages]) => pages.test(page))?.[1] ?? 0;
 }
 
-export const LOCKED_DOOR = tileSprite(10);
+export const LOCKED_DOOR = terrainSprite(Terrain.LOCKED_DOOR);
 
 /** 代表一页的图。含剧透的页面一律是锁着的门：它们在每一页的页面列表里，图本身就会透露内容。 */
 export function pageIcon(ctx: PageInfo, page: PageId): SpriteRef | undefined {
   return ctx.spoils(page) ? LOCKED_DOOR : ctx.shared.pageIcons[page];
 }
 
-const LOGO: SpriteRef = { sheet: 'banners.png', x: 0, y: 0, width: 128, height: 70 };
+const LOGO = named('banner-title', {
+  sheet: 'banners.png',
+  x: 0,
+  y: 0,
+  width: 128,
+  height: 70,
+});
 
 /** 站在地板上的一样东西，和它的条目在哪一页的哪个锚点。没有条目时不写。 */
 interface Standing {
@@ -43,13 +50,13 @@ interface Standing {
 // 穿布甲的四个职业，站着的第一帧。
 const HEROES: readonly Standing[] = (
   [
-    ['warrior.png', 'warrior', HeroClass.WARRIOR],
-    ['mage.png', 'mage', HeroClass.MAGE],
-    ['rogue.png', 'rogue', HeroClass.ROGUE],
-    ['ranger.png', 'huntress', HeroClass.HUNTRESS],
+    ['warrior', HeroClass.WARRIOR],
+    ['mage', HeroClass.MAGE],
+    ['rogue', HeroClass.ROGUE],
+    ['huntress', HeroClass.HUNTRESS],
   ] as const
-).map(([sheet, anchor, cl]) => ({
-  picture: standingHero(sheet),
+).map(([anchor, cl]) => ({
+  picture: standingHero(cl),
   entry: { page: 'heroes', anchor },
   name: () => capitalizeShown(HeroClass.title(cl)),
 }));

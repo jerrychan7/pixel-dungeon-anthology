@@ -77,10 +77,16 @@ describe('开发服务器', () => {
   test('页面里的图用游戏的那张大图，不另给一份原版图片', { timeout: 120_000 }, async () => {
     const { atlas: built } = await spriteAtlas(root);
     const page = await get('wiki/original/potions/');
+    expect(page.body).not.toContain('url(');
+    // 开发服务器的样式表里要有页面画过的每种图块，不管先请求哪个。
+    const css = (await get('assets/wiki-style.css')).body;
     const urls = new Set(
-      [...page.body.matchAll(/background-image:url\(([^)]*)\)/g)].map((match) => match[1]),
+      [...css.matchAll(/background-image:url\(([^)]*)\)!important/g)].map((match) => match[1]),
     );
-    expect(urls).toEqual(new Set([`../../../${built.path}`]));
+    expect(urls).toEqual(new Set([`../${built.path}`]));
+    const names = [...page.body.matchAll(/class="sprite ([a-z0-9-]+)/g)].map((match) => match[1]);
+    expect(names.length).toBeGreaterThan(0);
+    expect(names.filter((name) => !css.includes(`.${name}{`))).toEqual([]);
     const image = await get(built.path);
     expect([image.status, image.type]).toEqual([200, 'image/webp']);
     expect((await get('assets/wiki-items.png')).status).toBe(404);
