@@ -5,9 +5,12 @@ import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { at } from '@shared/at';
 import { hitChance } from '../../core/hit-chance';
-import type { RenderContext } from '../../core/category';
-import { type Html, type HtmlValue, ltr, percent, range } from '../../core/html';
-import { renderMarkdown, type Values } from '../../core/context';
+import type { JSX } from '@solidjs/web';
+import { EntryLink } from '../../components/links';
+import { Markdown } from '../../components/Markdown';
+import { type TextValues, usePage } from '../../core/page-context';
+import { EntryLinks } from '../../components/List';
+import { ltr, percent, range } from '../../components/numbers';
 import type { collect } from './collect';
 
 type Data = ReturnType<typeof collect>;
@@ -18,29 +21,29 @@ export function source(language: string): string {
   return readFileSync(new URL(file, import.meta.url), 'utf8');
 }
 
-const times = (value: number): Html => ltr(`×${Number(value.toFixed(2))}`);
+const times = (value: number): JSX.Element => ltr(`×${Number(value.toFixed(2))}`);
 
-function tableValues(data: Data): Values {
-  const hit = data.hit.flatMap((row, i): [string, HtmlValue][] => [
+function tableValues(data: Data): TextValues {
+  const hit = data.hit.flatMap((row, i): [string, JSX.Element][] => [
     [`hit.${i}.ratio`, times(row.ratio)],
     [`hit.${i}.normal`, percent(row.normal)],
     [`hit.${i}.magic`, percent(row.magic)],
   ]);
-  const short = data.shortfalls.flatMap((row, i): [string, HtmlValue][] => [
+  const short = data.shortfalls.flatMap((row, i): [string, JSX.Element][] => [
     [`short.${i}.points`, row.points],
     [`short.${i}.accuracy`, times(row.accuracy)],
     [`short.${i}.delay`, times(row.delay)],
     [`short.${i}.evasion`, times(row.evasion)],
     [`short.${i}.step`, times(row.step)],
   ]);
-  const all: [string, HtmlValue][] = [...hit, ...short];
+  const all: [string, JSX.Element][] = [...hit, ...short];
   return Object.fromEntries(all);
 }
 
 // 连击表里单独成行的那几下的追加比例和间隔。
-function comboRows(data: Data): Values {
+function comboRows(data: Data): TextValues {
   const { from, first, step, windows } = data.combo;
-  const rows = windows.slice(from - 1).flatMap((window, i): [string, HtmlValue][] => [
+  const rows = windows.slice(from - 1).flatMap((window, i): [string, JSX.Element][] => [
     [`combo.hit.${i + 2}`, from + i],
     [`combo.bonus.${i + 2}`, percent(first + step * i)],
     [`combo.window.${i + 2}`, window],
@@ -53,8 +56,7 @@ function lastHit(data: Data): number {
   return data.combo.windows.findIndex((window) => window < 1) + 1;
 }
 
-export function values(data: Data, ctx: RenderContext): Values {
-  const link = (id: string): Html => ctx.link(id);
+export function values(data: Data): TextValues {
   return {
     ...tableValues(data),
     'hero.accuracy': data.base.accuracy,
@@ -131,16 +133,13 @@ export function values(data: Data, ctx: RenderContext): Values {
     'combo.none': '—',
     'combo.shrink': Number((at(data.combo.windows, 4) - at(data.combo.windows, 5)).toFixed(2)),
     'combo.last': lastHit(data),
-    exempt: data.assassinExempt.flatMap((id, i) => [
-      i > 0 ? (ctx.language === 'zh-Hans' ? '、' : ', ') : '',
-      link(id),
-    ]),
+    exempt: <EntryLinks ids={data.assassinExempt} />,
     battlemageName: HeroSubClass.title(HeroSubClass.BATTLEMAGE),
-    plate: link('items.armor.PlateArmor'),
-    spear: link('items.weapon.melee.Spear'),
-    missileWand: link('items.wands.WandOfMagicMissile'),
-    skeleton: link('actors.mobs.Skeleton'),
-    bomb: link('items.Bomb'),
+    plate: <EntryLink id="items.armor.PlateArmor" />,
+    spear: <EntryLink id="items.weapon.melee.Spear" />,
+    missileWand: <EntryLink id="items.wands.WandOfMagicMissile" />,
+    skeleton: <EntryLink id="actors.mobs.Skeleton" />,
+    bomb: <EntryLink id="items.Bomb" />,
     rogueEvasion: data.roguePerPoint,
     cripple: times(data.cripple),
     'slow.turns': data.slow.turns,
@@ -153,32 +152,33 @@ export function values(data: Data, ctx: RenderContext): Values {
     assassinName: HeroSubClass.title(HeroSubClass.ASSASSIN),
     freerunnerName: HeroSubClass.title(HeroSubClass.FREERUNNER),
     sniper: HeroSubClass.title(HeroSubClass.SNIPER),
-    ringAccuracy: link('items.rings.RingOfAccuracy'),
-    ringEvasion: link('items.rings.RingOfEvasion'),
-    ringHaste: link('items.rings.RingOfHaste'),
-    ringThorns: link('items.rings.RingOfThorns'),
-    weightstone: link('items.Weightstone'),
-    fury: link('actors.buffs.Fury'),
-    barkskin: link('actors.buffs.Barkskin'),
-    paralysis: link('actors.buffs.Paralysis'),
-    frost: link('actors.buffs.Frost'),
-    invisibility: link('actors.buffs.Invisibility'),
-    crippleName: link('actors.buffs.Cripple'),
-    slowName: link('actors.buffs.Slow'),
-    earthroot: link('plants.Earthroot.Armor'),
-    swarm: link('actors.mobs.Swarm'),
-    thief: link('actors.mobs.Thief'),
-    bandit: link('actors.mobs.Bandit'),
-    yog: link('actors.mobs.Yog'),
-    shaman: link('actors.mobs.Shaman'),
-    warlock: link('actors.mobs.Warlock'),
-    eye: link('actors.mobs.Eye'),
-    burningFist: link('actors.mobs.Yog.BurningFist'),
-    mimic: link('actors.mobs.Mimic'),
-    wraith: link('actors.mobs.Wraith'),
+    ringAccuracy: <EntryLink id="items.rings.RingOfAccuracy" />,
+    ringEvasion: <EntryLink id="items.rings.RingOfEvasion" />,
+    ringHaste: <EntryLink id="items.rings.RingOfHaste" />,
+    ringThorns: <EntryLink id="items.rings.RingOfThorns" />,
+    weightstone: <EntryLink id="items.Weightstone" />,
+    fury: <EntryLink id="actors.buffs.Fury" />,
+    barkskin: <EntryLink id="actors.buffs.Barkskin" />,
+    paralysis: <EntryLink id="actors.buffs.Paralysis" />,
+    frost: <EntryLink id="actors.buffs.Frost" />,
+    invisibility: <EntryLink id="actors.buffs.Invisibility" />,
+    crippleName: <EntryLink id="actors.buffs.Cripple" />,
+    slowName: <EntryLink id="actors.buffs.Slow" />,
+    earthroot: <EntryLink id="plants.Earthroot.Armor" />,
+    swarm: <EntryLink id="actors.mobs.Swarm" />,
+    thief: <EntryLink id="actors.mobs.Thief" />,
+    bandit: <EntryLink id="actors.mobs.Bandit" />,
+    yog: <EntryLink id="actors.mobs.Yog" />,
+    shaman: <EntryLink id="actors.mobs.Shaman" />,
+    warlock: <EntryLink id="actors.mobs.Warlock" />,
+    eye: <EntryLink id="actors.mobs.Eye" />,
+    burningFist: <EntryLink id="actors.mobs.Yog.BurningFist" />,
+    mimic: <EntryLink id="actors.mobs.Mimic" />,
+    wraith: <EntryLink id="actors.mobs.Wraith" />,
   };
 }
 
-export function render(data: Data, ctx: RenderContext): Html {
-  return renderMarkdown(source(ctx.language), values(data, ctx), ctx);
+export function CombatPage(props: { data: Data }) {
+  const ctx = usePage();
+  return <Markdown source={source(ctx.language)} values={values(props.data)} />;
 }
