@@ -58,7 +58,7 @@
 ## 找到的物品是几级 {#found-levels}
 <!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts logic/actors/mobs/DM300.ts content/item-chances.ts logic/Bones.ts | digest: f7175b012727 -->
 
-随机生成的物品可能高于或低于普通等级。武器、护甲和戒指这样抽到负等级时带诅咒。法杖不会是负等级。{ratKing}房间里的武器和护甲可能是负等级但没有诅咒。随机掉落的武器和护甲是造两件、留下力量要求更接近的那件；表里是单件的概率。{haggler}和{thorns}不会随机生成，由{thief}、{bandit}和{dm300}掉落；此外，之前的英雄遗骸里也可能有那位英雄戴过的这两种戒指，那一枚带诅咒。它们固定 +{ring.fixed}，捡起时就完全鉴定。
+随机生成的物品可能高于或低于普通等级。武器、护甲和戒指这样抽到负等级时带诅咒。法杖不会是负等级。{ratKing}房间里的武器和护甲可能是负等级但没有诅咒。随机掉落的武器和护甲是造两件、留下力量需求更接近的那件；表里是单件的概率。{haggler}和{thorns}不会随机生成，由{thief}、{bandit}和{dm300}掉落；此外，之前的英雄遗骸里也可能有那位英雄戴过的这两种戒指，那一枚带诅咒。它们固定 +{ring.fixed}，捡起时就完全鉴定。
 
 {table.found}
 
@@ -84,7 +84,7 @@
 
 诅咒和负等级是两回事，一件物品可以只有其中一个。每低于零一级，等于撤销一次强化。
 
-- {weapon.tier} 阶武器：最低伤害 −{weapon.min}，最高伤害 −{weapon.max}，力量要求 +{weapon.str}。
-- {armor.tier} 阶护甲：减伤上限 −{armor.block}（不会低于没有减伤），力量要求 +{armor.str}。
+- {weapon.tier} 阶武器：最低伤害 −{weapon.min}，最高伤害 −{weapon.max}，力量需求 +{weapon.str}。
+- {armor.tier} 阶护甲：减伤上限 −{armor.block}（不会低于没有减伤），力量需求 +{armor.str}。
 - 戒指：效果反过来。比零低两级的{accuracyRing}让你的命中只剩 {ring.accuracy}。
 - 只有强化过的物品会磨损，所以负等级的物品不会坏。

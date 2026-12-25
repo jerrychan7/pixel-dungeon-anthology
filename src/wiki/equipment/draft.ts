@@ -27,7 +27,7 @@ export const draft = {
   // 小标题和表头
   weapon: { en: 'Weapon', 'zh-Hans': '武器' },
   meleeTitle: { en: 'Melee weapons', 'zh-Hans': '近战武器' },
-  strengthTitle: { en: 'Strength need', 'zh-Hans': '力量要求' },
+  strengthTitle: { en: 'Strength need', 'zh-Hans': '力量需求' },
   upgradeTitle: { en: 'Upgrades', 'zh-Hans': '强化' },
   wearTitle: { en: 'Durability', 'zh-Hans': '耐久' },
   foundTitle: { en: 'Random finds', 'zh-Hans': '捡到的装备' },
@@ -43,7 +43,7 @@ export const draft = {
   spare: { en: 'Spare strength', 'zh-Hans': '多出的力量' },
   extraDamage: { en: 'Extra damage per hit', 'zh-Hans': '每击额外伤害' },
   upTo: { en: 'up to {n}', 'zh-Hans': '最多 {n}' },
-  strengthNeed: { en: 'Strength need', 'zh-Hans': '力量要求' },
+  strengthNeed: { en: 'Strength need', 'zh-Hans': '力量需求' },
   hits: { en: 'Hits before breaking', 'zh-Hans': '几次后损坏' },
   blocks: { en: 'Damage blocked per hit', 'zh-Hans': '每次减伤' },
   blocksGlyph: { en: 'With a glyph', 'zh-Hans': '带刻印时' },
@@ -102,12 +102,12 @@ export const draft = {
   },
   upgradeWeapon: {
     en: 'Each upgrade of a melee weapon lowers its strength need by one and raises its damage. A degraded one needs more strength and does less.',
-    'zh-Hans': '近战武器每强化一级，力量要求减一，伤害提高。劣化的要求更高，伤害更低。',
+    'zh-Hans': '近战武器每强化一级，力量需求减一，伤害提高。劣化的要求更高，伤害更低。',
     rules: { files: ['logic/items/weapon/melee/MeleeWeapon.ts'], digest: 'b1460957b7f9' },
   },
   upgradeArmorText: {
     en: 'Each upgrade of armor lowers its strength need by one and lets it block more.',
-    'zh-Hans': '护甲每强化一级，力量要求减一，能挡的伤害更多。',
+    'zh-Hans': '护甲每强化一级，力量需求减一，能挡的伤害更多。',
     rules: ARMOR,
   },
   wear: {
@@ -121,7 +121,7 @@ export const draft = {
   },
   brokenEffect: {
     en: 'A broken item fights like a level zero one. Its strength need stays as it was, and it sells for half.',
-    'zh-Hans': '损坏的装备效果退回零级，力量要求不变，卖价减半。',
+    'zh-Hans': '损坏的装备效果退回零级，力量需求不变，卖价减半。',
     rules: WEAPON,
   },
   identifyWeapon: {
@@ -177,7 +177,7 @@ export const draft = {
   classMade: {
     en: 'Class armor is made by using {kit}, dropped by {king}, on any armor. It keeps that armor’s strength need, damage blocking and glyph as they are at that moment.',
     'zh-Hans':
-      '对任意护甲使用{king}掉落的{kit}，就得到职业护甲。它照搬原护甲当时的力量要求、减伤和刻印。',
+      '对任意护甲使用{king}掉落的{kit}，就得到职业护甲。它照搬原护甲当时的力量需求、减伤和刻印。',
     rules: CLASS_ARMOR,
   },
   classFixed: {
@@ -210,7 +210,7 @@ export const draft = {
   foundWeapon: {
     en: 'A randomly generated melee weapon may already be upgraded or degraded; a degraded one is cursed. About {special} are enchanted. Of two random candidates the game keeps the one whose strength need is closer to what you should have by then.',
     'zh-Hans':
-      '随机生成的近战武器可能已经强化或劣化，劣化的带诅咒。约 {special} 带附魔。游戏每次随机两件，留下力量要求更接近你这时应有力量的那件。',
+      '随机生成的近战武器可能已经强化或劣化，劣化的带诅咒。约 {special} 带附魔。游戏每次随机两件，留下力量需求更接近你这时应有力量的那件。',
     rules: {
       files: [
         'logic/items/weapon/Weapon.ts',
@@ -223,7 +223,7 @@ export const draft = {
   foundArmor: {
     en: 'Randomly generated armor may already be upgraded or degraded; a degraded piece is cursed. {special} carry a glyph. Of two random candidates the game keeps the one whose strength need is closer to what you should have by then.',
     'zh-Hans':
-      '随机生成的护甲可能已经强化或劣化，劣化的带诅咒。{special} 带刻印。游戏每次随机两件，留下力量要求更接近你这时应有力量的那件。',
+      '随机生成的护甲可能已经强化或劣化，劣化的带诅咒。{special} 带刻印。游戏每次随机两件，留下力量需求更接近你这时应有力量的那件。',
     rules: {
       files: ['logic/items/armor/Armor.ts', 'logic/items/Generator.ts'],
       digest: '73492314f851',

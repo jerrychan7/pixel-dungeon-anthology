@@ -267,7 +267,7 @@ function excess(heroClass: HeroClass, thrown: boolean, spare: number): Range {
   return { min: more.min - base.min, max: more.max - base.max };
 }
 
-/** 投掷时算命中要比标出的力量要求多（正数）或少（负数）几点。 */
+/** 投掷时算命中要比标出的力量需求多（正数）或少（负数）几点。 */
 function thrownNeed(heroClass: HeroClass, factor: 'acuracyFactor' | 'speedFactor'): number {
   const scene = openScene({ heroClass });
   const weapon = weaponOf(`${MISSILES}Javelin`);

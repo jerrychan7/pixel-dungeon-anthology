@@ -20,12 +20,12 @@ export const draft = {
   melee: { en: 'Melee weapon of tier {tier}', 'zh-Hans': '{tier} 阶近战武器' },
   meleeGain: {
     en: 'minimum damage +{min}, maximum +{max}, strength needed {strength}',
-    'zh-Hans': '最低伤害 +{min}，最高伤害 +{max}，力量要求 {strength}',
+    'zh-Hans': '最低伤害 +{min}，最高伤害 +{max}，力量需求 {strength}',
   },
   armor: { en: 'Armor of tier {tier}', 'zh-Hans': '{tier} 阶护甲' },
   armorGain: {
     en: 'damage blocked +{block}, strength needed {strength}',
-    'zh-Hans': '减伤上限 +{block}，力量要求 {strength}',
+    'zh-Hans': '减伤上限 +{block}，力量需求 {strength}',
   },
   boomerangGain: {
     en: 'minimum damage +{min}, maximum +{max}',

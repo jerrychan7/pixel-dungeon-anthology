@@ -148,7 +148,7 @@ function shortfall(points: number) {
   };
 }
 
-// 投掷飞镖时，命中和速度开始不再受罚所需的力量，减去飞镖写的力量要求。
+// 投掷飞镖时，命中和速度开始不再受罚所需的力量，减去飞镖写的力量需求。
 function thrownStrength(heroClass: HeroClass, factor: 'acuracyFactor' | 'speedFactor'): number {
   const { hero } = stand({ heroClass });
   const dart = new Dart();

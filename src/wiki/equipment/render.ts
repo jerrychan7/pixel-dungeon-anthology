@@ -482,7 +482,7 @@ function classEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   );
 }
 
-// 按力量要求从低到高；相同的保持原来的次序。
+// 按力量需求从低到高；相同的保持原来的次序。
 function byStrength(
   ids: readonly EntryId[],
   records: Readonly<Record<string, { readonly strength: number }>>,

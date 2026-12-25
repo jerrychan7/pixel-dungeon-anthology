@@ -53,7 +53,7 @@
 - {ringAccuracy}每一级命中值{ring.accuracy}；{ringEvasion}每一级闪避值{ring.evasion}。逐级连乘，例如 +{ex.ringLevel} 的精准戒指是{ex.ringTwice}。
 - 武器自己的精准见[武器页](page:weapons)；用{weightstone}配重为精准的武器命中值再{imbue.accuracy}。
 - 向紧挨着的敌人投掷，命中值{adjacentThrow}。
-- {warrior}投掷时，力量要求当作高 {warrior.throw} 点来算命中；{huntress}投掷时当作低 {huntress.throw} 点来算命中和速度。
+- {warrior}投掷时，力量需求当作高 {warrior.throw} 点来算命中；{huntress}投掷时当作低 {huntress.throw} 点来算命中和速度。
 - 被{paralysis}时闪避值{paralysed}。
 - {freerunnerName}没有饿坏、力量够穿身上的护甲、并且正在执行移动之类的动作时，闪避值{freerunner.evasion}。
 

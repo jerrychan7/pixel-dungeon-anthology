@@ -83,7 +83,7 @@ describe('武器页的总表', () => {
   });
 
   it.each(MELEE_IDS)('%s 的数和条目里的一样', (id) => {
-    // 条目的等级表里 0 级那一行：等级、力量要求、伤害。
+    // 条目的等级表里 0 级那一行：等级、力量需求、伤害。
     const plain = entry(id).find(([level]) => level === '0');
     expect(row(id).slice(1)).toEqual([
       fact(id, 'Strength need'),
@@ -116,7 +116,7 @@ describe('武器页的总表', () => {
     expect(anchors.filter((name) => !order.includes(name))).toEqual([]);
   });
 
-  it('各组按力量要求从低到高', () => {
+  it('各组按力量需求从低到高', () => {
     for (const body of top.split('<tbody>').slice(1)) {
       const strengths = rowsOf(body.split('</tbody>')[0] ?? '').map((one) =>
         Number(cellsOf(one)[1]),

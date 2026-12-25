@@ -100,7 +100,7 @@
 ## 耐久 {#durability}
 <!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/items/weapon/missiles/Boomerang.ts logic/items/Weightstone.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/bag-mode.ts | digest: 990904692ef4 -->
 
-只有强化过的物品会磨损。武器每命中一次、护甲每挨一下、法杖每施放一次、戒指每戴一回合，用掉一点耐久。知道等级的物品快坏和坏掉时会有提示；没鉴定出等级的物品完全没有提示。修好以前，损坏的武器、护甲和法杖效果按没有强化算，但力量要求和法杖的充能上限保持强化后的值；损坏的戒指按一级算。{upgradeScroll}四种都能修；{enchantScroll}能修近战武器、{boomerang}和护甲；{weightstone}能修近战武器和{boomerang}，但要选一个和现在不同的配重。每高一级，能用的次数少固定的量，到 +{durability.floor} 级降到最少，以后不再减少。坏掉前能用的次数：
+只有强化过的物品会磨损。武器每命中一次、护甲每挨一下、法杖每施放一次、戒指每戴一回合，用掉一点耐久。知道等级的物品快坏和坏掉时会有提示；没鉴定出等级的物品完全没有提示。修好以前，损坏的武器、护甲和法杖效果按没有强化算，但力量需求和法杖的充能上限保持强化后的值；损坏的戒指按一级算。{upgradeScroll}四种都能修；{enchantScroll}能修近战武器、{boomerang}和护甲；{weightstone}能修近战武器和{boomerang}，但要选一个和现在不同的配重。每高一级，能用的次数少固定的量，到 +{durability.floor} 级降到最少，以后不再减少。坏掉前能用的次数：
 
 {table.durability}
 
