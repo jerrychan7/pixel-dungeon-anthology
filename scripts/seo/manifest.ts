@@ -13,8 +13,8 @@ import type { Expected, ExpectedPage, Files } from './check.ts';
 export function expectedPages(
   module: SiteModule,
   languages: readonly LanguageCode[] = LANGUAGE_CODES,
+  translated: readonly LanguageCode[] = module.translatedLanguages(),
 ): Expected {
-  const translated = module.translatedLanguages();
   const wiki = routes(languages).map(({ path, language, page }): ExpectedPage => ({
     file: `${path}index.html`,
     kind: 'wiki',

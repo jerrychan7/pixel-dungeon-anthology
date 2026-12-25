@@ -19,6 +19,8 @@ import { validateHtml } from './validate.ts';
 
 const root = join(import.meta.dirname, '../..');
 const LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans', 'ja'];
+// 指定收录哪两种，日语译完以后这里也还有一种不收录的语言。
+const TRANSLATED: readonly LanguageCode[] = ['en', 'zh-Hans'];
 
 const good = new Map<string, Buffer>();
 let expected: Expected;
@@ -51,6 +53,7 @@ beforeAll(async () => {
   );
   const site = module.generateSite({
     languages: await wikiLanguages(root, LANGUAGES),
+    translated: TRANSLATED,
     siteUrl: SITE_URL,
     atlas: testing.TEST_ATLAS,
     collect: testing.storedCollect,
@@ -69,7 +72,7 @@ beforeAll(async () => {
   put('sitemap.xml', sitemapXml(site.pages));
   put('licenses/README.txt', 'licences');
   put('licenses/GPL-3.0.txt', 'licence');
-  expected = expectedPages(module, LANGUAGES);
+  expected = expectedPages(module, LANGUAGES, TRANSLATED);
 });
 
 test('生成器生成的小网站没有问题', async () => {

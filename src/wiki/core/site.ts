@@ -53,6 +53,8 @@ export interface SiteOptions {
   readonly languages: readonly { readonly code: LanguageCode; readonly messages?: Messages }[];
   /** 只生成这些分类的页面；不给时生成全部，只在本地预览的分类除外。 */
   readonly categories?: readonly string[];
+  /** 哪些语言算文字译全、让搜索引擎收录；不给时按词条算。只有测试另给。 */
+  readonly translated?: readonly LanguageCode[];
   /** 站点的正式网址，以 / 结尾。hreflang 和 canonical 要写完整地址。 */
   readonly siteUrl: string;
   /** 页面里的图从哪张大图上切。 */
@@ -425,7 +427,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
     drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
     pictures: new Set(),
     findable: new Map(),
-    translated: translatedLanguages(),
+    translated: options.translated ?? translatedLanguages(),
   };
 
   return {

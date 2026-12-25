@@ -8,7 +8,14 @@ const siteUrl = 'https://example.test/sub/';
 describe('generateSite', () => {
   // 不现取数：取数快慢和这里查的东西无关。
   const generate = (options: Omit<SiteOptions, 'siteUrl' | 'collect' | 'atlas'>) =>
-    generateSite({ ...options, siteUrl, atlas: TEST_ATLAS, collect: storedCollect });
+    generateSite({
+      // 指定收录哪些语言，日语译完以后下面查的还是不收录的情形。
+      translated: ['en', 'zh-Hans'],
+      ...options,
+      siteUrl,
+      atlas: TEST_ATLAS,
+      collect: storedCollect,
+    });
   const site = generate({ languages: [{ code: 'en' }, { code: 'ja' }] });
   const page = (path: string) => site.pages.find((one) => one.path === path);
 
