@@ -6,6 +6,7 @@ import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from '../../src/shared/l
 import { PREVIEW_IMAGE } from '../../src/shared/preview-image.ts';
 import { type Document, type Element, parseHtml, textOf, upwards } from './html.ts';
 import { EXCEPTIONS, type Exception, type RuleName, WIDTH } from './rules.ts';
+import { textWidth } from '../lib/i18n/wiki.ts';
 import { SITEMAP_FILE } from './sitemap.ts';
 
 export interface ExpectedPage {
@@ -86,13 +87,6 @@ const headingOf = (document: Document): string | undefined => named(document, 'h
 const canonicalOf = (document: Document): string | undefined =>
   links(document, 'canonical')[0]?.attributes.get('href');
 
-const WIDE = /[\u1100-\u115f\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uff60]/gu;
-
-/** 中文、日文、韩文和全角的字符算 2，别的算 1。 */
-export function widthOf(text: string): number {
-  return (text.match(/./gsu)?.length ?? 0) + (text.match(WIDE)?.length ?? 0);
-}
-
 const urlOfFile = (siteUrl: string, file: string): string =>
   siteUrl + file.replace(/(^|\/)index\.html$/, '$1');
 
@@ -103,13 +97,18 @@ function fileOfUrl(siteUrl: string, url: string): string | null {
   return path === '' || path.endsWith('/') ? `${path}index.html` : path;
 }
 
+/** Search Console 验证网站归属用的文件，放在部署根下，不是页面。 */
+const VERIFICATION = /^google[0-9a-f]+\.html$/;
+
+const isPageFile = (file: string): boolean => file.endsWith('.html') && !VERIFICATION.test(file);
+
 function checkList({ expected, files, report }: Context): void {
   const listed = new Set(expected.pages.map((one) => one.file));
   for (const file of listed) {
     if (!files.names.has(file)) report('page-missing', file, '清单里有这一页，产物里没有');
   }
   for (const file of files.names) {
-    if (file.endsWith('.html') && !listed.has(file)) {
+    if (isPageFile(file) && !listed.has(file)) {
       report('page-extra', file, '清单里没有这一页');
     }
     if (file === 'robots.txt') {
@@ -126,8 +125,8 @@ function checkTitle(page: Page, report: Report): void {
     return;
   }
   const limit = page.language.startsWith('zh') ? WIDTH.titleChinese : WIDTH.title;
-  if (widthOf(title) > limit) {
-    report('title-width', page.file, `标题宽 ${widthOf(title)}，最多 ${limit}：${title}`);
+  if (textWidth(title) > limit) {
+    report('title-width', page.file, `标题宽 ${textWidth(title)}，最多 ${limit}：${title}`);
   }
   if (page.kind !== 'wiki') return;
   const heading = headingOf(page.document) ?? '';
@@ -148,7 +147,7 @@ function checkDescription(page: Page, report: Report): void {
     report('description-single', page.file, `描述有 ${all.length} 个，或为空、换行、带标签`);
     return;
   }
-  const width = widthOf(text);
+  const width = textWidth(text);
   if (width < WIDTH.descriptionMin || width > WIDTH.descriptionMax) {
     report('description-width', page.file, `描述宽 ${width}：${text}`);
   }
@@ -681,7 +680,7 @@ export async function seoProblems(
   checkReachable(context, graph);
   checkSitemap(context);
   for (const file of files.names) {
-    if (!file.endsWith('.html')) continue;
+    if (!isPageFile(file)) continue;
     for (const problem of await validate(files.read(file).toString('utf8'))) {
       report('html-validate', file, problem);
     }

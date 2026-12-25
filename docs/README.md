@@ -25,7 +25,7 @@
 | [architecture/wiki.md](architecture/wiki.md) | 内置 wiki 的设计：页面清单、数值从代码里怎样取、怎样生成、测试、分工 |
 | [architecture/wiki-interface-guide.md](architecture/wiki-interface-guide.md) | wiki 里讲游戏界面的几页怎么做，界面上每样东西是什么、点了会怎样，放几页，标编号的图怎样做，说明怎样和代码保持一致 |
 | [architecture/wiki-looks.md](architecture/wiki-looks.md) | wiki 的三种外观：为什么用同一份 HTML，读者怎样换、存在哪里，样式表怎样分，改样式要守的规则 |
-| [architecture/wiki-seo.md](architecture/wiki-seo.md) | wiki 的搜索引擎优化，还没有实现：已定的做法，每次打包自动查的全部规则，每个页面的标题和描述，次序，只有使用者能做的事 |
+| [architecture/wiki-seo.md](architecture/wiki-seo.md) | wiki 的搜索引擎优化：已定的做法，每次打包自动查的全部规则，标题和描述的格式，代码在哪里 |
 | [research/shared-tools.md](research/shared-tools.md) | 共享小工具的原版行为：`Point`、`PointF`、`Rect`、`Graph`、`Signal`、`Callback`、`BArray` 各成员做什么、容易写错的地方 |
 | [research/random-and-math.md](research/random-and-math.md) | 随机数、颜色与数学运算、稀疏数组、时钟的原版行为：`Random`、`ColorMath`、`GameMath`、`SparseArray`、`SystemTime`，以及网页版怎么放、怎么拆 |
 | [research/bundle.md](research/bundle.md) | 存档容器的原版行为：`Bundle`、`Bundlable` 怎么读写各种数据、怎么恢复对象、出错时返回什么，以及网页版怎么放、怎么拆 |

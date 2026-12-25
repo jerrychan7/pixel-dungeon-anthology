@@ -235,7 +235,7 @@ function Luck(props: { rows: Data['luck'] }) {
 spoilers: { bosses: 'spoiler' },
 ```
 
-那个键的中英文各写一句话，说明这一页会透露哪一类内容（这句话也单独出现在搜索结果里，所以主语写“这一页”），不写数字，也不写出具体内容：
+那个键的中英文各写一句话，说明这一页会透露哪一类内容，主语写“这一页”，不写数字，也不写出具体内容。搜索结果里显示的描述是另一句，写在标题和描述的表里（见 [wiki 的搜索引擎优化](../architecture/wiki-seo.md#每种页面写什么)）：
 
 ```ts
 spoiler: { en: 'This page shows …', 'zh-Hans': '这一页写明了……' },

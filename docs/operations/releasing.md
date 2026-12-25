@@ -60,6 +60,21 @@
 
 发布版的关于页源码链接和产物里的许可记录 `licenses/README.txt` 指向这个标签，标签由打包时的环境变量 `VITE_SOURCE_REF` 传入。已经发布过的标签不要删掉，也不要改指别的提交，页面上的链接要靠它找到对应的源码。产物里要一起给出的许可文件见[许可记录](../licenses.md#发布网页时要一起给出什么)。
 
+打包时还会读产物里的每一个 HTML 文件和 `sitemap.xml`，查给搜索引擎看的标签和页面结构，有问题时打包失败，见 [wiki 的搜索引擎优化](../architecture/wiki-seo.md#每次打包都查什么)。
+
+## 让搜索引擎收录
+
+发布前可以手工跑一次 agentic-seo-check 当复查，打包过不过不取决于它：用固定的版本，设 `DO_NOT_TRACK=1` 关掉它的统计，不用它的 `share` 命令。它不认子路径，做法和它的其他限制见[调研](../research/seo-libraries.md#检查)。
+
+下面这些只有使用者能做：
+
+1. **第一次发布前定下网址。** 现在是 github.io 的子路径。用自己的域名，就能放 `robots.txt`、在谷歌显示网站名、在 Naver 和 Yandex 登记。以后换了，搜索引擎要重新认一遍；玩家的存档存在浏览器里，跟着网址走，换了域名就看不到旧存档。所以最好先定。
+2. 不用自己的域名时，要不要建一个和 github.io 域名同名的仓库。它能放 `robots.txt`，写上站点地图的网址，Seznam 只认这个办法。
+3. 发布以后在 Search Console 登记子路径，证明网站是自己的，提交站点地图。验证用的文件由使用者下载，放进 `public/`。它给的 `google` 加一串十六进制字符的 `.html` 文件不是页面，打包时的检查放过它。
+4. 在必应的站长工具里登记，可以从 Search Console 导入。
+5. 在谷歌的[富媒体搜索结果测试](https://search.google.com/test/rich-results)里各查一个普通页和一个含剧透的页。打包时的检查替代不了谷歌自己怎么读。
+6. 以后要不要用 IndexNow：它会在每次发布后把网址发给外面的几家公司。
+
 ## 回退
 
 在仓库的 Actions 页面选 `deploy`，点 Run workflow，分支选 `main`，填要退回去的标签。或者用命令行：`gh workflow run deploy.yml -f tag=v0.1.0`。
@@ -123,7 +138,7 @@ GitHub Pages 不能自定义响应头，页面不能依赖自定义的响应头�
 2. 把 `SITE_URL` 改成新网址，以 `/` 结尾，提交后发布一个版本。
 3. 仓库所有者在 GitHub 的 Settings → Pages → Custom domain 填新域名，证书签好以后勾选 Enforce HTTPS。这一步只有仓库所有者能做。第 2 步和这一步之间页面里写的网址和实际网址不一致，两步要接着做。
 4. 不用在仓库里放 `CNAME` 文件：这里用 GitHub Actions 部署，[GitHub 的文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)写明这种部署方式忽略它。
-5. 在各搜索引擎的站长工具（例如 Google Search Console、Bing Webmaster Tools）登记新域名，提交站点地图（有的话）；旧网址登记过的，在那里报告搬家。
+5. 在各搜索引擎的站长工具（例如 Google Search Console、Bing Webmaster Tools）登记新域名，提交站点地图 `sitemap.xml`；旧网址登记过的，在那里报告搬家。
 6. 改掉文档和 README 里写的旧网址。
 
 网站放在域名根下时页面里的相对地址照样能用。`check:subpath` 仍然把产物放在 `/pixel-dungeon-anthology/` 子目录下查。

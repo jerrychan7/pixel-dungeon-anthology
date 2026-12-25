@@ -25,7 +25,7 @@
 |---|---|---|
 | `wiki-i18n` | wiki 的中英文句子搬进各分类的 `i18n/`，一种语言一个文件；`check-i18n` 能查 wiki | 写这份文档时还有代理在改；改完审核、合入 |
 | `wiki-terms` | 把 wiki 的术语补进术语表 | 还没有提交 |
-| `seo` | 描述和分享标签、面包屑、没译全的语言不收录、站点地图、分享预览图 | 按 [wiki-seo.md 的次序](docs/architecture/wiki-seo.md#次序)还缺：加 html-validate 并修它查出的结构错误、写检查程序和它的测试、接到打包上、更新文档、发布前手工跑一次 agentic-seo-check。整个分支还没审核；写这份文档时还有没提交的改动 |
+| `seo` | 按 [wiki-seo.md](docs/architecture/wiki-seo.md) 做完：描述和分享标签、面包屑、没译全的语言不收录、站点地图、预览图、每次打包的检查 | 审核、合入。发布前手工跑一次 agentic-seo-check |
 
 其他没合入的本地分支（`site-plan`、`site-save`、`site-next`、`wiki-look`、`he-layout-backup`）是过程中用过的旧分支或试验，不要合并。
 
@@ -34,7 +34,7 @@
 1. 合入 `wiki-i18n`：新写的文字按语言分文件。
 2. 合入 `wiki-terms`：术语表补齐 wiki 用到的词（做法见 [i18n.md 的术语对照表](docs/architecture/i18n.md#术语对照表)）。
 3. 翻译 wiki。脚本是 `plans.ignore/wiki-translate/workflow.js`，只空跑过。每种语言先定写法和术语，再分 9 组翻译，最后交叉检查：查的代理只改自己那组，对照相邻一组，定不了的分歧上报。不另设统稿步骤。开跑前从合入后的 `main` 建检出 `wiki-translate`，按脚本开头写的参数启动，24 种语言分成 4 个 workflow。脚本的分组里有机制说明和打法的 `i18n/`，这两类页面现在只出中英文，启动前核对要不要译。做法见 [translating.md](docs/operations/translating.md) 和 [writing-wiki.md](docs/operations/writing-wiki.md)。
-4. 做完搜索引擎优化（`seo` 分支）。使用者同意它和翻译同时做。
+4. 审核、合入 `seo` 分支。合入以后打包会查每个页面：译文的标题和描述超出长度时打包失败。
 5. 跑整套 `pnpm test`，通过后推送，看 CI。
 6. 发布 `v0.1.0`（带音乐）。**使用者撤回过发布授权，必须等他们重新明确同意，之前不改版本号、不打标签。** 步骤见 [releasing.md](docs/operations/releasing.md)。用不用自己的域名最好在这之前定。
 
@@ -65,7 +65,7 @@
 ## 要问使用者的
 
 - 状态 Rage 的中文现在是「狂怒致盲」（[zh-Hans.ts](src/logic/actors/buffs/i18n/zh-Hans.ts)），建议改成「激怒」，改不改。
-- 以后用不用自己的域名。换域名后旧存档看不到，见 [releasing.md 的换域名](docs/operations/releasing.md#换域名)和 [wiki-seo.md](docs/architecture/wiki-seo.md#只有使用者能做的事)。
+- 以后用不用自己的域名。换域名后旧存档看不到，见 [releasing.md 的换域名](docs/operations/releasing.md#换域名)和 [让搜索引擎收录](docs/operations/releasing.md#让搜索引擎收录)。
 
 ## 没验证过的
 

@@ -79,6 +79,12 @@ test('生成器生成的小网站没有问题', async () => {
   expect(await problemsOf(good)).toEqual([]);
 });
 
+test('Search Console 的验证文件不当页面查', async () => {
+  const site = new Map(good);
+  site.set('google0123456789abcdef.html', Buffer.from('google-site-verification: x'));
+  expect(await problemsOf(site)).toEqual([]);
+});
+
 const HOME = 'wiki/original/index.html';
 const POTIONS = 'wiki/original/potions/index.html';
 const ZH = 'wiki/original/zh-Hans/potions/index.html';
