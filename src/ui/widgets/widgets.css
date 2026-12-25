@@ -528,3 +528,41 @@
 .pd-tabs[data-fit='narrow'] > .pd-tab {
   margin-bottom: calc(var(--px) * -5);
 }
+
+/* 指到内置 wiki 的链接，原版没有。样子是游戏的按钮。 */
+.pd-wiki {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--px) * 16);
+  padding: 0 calc(var(--px) * 3);
+  color: inherit;
+  font: var(--text-button);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.pd-wiki:active {
+  filter: brightness(1.2);
+}
+
+.pd-wiki:focus-visible {
+  outline: var(--px) solid var(--color-title);
+  outline-offset: calc(var(--px) * -1);
+}
+
+/* 窗口标题那一行的右端，和下面的动作按钮分开。 */
+.pd-wiki-corner {
+  flex: none;
+  align-self: flex-start;
+  min-height: calc(var(--px) * 14);
+}
+
+/* 只用来在打开窗口时接住焦点，见 WikiCorner.tsx。 */
+.pd-focus-start {
+  position: absolute;
+  outline: none;
+}

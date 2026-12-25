@@ -62,6 +62,7 @@ export function createInfoWindows<C>(stack: WindowStack<C>, deps: InfoDeps<C>) {
         title: details.title,
         titleTone: 'normal',
         text: details.info,
+        subject: details.subject,
       });
     }
   };
@@ -117,8 +118,8 @@ export function createInfoWindows<C>(stack: WindowStack<C>, deps: InfoDeps<C>) {
     } else if (view.kind === 'plant') {
       open(view.title, { kind: 'plantInfo', view });
     } else {
-      const { look, title, titleTone, text } = view;
-      open(title, { kind: 'itemInfo', look, title, titleTone, text });
+      const { look, title, titleTone, text, subject } = view;
+      open(title, { kind: 'itemInfo', look, title, titleTone, text, subject });
     }
   };
 

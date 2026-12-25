@@ -496,7 +496,7 @@ test('图鉴里点身上有的种类开物品窗口，点动作收起物品窗�
     known: true,
     image: 0,
     name: 'potion',
-    details: { title: 'Potion', info: 'info' },
+    details: { title: 'Potion', info: 'info', subject: 'potions' },
   };
   session.openCatalogue();
   top('catalogue').onSelect({ ...entry, held: null });
@@ -518,7 +518,7 @@ test('英雄没准备好时，从图鉴打开的物品窗口点动作什么也�
     known: true,
     image: 0,
     name: 'potion',
-    details: { title: 'Potion', info: 'info' },
+    details: { title: 'Potion', info: 'info', subject: 'potions' },
     held: { ref: 7, quantity: 2 },
   });
   ready = false;

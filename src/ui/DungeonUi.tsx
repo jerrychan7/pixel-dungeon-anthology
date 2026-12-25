@@ -140,7 +140,12 @@ function infoContent(data: InfoData): WindowContent {
       return () => <WndInfoMob view={data.view} icon={portraitOf(data.view.look)} />;
     case 'plantInfo':
       return () => (
-        <WndInfoPlant image={data.view.image} title={data.view.title} text={data.view.text} />
+        <WndInfoPlant
+          image={data.view.image}
+          title={data.view.title}
+          text={data.view.text}
+          subject={data.view.subject}
+        />
       );
     case 'itemInfo':
       return () => (
@@ -149,6 +154,7 @@ function infoContent(data: InfoData): WindowContent {
           title={data.title}
           titleTone={data.titleTone}
           text={data.text}
+          subject={data.subject}
         />
       );
   }

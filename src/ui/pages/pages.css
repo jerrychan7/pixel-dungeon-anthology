@@ -723,3 +723,11 @@
 [dir='rtl'] .pd-exit > .pd-sprite {
   transform: scaleX(-1);
 }
+
+/* 标题页的 wiki 链接，原版没有。放在语言按钮后面：下面两角在小屏上、页面底部有提示时会盖住四个入口。
+   语言按钮占到 38（单位是原版像素）。 */
+.pd-title-wiki {
+  position: fixed;
+  inset-inline-start: calc(var(--px) * 40);
+  top: calc(var(--px) * 1);
+}

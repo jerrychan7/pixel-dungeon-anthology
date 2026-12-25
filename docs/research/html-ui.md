@@ -202,6 +202,7 @@
 ### 标题页 TitleScene
 
 - 标题图、会明暗变化的符号、两支火把、四个大按钮（开始、排行榜、徽章、关于）、版本号、左上角的设置按钮。[TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#TitleScene,TXT_PLAY,TXT_HIGHSCORES,TXT_BADGES,TXT_ABOUT,create,placeTorch,DashboardItem,SIZE,IMAGE_SIZE,image,label,createChildren,layout,onTouchDown,onTouchUp) 设置按钮打开标题页那一版[设置](html-windows.md#设置-wndsettings)。[PrefsButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/PrefsButton.java#PrefsButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick)
+- 语言按钮后面到内置 wiki 首页的链接是原版没有的，见[游戏到 wiki 的链接](../architecture/wiki.md#游戏到-wiki-的链接)。
 - 四个按钮横屏排一行，竖屏排两行两列。
 - 火把是画布上的粒子效果，归画面的 `Fireball`。网页版用一块只盖住标题图周围的小画布，经画图接口画，底是黑色，用 `mix-blend-mode: plus-lighter` 加到页面上；离开标题页时停掉。系统开了减少动态效果，或者画布画不起来时，显示静止的图。光晕、火焰、火星和它们的参数见 [Fireball.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Fireball.java#createChildren,layout,update,draw)。
 - 数据只有版本号。

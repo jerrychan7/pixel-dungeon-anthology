@@ -104,6 +104,7 @@ export type WindowData =
       readonly title: string;
       readonly titleTone: TitleTone;
       readonly text: string;
+      readonly subject: string | null;
     };
 
 export interface SessionDeps<C> {

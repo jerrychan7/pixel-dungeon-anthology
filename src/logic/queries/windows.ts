@@ -20,6 +20,7 @@ import { Scroll } from '@logic/items/scrolls/Scroll';
 import { Gold } from '@logic/items/Gold';
 import { Journal, JournalFeature } from '@logic/Journal';
 import { detailsOf, viewOf } from '@logic/queries/item-view';
+import { itemSubject } from '@logic/queries/subject';
 import { Statistics } from '@logic/Statistics';
 
 export type BagKind = 'backpack' | 'seedPouch' | 'scrollHolder' | 'wandHolster' | 'keyring';
@@ -66,7 +67,12 @@ export interface CatalogueEntry {
   /** 不认识的也写真名 */
   readonly name: string;
   /** 点开以后的标题和说明，不认识的点不开 */
-  readonly details: { readonly title: string; readonly info: string } | null;
+  readonly details: {
+    readonly title: string;
+    readonly info: string;
+    /** wiki 链接指到什么，见 subject.ts */
+    readonly subject: string;
+  } | null;
   /** 认识而且身上有这一种时，身上的第一叠；数量不把几叠加起来 */
   readonly held: { readonly ref: ItemRef; readonly quantity: number } | null;
 }
@@ -133,7 +139,11 @@ function entry(cl: new () => Item): CatalogueEntry {
       known: true,
       image: item.image(),
       name: capitalizeShown(item.name()),
-      details: { title: capitalizeShown(item.toString()), info: item.info() },
+      details: {
+        title: capitalizeShown(item.toString()),
+        info: item.info(),
+        subject: itemSubject(item),
+      },
     };
   }
   return {

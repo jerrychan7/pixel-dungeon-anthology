@@ -72,6 +72,8 @@ const IDENTIFIER_FILES: ReadonlySet<string> = new Set([
   'src/shared/languages.ts',
   // 开源许可清单：名称、作者名、许可名按要求不翻译，原样显示。
   'src/shared/license-list.ts',
+  // 游戏里 wiki 链接上的字「Wiki」：各种语言都原样写，其余是地址。
+  'src/shared/wiki-path.ts',
   // 游戏的原名和简称：专有名称不翻译，页面上原样显示。
   'src/content/game-info.ts',
   // 这两个文件里只有拿来认系统的浏览器标识和出错信息里的方法名。

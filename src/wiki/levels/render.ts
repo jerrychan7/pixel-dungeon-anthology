@@ -10,6 +10,7 @@ import { SewerLevel } from '@logic/levels/SewerLevel';
 import { Terrain } from '@logic/levels/Terrain';
 import { capitalizeShown } from '@shared/i18n';
 import { ANCHORS } from '../core/anchors';
+import { TERRAIN_ANCHORS } from '../core/terrain-anchors';
 import type { RenderContext } from '../core/category';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import { pickupChance } from '../core/found';
@@ -33,14 +34,14 @@ const totalRegion = (end: number): number => Math.min(end, 25);
 
 // 第三项是小节的锚点，发布以后不改。
 const TRAPS = [
-  ['ToxicTrap', Terrain.TOXIC_TRAP, 'trap-toxic'],
-  ['FireTrap', Terrain.FIRE_TRAP, 'trap-fire'],
-  ['ParalyticTrap', Terrain.PARALYTIC_TRAP, 'trap-paralytic'],
-  ['PoisonTrap', Terrain.POISON_TRAP, 'trap-poison'],
-  ['AlarmTrap', Terrain.ALARM_TRAP, 'trap-alarm'],
-  ['LightningTrap', Terrain.LIGHTNING_TRAP, 'trap-lightning'],
-  ['GrippingTrap', Terrain.GRIPPING_TRAP, 'trap-gripping'],
-  ['SummoningTrap', Terrain.SUMMONING_TRAP, 'trap-summoning'],
+  ['ToxicTrap', Terrain.TOXIC_TRAP, TERRAIN_ANCHORS.TOXIC_TRAP],
+  ['FireTrap', Terrain.FIRE_TRAP, TERRAIN_ANCHORS.FIRE_TRAP],
+  ['ParalyticTrap', Terrain.PARALYTIC_TRAP, TERRAIN_ANCHORS.PARALYTIC_TRAP],
+  ['PoisonTrap', Terrain.POISON_TRAP, TERRAIN_ANCHORS.POISON_TRAP],
+  ['AlarmTrap', Terrain.ALARM_TRAP, TERRAIN_ANCHORS.ALARM_TRAP],
+  ['LightningTrap', Terrain.LIGHTNING_TRAP, TERRAIN_ANCHORS.LIGHTNING_TRAP],
+  ['GrippingTrap', Terrain.GRIPPING_TRAP, TERRAIN_ANCHORS.GRIPPING_TRAP],
+  ['SummoningTrap', Terrain.SUMMONING_TRAP, TERRAIN_ANCHORS.SUMMONING_TRAP],
 ] as const;
 
 function join(parts: readonly HtmlValue[], separator: string): HtmlValue {
@@ -387,9 +388,9 @@ function trapSection(data: Data, ctx: RenderContext): Html {
         }`;
     })}
     <p>${ctx.text('gasNote')}</p>
-    ${trapTable(data, ctx)} ${ctx.heading(level.tileName(Terrain.CHASM), 'chasm', 1)}
+    ${trapTable(data, ctx)} ${ctx.heading(level.tileName(Terrain.CHASM), TERRAIN_ANCHORS.CHASM, 1)}
     <p>${ctx.text('chasm', { share: html`${percent(share.min)}–${percent(share.max)}` })}</p>
-    ${ctx.heading(level.tileName(Terrain.HIGH_GRASS), 'high-grass', 1)}
+    ${ctx.heading(level.tileName(Terrain.HIGH_GRASS), TERRAIN_ANCHORS.HIGH_GRASS, 1)}
     <p>
       ${ctx.text('highGrass', {
         seed: percent(grass.seed),

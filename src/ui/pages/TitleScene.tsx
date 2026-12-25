@@ -3,6 +3,7 @@
 // 右上角的退出按钮回网站首页，见 TitleExit.tsx；左上角的两个按钮打开设置和语言列表。两个火把画在一块小画布上，见 Torches.tsx。
 // 对应 [TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#TitleScene,TXT_PLAY,TXT_HIGHSCORES,TXT_BADGES,TXT_ABOUT,create,placeTorch,DashboardItem,SIZE,IMAGE_SIZE,image,label,createChildren,layout,onTouchDown,onTouchUp)。
 // 对应 [PrefsButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/PrefsButton.java#PrefsButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick)。
+// 语言按钮后面到内置 wiki 的链接原版没有。
 // 语言按钮原版没有，加在设置按钮旁边，位置照 Easier Sprouted PD 的 [TitleScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java#create)。
 
 import { t } from '@ui/pages/i18n';
@@ -18,11 +19,13 @@ import { For, onSettled } from 'solid-js';
 import { version } from '../../../package.json';
 import { playSceneMusic } from '../audio';
 import { useSaid } from '../language-said';
+import { wikiUrl } from '../wiki-href';
 import { clickOnPress } from '../widgets/click';
 import { Icon } from '../widgets/Icon';
 import { WindowStack } from '../windows/window-stack';
 import { LanguageList } from '../windows/LanguageList';
 import { t as uiText } from '../i18n';
+import { WikiLink } from '../widgets/WikiLink';
 import { WindowHost } from '../windows/WindowHost';
 import { WndSettings } from '../windows/WndSettings';
 import { LanguageButton } from './LanguageButton';
@@ -119,6 +122,7 @@ export function TitleScene(props: {
           });
         }}
       />
+      <WikiLink href={said(() => wikiUrl() ?? '')} class="pd-title-wiki" />
       <TitleExit stack={stack} />
       <p class="pd-version">
         <bdi dir="ltr">{VERSION}</bdi>

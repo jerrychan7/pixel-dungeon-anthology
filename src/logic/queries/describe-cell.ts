@@ -17,6 +17,7 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { buffsOfChar } from '@logic/queries/hud';
 import { titleToneOf } from '@logic/queries/item-view';
+import { itemSubject, mobSubject, plantSubject, terrainSubject } from '@logic/queries/subject';
 import { at, present } from '@shared/at';
 
 export type CellView =
@@ -30,6 +31,8 @@ export type CellView =
       readonly water: string | null;
       readonly title: string;
       readonly text: string;
+      /** wiki 链接指到什么，见 subject.ts。null 表示不放链接，下同 */
+      readonly subject: string | null;
     }
   /** 界面打开英雄窗口 */
   | { readonly kind: 'hero' }
@@ -40,6 +43,7 @@ export type CellView =
       readonly text: string;
       readonly health: number;
       readonly buffs: readonly BuffView[];
+      readonly subject: string;
     }
   /** forSale 是交易窗口的样子，没有按钮，价格已经写在标题里 */
   | {
@@ -48,12 +52,14 @@ export type CellView =
       readonly title: string;
       readonly titleTone: TitleTone;
       readonly text: string;
+      readonly subject: string | null;
     }
   | {
       readonly kind: 'plant';
       readonly image: number;
       readonly title: string;
       readonly text: string;
+      readonly subject: string;
     };
 
 function terrain(cell: number): CellView {
@@ -80,6 +86,7 @@ function terrain(cell: number): CellView {
     water: tile === Terrain.WATER ? level.waterTex() : null,
     title: capitalizeShown(level.tileName(tile)),
     text: text === '' ? t('describeCell.nothing') : text,
+    subject: terrainSubject(tile),
   };
 }
 
@@ -91,6 +98,7 @@ function mobView(mob: Mob): CellView {
     text: `${mob.description()}\n\n${t('describeCell.mobStatus', { status: mob.state.status() })}`,
     health: mob.HP / mob.HT,
     buffs: buffsOfChar(mob),
+    subject: mobSubject(mob),
   };
 }
 
@@ -129,6 +137,8 @@ function heapView(heap: Heap): CellView {
       title: capitalizeShown(title),
       titleTone: 'normal',
       text,
+      // 只讲箱子本身，里面是什么不影响。
+      subject: null,
     };
   }
 
@@ -142,6 +152,7 @@ function heapView(heap: Heap): CellView {
       : capitalizeShown(item.toString()),
     titleTone: titleToneOf(item),
     text: item.info(),
+    subject: itemSubject(item),
   };
 }
 
@@ -181,6 +192,7 @@ export function describeCell(cell: number): CellView {
       image: plant.image,
       title: capitalizeShown(plant.plantName),
       text: plant.desc() ?? '',
+      subject: plantSubject(plant),
     };
   }
 

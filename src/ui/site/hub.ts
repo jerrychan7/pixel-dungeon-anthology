@@ -9,6 +9,7 @@ import { ENGLISH_LANGUAGE_WORD, LANGUAGE_CODES, type LanguageCode } from '@share
 import { FONT_SHEETS } from '@shared/bitmap-font';
 import { NAME_FONT_SIZES, nameFontFamily, nameFontFile, pixelFontFamily } from '@shared/pixel-font';
 import { sourceUrl } from '@shared/project-url';
+import { wikiPath } from '@shared/wiki-path';
 import icon from 'virtual:language-icon';
 import chromeUrl from '../../../assets/original/pixel-dungeon/chrome.png?url';
 import { appSettings } from '../app-settings';
@@ -40,9 +41,9 @@ const TEXTS: Readonly<Record<string, () => string>> = {
     }),
 };
 
-/** 原版 wiki 首页的地址，相对首页。和 src/wiki/core/pages.ts 的 pagePath 一致，check:subpath 点进去核对。 */
+/** 原版 wiki 首页的地址，相对首页。check:subpath 点进去核对。 */
 export function wikiHref(code: string): string {
-  return code === 'en' || code === 'test' ? 'wiki/original/' : `wiki/original/${code}/`;
+  return wikiPath(code, '');
 }
 
 /** 语言列表最后解释星号那一句的 id。 */

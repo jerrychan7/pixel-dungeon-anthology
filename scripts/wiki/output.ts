@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import { SITE_URL } from '../../src/shared/project-url.ts';
 import type { SiteOptions } from '../../src/wiki/core/site.ts';
+import { checkGameLinks } from '../wiki-links.plugin.ts';
 import { buildHeadingFont } from './fonts.ts';
 import type { SiteModule, WikiLanguage } from './load.ts';
 
@@ -97,5 +98,6 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
   for (const { path, html } of site.pages) {
     files.set(path, renameAssets(html, names));
   }
-  return { files, problems: site.problems };
+  const codes = languages.map(({ code }) => code);
+  return { files, problems: [...site.problems, ...checkGameLinks(site.pages, codes)] };
 }

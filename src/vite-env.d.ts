@@ -31,3 +31,9 @@ declare module 'virtual:asset-urls' {
   const urls: Readonly<Record<string, string>>;
   export default urls;
 }
+
+// 游戏里 wiki 链接的地址表，由 scripts/wiki-links.plugin.ts 生成。
+declare module 'virtual:wiki-links' {
+  const table: Readonly<Record<string, string | undefined>>;
+  export default table;
+}

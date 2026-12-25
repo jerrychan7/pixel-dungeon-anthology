@@ -10,7 +10,7 @@ const entry = (name: string, quantity: number | null): CatalogueEntry => ({
   known: true,
   image: 0,
   name,
-  details: { title: name, info: '' },
+  details: { title: name, info: '', subject: 'potions' },
   held: quantity === null ? null : { ref: 1, quantity },
 });
 

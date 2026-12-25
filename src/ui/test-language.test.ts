@@ -111,6 +111,7 @@ test('英雄窗口、背包占位格和物品格的名称', () => {
       info: '',
       actions: [],
       defaultAction: null,
+      subject: 'items.Gold',
     },
     ownerAlive: true,
   };

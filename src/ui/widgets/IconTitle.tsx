@@ -16,6 +16,8 @@ export function IconTitle(props: {
   healthLabel?: string;
   /** 紧跟在标题右边的东西，例如怪物身上的状态图标 */
   beside?: JSX.Element;
+  /** 这一行最右端的东西，例如 wiki 链接 */
+  corner?: JSX.Element;
 }) {
   return (
     <div class="pd-icon-title">
@@ -31,6 +33,7 @@ export function IconTitle(props: {
           <Bar level={props.health ?? 0} label={props.healthLabel ?? props.title} />
         </Show>
       </div>
+      {props.corner}
     </div>
   );
 }

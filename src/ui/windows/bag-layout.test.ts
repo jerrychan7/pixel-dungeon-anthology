@@ -35,6 +35,7 @@ const view: BagsView = {
     titleTone: 'normal',
     info: '',
     actions: [],
+    subject: 'items.Gold',
     defaultAction: null,
   },
   ownerAlive: true,

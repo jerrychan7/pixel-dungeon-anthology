@@ -6,6 +6,7 @@ import type { ItemLook, ItemRef } from '@logic/GameEvent';
 import type { Item } from '@logic/items/Item';
 import { Dungeon } from '@logic/Dungeon';
 import { itemRef } from '@logic/item-refs';
+import { itemSubject } from '@logic/queries/subject';
 import { Armor } from '@logic/items/armor/Armor';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
 import { Weapon } from '@logic/items/weapon/Weapon';
@@ -47,6 +48,8 @@ export interface ItemDetails {
   /** 英雄死了就是空的 */
   readonly actions: readonly string[];
   readonly defaultAction: string | null;
+  /** wiki 链接指到什么，见 subject.ts */
+  readonly subject: string;
 }
 
 function strengthOf(item: Item): ItemView['strength'] {
@@ -125,5 +128,6 @@ export function detailsOf(item: Item): ItemDetails {
     info: item.info(),
     actions: Dungeon.hero.isAlive() ? item.actions(Dungeon.hero) : [],
     defaultAction: item.defaultAction,
+    subject: itemSubject(item),
   };
 }

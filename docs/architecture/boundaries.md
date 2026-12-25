@@ -134,7 +134,7 @@ flowchart LR
 - 测试文件挨着被测的代码放，文件名以 `.test.ts` 结尾，和现在的做法一样。
 - 逻辑的测试文件和 `src/logic/testing/` 还可以 import `src/platform/`。`src/logic/testing/` 放测试共用的代码，只有测试文件和它自己可以 import 它。
 - `scripts/` 放检查工具和打包插件。
-- `src/wiki/` 只有 `scripts/` 里生成 wiki 的代码（`scripts/wiki.plugin.ts` 和 `scripts/wiki/`）可以 import，别的部分不 import 它。它的浏览器脚本（`src/wiki/layout/client.ts`）打进产物时不许带 `src/logic/`、`src/render/`、`src/content/` 下的模块，打包会检查。见[内置 wiki](wiki.md)。
+- `src/wiki/` 只有 `scripts/` 里生成 wiki 和 wiki 链接表的代码（`scripts/wiki.plugin.ts`、`scripts/wiki-links.plugin.ts` 和 `scripts/wiki/`）可以 import，别的部分不 import 它。它的浏览器脚本（`src/wiki/layout/client.ts`）打进产物时不许带 `src/logic/`、`src/render/`、`src/content/` 下的模块，打包会检查。见[内置 wiki](wiki.md)。
 - 启动入口（原来的 `src/app/`）并进 `src/ui/`：把界面挂到网页上的代码算界面的一部分。
 
 ## 本文不写的事

@@ -538,11 +538,18 @@ function infoScreens(): Screen[] {
         text: mobText('Yog.desc'),
         health: 0.5,
         buffs: [],
+        subject: 'actors.mobs.Yog',
       },
     })),
     window_('查看植物', 'WndInfoPlant', () => ({
       kind: 'plantInfo',
-      view: { kind: 'plant', image: 1, title: mobText('King.name'), text: mobText('King.desc') },
+      view: {
+        kind: 'plant',
+        image: 1,
+        title: mobText('King.name'),
+        text: mobText('King.desc'),
+        subject: 'plants.Earthroot',
+      },
     })),
     window_('图鉴里的说明', 'WndInfoItem', () => ({
       kind: 'itemInfo',
@@ -550,6 +557,7 @@ function infoScreens(): Screen[] {
       title: itemText('TomeOfMastery.name'),
       titleTone: 'normal',
       text: itemText('TomeOfMastery.info'),
+      subject: 'items.TomeOfMastery',
     })),
   ];
 }
