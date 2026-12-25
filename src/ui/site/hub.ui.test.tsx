@@ -6,6 +6,7 @@ import { defaultZoomFor } from '@shared/default-zoom';
 import { LANGUAGE_CODES, type LanguageCode, languageInfo } from '@shared/languages';
 import index from '../../../index.html?raw';
 import { appSettings } from '../app-settings';
+import { fontsUsed } from '../testing/fonts-used';
 import { setViewport } from '../testing/set-viewport';
 import { type Viewport, VIEWPORTS } from '../testing/viewports';
 import { FONT_WAIT, startHub } from './hub';
@@ -222,3 +223,24 @@ test('关掉语言列表后焦点回到语言按钮', async () => {
     expect(document.activeElement).toBe(button);
   });
 });
+
+// 首页的小字体只含首页词条用到的字，星号不在词条里时会换成系统字体。
+test.each(['zh-Hans', 'ja', 'ru', 'ar', 'he'] as const)(
+  '%s 的语言列表里的星号用像素字体画',
+  async (code) => {
+    await setViewport({ width: 390, height: 844, density: 3 });
+    await open(code);
+    element('.hub-lang').click();
+    await document.fonts.ready;
+    const stars = '.hub-list button [aria-hidden], .hub-note > [aria-hidden]';
+    const count = document.querySelectorAll(stars).length;
+    expect(count, '前提').toBeGreaterThan(1);
+    await vi.waitFor(async () => {
+      const used = await fontsUsed(stars);
+      expect(used).toHaveLength(count);
+      expect(used.filter((fonts) => fonts.length === 0 || fonts.some((f) => !f.custom))).toEqual(
+        [],
+      );
+    });
+  },
+);

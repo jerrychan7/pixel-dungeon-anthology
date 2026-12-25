@@ -5,6 +5,7 @@
 import { cdp, page, userEvent } from 'vitest/browser';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
 import { FONT_SHEETS } from '@shared/bitmap-font';
+import { fontsUsed } from './testing/fonts-used';
 import { setViewport } from './testing/set-viewport';
 
 const errors: string[] = [];
@@ -159,45 +160,6 @@ test('换语言：文字换掉，页面不重载，图片和声音不重新下�
   expect(get('.pd-title-page')).toBe(title);
 });
 
-type PageNode = Awaited<ReturnType<typeof documentNode>>;
-const documentNode = async () =>
-  (await cdp().send('DOM.getDocument', { depth: -1, pierce: true })).root;
-
-/** 测试页在一个 iframe 里，找出它的文档。 */
-function testDocument(node: PageNode): PageNode | undefined {
-  if (node.contentDocument?.documentURL === document.URL) {
-    return node.contentDocument;
-  }
-  for (const child of [...(node.children ?? []), ...(node.contentDocument?.children ?? [])]) {
-    const found = testDocument(child);
-    if (found !== undefined) {
-      return found;
-    }
-  }
-  return undefined;
-}
-
-/** 选择器选中的每个元素，画它的字时实际用到的字体。custom 为假的是系统字体。 */
-async function fontsUsed(selector: string): Promise<{ font: string; custom: boolean }[][]> {
-  const chrome = cdp();
-  await chrome.send('DOM.enable');
-  await chrome.send('CSS.enable');
-  const own = testDocument(await documentNode());
-  if (own === undefined) {
-    throw new Error('找不到测试页的文档');
-  }
-  const { nodeIds } = await chrome.send('DOM.querySelectorAll', { nodeId: own.nodeId, selector });
-  return Promise.all(
-    nodeIds.map(async (nodeId) => {
-      const { fonts } = await chrome.send('CSS.getPlatformFontsForNode', { nodeId });
-      return fonts.map(({ familyName, isCustomFont }) => ({
-        font: familyName,
-        custom: isCustomFont,
-      }));
-    }),
-  );
-}
-
 test('语言列表里没有哪种语言的名字用了系统字体', async () => {
   await click('.pd-lang');
   await vi.waitFor(() => get('.pd-languages'), WAIT);
@@ -209,7 +171,7 @@ test('语言列表里没有哪种语言的名字用了系统字体', async () =>
     const wrong = used.flatMap((fonts, n) =>
       fonts.length > 0 && fonts.every(({ custom }) => custom)
         ? []
-        : [`${names[n]?.textContent}：${fonts.map(({ font }) => font).join('、')}`],
+        : [`${names[n]?.textContent}：${fonts.map(({ family }) => family).join('、')}`],
     );
     expect(wrong).toEqual([]);
   }, WAIT);

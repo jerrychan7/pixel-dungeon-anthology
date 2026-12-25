@@ -217,7 +217,7 @@ Arabixel Adventure 在展示形式区段里画好了每个字母各位置的字�
 
 语言名字用的小字体 `fonts/names-10.woff2` 和 `fonts/names-12.woff2` 只含各语言名字里的字、百分比数字、括号和星号，和上面的字体走同一套接口和缓存，生成器在 [names.ts](/scripts/lib/pixel-font/names.ts)。阿拉伯语名字的字母是连着写的，这个字体里每个字母的描边让开相邻字母的笔画，接笔处才不会被描边盖断。
 
-首页另有一份小字体 `fonts/hub-语言-字号.woff2`，只含首页词条用到的字，加上填进句子的游戏名和版本号（阿拉伯语另加各位置的字形）。每种用像素字体的语言只有一个字号：10 像素，希伯来语是 9 像素（[hub-font.ts](/src/shared/hub-font.ts)），生成器在 [hub.ts](/scripts/lib/pixel-font/hub.ts)。25 个合起来约 90 KB，装 service worker 时就存。
+首页另有一份小字体 `fonts/hub-语言-字号.woff2`，只含首页词条用到的字，加上填进句子的游戏名和版本号、页面里写的星号（阿拉伯语另加各位置的字形）。每种用像素字体的语言只有一个字号：10 像素，希伯来语是 9 像素（[hub-font.ts](/src/shared/hub-font.ts)），生成器在 [hub.ts](/scripts/lib/pixel-font/hub.ts)。25 个合起来约 90 KB，装 service worker 时就存。
 
 源文件只放 `zh_hans`、`zh_hant`、`ja`、`ko` 四种变体：字母文字用的 `latin` 变体只有几个标点和 `zh_hans` 不一样，[vendor.ts](/scripts/lib/pixel-font/vendor.ts) 读 `zh_hans` 再换掉它们。
 

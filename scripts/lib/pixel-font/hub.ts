@@ -30,7 +30,7 @@ function translationFile(root: string, { id }: PixelLanguage): string {
 }
 
 /**
- * 要切的字：词条里的字，加上填进句子的游戏名和版本号。阿拉伯语另加各位置的字形。
+ * 要切的字：词条里的字，加上填进句子的游戏名和版本号、页面里写的星号。阿拉伯语另加各位置的字形。
  * texts 是这种语言首页的全部词条。
  */
 export function planHubSubset(
@@ -46,7 +46,8 @@ export function planHubSubset(
     Object(Reflect.get(Object(lock), 'original/pixel-dungeon')),
     'ported',
   );
-  const used = charsOf([...texts, `Pixel Dungeon ${String(ported)}`]);
+  // 星号：语言列表最后解释星号的那一句，开头的星号写在页面里，不在词条里。
+  const used = charsOf([...texts, `Pixel Dungeon ${String(ported)}`, '*']);
   // 阿拉伯字母按在词里的位置换字形，那些字形不在词条的字符里。
   const forms =
     language.variant === 'arabic'

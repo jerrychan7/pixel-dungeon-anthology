@@ -222,6 +222,8 @@ export function startHub(): () => void {
     }
     if (languageInfo(code).unreviewed === true) {
       const star = document.createElement('span');
+      // 和名字用同一个小字体：首页自己的小字体只含首页词条里的字。
+      star.className = 'hub-name';
       star.setAttribute('aria-hidden', 'true');
       star.textContent = '*';
       item.append(star);
