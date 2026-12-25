@@ -168,11 +168,7 @@ export function Sources(props: { data: Data; id: EntryId }) {
   return (
     <>
       <Heading>{ctx.text('where')}</Heading>
-      <p>
-        {chance > 0
-          ? ctx.text(isPotion ? 'randomChance' : 'randomScrollChance', { chance: percent(chance) })
-          : ctx.text('notRandom')}
-      </p>
+      {chance === 0 && <p>{ctx.text('notRandom')}</p>}
       {quota !== undefined && <QuotaBlock data={data} kind={quota} />}
       {shop !== undefined && shop.count > 0 && <p>{ctx.text('inShop', { n: shop.count })}</p>}
       {room !== undefined && <p>{ctx.text('inRoom', { room: <EntryLink id={room} /> })}</p>}

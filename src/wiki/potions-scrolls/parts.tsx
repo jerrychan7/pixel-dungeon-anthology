@@ -4,10 +4,11 @@ import { potionLooks, scrollLooks } from '@content/item-looks';
 import { t as gameText } from '@logic/i18n';
 import { t as potionText } from '@logic/items/potions/i18n';
 import { t as scrollText } from '@logic/items/scrolls/i18n';
+import type { JSX } from '@solidjs/web';
 import { EntryLinks, List } from '../components/List';
 import { Heading } from '../components/sections';
 import { Sprite } from '../components/Sprite';
-import { usePage } from '../core/page-context';
+import { type PageInfo, usePage } from '../core/page-context';
 import { itemSprite } from '../core/png';
 import type { EntryId } from '../core/types';
 import type { collect } from './collect';
@@ -52,23 +53,19 @@ export function Looks(props: { page: 'potions' | 'scrolls' }) {
   );
 }
 
-export function PriceLine(props: {
-  price: { readonly sell: number; readonly shop: ScrollData['shop'] };
-}) {
-  const ctx = usePage();
-  const { price } = props;
-  if (price.shop.length === 0) {
-    return <p>{ctx.text('pricesUnsold', { sell: price.sell })}</p>;
+type Price = { readonly sell: number; readonly shop: ScrollData['shop'] };
+
+/** 卖价和商店价各一行，放进 Facts。商店不出售的没有商店价那一行。 */
+export function priceRows(ctx: PageInfo, price: Price): [JSX.Element, JSX.Element][] {
+  const rows: [JSX.Element, JSX.Element][] = [[ctx.common('price'), price.sell]];
+  if (price.shop.length > 0) {
+    const floors = price.shop.map(({ depth }) => depth).join(' / ');
+    rows.push([
+      ctx.text('shopOnFloors', { floors }),
+      price.shop.map((one) => one.price).join(' / '),
+    ]);
   }
-  return (
-    <p>
-      {ctx.text('prices', {
-        sell: price.sell,
-        floors: price.shop.map(({ depth }) => depth).join(' / '),
-        prices: price.shop.map((one) => one.price).join(' / '),
-      })}
-    </p>
-  );
+  return rows;
 }
 
 /** 常有实验室的层：原版 RegularLevel 在层数除以 5 余 2 时优先放实验室。 */

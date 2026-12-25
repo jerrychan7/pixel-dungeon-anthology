@@ -7,7 +7,7 @@ import { EntryLink, StatusLink } from '../components/links';
 import { EntryLinks, Names } from '../components/List';
 import { percent, range } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 import { itemOf } from '../core/game';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
@@ -18,7 +18,7 @@ import {
   LAB_FLOORS,
   Looks,
   POTION_PREFIX,
-  PriceLine,
+  priceRows,
   Protection,
   sum,
   transmutationWell,
@@ -212,15 +212,19 @@ function PotionEntry(props: { data: Data; id: EntryId }) {
   if (potion === undefined) {
     throw new Error(`没有 ${id} 的数据。`);
   }
+  const rows = priceRows(ctx, potion);
+  if (potion.chance > 0) {
+    rows.push([ctx.text('potionShare'), percent(potion.chance)]);
+  }
   return (
     <Entry id={id}>
       <Description>{itemOf(id).desc()}</Description>
+      <Facts rows={rows} />
       <DrinkAndThrow data={data} id={id} potion={potion} />
       <Sources data={data} id={id} />
       {id === `${POTION_PREFIX}Healing` && (
         <p>{ctx.text('noHealing', { challenge: contentText('Challenges.noHealing') })}</p>
       )}
-      <PriceLine price={potion} />
     </Entry>
   );
 }
@@ -337,7 +341,7 @@ function PotionRules(props: { data: Data }) {
         })}
       </p>
       <p>{ctx.text('potionUnknownPrice')}</p>
-      <PriceLine price={data.unknown.potion} />
+      <Facts rows={priceRows(ctx, data.unknown.potion)} />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent, range, span } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 import { must } from '../core/must';
 import { itemOf } from '../core/game';
 import { type PageInfo, usePage } from '../core/page-context';
@@ -18,7 +18,7 @@ import {
   type Data,
   Looks,
   POTION_PREFIX,
-  PriceLine,
+  priceRows,
   Protection,
   SCROLL_PREFIX,
   sum,
@@ -124,14 +124,18 @@ function ScrollEntry(props: { data: Data; id: EntryId }) {
   if (write === undefined) {
     throw new Error(`不知道怎样写 ${id}。`);
   }
+  const rows = priceRows(ctx, scroll);
+  if (scroll.chance > 0) {
+    rows.push([ctx.text('scrollShare'), percent(scroll.chance)]);
+  }
   return (
     <Entry id={id}>
       <Intro picture={id === WIPE_OUT ? itemSprite(item.image()) : undefined}>{item.desc()}</Intro>
+      <Facts rows={rows} />
       <Heading>{ctx.text('reading')}</Heading>
       {write(ctx, scroll, data)}
       <Protection of={scroll} />
       <Sources data={data} id={id} />
-      <PriceLine price={scroll} />
     </Entry>
   );
 }
@@ -239,7 +243,7 @@ function ScrollRules(props: { data: Data }) {
         })}
       </p>
       <p>{ctx.text('scrollUnknownPrice')}</p>
-      <PriceLine price={data.unknown.scroll} />
+      <Facts rows={priceRows(ctx, data.unknown.scroll)} />
     </>
   );
 }

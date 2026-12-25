@@ -12,14 +12,8 @@ export const draft = {
   throwing: { en: 'Thrown', 'zh-Hans': '扔出' },
   reading: { en: 'Reading', 'zh-Hans': '阅读' },
   where: { en: 'Where to get it', 'zh-Hans': '从哪里来' },
-  randomChance: {
-    en: 'Share of randomly generated potions: {chance}',
-    'zh-Hans': '随机生成的药剂里占 {chance}',
-  },
-  randomScrollChance: {
-    en: 'Share of randomly generated scrolls: {chance}',
-    'zh-Hans': '随机生成的卷轴里占 {chance}',
-  },
+  potionShare: { en: 'Share of random potions', 'zh-Hans': '随机药剂占比' },
+  scrollShare: { en: 'Share of random scrolls', 'zh-Hans': '随机卷轴占比' },
   notRandom: { en: 'Never generated at random.', 'zh-Hans': '不会随机生成。' },
   startKnown: {
     en: 'Identified from the start by: {classes}',
@@ -396,13 +390,9 @@ export const draft = {
   },
   onEnemies: { en: 'monsters in view', 'zh-Hans': '视野里的怪物' },
   onYou: { en: 'the reader', 'zh-Hans': '读卷轴的人自己' },
-  prices: {
-    en: 'Sells for {sell}. Shop price on floors {floors}: {prices}',
-    'zh-Hans': '卖价 {sell}；商店价（第 {floors} 层）：{prices}',
-  },
-  pricesUnsold: {
-    en: 'Sells for {sell}. Shops do not sell it.',
-    'zh-Hans': '卖价 {sell}。商店不出售。',
+  shopOnFloors: {
+    en: 'Shop price on floors {floors}',
+    'zh-Hans': '商店价（第 {floors} 层）',
     rules: rules('ea6a12696559', 'logic/levels/painters/ShopPainter.ts', 'content/item-chances.ts'),
   },
   immunityBlocks: {
