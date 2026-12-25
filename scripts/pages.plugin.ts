@@ -21,7 +21,7 @@ export const PAGES = {
  */
 const FORBIDDEN: Readonly<Record<string, readonly string[]>> = {
   hub: ['src/logic/', 'src/render/'],
-  // wiki 的浏览器脚本只做搜索，见 scripts/wiki.plugin.ts。页面的组件只在打包时运行，不能把它们和 Solid 发给读者。
+  // wiki 的浏览器脚本做按名字搜索、生成语言列表这类事，见 src/wiki/layout/client.ts。页面的组件只在打包时运行，不能把它们和 Solid 发给读者。
   'wiki-client': [
     'src/logic/',
     'src/render/',

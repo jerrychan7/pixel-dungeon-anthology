@@ -177,7 +177,8 @@ function Contents(props: { label: string; items: ContentsItems; hasOverview: boo
   const entry = ({ anchor, level, title }: ContentsItems[number], under: ContentsItems = []) => {
     const picture = pictures ? entryPictures.get(anchor) : undefined;
     return (
-      // 不分组目录的二级不写：匹配它的样式规则在这种目录里给的和默认一样。
+      // 不分组的目录里二级不写 data-level。写和不写只差一处：夜读外观宽屏下，写着二级的链接悬停时仍是较暗的
+      // 颜色（night.css 里后写的规则盖过悬停规则），不写的悬停时变亮，和三、四级一致。
       <li data-level={grouped || level > 2 ? level : undefined}>
         <a href={`#${anchor}`}>
           {picture !== undefined && (

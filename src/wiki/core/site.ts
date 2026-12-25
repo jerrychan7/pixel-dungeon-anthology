@@ -473,8 +473,9 @@ export function createSite(options: SiteOptions): SiteBuilder {
       for (const page of category.pages) {
         try {
           buildPage(build, category, page, pageLanguage(page, 'en'));
-        } catch {
-          // 这一页自己被请求时会报错。别的页面的样式不能跟着没了。
+        } catch (error) {
+          // 不往外抛：别的页面的样式不能跟着没了。
+          console.warn(`取样式表时生成 ${page} 这一页出错，样式表里可能缺它用到的图块。`, error);
         }
       }
     }
