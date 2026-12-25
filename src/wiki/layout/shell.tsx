@@ -161,7 +161,7 @@ function groupsOf(
   return groups;
 }
 
-// 页首目录：条目和小标题。超过 12 项时先收起来，免得第一屏全是目录。
+// 页首目录：条目和小标题。超过 12 项的文字目录先收起来，免得第一屏全是字；图标格子总是展开。
 // - 过半的条目有图时，每项前面放上它的图，走进地牢把它们排成背包里的格子，别的外观不显示。有总表的页面
 //   上目录只在夜读的宽屏上出现，不放图。
 // - 过半的项是下一级的小标题时按顶层标题分组，一组一行，图缩成一倍放在名字前面。连成一片的话看不出哪些是标题、哪些属于它。
@@ -193,7 +193,7 @@ function Contents(props: { label: string; items: ContentsItems; hasOverview: boo
       class={`contents${pack ? ' pack' : ''}${grouped ? ' grouped' : ''}`}
       aria-label={props.label}
     >
-      <details open={items.length <= 12}>
+      <details open={pack || items.length <= 12}>
         <summary>
           <span dir="auto">{props.label}</span> (<bdi>{items.length}</bdi>)
         </summary>

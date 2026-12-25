@@ -134,7 +134,7 @@ describe('生成出的整站', () => {
       expect(keepUnits(body)).toBe('<h2 id="a" title="b">1&nbsp;turn</h2>');
     });
 
-    it('页首目录列出条目和小标题，超过 12 项时先收起来', () => {
+    it('页首目录列出条目和小标题，超过 12 项的文字目录先收起来', () => {
       const combat = page('wiki/original/mechanics/combat/index.html');
       expect(combat).toContain('<li data-level="2"><a href="#attack-order">');
       expect(combat).toContain('<details open>');
