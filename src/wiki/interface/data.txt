@@ -424,6 +424,59 @@
       "height": 25
     }
   },
+  "operations": [
+    "touch-walk",
+    "touch-pan",
+    "touch-zoom",
+    "touch-hold",
+    "touch-stop",
+    "touch-close",
+    "touch-menu",
+    "touch-bag",
+    "mouse-walk",
+    "mouse-pan",
+    "mouse-zoom",
+    "mouse-hold",
+    "mouse-stop",
+    "mouse-close",
+    "mouse-menu",
+    "mouse-bag",
+    "key-walk",
+    "key-zoom",
+    "key-hold",
+    "key-stop",
+    "key-close",
+    "key-menu",
+    "key-bag",
+    "key-focus"
+  ],
+  "menus": {
+    "game": [
+      "WndGame.settings",
+      "WndGame.challenges",
+      "WndGame.start",
+      "WndGame.rankings",
+      "WndGame.mainMenu",
+      "WndGame.return"
+    ],
+    "inGame": [
+      "WndSettings.zoomOut",
+      "WndSettings.defaultZoom",
+      "WndSettings.zoomIn",
+      "WndSettings.music",
+      "WndSettings.sound",
+      "WndSettings.brightness",
+      "WndSettings.quickslot",
+      "Language.label"
+    ],
+    "title": [
+      "WndSettings.scaleUp",
+      "WndSettings.immersive",
+      "WndSettings.music",
+      "WndSettings.sound",
+      "Language.label"
+    ]
+  },
   "exampleWeapon": {
     "sheet": "items.png",
     "x": 64,

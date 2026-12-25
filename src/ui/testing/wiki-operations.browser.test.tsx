@@ -1,0 +1,432 @@
+// wiki 讲操作的那一页写了触摸、鼠标、键盘各怎样做。这里打开整个应用开一局，表里的每一行
+// 按它写的做法真的做一次，看结果。应用整个页面只能打开一次，用例接着上一个往下走。新写的。
+
+import { cdp, commands, userEvent } from 'vitest/browser';
+import { afterAll, beforeAll, expect, test, vi } from 'vitest';
+import { Actor } from '@logic/actors/Actor';
+import { Dungeon } from '@logic/Dungeon';
+import { GameInput } from '@logic/GameInput';
+import { LevelGrid } from '@logic/levels/LevelGrid';
+import { Camera } from '@render/noosa/Camera';
+import { t as hud } from '@ui/hud/i18n';
+import { t } from '@ui/windows/i18n';
+import { at } from '@shared/at';
+import { setViewport } from './set-viewport';
+
+const WAIT = { timeout: 20_000, interval: 50 };
+
+// 这个文件由 wiki 的快照测试写。
+// oxlint-disable-next-line typescript/no-unsafe-assignment
+const stored: { readonly operations: readonly string[] } = JSON.parse(
+  await commands.readFile('src/wiki/interface/data.txt'),
+);
+
+const find = (selector: string): HTMLElement | null =>
+  document.querySelector<HTMLElement>(selector);
+const get = (selector: string): HTMLElement => {
+  const element = find(selector);
+  if (element === null) {
+    throw new Error(`页面上没有 ${selector}`);
+  }
+  return element;
+};
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const dialogs = () => document.querySelectorAll('dialog[open]').length;
+const opened = () =>
+  vi.waitFor(() => {
+    expect(dialogs()).toBeGreaterThan(0);
+  }, WAIT);
+const closed = () =>
+  vi.waitFor(() => {
+    expect(dialogs()).toBe(0);
+  }, WAIT);
+const idle = () =>
+  vi.waitFor(() => {
+    expect(Dungeon.hero.ready).toBe(true);
+  }, WAIT);
+/** 当前窗口里某个名字的按钮。 */
+const button = (name: string): HTMLElement => {
+  const found = [...document.querySelectorAll<HTMLElement>('dialog[open] button')].find(
+    (one) => (one.getAttribute('aria-label') ?? one.textContent) === name,
+  );
+  if (found === undefined) {
+    throw new Error(`窗口里没有“${name}”`);
+  }
+  return found;
+};
+
+// CDP 的坐标按最外层页面算，测试页面在它的一个框里。
+function outside(x: number, y: number): { x: number; y: number } {
+  const frame = window.frameElement?.getBoundingClientRect();
+  const scale = frame === undefined ? 1 : frame.width / window.innerWidth;
+  return { x: (frame?.left ?? 0) + x * scale, y: (frame?.top ?? 0) + y * scale };
+}
+
+interface Point {
+  readonly x: number;
+  readonly y: number;
+}
+
+const middle = (element: HTMLElement): Point => {
+  const rect = element.getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+};
+
+async function touches(type: 'touchStart' | 'touchMove' | 'touchEnd', points: readonly Point[]) {
+  await cdp().send('Input.dispatchTouchEvent', {
+    type,
+    touchPoints: points.map((point, id) => ({ ...outside(point.x, point.y), id })),
+  });
+}
+async function tap(point: Point, held = 80) {
+  await touches('touchStart', [point]);
+  await wait(held);
+  await touches('touchEnd', []);
+}
+async function mouse(
+  type: 'mousePressed' | 'mouseReleased' | 'mouseMoved',
+  point: Point,
+  which: 'left' | 'right' = 'left',
+) {
+  await cdp().send('Input.dispatchMouseEvent', {
+    type,
+    ...outside(point.x, point.y),
+    button: which,
+    buttons: type === 'mouseReleased' ? 0 : which === 'left' ? 1 : 2,
+    clickCount: 1,
+  });
+}
+async function clickAt(point: Point, held = 80, which: 'left' | 'right' = 'left') {
+  await mouse('mouseMoved', point, which);
+  await mouse('mousePressed', point, which);
+  await wait(held);
+  await mouse('mouseReleased', point, which);
+}
+/** 按下、分几步移过去、抬起。 */
+async function drag(kind: 'touch' | 'mouse', from: Point, by: Point) {
+  const steps = [1, 2, 3, 4].map((n) => ({
+    x: from.x + (by.x * n) / 4,
+    y: from.y + (by.y * n) / 4,
+  }));
+  if (kind === 'touch') {
+    await touches('touchStart', [from]);
+    for (const step of steps) {
+      await wait(30);
+      await touches('touchMove', [step]);
+    }
+    await wait(30);
+    await touches('touchEnd', []);
+  } else {
+    await mouse('mouseMoved', from);
+    await mouse('mousePressed', from);
+    for (const step of steps) {
+      await wait(30);
+      await mouse('mouseMoved', step);
+    }
+    await mouse('mouseReleased', steps.at(-1) ?? from);
+  }
+}
+
+/** 地图中间。镜头跟着英雄时他在这里。 */
+const centre = (): Point => ({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+/** 窗口外面的一处。 */
+const corner: Point = { x: 6, y: 300 };
+const zoom = () => Camera.orMain(null).zoom;
+const scroll = () => {
+  const camera = Camera.orMain(null);
+  return `${camera.scroll.x},${camera.scroll.y}`;
+};
+
+/** 英雄旁边一个走得过去的空格，连同它在屏幕上的位置。 */
+function neighbour(): { cell: number; point: Point } {
+  const { pos } = Dungeon.hero;
+  for (const [dx, dy] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ] as const) {
+    const cell = pos + dx + dy * LevelGrid.WIDTH;
+    if (at(LevelGrid.passable, cell) && cell !== Dungeon.level.entrance) {
+      // 一格在屏幕上的边长。窗口的密度是一。
+      const size = zoom() * 16;
+      return { cell, point: { x: centre().x + dx * size, y: centre().y + dy * size } };
+    }
+  }
+  throw new Error('英雄旁边没有空格。');
+}
+
+/** 让英雄开始走远路：离他最远的走得到的一格。 */
+function walkFar(): number {
+  Dungeon.level.mapped.fill(true);
+  const seen = new Set([Dungeon.hero.pos]);
+  const open = (cell: number) => at(LevelGrid.passable, cell) && !seen.has(cell);
+  let edge = [Dungeon.hero.pos];
+  let far = Dungeon.hero.pos;
+  while (edge.length > 0) {
+    far = edge.at(-1) ?? far;
+    const next = edge
+      .flatMap((cell) => [-1, 1, -LevelGrid.WIDTH, LevelGrid.WIDTH].map((step) => cell + step))
+      .filter(open);
+    edge = [...new Set(next)];
+    for (const cell of edge) {
+      seen.add(cell);
+    }
+  }
+  GameInput.tapCell(far);
+  expect(Dungeon.hero.ready, '前提：英雄在走').toBe(false);
+  return far;
+}
+
+async function stops(act: () => Promise<unknown>) {
+  await idle();
+  const target = walkFar();
+  await act();
+  await idle();
+  expect(Dungeon.hero.pos).not.toBe(target);
+}
+
+/** 打开菜单里的设置，按放大。 */
+async function zoomIn(
+  open: () => Promise<unknown>,
+  press: (element: HTMLElement) => Promise<unknown>,
+) {
+  await open();
+  await opened();
+  await press(button(t('WndGame.settings')));
+  await vi.waitFor(() => button(t('WndSettings.zoomIn')), WAIT);
+  // 前一个用例可能已经放大过。
+  await press(button(t('WndSettings.defaultZoom')));
+  const before = zoom();
+  await press(button(t('WndSettings.zoomIn')));
+  await vi.waitFor(() => {
+    expect(zoom()).toBeGreaterThan(before);
+  }, WAIT);
+  await press(button(t('WndSettings.defaultZoom')));
+  await userEvent.keyboard('{Escape}');
+  await closed();
+}
+
+/** 让焦点离开按钮，按键交给游戏。 */
+function blur(): void {
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+}
+
+const enter = async (element: HTMLElement) => {
+  element.focus();
+  await userEvent.keyboard('{Enter}');
+};
+const menuButton = () => get('.pd-menu');
+const tool = (name: string) => get(`.pd-toolbar button[aria-label="${name}"]`);
+const bagButton = () => tool(hud('Toolbar.inventory'));
+
+async function walks(act: (point: Point) => Promise<unknown>) {
+  await idle();
+  const { cell, point } = neighbour();
+  await act(point);
+  await vi.waitFor(() => {
+    expect(Dungeon.hero.pos).toBe(cell);
+  }, WAIT);
+}
+
+async function pans(kind: 'touch' | 'mouse') {
+  await idle();
+  const before = scroll();
+  const pos = Dungeon.hero.pos;
+  await drag(kind, centre(), { x: -90, y: -60 });
+  await vi.waitFor(() => {
+    expect(scroll()).not.toBe(before);
+  }, WAIT);
+  expect(Dungeon.hero.pos).toBe(pos);
+  // 走一步画面就跟回来，后面的用例按英雄在中间算。
+  GameInput.tapCell(neighbourCell());
+  await idle();
+  await wait(500);
+}
+const neighbourCell = () => neighbour().cell;
+
+/** 做完以后打开的窗口里有 shown 找的东西。 */
+async function opens(act: () => Promise<unknown>, shown: () => void) {
+  await idle();
+  await act();
+  await opened();
+  await vi.waitFor(shown, WAIT);
+  await userEvent.keyboard('{Escape}');
+  await closed();
+}
+
+const has = (text: () => string) => () => {
+  expect(get('dialog[open]').textContent).toContain(text());
+};
+const catalogueTitle = has(() => t('WndCatalogus.title'));
+const menuText = has(() => t('WndGame.mainMenu'));
+const bagTitle = () => {
+  get('dialog[open] .pd-bag');
+};
+
+async function closes(act: () => Promise<unknown>) {
+  await idle();
+  await userEvent.click(menuButton());
+  await opened();
+  // 窗口淡入以后才接受点击。
+  await wait(600);
+  await act();
+  await closed();
+}
+
+const CASES: Readonly<Record<string, () => Promise<void>>> = {
+  'touch-walk': () => walks((point) => tap(point)),
+  'touch-pan': () => pans('touch'),
+  'touch-zoom': async () => {
+    await idle();
+    const before = zoom();
+    const { x, y } = centre();
+    const spread = (d: number) => [
+      { x: x - d, y },
+      { x: x + d, y },
+    ];
+    await touches('touchStart', spread(30));
+    for (const d of [50, 80, 110]) {
+      await wait(30);
+      await touches('touchMove', spread(d));
+    }
+    await touches('touchEnd', []);
+    await vi.waitFor(() => {
+      expect(zoom()).toBeGreaterThan(before);
+    }, WAIT);
+    Camera.orMain(null).setZoom(before);
+  },
+  'touch-hold': () => opens(() => tap(middle(bagButton()), 1300), catalogueTitle),
+  'touch-stop': () => stops(() => tap(centre())),
+  'touch-close': () => closes(() => tap(corner)),
+  'touch-menu': () => opens(() => tap(middle(menuButton())), menuText),
+  'touch-bag': () => opens(() => tap(middle(bagButton())), bagTitle),
+  'mouse-walk': () => walks((point) => clickAt(point)),
+  'mouse-pan': () => pans('mouse'),
+  'mouse-zoom': () =>
+    zoomIn(
+      () => clickAt(middle(menuButton())),
+      (element) => userEvent.click(element),
+    ),
+  'mouse-hold': async () => {
+    await opens(() => clickAt(middle(bagButton()), 1300), catalogueTitle);
+    await opens(() => clickAt(middle(bagButton()), 80, 'right'), catalogueTitle);
+  },
+  'mouse-stop': () => stops(() => clickAt(centre())),
+  'mouse-close': () => closes(() => clickAt(corner)),
+  'mouse-menu': () => opens(() => clickAt(middle(menuButton())), menuText),
+  'mouse-bag': () => opens(() => clickAt(middle(bagButton())), bagTitle),
+  'key-walk': async () => {
+    await idle();
+    const pos = Dungeon.hero.pos;
+    blur();
+    await userEvent.keyboard('{ArrowUp}{ArrowDown}{ArrowLeft}{ArrowRight}wasd8624');
+    await wait(500);
+    expect(Dungeon.hero.pos).toBe(pos);
+  },
+  'key-zoom': () =>
+    zoomIn(async () => {
+      blur();
+      await userEvent.keyboard('{Escape}');
+    }, enter),
+  'key-hold': () =>
+    opens(async () => {
+      bagButton().focus();
+      await userEvent.keyboard('{Shift>}{Enter}{/Shift}');
+    }, catalogueTitle),
+  'key-stop': () => stops(() => userEvent.keyboard('{Escape}')),
+  'key-close': () => closes(() => userEvent.keyboard('{Escape}')),
+  'key-menu': () =>
+    opens(async () => {
+      blur();
+      await userEvent.keyboard('{Escape}');
+    }, menuText),
+  'key-bag': async () => {
+    await idle();
+    await userEvent.keyboard('{ContextMenu}');
+    await opened();
+    await wait(300);
+    await userEvent.keyboard('{ContextMenu}');
+    await closed();
+  },
+  'key-focus': async () => {
+    await idle();
+    tool(hud('Toolbar.wait')).focus();
+    const first = document.activeElement;
+    await userEvent.keyboard('{Tab}');
+    expect(document.activeElement).not.toBe(first);
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+    expect(document.activeElement).toBe(first);
+    // 英雄窗口有两个标签页。
+    get('.pd-avatar').focus();
+    await userEvent.keyboard(' ');
+    await opened();
+    const selected = () => get('dialog[open] [role="tab"][aria-selected="true"]').textContent;
+    get('dialog[open] [role="tab"][aria-selected="true"]').focus();
+    const stats = selected();
+    for (const key of ['{ArrowRight}', '{ArrowLeft}', '{End}', '{Home}']) {
+      const before = selected();
+      await userEvent.keyboard(key);
+      await vi.waitFor(() => {
+        expect(selected()).not.toBe(before);
+      }, WAIT);
+    }
+    expect(selected()).toBe(stats);
+    await userEvent.keyboard('{Escape}');
+    await closed();
+  },
+};
+
+beforeAll(async () => {
+  localStorage.clear();
+  await setViewport({ width: 390, height: 844, density: 1 });
+  const root = document.createElement('div');
+  root.id = 'app';
+  document.body.append(root);
+  await import('../main');
+  const click = async (selector: string) => {
+    await vi.waitFor(() => get(selector), WAIT);
+    await userEvent.click(get(selector));
+  };
+  await click('.pd-dashboard-item');
+  await click('.pd-start-actions button');
+  await vi.waitFor(() => get('dialog[open] .pd-story'), WAIT);
+  await userEvent.keyboard('{Escape}');
+  await vi.waitFor(() => {
+    get('.pd-hud');
+    expect(document.querySelector('.pd-interlevel')).toBeNull();
+  }, WAIT);
+  // 新开局的故事窗口。
+  for (let n = 0; n < 5; n += 1) {
+    await wait(800);
+    if (dialogs() === 0) {
+      break;
+    }
+    await userEvent.keyboard('{Escape}');
+  }
+  await closed();
+  // 怪物走过来会打断英雄，挡住要走的格子。
+  for (const mob of Dungeon.level.mobs) {
+    Dungeon.level.mobs.delete(mob);
+    Actor.remove(mob);
+  }
+}, 180_000);
+
+afterAll(() => {
+  localStorage.clear();
+});
+
+test('表里的每一行都有用例', () => {
+  const sorted = (ids: readonly string[]) => ids.toSorted((a, b) => a.localeCompare(b));
+  expect(sorted(Object.keys(CASES))).toEqual(sorted(stored.operations));
+});
+
+test.each(stored.operations)(
+  '%s',
+  async (id) => {
+    await CASES[id]?.();
+  },
+  60_000,
+);

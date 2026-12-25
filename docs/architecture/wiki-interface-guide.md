@@ -1,6 +1,6 @@
 # wiki 里讲游戏界面的几页怎么做
 
-状态：三页、图和图的检查做完了；操作表的浏览器检查还没有做。wiki 本身的设计见[内置 wiki 怎么做](wiki.md)，写法见[写 wiki 的一个分类](../operations/writing-wiki.md)。
+状态：三页、图和下面列的检查都做完了；说明还没有由另一个代理逐条核对，还没有迁进词条。wiki 本身的设计见[内置 wiki 怎么做](wiki.md)，写法见[写 wiki 的一个分类](../operations/writing-wiki.md)。
 
 这几页告诉读者屏幕上每样东西是什么、点了会怎样。读者玩的是我们的网页版，用触摸、鼠标或键盘，所以写我们的游戏实际怎样做，不写安卓原版怎样做。
 
@@ -306,8 +306,8 @@
 | 按键 | 读 [browser-input.ts](/src/platform/browser-input.ts) 里按键的对应表 | 同一张表，不会不同 |
 | 时长、行数、倍数上限、搜索花的回合 | 读代码里的常量，填进句子的占位符。句子里照旧不写数字 | 同上 |
 | 颜色 | 飘字读代码里的五个颜色，消息和物品格读样式表里的变量，例子的字直接用它 | 变量改名或没有了，生成失败 |
-| 设置有哪些项，菜单有哪些项 | 手写列表 | 界面测试打开真的窗口，把按钮和勾选框的名字和列表比 |
-| 每种操作的结果 | 手写句子 | 操作表里每一行有编号，在真的浏览器里各有一个用例：触摸、鼠标、键盘真的做一次，看结果。有编号没有用例时失败 |
+| 设置有哪些项，菜单有哪些项 | 手写列表（[menus.ts](/src/wiki/interface/menus.ts#GAME_MENU,SETTINGS_IN_GAME,SETTINGS_TITLE)） | [界面测试](/src/ui/testing/wiki-menus.ui.test.tsx)打开真的窗口，把按钮和勾选框的名字和列表比 |
+| 每种操作的结果 | 手写句子，行的编号在 [operations.ts](/src/wiki/interface/operations.ts#OPERATIONS) | [浏览器里的检查](/src/ui/testing/wiki-operations.browser.test.tsx)打开整个应用，每一行照它写的做法做一次：触摸、鼠标、键盘。有编号没有用例时失败 |
 | 其余的句子 | 照[写 wiki 的一个分类](../operations/writing-wiki.md#页面和文字)写草稿，`rules` 里列依据的文件，可以是 `ui/`、`render/` 下的 | 文件改了检查失败，看过句子再换摘要 |
 
 现在 wiki 的代码不能引用 `src/ui/`，[架构骨架](boundaries.md#目录骨架)里也这样写。建议放宽成下面这样，其余照旧：
