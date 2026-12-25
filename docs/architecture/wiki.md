@@ -223,6 +223,7 @@ wiki 改用 SolidJS 写是使用者 2026-12-25 定的：和游戏界面同一种
 - 标签名要算出来的元素（小标题）带着编号 `_hk`，外面包一层 Solid 自带的 `NoHydration` 就没有了。
 - Solid 只转义文字里的 `<`、`&` 和属性里的 `<`、`&`、`"`，不转义 `>`。用正则式处理整页 HTML 时用 `markup.ts` 的 `TAG` 认标签。
 - Solid 不转义 `<script>` 里的内容。写数据用 `scriptData`，它把 `<` 换成 `\u003c`；写本项目自己的脚本用 `scriptCode`，里面有 `</script` 或 `<!--` 时抛错。
+- 花括号里放了不认识的对象时，Solid 什么都不写也不报，类型检查也看不出来：组件的类型允许任何对象。`load.ts` 让编译出的代码从 [solid-runtime.ts](../../src/wiki/core/solid-runtime.ts) 取 Solid 的函数，那里换掉了 `escape`，遇到这种对象时抛错。
 - `<!doctype html>` 组件里写不出来，由外壳拼在最前面。
 
 打包后的检查（[built.ts](../../scripts/wiki/built.ts)）查每一页有没有留下编号和注释。

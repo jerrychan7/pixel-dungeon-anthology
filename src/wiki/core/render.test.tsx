@@ -228,6 +228,9 @@ describe('小标题的级别和目录', () => {
     expect(() => {
       checkBody(english(() => <Rules title="x">{null}</Rules>));
     }).toThrow('通用规则');
+    expect(() => {
+      checkBody(english(() => <Heading anchor="x">{''}</Heading>));
+    }).toThrow('没有字');
     checkBody(
       english(() => (
         <>

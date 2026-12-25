@@ -47,7 +47,7 @@ export function headingTexts(html: string): string[] {
 
 /**
  * 正文里的条目写错时抛错：没有正文；条目里的小标题和条目同级（写在条目外面算好了才放进来的）。
- * 收起的通用规则没有正文时也抛错。
+ * 收起的通用规则没有正文、小标题没有字时也抛错。
  */
 export function checkBody(body: string): void {
   for (const [, anchor = '', inside = ''] of body.matchAll(
@@ -63,6 +63,10 @@ export function checkBody(body: string): void {
         `条目 ${anchor} 里的小标题「${textOfMarkup(heading[1] ?? '')}」级别不对：<Heading> 要直接写在 <Entry> 里，不能先存进变量。`,
       );
     }
+  }
+  const blank = /<h[2-6]\b[^>]*>\s*<\/h[2-6]>/.exec(body);
+  if (blank !== null) {
+    throw new Error(`有一个小标题没有字：${blank[0]}`);
   }
   if (/<details class="rules">\s*<summary>[\s\S]*?<\/summary>\s*<\/details>/.test(body)) {
     throw new Error('页首的通用规则是空的。');

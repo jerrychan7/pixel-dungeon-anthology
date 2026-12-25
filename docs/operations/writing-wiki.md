@@ -170,7 +170,7 @@ function Luck(props: { rows: Data['luck'] }) {
 - **属性。** 写 HTML 里的名字：`class`、`colspan`、`for`、`aria-label`。值是 `undefined` 或 `false` 时不写出这个属性，`true` 只写名字。要写出文字 `false` 的（`aria-current`、`spellcheck`）给字符串。样式变量写 `style={{ '--名字': 值 }}`。
 - **只能放文字的地方**（`aria-label` 这类）用 `plainText(组件)` 取显示出来的字。
 - **转义。** 花括号里的文字和属性自动转义。不用 `innerHTML`。写进 `<script>` 的内容 Solid 不转义，数据用 `scriptData`，见 `core/markup.ts`。
-- **花括号里只放文字、数、组件和它们的数组。** 把取数结果里的对象（例如 `{ min, max }`）放进去，类型检查不一定报，页面上什么都不显示。范围用 `span(…)`。
+- **花括号里只放文字、数、组件和它们的数组。** 把取数结果里的对象（例如 `{ min, max }`）放进去，类型检查不一定报；生成页面和 `wiki:compare` 时抛错，测试里不抛。范围用 `span(…)`。
 - **片段 `<>…</>` 只在一次要返回几个并排的元素时用。** 直接写在标签里会编译失败，也没有必要。
 
 测试：
