@@ -1,6 +1,6 @@
 // 语言列表：两个入口打开时的样子，底部离开用的按钮点了各自到哪里，各种屏幕和语言下的版面。新写的。
 
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { LANGUAGE_CODES } from '@shared/languages';
 import {
   brokenWords,
@@ -13,6 +13,7 @@ import {
 import { fontsUsed } from '../testing/fonts-used';
 import { cleanUp, press, settle } from '../testing/env';
 import { SCREENS } from '../testing/screens';
+import { setViewport } from '../testing/set-viewport';
 import { type Viewport, VIEWPORTS } from '../testing/viewports';
 
 const PHONE_LANDSCAPE = { width: 568, height: 320, density: 2 };
@@ -107,6 +108,24 @@ test.each([
 ])('$viewport.width 宽时排 $expected 列', async ({ viewport, expected }) => {
   await open('语言按钮打开的语言列表', viewport);
   expect(columns()).toBe(expected);
+  cleanUp();
+});
+
+test('窗口开着时页面变宽变窄，列数跟着变', async () => {
+  const narrow = { width: 320, height: 568, density: 2 };
+  await open('语言按钮打开的语言列表', narrow);
+  const list = get('.pd-languages');
+  expect(columns()).toBe(1);
+  await setViewport({ width: 1280, height: 720, density: 1 });
+  await vi.waitFor(() => {
+    expect(columns()).toBe(2);
+  });
+  await setViewport(narrow);
+  await vi.waitFor(() => {
+    expect(columns()).toBe(1);
+  });
+  // 一直是同一个窗口里的列表。
+  expect(get('.pd-languages')).toBe(list);
   cleanUp();
 });
 

@@ -32,6 +32,8 @@ test.each(languages)('$id 首页要的字源字体里都有', async (language) =
   for (const char of texts.join('').replaceAll(/[\s\u2066-\u2069]/g, '')) {
     expect(subset.chars).toContain(char);
   }
+  // 语言列表最后那一句开头的星号写在页面里，不在词条里。
+  expect(subset.chars).toContain('*');
 });
 
 describe('首页的词条单独打包', () => {

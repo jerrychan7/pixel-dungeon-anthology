@@ -224,6 +224,17 @@ test('关掉语言列表后焦点回到语言按钮', async () => {
   });
 });
 
+/** 选中的元素都用像素字体画。 */
+async function expectPixelFont(selector: string): Promise<void> {
+  const count = document.querySelectorAll(selector).length;
+  expect(count, '前提').toBeGreaterThan(0);
+  await vi.waitFor(async () => {
+    const used = await fontsUsed(selector);
+    expect(used).toHaveLength(count);
+    expect(used.filter((fonts) => fonts.length === 0 || fonts.some((f) => !f.custom))).toEqual([]);
+  });
+}
+
 // 首页的小字体只含首页词条用到的字，星号不在词条里时会换成系统字体。
 test.each(['zh-Hans', 'ja', 'ru', 'ar', 'he'] as const)(
   '%s 的语言列表里的星号用像素字体画',
@@ -232,15 +243,9 @@ test.each(['zh-Hans', 'ja', 'ru', 'ar', 'he'] as const)(
     await open(code);
     element('.hub-lang').click();
     await document.fonts.ready;
-    const stars = '.hub-list button [aria-hidden], .hub-note > [aria-hidden]';
-    const count = document.querySelectorAll(stars).length;
-    expect(count, '前提').toBeGreaterThan(1);
-    await vi.waitFor(async () => {
-      const used = await fontsUsed(stars);
-      expect(used).toHaveLength(count);
-      expect(used.filter((fonts) => fonts.length === 0 || fonts.some((f) => !f.custom))).toEqual(
-        [],
-      );
-    });
+    await expectPixelFont('.hub-list button [aria-hidden]');
+    const note = '.pd-languages-note > [aria-hidden]';
+    expect(document.querySelectorAll(note), '前提').toHaveLength(1);
+    await expectPixelFont(note);
   },
 );
