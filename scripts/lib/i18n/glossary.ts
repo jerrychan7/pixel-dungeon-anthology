@@ -20,17 +20,25 @@ export interface TermEntry {
   readonly note?: string;
   /** 在英文里找这个术语的正则（不分大小写）；不写时按整词找 en 和它的复数。 */
   readonly pattern?: string;
-  /** false：这个词在句子里常是别的意思（水、墙），只核对英文整条就是它的词条。 */
+  /** false：这个词在句子里常是别的意思（水、墙），或者各语言在句子里常换说法，只核对英文整条就是它的词条。 */
   readonly sentences?: false;
   /** 语言 → [定下的译法, 同一译法的其他词形或词干...]。 */
   readonly tr: Readonly<Record<string, readonly string[]>>;
-  /** 语言 → `自译`：定下的译法是本项目自己起的。照上游取的不记。 */
+  /**
+   * 语言 → 定下的译法从哪里来：`词条目录:键` 是游戏里已经这样译的一条，`仓库 键` 是上游的一条，
+   * `自译` 是本项目自己起的。早先加的条目只记了自译的。
+   */
   readonly from?: Readonly<Record<string, string>>;
+  /** 语言 → 译者要知道的词性、单复数、固定搭配，例如 `阴性`。 */
+  readonly grammar?: Readonly<Record<string, string>>;
   /** 语言 → 来源里见过、本项目不用的译法，配译文时换成定下的那个。 */
   readonly replaces?: Readonly<Record<string, readonly string[]>>;
   /** 故意不统一的地方。 */
   readonly except?: readonly Except[];
 }
+
+/** 出处一栏里表示本项目自己起的译法。 */
+export const OWN = '自译';
 
 /** 这些语言没有词形变化，不按表翻译能严格查出来，接进 lint。其余语言只出报告。 */
 export const STRICT: readonly LanguageCode[] = ['zh-Hans', 'zh-Hant', 'ja'];
@@ -81,6 +89,7 @@ export function merge(base: readonly TermEntry[], extra: readonly TermEntry[]): 
             ...entry,
             tr: { ...old.tr, ...entry.tr },
             from: { ...old.from, ...entry.from },
+            grammar: { ...old.grammar, ...entry.grammar },
             replaces: { ...old.replaces, ...entry.replaces },
             except: [...(old.except ?? []), ...(entry.except ?? [])],
           },
@@ -166,29 +175,32 @@ export function ordered(entries: readonly TermEntry[]): readonly (readonly [Term
     .map((entry) => [entry, patternOf(entry)] as const);
 }
 
+/** 去掉占位符：`{wand}`、`{page.home}` 里的字不是给人看的。 */
+function shown(text: string): string {
+  return text.replaceAll(/\{[\w.-]*\}/g, ' ');
+}
+
 function checkLine(
   lang: string,
   line: Line,
   terms: readonly (readonly [TermEntry, RegExp])[],
 ): Violation[] {
-  // 参数名不是英文单词。
-  let rest = line.en.replaceAll(/\{\w*\}/g, ' ');
+  let rest = shown(line.en);
+  const text = shown(line.text);
   const whole = line.en.trim().toLowerCase();
   const found: Violation[] = [];
   for (const [entry, pattern] of terms) {
+    // 跳过的词不占住那段英文，后面更短的术语照样认：句子里的 floor 不是地形，是层。
+    if (entry.sentences === false && whole !== entry.en.toLowerCase()) {
+      continue;
+    }
     const next = rest.replace(pattern, ' \u0000 ');
     if (next === rest) {
       continue;
     }
     rest = next;
     const forms = entry.tr[lang];
-    const skipped = entry.sentences === false && whole !== entry.en.toLowerCase();
-    if (
-      forms !== undefined &&
-      !skipped &&
-      !uses(lang, line.text, forms) &&
-      !excepted(entry, lang, line.where)
-    ) {
+    if (forms !== undefined && !uses(lang, text, forms) && !excepted(entry, lang, line.where)) {
       found.push({ where: line.where, term: entry.en, use: forms[0] ?? '', text: line.text });
     }
   }
@@ -220,8 +232,9 @@ export function markdown(entries: readonly TermEntry[], langs: readonly string[]
         .map((entry) => {
           const cells = langs.map((lang) => {
             const [use = ''] = entry.tr[lang] ?? [];
-            const from = entry.from?.[lang];
-            return cell(from === '自译' ? `${use}（自译）` : use);
+            const own = entry.from?.[lang] === OWN ? '（自译）' : '';
+            const grammar = entry.grammar?.[lang];
+            return cell(`${use}${own}${grammar === undefined ? '' : `；${grammar}`}`);
           });
           return `| ${cell(entry.en)} | ${cell(entry.note ?? '')} | ${cells.join(' | ')} |`;
         }),

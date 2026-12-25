@@ -9,10 +9,13 @@ import { i18nDirs, leaves, scopeOf } from './tables.ts';
 
 export const BASELINE = join(import.meta.dirname, 'glossary-remaining.json');
 
-/** 语言 → 这种语言译了的每一条。复数的某种形式英文里没有时，和英文的 other 比。 */
-export async function translatedLines(root: string): Promise<Map<LanguageCode, Line[]>> {
+/** 语言 → 这种语言在这些目录里译了的每一条。复数的某种形式英文里没有时，和英文的 other 比。 */
+export async function translatedLines(
+  root: string,
+  dirs: readonly string[] = i18nDirs(root),
+): Promise<Map<LanguageCode, Line[]>> {
   const found = new Map<LanguageCode, Line[]>();
-  for (const dir of i18nDirs(root)) {
+  for (const dir of dirs) {
     const en = new Map(leaves(await english(root, dir)));
     for (const code of LANGUAGE_CODES.filter((one) => one !== 'en')) {
       const file = join(root, dir, `${code}.ts`);
