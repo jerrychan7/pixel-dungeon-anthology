@@ -116,11 +116,19 @@ async function turnDone(page: Page): Promise<void> {
         });
       }),
   );
-  await page.waitForFunction(
-    () => document.querySelector('.pd-tool')?.getAttribute('aria-disabled') === null,
-    undefined,
-    { timeout: 60_000 },
-  );
+  await page
+    .waitForFunction(
+      () => document.querySelector('.pd-tool')?.getAttribute('aria-disabled') === null,
+      undefined,
+      { timeout: 60_000 },
+    )
+    .catch(async (error: unknown) => {
+      // 一直不能点时，把画面上的字带进报错：角色死了、弹出了窗口，还是回合真的卡住，从这里分得出来。
+      const text = await page.locator('body').innerText();
+      throw new Error(`一分钟没有走完这一回合。画面上的字：${text.replaceAll(/\s+/g, ' ')}`, {
+        cause: error,
+      });
+    });
 }
 
 // 不离开页面，让游戏像切到后台那样存一次档。
