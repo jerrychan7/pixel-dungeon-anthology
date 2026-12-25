@@ -47,9 +47,9 @@
     }
     &[data-region='3'] {
       --floor: var(--floor-3);
-      --link: #9dbdf0;
-      --advice: #9dbdf0;
-      --button: #9dbdf0;
+      --link: #9fb9e4;
+      --advice: #9fb9e4;
+      --button: #9fb9e4;
     }
     &[data-region='4'] {
       --floor: var(--floor-4);
