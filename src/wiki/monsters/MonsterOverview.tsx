@@ -143,9 +143,17 @@ function overviewRow(monster: MonsterRow, ctx: PageInfo): OverviewRow {
     monster.floors.length > 0
       ? monster.floors.map(({ depth }) => depth)
       : (monster.byDepth?.map(({ depth }) => depth) ?? QUEST_DEPTHS);
+  // 有的怪物颜色很深，在页面的底色上看不清，垫一格它最早出现的那个区域的地板；食人鱼住在水里，垫水面。
+  const region = Math.floor((Math.min(...depths) - 1) / 5);
+  const swims = id === 'actors.mobs.Piranha';
+  const ground = swims ? 'water' : 'floor';
   return {
     id,
-    picture: <MobSprite id={id} />,
+    picture: (
+      <span class={swims ? 'tile water' : 'tile'} style={`--floor:var(--${ground}-${region})`}>
+        <MobSprite id={id} />
+      </span>
+    ),
     note: nameTag(monster, ctx),
     cells: [
       floorRuns(depths, ctx),

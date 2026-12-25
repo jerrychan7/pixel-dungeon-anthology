@@ -358,6 +358,19 @@ main:has(.overview) .contents {
   min-width: 4.75em;
   hyphens: auto;
 }
+/* 图后面垫的一格地板。 */
+.overview .tile {
+  display: grid;
+  place-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--floor) 50% 50% / 32px;
+  image-rendering: pixelated;
+}
+/* 水面的图是两格宽。 */
+.overview .water {
+  background-size: 64px;
+}
 .overview tbody th a {
   display: flex;
   flex-direction: column;
@@ -388,6 +401,10 @@ main:has(.overview) .contents {
     grid-template-columns: 36px 1fr;
     align-items: center;
     gap: 0.375rem;
+  }
+  .overview tbody th a:has(.tile) {
+    grid-template-columns: 40px 1fr;
+    gap: 0.5rem;
   }
   .overview tbody th .sprite {
     justify-self: center;
