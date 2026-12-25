@@ -20,8 +20,7 @@ const QUEST: Words = { en: ['quest'], 'zh-Hans': ['任务'] };
  * 要在设好语言以后调用。
  */
 export const GAME_WORDS: Readonly<Record<string, () => readonly string[]>> = {
-  'mechanics/levelling#subclasses': () =>
-    HeroSubClass.values.flatMap((one) => HeroSubClass.title(one) ?? []),
+  'heroes#subclasses': () => HeroSubClass.values.flatMap((one) => HeroSubClass.title(one) ?? []),
 };
 
 export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
@@ -39,7 +38,6 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
     'zh-Hans': ['诅咒', '脱不下', ...(REMOVE_CURSE['zh-Hans'] ?? [])],
   },
   'scrolls#scroll-of-remove-curse': REMOVE_CURSE,
-  'mechanics/levelling#subclasses': { en: ['subclass'], 'zh-Hans': ['专精', '转职'] },
   'mechanics/levelling#noticing': {
     en: ['secret door', 'hidden door', 'search'],
     'zh-Hans': ['暗门', '隐藏门', '搜索'],
@@ -89,7 +87,7 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   'rooms#well-transmutation': { en: ['well'], 'zh-Hans': ['泉', '井'] },
   'food#alchemy-pot': { en: ['alchemy', 'brew'], 'zh-Hans': ['炼金', '炼金锅'] },
   'heroes#compare': { en: ['class', 'classes'], 'zh-Hans': ['职业'] },
-  'heroes#subclasses': { en: ['subclass', 'mastery'], 'zh-Hans': ['子职业', '转职'] },
+  'heroes#subclasses': { en: ['subclass', 'mastery'], 'zh-Hans': ['专精', '子职业', '转职'] },
 };
 
 // 名字里的一段换一种常见叫法（旧译名、别的版本的译名）：两种叫法都能找到。

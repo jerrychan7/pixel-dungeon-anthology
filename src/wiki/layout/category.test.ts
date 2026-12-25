@@ -238,14 +238,14 @@ describe('生成出的整站', () => {
     });
 
     it.each([
-      ['狂战士', 'mechanics/levelling/#subclasses'],
-      ['角斗士', 'mechanics/levelling/#subclasses'],
-      ['术士', 'mechanics/levelling/#subclasses'],
-      ['战斗法师', 'mechanics/levelling/#subclasses'],
-      ['刺客', 'mechanics/levelling/#subclasses'],
-      ['疾行者', 'mechanics/levelling/#subclasses'],
-      ['狙击手', 'mechanics/levelling/#subclasses'],
-      ['守望者', 'mechanics/levelling/#subclasses'],
+      ['狂战士', 'heroes/#berserker'],
+      ['角斗士', 'heroes/#gladiator'],
+      ['术士', 'heroes/#warlock'],
+      ['战斗法师', 'heroes/#battlemage'],
+      ['刺客', 'heroes/#assassin'],
+      ['疾行者', 'heroes/#freerunner'],
+      ['狙击手', 'heroes/#sniper'],
+      ['守望者', 'heroes/#warden'],
       ['复活', 'other-items/#ankh'],
       ['resurrect', 'other-items/#ankh'],
       ['解除诅咒', 'mechanics/identification/#cursed'],
@@ -271,8 +271,8 @@ describe('生成出的整站', () => {
     });
 
     it.each([
-      ['berserker', 'mechanics/levelling/#subclasses'],
-      ['warden', 'mechanics/levelling/#subclasses'],
+      ['berserker', 'heroes/#berserker'],
+      ['warden', 'heroes/#warden'],
       ['resurrect', 'other-items/#ankh'],
       ['uncurse', 'scrolls/#scroll-of-remove-curse'],
       ['secret door', 'mechanics/levelling/#noticing'],
