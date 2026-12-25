@@ -31,7 +31,7 @@ import { openScene, place, settle } from '../core/scene';
 import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { heroes } from '.';
-import { WAYS } from './render';
+import { WAYS } from './parts';
 
 testCategory(heroes);
 
