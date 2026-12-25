@@ -1,7 +1,8 @@
 import { defineCategory } from '../core/category';
+import { BossPage } from './BossPage';
+import { CharacterPage } from './CharacterPage';
 import { collect } from './collect';
 import { draft } from './draft';
-import { render } from './render';
 import { sites } from './sites';
 
 export const bossesCharacters = defineCategory({
@@ -13,5 +14,5 @@ export const bossesCharacters = defineCategory({
   sites,
   collect,
   shared: ({ drops, buffSources }) => ({ drops, buffSources }),
-  render,
+  render: (page, data) => (page === 'bosses' ? BossPage({ data }) : CharacterPage({ data })),
 });
