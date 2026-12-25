@@ -3,7 +3,7 @@
 import type { JSX } from '@solidjs/web';
 import { floorSpans } from '../core/floor-spans';
 import { joined, marksOf } from '../components/List';
-import { wholePercent } from '../components/numbers';
+import { ltr, wholePercent } from '../components/numbers';
 import { pickupChance } from '../core/found';
 import type { PageInfo } from '../core/page-context';
 import type { FoundOnFloor } from '../core/types';
@@ -24,7 +24,9 @@ function where(ctx: PageInfo, floors: readonly Floor[]): JSX.Element {
     return ctx.text('found.normal');
   }
   const key = depths.length === 1 ? 'found.depth' : 'found.depths';
-  return ctx.text(key, { list: floorSpans(depths).join(marksOf(ctx.language, true).comma) });
+  return ctx.text(key, {
+    list: joined(floorSpans(depths).map(ltr), marksOf(ctx.language, true).comma),
+  });
 }
 
 const mean = (floors: readonly Floor[]): number =>
