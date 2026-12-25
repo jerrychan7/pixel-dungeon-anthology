@@ -12,11 +12,11 @@ import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { type Route, routes } from '../../src/wiki/core/pages.ts';
 
 /**
- * 字节数上限。现在 wiki 一共约 22 MB，最大的一页约 90 KB，最大的字体约 35 KB。超出时先看是什么变大了，
- * 有理由再改这里。
+ * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 48 MB，最大的一页约 134 KB，
+ * 最大的字体约 35 KB。超出时先看是什么变大了，有理由再改这里。
  */
 export const LIMITS = {
-  total: 40 * 1024 * 1024,
+  total: 60 * 1024 * 1024,
   page: 200 * 1024,
   font: 80 * 1024,
   /** 讲地牢画面的那两张图，现在每张约 6 KB。 */
