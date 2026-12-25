@@ -104,14 +104,14 @@
 
 装备要求的力量比你的力量高几点，就按下面两张表算，每差一点连乘一次。武器和护甲分开算。
 
-| 差几点 | 武器：命中值 | 武器：出手耗时 |
+| 差几点 | 武器：命中值只剩 | 武器：出手耗时 |
 |---|---|---|
 | {short.0.points} | {short.0.accuracy} | {short.0.delay} |
 | {short.1.points} | {short.1.accuracy} | {short.1.delay} |
 | {short.2.points} | {short.2.accuracy} | {short.2.delay} |
 | {short.3.points} | {short.3.accuracy} | {short.3.delay} |
 
-| 差几点 | 护甲：闪避值 | 护甲：走路耗时 |
+| 差几点 | 护甲：闪避值只剩 | 护甲：走路耗时 |
 |---|---|---|
 | {short.0.points} | {short.0.evasion} | {short.0.step} |
 | {short.1.points} | {short.1.evasion} | {short.1.step} |

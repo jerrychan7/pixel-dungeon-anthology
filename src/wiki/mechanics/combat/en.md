@@ -104,14 +104,14 @@ Every hit after that adds {combo.step} more and allows {combo.shrink} turns less
 
 Count how many points the requirement of an item is above your strength; each point compounds. Weapon and armor are counted separately.
 
-| Points short | Weapon: accuracy | Weapon: attack time |
+| Points short | Weapon: accuracy left | Weapon: attack time |
 |---|---|---|
 | {short.0.points} | {short.0.accuracy} | {short.0.delay} |
 | {short.1.points} | {short.1.accuracy} | {short.1.delay} |
 | {short.2.points} | {short.2.accuracy} | {short.2.delay} |
 | {short.3.points} | {short.3.accuracy} | {short.3.delay} |
 
-| Points short | Armor: evasion | Armor: walking time |
+| Points short | Armor: evasion left | Armor: walking time |
 |---|---|---|
 | {short.0.points} | {short.0.evasion} | {short.0.step} |
 | {short.1.points} | {short.1.evasion} | {short.1.step} |

@@ -10,7 +10,7 @@ import { EntryLink } from '../../components/links';
 import { Markdown } from '../../components/Markdown';
 import { type TextValues, usePage } from '../../core/page-context';
 import { EntryLinks } from '../../components/List';
-import { ltr, percent, range, times } from '../../components/numbers';
+import { ltr, percent, range, times, wholePercent } from '../../components/numbers';
 import type { collect } from './collect';
 
 type Data = ReturnType<typeof collect>;
@@ -23,9 +23,9 @@ function tableValues(data: Data): TextValues {
   ]);
   const short = data.shortfalls.flatMap((row, i): [string, JSX.Element][] => [
     [`short.${i}.points`, row.points],
-    [`short.${i}.accuracy`, times(row.accuracy)],
+    [`short.${i}.accuracy`, wholePercent(row.accuracy)],
     [`short.${i}.delay`, times(row.delay)],
-    [`short.${i}.evasion`, times(row.evasion)],
+    [`short.${i}.evasion`, wholePercent(row.evasion)],
     [`short.${i}.step`, times(row.step)],
   ]);
   const all: [string, JSX.Element][] = [...hit, ...short];
