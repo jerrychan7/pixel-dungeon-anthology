@@ -209,12 +209,13 @@ export function Header(props: { page: ShellInput }) {
       </div>
       <div class="sheet" id={LANGUAGE_LIST} popover="auto">
         {page.languagesFromHead ? (
-          // 列表由 languages.ts 按 <head> 里的 hreflang 生成。没有脚本时到本语言的 wiki 首页换。
+          // 列表由 languages.ts 按 <head> 里的 hreflang 生成，生成以后它把下面的链接删掉。脚本没有运行或没有
+          // 取到时，读者点这个链接到本语言的 wiki 首页换语言。
           <>
             <ul class="languages" data-from-head />
-            <noscript>
-              <a href={page.homeUrl}>{draftText(common.languages, language)}</a>
-            </noscript>
+            <a href={page.homeUrl} data-without-list>
+              {draftText(common.languages, language)}
+            </a>
           </>
         ) : (
           <LanguageLinks languages={page.languages} />

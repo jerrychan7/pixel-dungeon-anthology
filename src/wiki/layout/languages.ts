@@ -38,6 +38,8 @@ function fill(list: Element): void {
     'link[rel="alternate"][hreflang]:not([hreflang="x-default"])',
   );
   list.append(...[...alternates].map((alternate) => item(alternate, canonical)));
+  // 页面里写在列表旁边、到本语言 wiki 首页的链接只在没有列表时有用。
+  list.parentElement?.querySelector('[data-without-list]')?.remove();
 }
 
 export function setUpLanguages(): void {

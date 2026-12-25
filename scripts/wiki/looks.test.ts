@@ -22,13 +22,18 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
   const contexts: BrowserContext[] = [];
   /** 为 true 时 wiki-head.js 取不到。 */
   let missing = false;
+  /** 为 true 时 wiki-client.js 取不到。 */
+  let noClient = false;
 
   beforeAll(async () => {
     server = await serveWiki({
       categories: ['layout', 'equipment', 'monsters', 'bosses-characters', 'interface'],
       languages: ['en', 'zh-Hans', 'ar'],
       special(path, html, response) {
-        if (missing && path === 'assets/wiki-head.js') {
+        if (
+          (missing && path === 'assets/wiki-head.js') ||
+          (noClient && path === 'assets/wiki-client.js')
+        ) {
           response.writeHead(404).end();
           return true;
         }
@@ -49,6 +54,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
   afterEach(async () => {
     hold = null;
     missing = false;
+    noClient = false;
     await Promise.all(contexts.splice(0).map((context) => context.close()));
   });
 
@@ -204,7 +210,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     expect(await list.isVisible()).toBe(false);
     await page.getByRole('button', { name: '语言' }).click();
     // 分类页的语言列表要脚本生成。没有脚本时这一栏里是到本语言 wiki 首页的链接，首页上有完整的列表。
-    await page.locator('#language-list noscript a').click();
+    await page.locator('#language-list a').click();
     await page.getByRole('button', { name: '语言' }).click();
     expect(await page.locator('a[data-language][lang="ar"]').isVisible()).toBe(true);
   });
@@ -217,10 +223,20 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     expect(await button(page).isVisible()).toBe(false);
   });
 
+  it('wiki-client.js 取不到时语言那一栏里是到本语言 wiki 首页的链接', async () => {
+    noClient = true;
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    await page.getByRole('button', { name: '语言' }).click();
+    await page.locator('#language-list a').click();
+    await page.getByRole('button', { name: '语言' }).click();
+    expect(await page.locator('a[data-language][lang="ar"]').isVisible()).toBe(true);
+  });
+
   it('分类页的语言列表打开时生成，键盘按 Tab 走到第一项', async () => {
     const page = await open();
     await page.goto(`${base}${WEAPONS}#longsword`);
-    await expect.poll(() => page.locator('#language-list a').count()).toBe(0);
+    await expect.poll(() => page.locator('#language-list ul a').count()).toBe(0);
     const languages = page.getByRole('button', { name: '语言' });
     await languages.press('Enter');
     const items = page.locator('#language-list a');
