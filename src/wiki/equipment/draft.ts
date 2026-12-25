@@ -109,10 +109,13 @@ export const draft = {
     rules: ARMOR,
   },
   wear: {
-    en: 'Only upgraded equipment wears out. Items at level zero or below never break. Every hit you land with an upgraded weapon, and every hit you take in upgraded armor, uses it once. The game warns you when it is close to breaking.',
+    en: 'Only upgraded equipment wears out. Items at level zero or below never break. Every hit you land with an upgraded weapon, and every hit you take in upgraded armor, uses it once. Once you know an item’s level you are warned when it is about to break and when it breaks; an item whose level is unknown gives no warning at all.',
     'zh-Hans':
-      '只有强化过的装备会磨损，零级和劣化的永远不坏。强化过的武器每打中一次、护甲每挨一次打，消耗一次。快损坏时游戏会提醒。',
-    rules: WEAPON,
+      '只有强化过的装备会磨损，零级和劣化的永远不坏。强化过的武器每打中一次、护甲每挨一次打，消耗一次。知道等级的装备快坏和坏掉时会有提示；没鉴定出等级的装备完全没有提示。',
+    rules: {
+      files: ['logic/items/Item.ts', 'logic/items/weapon/Weapon.ts', 'logic/items/armor/Armor.ts'],
+      digest: '3fb45d2b291e',
+    },
   },
   brokenEffect: {
     en: 'A broken item fights like a level zero one. Its strength need stays as it was, and it sells for half.',
