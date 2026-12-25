@@ -26,11 +26,7 @@ function effectText(ctx: PageInfo, effect: Effect): JSX.Element {
   }
   const buff = <EntryLink id={must(effect.buff)} />;
   if (effect.buff === 'actors.buffs.Barkskin') {
-    return (
-      <>
-        {buff} {ctx.text('effect.barkskin', { percent: percent(must(effect.strength) / 100) })}
-      </>
-    );
+    return ctx.text('effect.barkskin', { buff, percent: percent(must(effect.strength) / 100) });
   }
   if (effect.buff === 'actors.buffs.Poison') {
     return buff;

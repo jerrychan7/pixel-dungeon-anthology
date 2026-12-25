@@ -160,8 +160,8 @@ export const draft = {
     'zh-Hans': '解除{list}',
   },
   'effect.barkskin': {
-    en: '(strength {percent} of max health, fading each turn)',
-    'zh-Hans': '（强度是生命上限的 {percent}，每回合减弱）',
+    en: '{buff} (strength {percent} of max health, fading each turn)',
+    'zh-Hans': '{buff}（强度是生命上限的 {percent}，每回合减弱）',
   },
   rules: {
     en: 'General rules',
