@@ -20,9 +20,13 @@ export function send(response: ServerResponse, type: string, body: string): void
   response.end(body);
 }
 
-// 浏览器脚本只去掉类型就能运行。
+/** wiki-client.js 引入的别的脚本。 */
+const MODULES = ['assets/search.js', 'assets/languages.js', 'assets/language-names.js'];
+
+// 浏览器脚本只去掉类型就能运行，引用本目录文件的地方补上扩展名。
 function script(name: string): string {
-  return stripTypeScriptTypes(readFileSync(`${ROOT}src/wiki/layout/${name}.ts`, 'utf8'));
+  const source = readFileSync(`${ROOT}src/wiki/layout/${name}.ts`, 'utf8');
+  return stripTypeScriptTypes(source).replaceAll(/from '(\.\/[\w-]+)'/g, "from '$1.js'");
 }
 
 function contentType(path: string): string {
@@ -65,9 +69,9 @@ export async function serveWiki(options: ServerOptions): Promise<WikiServer> {
     if (html !== undefined) {
       send(response, 'text/html', html);
     } else if (path === 'assets/wiki-client.js') {
-      send(response, 'text/javascript', script('client').replace("'./search'", "'./search.js'"));
-    } else if (path === 'assets/search.js') {
-      send(response, 'text/javascript', script('search'));
+      send(response, 'text/javascript', script('client'));
+    } else if (MODULES.includes(path)) {
+      send(response, 'text/javascript', script(path.slice('assets/'.length, -'.js'.length)));
     } else if (site.files.has(path)) {
       send(response, contentType(path), site.files.get(path) ?? '');
     } else {

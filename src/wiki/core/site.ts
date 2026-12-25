@@ -245,6 +245,18 @@ function pageSeoOf(
   };
 }
 
+/**
+ * 这一页的语言列表能不能交给浏览器生成：hreflang 里的语言和列表里的语言要完全相同。wiki 首页除外，
+ * 它留着静态的列表：搜索引擎从网站首页到英文 wiki 首页，靠这些链接走到别的语言。
+ */
+function languagesFromHead(page: PageId, seo: PageSeo, own: readonly LanguageCode[]): boolean {
+  if (page === '' || !seo.listing.indexed) {
+    return false;
+  }
+  const listed = new Set(seo.listing.alternates.map(({ language }) => language));
+  return listed.size === own.length && own.every((code) => listed.has(code));
+}
+
 function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
   const { options, selected } = build;
   const { body, contents, info } = renderBody(build, category, page, language);
@@ -282,6 +294,7 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       url: relativeUrl(path, pagePath(page, code)),
       current: code === language,
     })),
+    languagesFromHead: languagesFromHead(page, seo, own),
     contents,
     spoiler: spoilerOf(category, page, language),
     body: language === 'en' ? englishGrammar(emphasize(body)) : emphasize(body),

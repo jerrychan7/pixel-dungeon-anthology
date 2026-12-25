@@ -2,6 +2,7 @@
 // 只能引用本目录和浏览器自带的东西，不能引用规则和画面代码。页面要交给它的东西写在 <search> 元素的
 // data- 属性里。
 
+import { setUpLanguages } from './languages';
 import { type SearchEntry, searcher } from './search';
 
 // 一次最多列这么多条。
@@ -184,12 +185,16 @@ if (box !== null) {
   setUpSearch(box);
 }
 
-// 换语言时停在同一个条目上：各语言的锚点相同。
-for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-language]')) {
-  link.addEventListener('click', () => {
+setUpLanguages();
+
+// 换语言时停在同一个条目上：各语言的锚点相同。语言链接有的是脚本后来生成的，所以在整页上听一次。
+document.addEventListener('click', ({ target }) => {
+  const link =
+    target instanceof Element ? target.closest<HTMLAnchorElement>('a[data-language]') : null;
+  if (link !== null) {
     link.hash = location.hash;
-  });
-}
+  }
+});
 
 // 跳到列表里的一条时它会亮起来（li:target）。点别的地方就取消，地址里的锚点一起去掉。
 document.addEventListener('click', (event) => {

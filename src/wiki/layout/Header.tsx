@@ -208,7 +208,17 @@ export function Header(props: { page: ShellInput }) {
         <LookChoices language={language} />
       </div>
       <div class="sheet" id={LANGUAGE_LIST} popover="auto">
-        <LanguageLinks languages={page.languages} />
+        {page.languagesFromHead ? (
+          // 列表由 languages.ts 按 <head> 里的 hreflang 生成。没有脚本时到本语言的 wiki 首页换。
+          <>
+            <ul class="languages" data-from-head />
+            <noscript>
+              <a href={page.homeUrl}>{draftText(common.languages, language)}</a>
+            </noscript>
+          </>
+        ) : (
+          <LanguageLinks languages={page.languages} />
+        )}
       </div>
     </header>
   );

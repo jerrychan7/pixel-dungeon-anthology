@@ -72,6 +72,8 @@ export interface ShellInput {
     readonly url: string;
     readonly current: boolean;
   }[];
+  /** 为 true 时页面里的语言列表是空的，由浏览器脚本按 <head> 里的 hreflang 生成。 */
+  readonly languagesFromHead: boolean;
   /**
    * 本页的目录，按页面上出现的次序：条目和带锚点的小标题。title 是纯文字；level 是标题级别
    * （2 是顶层，更大的缩进在它前面那一项下面）。

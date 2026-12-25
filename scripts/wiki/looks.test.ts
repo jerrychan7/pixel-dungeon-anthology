@@ -203,6 +203,9 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     await page.keyboard.press('Escape');
     expect(await list.isVisible()).toBe(false);
     await page.getByRole('button', { name: '语言' }).click();
+    // 分类页的语言列表要脚本生成。没有脚本时这一栏里是到本语言 wiki 首页的链接，首页上有完整的列表。
+    await page.locator('#language-list noscript a').click();
+    await page.getByRole('button', { name: '语言' }).click();
     expect(await page.locator('a[data-language][lang="ar"]').isVisible()).toBe(true);
   });
 
@@ -212,6 +215,26 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     await page.goto(`${base}${WEAPONS}`);
     expect(await page.locator('html').getAttribute('data-look')).toBe('dungeon');
     expect(await button(page).isVisible()).toBe(false);
+  });
+
+  it('分类页的语言列表打开时生成，键盘按 Tab 走到第一项', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}#longsword`);
+    await expect.poll(() => page.locator('#language-list a').count()).toBe(0);
+    const languages = page.getByRole('button', { name: '语言' });
+    await languages.press('Enter');
+    const items = page.locator('#language-list a');
+    expect(
+      await items.evaluateAll((links) => links.map((a) => a.getAttribute('hreflang'))),
+    ).toEqual(['en', 'zh-Hans', 'ar']);
+    expect(await items.allTextContents()).toEqual(['English', '简体中文', 'العربية']);
+    expect(await page.locator('#language-list a[aria-current="page"]').textContent()).toBe(
+      '简体中文',
+    );
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('English');
+    await page.locator('#language-list a[lang="ar"]').click();
+    await page.waitForURL(`${base}wiki/original/ar/weapons/#longsword`);
   });
 
   it('换了以后正在看的那一段留在原处', async () => {

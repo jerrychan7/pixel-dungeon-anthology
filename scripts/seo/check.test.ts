@@ -31,7 +31,10 @@ let expected: Expected;
 const FONT = 'fonts/wiki-test.woff2';
 
 /** 给页面引用的每个文件放一个占位的。 */
-function putResources(put: (name: string, content: string) => void): void {
+function putResources(
+  good: ReadonlyMap<string, Buffer>,
+  put: (name: string, content: string) => void,
+): void {
   for (const [name, html] of good) {
     const found = html
       .toString()
@@ -69,15 +72,20 @@ async function problemsOf(files: ReadonlyMap<string, Buffer>, against: Expected 
   });
 }
 
-beforeAll(async () => {
+/** 用生成器生成一个小网站放进 good，返回检查拿来对照的数据。 */
+async function makeSite(
+  good: Map<string, Buffer>,
+  languages: readonly LanguageCode[],
+  translated: readonly LanguageCode[],
+): Promise<Expected> {
   const module = await loadSite(root);
   const testing = await importWiki<typeof import('../../src/wiki/core/testing.ts')>(
     root,
     'src/wiki/core/testing.ts',
   );
   const site = module.generateSite({
-    languages: await wikiLanguages(root, LANGUAGES),
-    translated: TRANSLATED,
+    languages: await wikiLanguages(root, languages),
+    translated,
     siteUrl: SITE_URL,
     atlas: testing.TEST_ATLAS,
     collect: testing.storedCollect,
@@ -98,13 +106,17 @@ beforeAll(async () => {
       .replaceAll('href="/manifest.webmanifest"', `href="${prefix}manifest.webmanifest"`);
     put(file, insertVersions(fillSite(built), versions));
   }
-  putResources(put);
+  putResources(good, put);
   put('404.html', fillSite(read('public/404.html')));
   put('preview.webp', readFileSync(join(root, 'public/preview.webp')));
   put('sitemap.xml', sitemapXml(site.pages));
   put('licenses/README.txt', 'licences');
   put('licenses/GPL-3.0.txt', 'licence');
-  expected = expectedPages(module, LANGUAGES, TRANSLATED, TRANSLATED);
+  return expectedPages(module, languages, translated, translated);
+}
+
+beforeAll(async () => {
+  expected = await makeSite(good, LANGUAGES, TRANSLATED);
   // 要载入生成器、生成四种语言的全部页面；和别的测试文件同时跑时超过默认的 30 秒。
 }, 180_000);
 
@@ -571,5 +583,33 @@ describe('弄坏一处', () => {
 
   test.each(MUTATIONS)('%s', async (_name, found, damage) => {
     await expectFound(found, damage);
+  });
+});
+
+// 上面那个小网站有不收录的语言，分类页的 hreflang 和语言列表不相同，列表全是静态写出的。这里另生成一个
+// 两种语言都收录的，分类页的列表留给浏览器生成，只有 wiki 首页写着链接。
+describe('各语言都收录时，分类页的语言列表是空的', () => {
+  const both = new Map<string, Buffer>();
+  let against: Expected;
+
+  beforeAll(async () => {
+    against = await makeSite(both, TRANSLATED, TRANSLATED);
+  }, 180_000);
+
+  test('没有问题，分类页里确实是空列表，wiki 首页是静态列表', async () => {
+    expect(textIn(both, POTIONS)).toContain('<ul class="languages" data-from-head></ul>');
+    expect(textIn(both, ZH)).toContain('<ul class="languages" data-from-head></ul>');
+    expect(textIn(both, HOME)).not.toContain('data-from-head');
+    expect(textIn(both, HOME)).toContain('data-language');
+    expect(await problemsOf(both, against)).toEqual([]);
+  });
+
+  test('去掉 wiki 首页里的语言链接，另一种语言走不到', async () => {
+    const site = new Map(both);
+    change(site, HOME, /<ul class="languages">[\s\S]*?<\/ul>/, '');
+    const problems = await problemsOf(site, against);
+    expect(problems.map((one) => `${one.rule}:${one.condition} ${one.page}`)).toContain(
+      `reachable:unreached ${ZH}`,
+    );
   });
 });
