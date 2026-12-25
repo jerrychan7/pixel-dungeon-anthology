@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { setLanguage } from '@shared/i18n';
+import { anchorOf, createContext } from '../core/context';
+import { plainText, trustedHtml } from '../core/html';
+import { openScene } from '../core/scene';
 import { testCategory } from '../core/testing';
 import { collect } from './collect';
 import { equipment } from '.';
+import { MELEE_IDS, MISSILE_IDS } from './collect';
+import { draft } from './draft';
+import { render } from './render';
 
 testCategory(equipment);
 
@@ -34,5 +41,74 @@ describe('句子里用文字写的数', () => {
         '21:3',
       ].toSorted((a, b) => a.localeCompare(b, 'en')),
     );
+  });
+});
+
+// 一行里各格显示出来的文字。
+const cellsOf = (row: string): string[] =>
+  [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) =>
+    plainText(trustedHtml((cell[1] ?? '').replaceAll(/\s+/g, ' '))),
+  );
+const rowsOf = (html: string): string[] =>
+  [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) => row[1] ?? '');
+
+describe('武器页的总表', () => {
+  openScene();
+  setLanguage('en');
+  const data = collect();
+  const ctx = createContext({
+    language: 'en',
+    page: 'weapons',
+    shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+    category: 'equipment',
+    drafts: new Map([['equipment', draft]]),
+  });
+  const html = String(render('weapons', data, ctx));
+  const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
+  const row = (id: string): string[] =>
+    cellsOf(rowsOf(top).find((one) => one.includes(`href="#${anchorOf(id).anchor}"`)) ?? '');
+  const entry = (id: string): string[][] => {
+    const from = html.indexOf(`<section id="${anchorOf(id).anchor}">`);
+    return rowsOf(html.slice(from, html.indexOf('</section>', from))).map(cellsOf);
+  };
+  const fact = (id: string, label: string): string | undefined =>
+    entry(id).find(([first]) => first === label)?.[1];
+  const order = [...top.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+
+  it('每件武器一行', () => {
+    const ids = [...MELEE_IDS, ...MISSILE_IDS];
+    expect(order.toSorted((a, b) => String(a).localeCompare(String(b), 'en'))).toEqual(
+      ids.map((id) => anchorOf(id).anchor).toSorted((a, b) => a.localeCompare(b, 'en')),
+    );
+  });
+
+  it.each(MELEE_IDS)('%s 的数和条目里的一样', (id) => {
+    // 条目的等级表里 0 级那一行：等级、力量要求、伤害。
+    const plain = entry(id).find(([level]) => level === '0');
+    expect(row(id).slice(1)).toEqual([
+      fact(id, 'Strength need'),
+      plain?.[2],
+      fact(id, 'Turns per attack'),
+      fact(id, 'Accuracy'),
+    ]);
+  });
+
+  it.each(MISSILE_IDS)('%s 的数和条目里的一样', (id) => {
+    const damage =
+      fact(id, 'Damage') ?? entry(id).find(([level]) => level === '0')?.[2] ?? 'missing';
+    expect(row(id).slice(1, 4)).toEqual([
+      fact(id, 'Strength need'),
+      damage,
+      fact(id, 'Turns per throw'),
+    ]);
+  });
+
+  it('各组按力量要求从低到高', () => {
+    for (const body of top.split('<tbody>').slice(1)) {
+      const strengths = rowsOf(body.split('</tbody>')[0] ?? '').map((one) =>
+        Number(cellsOf(one)[1]),
+      );
+      expect(strengths).toEqual(strengths.toSorted((a, b) => a - b));
+    }
   });
 });

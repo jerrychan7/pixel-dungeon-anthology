@@ -109,6 +109,26 @@ tr > :first-child {
   border-inline-end: 1px solid var(--edge);
 }
 
+/* 一页开头的总表（layout/overview.ts）。它列了全部条目，页首目录不再显示。 */
+main:has(.overview) > .contents { display: none; }
+.overview table { width: 100%; }
+/* 窄屏时表伸进外框的内边距里一点，多出放名字的宽度。 */
+.overview .scroll { margin-inline: -8px; }
+.overview caption { text-align: start; color: var(--muted); padding-block: 0.25rem; }
+.overview th, .overview td { padding-inline: 0.125rem 0.1875rem; vertical-align: middle; }
+/* 表头在窄屏上分几行写，单词放不下时才从中间断开，320 像素宽时整张表不用横向滚动。 */
+.overview thead th { font-size: 0.6875rem; word-break: normal; overflow-wrap: break-word; hyphens: auto; text-wrap: balance; vertical-align: bottom; }
+.overview td { min-width: 0; font-size: 0.8125rem; }
+.overview tbody th { min-width: 4.75em; font-size: 0.875rem; font-weight: normal; hyphens: auto; }
+.overview tbody th a { display: flex; flex-direction: column; align-items: flex-start; }
+.overview small { display: block; color: var(--muted); font-size: 0.75rem; }
+.overview tbody + tbody tr:first-child > * { border-block-start: 2px solid var(--light); }
+.overview .wide { display: none; }
+@media (min-width: 40rem) {
+  .overview .wide { display: table-cell; }
+  .overview tbody th a { flex-direction: row; align-items: center; gap: 6px; }
+}
+
 .skip { position: absolute; inset-block-start: -10rem; }
 .skip:focus { position: static; display: inline-block; margin-block-end: 8px; }
 .hidden-text {

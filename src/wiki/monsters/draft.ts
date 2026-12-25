@@ -26,6 +26,9 @@ export const draft = {
       '经验后面写的是还能拿到经验的最高英雄等级。英雄比它高出超过 {n} 级后，平常的掉落也不再出现。',
     rules: { files: ['logic/actors/mobs/Mob.ts'], digest: 'f55532e0aeee' },
   },
+  monster: { en: 'Monster', 'zh-Hans': '怪物' },
+  variantTag: { en: 'Rare variant', 'zh-Hans': '稀有变种' },
+  rangedTag: { en: 'Ranged', 'zh-Hans': '远程' },
   meleeDamage: {
     en: 'Melee damage',
     'zh-Hans': '近战伤害',

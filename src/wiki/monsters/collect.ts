@@ -68,7 +68,7 @@ const BY_DEPTH: Readonly<Record<string, readonly number[]>> = {
 };
 
 // 腐臭老鼠不在出怪表里。
-const QUEST_DEPTHS = [2, 3, 4];
+export const QUEST_DEPTHS: readonly number[] = [2, 3, 4];
 
 const variantOf = (id: string): string | null =>
   Object.entries(mobVariants).find(([, variant]) => variant === id)?.[0] ?? null;

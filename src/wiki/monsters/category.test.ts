@@ -4,6 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { Char } from '@logic/actors/Char';
 import { idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
+import { setLanguage } from '@shared/i18n';
+import { anchorOf, createContext } from '../core/context';
+import { plainText, trustedHtml } from '../core/html';
 import { Generator } from '@logic/items/Generator';
 import { seededRandom, withRandom } from '../core/random';
 import { testCategory } from '../core/testing';
@@ -12,6 +15,8 @@ import { openScene, place, settle } from '../core/scene';
 import { collect, type MonsterRow } from './collect';
 import { ASSUMED_STRENGTH_POTIONS } from './drops';
 import { newMob, placed } from './probe';
+import { draft } from './draft';
+import { render } from './render';
 import { monsters } from '.';
 
 testCategory(monsters);
@@ -146,5 +151,85 @@ describe('用固定种子核对试调用', () => {
     // 页面写六分之一左右。
     expect(dropped).toBeGreaterThan(3);
     expect(dropped).toBeLessThan(20);
+  });
+});
+
+const monster = row;
+
+describe('怪物页的总表', () => {
+  openScene();
+  setLanguage('en');
+  const ctx = createContext({
+    language: 'en',
+    page: 'monsters',
+    shared: { drops: data.drops, found: [], foundRuns: 0, buffSources: [] },
+    category: 'monsters',
+    drafts: new Map([['monsters', draft]]),
+  });
+  const html = String(render(data, ctx));
+  const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
+  const text = (source: string): string =>
+    plainText(
+      trustedHtml(source.replaceAll(/<small>[\s\S]*?<\/small>/g, '').replaceAll(/\s+/g, ' ')),
+    );
+  const cellsOf = (row: string): string[] =>
+    [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => text(cell[1] ?? ''));
+  const rowsOf = (source: string): string[] =>
+    [...source.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) => row[1] ?? '');
+  const anchor = (one: MonsterRow): string => anchorOf(one.id).anchor;
+  const row = (one: MonsterRow): string[] =>
+    cellsOf(rowsOf(top).find((line) => line.includes(`href="#${anchor(one)}"`)) ?? '');
+  const entry = (one: MonsterRow): string[][] => {
+    const from = html.indexOf(`<section id="${anchor(one)}">`);
+    return rowsOf(html.slice(from, html.indexOf('</section>', from))).map(cellsOf);
+  };
+  const order = [...top.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+
+  it('每种怪一行，稀有变种紧跟常见种', () => {
+    expect(order).toHaveLength(data.monsters.length);
+    expect(new Set(order)).toEqual(new Set(data.monsters.map(anchor)));
+    for (const one of data.monsters) {
+      if (one.variantOf !== null) {
+        expect(order.indexOf(anchor(one)) - 1).toBe(order.indexOf(anchorOf(one.variantOf).anchor));
+      }
+    }
+  });
+
+  it('常见种按最早出现的层排，没有固定出怪层的排在最后', () => {
+    const firsts = order.flatMap((name) => {
+      const one = data.monsters.find((other) => anchor(other) === name);
+      return one === undefined || one.variantOf !== null
+        ? []
+        : [one.floors[0]?.depth ?? Number.POSITIVE_INFINITY];
+    });
+    expect(firsts).toEqual(firsts.toSorted((a, b) => a - b));
+  });
+
+  // 条目里的数值是两列的表：标签、数值。
+  it('数值固定的怪，生命和近战伤害和条目里的一样', () => {
+    // 变种条目里省掉了和常见种相同的行，只比常见种。
+    for (const one of data.monsters.filter(
+      (m) => m.byDepth === undefined && m.variantOf === null,
+    )) {
+      const fact = (label: string): string | undefined =>
+        entry(one).find(([first]) => first === label)?.[1];
+      const [, , health, damage] = row(one);
+      expect(health).toBe(fact('Health'));
+      expect(damage).toBe(fact('Melee damage') ?? fact('Damage') ?? '');
+    }
+  });
+
+  it('随层数变的怪，生命是各层数值表里的最小到最大', () => {
+    for (const one of data.monsters.filter((m) => m.byDepth !== undefined)) {
+      const healths = one.byDepth?.map(({ health }) => health) ?? [];
+      const [low, high] = [Math.min(...healths), Math.max(...healths)];
+      expect(row(one)[2]).toBe(low === high ? `${low}` : `${low}–${high}`);
+    }
+  });
+
+  it('层数写成段，只隔着首领层时连着', () => {
+    const floors = (name: string): string | undefined => row(monster(name))[1];
+    expect(floors('Gnoll')).toBe('2–4, 8');
+    expect(floors('Swarm')).toBe('3–9');
   });
 });

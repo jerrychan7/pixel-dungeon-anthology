@@ -4,6 +4,7 @@ import { itemChances } from '@content/item-chances';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { capitalizeShown } from '@shared/i18n';
+import { overview, type OverviewRow } from '../layout/overview';
 import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
 import { COMMON_NUMBERS } from '../core/draft';
@@ -481,12 +482,86 @@ function classEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   );
 }
 
+// 按力量要求从低到高；相同的保持原来的次序。
+function byStrength(
+  ids: readonly EntryId[],
+  records: Readonly<Record<string, { readonly strength: number }>>,
+): EntryId[] {
+  return ids.toSorted((a, b) => must(records[a]).strength - must(records[b]).strength);
+}
+
+function nameCell(ctx: RenderContext, id: EntryId): Html {
+  const image = ctx.sprite(itemSprite(itemOf(id).image()));
+  return ctx.link(id, html`${image}<span>${ctx.title(id)}</span>`);
+}
+
+// 投掷武器命中时挂给敌人的状态。
+function onHit(data: Data, ctx: RenderContext, id: EntryId): HtmlValue {
+  const weapon = must(data.missiles[id]);
+  const names = [
+    weapon.paralysis !== null && 'Paralysis',
+    weapon.cripple !== null && 'Cripple',
+    weapon.burning !== null && 'Burning',
+    weapon.bleedingEqualsDamage !== null && 'Bleeding',
+  ].filter((name) => name !== false);
+  return names.length === 0 ? '—' : joined(names.map((name) => statusLink(ctx, name)));
+}
+
+// 页首总表。近战的伤害取没强化过的那一行。
+function weaponOverview(
+  data: Data,
+  ctx: RenderContext,
+  melee: readonly EntryId[],
+  missiles: readonly EntryId[],
+): Html {
+  const caption = (title: Html): Html => html`${title} · ${ctx.common('level')} ${signed(0)}`;
+  const columns = (...labels: Html[]) =>
+    [ctx.text('weapon'), ctx.text('strengthNeed'), ctx.common('damage'), ...labels].map(
+      (label) => ({ label }),
+    );
+  const meleeRows: OverviewRow[] = melee.map((id) => {
+    const weapon = must(data.melee[id]);
+    const plain = must(weapon.levels.find(({ level }) => level === 0));
+    return {
+      name: nameCell(ctx, id),
+      cells: [
+        weapon.strength,
+        span(plain.damage),
+        ltr(weapon.attackTime),
+        percent(weapon.accuracy),
+      ],
+    };
+  });
+  const missileRows: OverviewRow[] = missiles.map((id) => {
+    const weapon = must(data.missiles[id]);
+    return {
+      name: nameCell(ctx, id),
+      cells: [weapon.strength, span(weapon.damage), ltr(weapon.attackTime), onHit(data, ctx, id)],
+    };
+  });
+  return overview(ctx.common('contents'), [
+    {
+      caption: caption(ctx.text('meleeTitle')),
+      columns: columns(ctx.text('attackTime'), ctx.text('accuracy')),
+      groups: [meleeRows],
+    },
+    {
+      caption: caption(ctx.text('thrownTitle')),
+      columns: columns(ctx.text('throwTime'), ctx.text('onHit')),
+      groups: [missileRows],
+    },
+  ]);
+}
+
 export function render(page: PageId, data: Data, ctx: RenderContext): Html {
   if (page === 'weapons') {
     const ids = [...MELEE_IDS, ...MISSILE_IDS];
-    return html`${pageTop(ctx, html`${sourceNotes(data, ctx, ids)} ${weaponRules(data, ctx)}`)}
-    ${MELEE_IDS.map((id) => meleeEntry(data, ctx, id))}
-    ${MISSILE_IDS.map((id) => missileEntry(data, ctx, id))}`;
+    const melee = byStrength(MELEE_IDS, data.melee);
+    const missiles = byStrength(MISSILE_IDS, data.missiles);
+    return html`${weaponOverview(data, ctx, melee, missiles)}
+    ${pageTop(ctx, html`${sourceNotes(data, ctx, ids)} ${weaponRules(data, ctx)}`)}
+    ${melee.map((id) => meleeEntry(data, ctx, id))}
+    ${missiles.map((id) => missileEntry(data, ctx, id))}`;
   }
   const notes = sourceNotes(data, ctx, ARMOR_IDS);
   return html`${pageTop(ctx, html`${notes} ${armorRules(data, ctx)}`)}

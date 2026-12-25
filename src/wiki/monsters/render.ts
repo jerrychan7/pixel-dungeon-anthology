@@ -7,8 +7,10 @@ import type { RenderContext } from '../core/category';
 import { objectOf } from '../core/game';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import { mobSprite } from '../core/png';
+import { overview, type OverviewRow } from '../layout/overview';
 import type { Drop, Range } from '../core/types';
-import type { Data, MonsterRow } from './collect';
+import { type Data, type MonsterRow, QUEST_DEPTHS } from './collect';
+import { REGULAR_DEPTHS } from './floors';
 import { ASSUMED_STRENGTH_POTIONS } from './drops';
 
 const span = ({ min, max }: Range): Html => range(min, max);
@@ -559,12 +561,128 @@ function section(monster: MonsterRow, data: Data, ctx: RenderContext): Html {
   );
 }
 
+// 几个层数写成几段。中间只隔着不出普通怪物的层（首领层等）时算连着。
+function floorRuns(depths: readonly number[], ctx: RenderContext): HtmlValue {
+  const runs: { from: number; to: number }[] = [];
+  for (const depth of depths) {
+    const last = runs.at(-1);
+    if (last !== undefined && REGULAR_DEPTHS.every((one) => one <= last.to || one >= depth)) {
+      last.to = depth;
+    } else {
+      runs.push({ from: depth, to: depth });
+    }
+  }
+  const separator = ctx.language === 'zh-Hans' ? '、' : ', ';
+  return runs.map(({ from, to }, i) => [i > 0 && separator, range(from, to)]);
+}
+
+// 有固定出怪层的按最早出现的层排，稀有变种紧跟常见种。其余的（任务、特殊房间等）另成一组。
+function overviewGroups(data: Data): MonsterRow[][] {
+  const first = (monster: MonsterRow): number => monster.floors[0]?.depth ?? 0;
+  const spawned = data.monsters.filter((monster) => monster.floors.length > 0);
+  const common = spawned
+    .filter((monster) => monster.variantOf === null)
+    .toSorted((a, b) => first(a) - first(b));
+  return [
+    common.flatMap((monster) => [
+      monster,
+      ...spawned.filter((one) => one.variantOf === monster.id),
+    ]),
+    data.monsters.filter((monster) => monster.floors.length === 0),
+  ];
+}
+
+// 一种怪在各层的最小和最大。没有按层数值的只有它自己这一份。
+function extremes(monster: MonsterRow) {
+  const rows = monster.byDepth ?? [];
+  const spread = (values: readonly number[]): Range => ({
+    min: Math.min(...values),
+    max: Math.max(...values),
+  });
+  const damages =
+    monster.weapons?.map(({ damage }) => damage) ??
+    (monster.byDepth === undefined ? [monster.damage] : rows.map(({ damage }) => damage)).filter(
+      (damage) => damage !== null,
+    );
+  const byDepth = monster.byDepth !== undefined;
+  return {
+    health: spread(byDepth ? rows.map((row) => row.health) : [monster.health]),
+    armor: Math.max(...(byDepth ? rows.map((row) => row.armor) : [monster.armor])),
+    damage:
+      damages.length === 0
+        ? null
+        : {
+            min: Math.min(...damages.map(({ min }) => min)),
+            max: Math.max(...damages.map(({ max }) => max)),
+          },
+    youHit: spread(byDepth ? rows.map((row) => row.youHit) : [monster.youHit ?? 0]),
+    hitsYou: spread(
+      byDepth ? rows.flatMap((row) => [row.hitsYou.min, row.hitsYou.max]) : [monster.hitsYou ?? 0],
+    ),
+  };
+}
+
+function overviewRow(monster: MonsterRow, ctx: RenderContext): OverviewRow {
+  const values = extremes(monster);
+  const { id, zap } = monster;
+  const mob = objectOf(id);
+  if (!(mob instanceof Mob) || mob.spriteId === null) {
+    throw new TypeError(`${id} 没有图。`);
+  }
+  const tag =
+    monster.variantOf !== null
+      ? ctx.text('variantTag')
+      : monster.byDepth !== undefined && ctx.text('byDepth');
+  const name = ctx.link(
+    id,
+    html`${ctx.sprite(mobSprite(mob.spriteId))}<span
+        >${ctx.title(id)}${tag !== false && html`<small>${tag}</small>`}</span
+      >`,
+  );
+  const depths =
+    monster.floors.length > 0
+      ? monster.floors.map(({ depth }) => depth)
+      : (monster.byDepth?.map(({ depth }) => depth) ?? QUEST_DEPTHS);
+  return {
+    name,
+    cells: [
+      floorRuns(depths, ctx),
+      span(values.health),
+      [
+        values.damage !== null && span(values.damage),
+        zap !== undefined && html`<small>${ctx.text('rangedTag')}<br />${span(zap.damage)}</small>`,
+      ],
+      chances(values.youHit),
+      chances(values.hitsYou),
+      range(0, values.armor),
+    ],
+  };
+}
+
+function monsterOverview(data: Data, ctx: RenderContext): Html {
+  return overview(ctx.common('contents'), [
+    {
+      caption: ctx.common('page.monsters'),
+      columns: [
+        { label: ctx.text('monster') },
+        { label: ctx.common('depth') },
+        { label: ctx.common('health') },
+        { label: ctx.common('damage') },
+        { label: ctx.common('youHit') },
+        { label: ctx.common('hitsYou'), wide: true },
+        { label: ctx.common('armor'), wide: true },
+      ],
+      groups: overviewGroups(data).map((group) => group.map((one) => overviewRow(one, ctx))),
+    },
+  ]);
+}
+
 export function render(data: Data, ctx: RenderContext): Html {
   const rules = html`<p>${ctx.text('introHit')}</p>
     <p>${ctx.text('introResist')}</p>
     <p>${ctx.text('introLevel', { n: ltr(data.lootMargin) })}</p>
     <p>${ctx.text('introDuration', { ring: ctx.link('items.rings.RingOfElements') })}</p>`;
-  return html`${ctx.rules(ctx.text('aboutFigures'), rules)}
+  return html`${monsterOverview(data, ctx)} ${ctx.rules(ctx.text('aboutFigures'), rules)}
     <p>
       ${ctx.text('respawnPointer', { page: ctx.pageLink('floors', undefined, 'new-monsters') })}
     </p>

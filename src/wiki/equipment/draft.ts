@@ -25,6 +25,8 @@ const CLASS_ARMOR = {
 
 export const draft = {
   // 小标题和表头
+  weapon: { en: 'Weapon', 'zh-Hans': '武器' },
+  meleeTitle: { en: 'Melee weapons', 'zh-Hans': '近战武器' },
   strengthTitle: { en: 'Strength need', 'zh-Hans': '力量要求' },
   upgradeTitle: { en: 'Upgrades', 'zh-Hans': '强化' },
   wearTitle: { en: 'Durability', 'zh-Hans': '耐久' },
