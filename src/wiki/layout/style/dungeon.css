@@ -22,11 +22,12 @@
       4px 4px
     );
     /*
-     * 页首画面正好露出一排拱门和一格地板，首页露出两排。读者把字号调大、标题放不下时跟着变高：后一项是
+     * 页首画面正好露出一排拱门和一格半地板，首页露出两排。读者把字号调大、标题放不下时跟着变高：后一项是
      * 标题、站着的东西和上下间隔加起来的高度，首页还有标志。
      */
     --tile: 32px;
-    --scene: max(128px + var(--tile), var(--h1) * 1.3 + 48px + 4rem);
+    --ground: calc(var(--tile) * 1.5);
+    --scene: max(128px + var(--ground), var(--h1) * 1.3 + 48px + 4rem + var(--tile) / 2);
 
     /* 五个区域的地板，和取自那个区域的颜色：苔藓、砂岩、矿石、蓝石砖、岩浆。 */
     &[data-region='0'] {
@@ -67,14 +68,17 @@
       justify-content: flex-end;
       gap: 0.75rem;
       min-height: var(--scene);
-      padding: 1.5rem 1rem calc(var(--tile) / 2);
+      padding: 1.5rem 1rem var(--tile);
       margin-inline: -0.75rem;
       overflow: hidden;
+      /* 地板往下渐渐变成页面的底色，和下面的内容之间没有一条硬边。 */
       background:
-        var(--floor) 0 100% / var(--tile) var(--tile) repeat-x,
-        linear-gradient(transparent 40%, #0009) 0 0 / 100% calc(100% - var(--tile)) no-repeat,
-        var(--arcs-front) 50% calc(100% - var(--tile)) / 128px,
-        var(--arcs-back) 50% calc(100% - var(--tile)) / 64px #000;
+        linear-gradient(#0000 25%, var(--page)) 0 100% / 100% var(--ground) no-repeat,
+        var(--floor) 0 calc(100% - var(--tile) / 2) / var(--tile) var(--tile) repeat-x,
+        var(--floor) 0 calc(100% + var(--tile) / 2) / var(--tile) var(--tile) repeat-x,
+        linear-gradient(transparent 40%, #0009) 0 0 / 100% calc(100% - var(--ground)) no-repeat,
+        var(--arcs-front) 50% calc(100% - var(--ground)) / 128px,
+        var(--arcs-back) 50% calc(100% - var(--ground)) / 64px #000;
       image-rendering: pixelated;
     }
     .logo {
@@ -88,7 +92,7 @@
       height: 48px;
     }
     &[data-page='home'] {
-      --scene: max(256px + var(--tile), var(--h2) * 1.3 + 188px + 4.25rem);
+      --scene: max(256px + var(--ground), var(--h2) * 1.3 + 188px + 4.25rem + var(--tile) / 2);
 
       .scene {
         align-items: center;
@@ -150,9 +154,22 @@
     section > .slot {
       width: 56px;
       height: 56px;
-      background:
-        linear-gradient(#0000 60%, #0007),
-        var(--floor) 50% 50% / 32px;
+      position: relative;
+      isolation: isolate;
+      background: none;
+    }
+    /*
+     * 地板也往下渐渐变淡，露出资料卡的底色。单独画在一层里，遮罩才不会把图一起变淡；改用一层底色盖上去的话，
+     * 图的位置不是整像素时四边会露出一圈细线。
+     */
+    section > .slot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--floor) 50% 50% / 32px;
+      image-rendering: pixelated;
+      mask-image: linear-gradient(#000 25%, #0000);
     }
     .facts th {
       font-size: 0.875rem;
@@ -242,7 +259,7 @@
       --tile: 48px;
 
       .scene {
-        padding-block-end: 1.75rem;
+        padding-block-end: calc(1.75rem + var(--tile) / 2);
       }
       .cast {
         gap: 3rem 2rem;
@@ -267,7 +284,9 @@
       section > .slot {
         height: 128px;
         margin-block-start: calc(var(--h2) * -1.3);
-        background-size: auto, 48px;
+      }
+      section > .slot::before {
+        background-size: 48px;
       }
       section > .slot > .sprite {
         scale: 2;
