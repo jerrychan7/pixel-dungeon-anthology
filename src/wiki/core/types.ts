@@ -19,6 +19,7 @@ export type CategoryName =
   | 'monsters'
   | 'bosses-characters'
   | 'effects'
+  | 'badges'
   | 'enchantments'
   | 'levels'
   | 'layout'

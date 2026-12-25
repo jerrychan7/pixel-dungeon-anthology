@@ -1,0 +1,322 @@
+{
+  "monsters": [
+    {
+      "badge": "MONSTERS_SLAIN_1",
+      "n": 10
+    },
+    {
+      "badge": "MONSTERS_SLAIN_2",
+      "n": 50
+    },
+    {
+      "badge": "MONSTERS_SLAIN_3",
+      "n": 150
+    },
+    {
+      "badge": "MONSTERS_SLAIN_4",
+      "n": 250
+    }
+  ],
+  "gold": [
+    {
+      "badge": "GOLD_COLLECTED_1",
+      "n": 100
+    },
+    {
+      "badge": "GOLD_COLLECTED_2",
+      "n": 500
+    },
+    {
+      "badge": "GOLD_COLLECTED_3",
+      "n": 2500
+    },
+    {
+      "badge": "GOLD_COLLECTED_4",
+      "n": 7500
+    }
+  ],
+  "level": [
+    {
+      "badge": "LEVEL_REACHED_1",
+      "n": 6
+    },
+    {
+      "badge": "LEVEL_REACHED_2",
+      "n": 12
+    },
+    {
+      "badge": "LEVEL_REACHED_3",
+      "n": 18
+    },
+    {
+      "badge": "LEVEL_REACHED_4",
+      "n": 24
+    }
+  ],
+  "strength": [
+    {
+      "badge": "STRENGTH_ATTAINED_1",
+      "n": 13
+    },
+    {
+      "badge": "STRENGTH_ATTAINED_2",
+      "n": 15
+    },
+    {
+      "badge": "STRENGTH_ATTAINED_3",
+      "n": 17
+    },
+    {
+      "badge": "STRENGTH_ATTAINED_4",
+      "n": 19
+    }
+  ],
+  "food": [
+    {
+      "badge": "FOOD_EATEN_1",
+      "n": 10
+    },
+    {
+      "badge": "FOOD_EATEN_2",
+      "n": 20
+    },
+    {
+      "badge": "FOOD_EATEN_3",
+      "n": 30
+    },
+    {
+      "badge": "FOOD_EATEN_4",
+      "n": 40
+    }
+  ],
+  "cooked": [
+    {
+      "badge": "POTIONS_COOKED_1",
+      "n": 3
+    },
+    {
+      "badge": "POTIONS_COOKED_2",
+      "n": 6
+    },
+    {
+      "badge": "POTIONS_COOKED_3",
+      "n": 9
+    },
+    {
+      "badge": "POTIONS_COOKED_4",
+      "n": 12
+    }
+  ],
+  "item": [
+    {
+      "badge": "ITEM_LEVEL_1",
+      "n": 3
+    },
+    {
+      "badge": "ITEM_LEVEL_2",
+      "n": 6
+    },
+    {
+      "badge": "ITEM_LEVEL_3",
+      "n": 9
+    },
+    {
+      "badge": "ITEM_LEVEL_4",
+      "n": 12
+    }
+  ],
+  "games": [
+    {
+      "badge": "GAMES_PLAYED_1",
+      "n": 10
+    },
+    {
+      "badge": "GAMES_PLAYED_2",
+      "n": 100
+    },
+    {
+      "badge": "GAMES_PLAYED_3",
+      "n": 500
+    },
+    {
+      "badge": "GAMES_PLAYED_4",
+      "n": 2000
+    }
+  ],
+  "piranhas": [
+    {
+      "badge": "PIRANHAS",
+      "n": 6
+    }
+  ],
+  "night": [
+    {
+      "badge": "NIGHT_HUNTER",
+      "n": 15
+    }
+  ],
+  "combo": [
+    {
+      "badge": "MASTERY_COMBO",
+      "n": 7
+    }
+  ],
+  "identified": {
+    "potions": {
+      "n": 11,
+      "total": 12
+    },
+    "scrolls": {
+      "n": 11,
+      "total": 12
+    },
+    "rings": {
+      "n": 10,
+      "total": 12
+    },
+    "wands": {
+      "n": 11,
+      "total": 12
+    }
+  },
+  "bosses": [
+    {
+      "depth": 5,
+      "badge": "BOSS_SLAIN_1"
+    },
+    {
+      "depth": 10,
+      "badge": "BOSS_SLAIN_2"
+    },
+    {
+      "depth": 15,
+      "badge": "BOSS_SLAIN_3"
+    },
+    {
+      "depth": 20,
+      "badge": "BOSS_SLAIN_4"
+    }
+  ],
+  "nightEnds": 7,
+  "torchView": 4,
+  "challenges": [
+    {
+      "mask": 1,
+      "replaced": [
+        "items.food.ChargrilledMeat",
+        "items.food.Food",
+        "items.food.FrozenCarpaccio",
+        "items.food.MysteryMeat",
+        "items.food.OverpricedRation",
+        "items.food.Pasty"
+      ]
+    },
+    {
+      "mask": 2,
+      "replaced": [
+        "items.armor.ClothArmor",
+        "items.armor.HuntressArmor",
+        "items.armor.LeatherArmor",
+        "items.armor.MageArmor",
+        "items.armor.MailArmor",
+        "items.armor.PlateArmor",
+        "items.armor.RogueArmor",
+        "items.armor.ScaleArmor",
+        "items.armor.WarriorArmor"
+      ]
+    },
+    {
+      "mask": 4,
+      "replaced": [
+        "items.potions.PotionOfHealing"
+      ]
+    },
+    {
+      "mask": 8,
+      "replaced": [
+        "items.bags.SeedPouch"
+      ]
+    },
+    {
+      "mask": 16,
+      "replaced": []
+    },
+    {
+      "mask": 32,
+      "replaced": []
+    },
+    {
+      "mask": 64,
+      "replaced": [
+        "items.scrolls.ScrollOfIdentify",
+        "items.scrolls.ScrollOfMagicMapping",
+        "items.scrolls.ScrollOfRecharging",
+        "items.scrolls.ScrollOfRemoveCurse",
+        "items.scrolls.ScrollOfTeleportation",
+        "items.scrolls.ScrollOfChallenge",
+        "items.scrolls.ScrollOfTerror",
+        "items.scrolls.ScrollOfLullaby",
+        "items.scrolls.ScrollOfPsionicBlast",
+        "items.scrolls.ScrollOfMirrorImage",
+        "items.scrolls.ScrollOfEnchantment",
+        "items.bags.ScrollHolder"
+      ]
+    }
+  ],
+  "darkness": [
+    {
+      "from": 1,
+      "to": 10,
+      "normal": 8,
+      "dark": 3
+    },
+    {
+      "from": 11,
+      "to": 15,
+      "normal": 6,
+      "dark": 6
+    },
+    {
+      "from": 16,
+      "to": 21,
+      "normal": 8,
+      "dark": 3
+    },
+    {
+      "from": 22,
+      "to": 22,
+      "normal": 3,
+      "dark": 3
+    },
+    {
+      "from": 23,
+      "to": 23,
+      "normal": 2,
+      "dark": 2
+    },
+    {
+      "from": 24,
+      "to": 24,
+      "normal": 1,
+      "dark": 1
+    },
+    {
+      "from": 25,
+      "to": 25,
+      "normal": 3,
+      "dark": 3
+    },
+    {
+      "from": 26,
+      "to": 26,
+      "normal": 8,
+      "dark": 3
+    }
+  ],
+  "score": {
+    "perLevelAndFloor": 100,
+    "perGold": 1,
+    "win": 2,
+    "kept": 6
+  }
+}

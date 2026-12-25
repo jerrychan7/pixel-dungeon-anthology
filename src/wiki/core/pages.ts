@@ -22,6 +22,8 @@ export const PAGES = {
   characters: 'bosses-characters',
   effects: 'effects',
   enchantments: 'enchantments',
+  badges: 'badges',
+  challenges: 'badges',
   floors: 'levels',
   rooms: 'levels',
   'mechanics/combat': 'mechanics/combat',

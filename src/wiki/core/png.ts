@@ -19,15 +19,20 @@ export function sheetSize(sheet: string): { width: number; height: number } {
 const ITEM_SIZE = 16;
 
 /** 物品图，image 是 Item.image() 的值。 */
-export function itemSprite(image: number): SpriteRef {
-  const columns = sheetSize('items.png').width / ITEM_SIZE;
+export function itemSprite(image: number, sheet = 'items.png'): SpriteRef {
+  const columns = sheetSize(sheet).width / ITEM_SIZE;
   return {
-    sheet: 'items.png',
+    sheet,
     x: (image % columns) * ITEM_SIZE,
     y: Math.floor(image / columns) * ITEM_SIZE,
     width: ITEM_SIZE,
     height: ITEM_SIZE,
   };
+}
+
+/** 徽章图，image 是 Badge.image() 的值。 */
+export function badgeSprite(image: number): SpriteRef {
+  return itemSprite(image, 'badges.png');
 }
 
 /** 怪物和角色待机动画的第一帧，spriteId 是对象的 spriteId。 */

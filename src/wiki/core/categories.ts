@@ -1,5 +1,6 @@
 // 全部分类。新分类在各自的目录里写，这里只登记一次，之后不用改。
 
+import { badges } from '../badges';
 import { bossesCharacters } from '../bosses-characters';
 import { effects } from '../effects';
 import { enchantments } from '../enchantments';
@@ -26,6 +27,7 @@ export const CATEGORIES: readonly Category[] = [
   monsters,
   bossesCharacters,
   effects,
+  badges,
   enchantments,
   levels,
   combat,

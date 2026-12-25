@@ -29,5 +29,6 @@ export const draft = {
   groupItems: { en: 'Items', 'zh-Hans': '物品' },
   groupCreatures: { en: 'Creatures and effects', 'zh-Hans': '生物和状态' },
   groupDungeon: { en: 'Dungeon', 'zh-Hans': '地牢' },
+  groupRecords: { en: 'Badges and challenges', 'zh-Hans': '徽章和挑战' },
   groupRules: { en: 'Rules', 'zh-Hans': '规则说明' },
 } satisfies Draft;

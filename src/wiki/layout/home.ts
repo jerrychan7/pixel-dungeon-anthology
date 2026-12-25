@@ -6,8 +6,9 @@ import type { RenderContext } from '../core/category';
 import { itemOf, objectOf } from '../core/game';
 import { html, type Html } from '../core/html';
 import type { PageId } from '../core/pages';
-import { itemSprite, mobSprite } from '../core/png';
+import { badgeSprite, itemSprite, mobSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
+import { Badge } from '@content/Badge';
 import { Char } from '@logic/actors/Char';
 import type { draft } from './draft';
 
@@ -18,6 +19,7 @@ const GROUPS: readonly (readonly [keyof typeof draft, readonly PageId[]])[] = [
   ],
   ['groupCreatures', ['monsters', 'bosses', 'characters', 'effects', 'enchantments']],
   ['groupDungeon', ['floors', 'rooms']],
+  ['groupRecords', ['badges', 'challenges']],
   [
     'groupRules',
     ['mechanics/combat', 'mechanics/hunger', 'mechanics/levelling', 'mechanics/identification'],
@@ -60,6 +62,8 @@ export function collect(): Partial<Record<PageId, SpriteRef>> {
     effects: tile('buffs.png', 3, 7),
     enchantments: item('items.scrolls.ScrollOfEnchantment'),
     // 原版地形图里向下的楼梯和门。
+    badges: badgeSprite(Badge.image('VICTORY')),
+    challenges: badgeSprite(Badge.image('CHAMPION')),
     floors: tile('tiles0.png', 8, 16),
     rooms: tile('tiles0.png', 5, 16),
     'mechanics/combat': item('items.weapon.melee.Dagger'),

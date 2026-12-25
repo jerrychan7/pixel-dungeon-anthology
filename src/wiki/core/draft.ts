@@ -94,6 +94,8 @@ export const common = {
   'page.characters': { en: 'Characters', 'zh-Hans': '角色' },
   'page.effects': { en: 'Status effects', 'zh-Hans': '状态' },
   'page.enchantments': { en: 'Enchantments and glyphs', 'zh-Hans': '附魔和刻印' },
+  'page.badges': { en: 'Badges', 'zh-Hans': '徽章' },
+  'page.challenges': { en: 'Challenges and score', 'zh-Hans': '挑战与得分' },
   'page.floors': { en: 'Floors', 'zh-Hans': '楼层' },
   'page.rooms': { en: 'Rooms', 'zh-Hans': '房间' },
   'page.mechanics/combat': { en: 'Hitting and damage', 'zh-Hans': '命中与伤害' },
