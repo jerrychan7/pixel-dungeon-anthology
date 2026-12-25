@@ -25,15 +25,9 @@ import { WindowHost } from '../windows/WindowHost';
 import { ExitButton } from './ExitButton';
 import { type LightSpeck, lightSpecks } from './page-data';
 import { fitScale, focusPage, listenEscape } from './page-frame';
-import type { Launch } from './pages';
+import type { Launch, NewGame } from './pages';
 import { initialClass, newGameStep, startButtons } from './start-state';
-import {
-  openChallenges,
-  openClass,
-  openConfirm,
-  openIntro,
-  openLockedChallenges,
-} from './start-windows';
+import { openChallenges, openClass, openConfirm, openLockedChallenges } from './start-windows';
 import { Words } from '../widgets/Words';
 import '../widgets/widgets.css';
 import './pages.css';
@@ -68,6 +62,8 @@ export function StartScene(props: {
   /** 上一次进地牢没有成功时要告诉玩家的话 */
   error: string | null;
   onLaunch: (launch: Launch) => void;
+  /** 第一次玩时先去介绍页，介绍页关掉以后照 launch 开局 */
+  onIntro: (launch: NewGame) => void;
   onBack: () => void;
 }) {
   // 这一页自己开的窗口没有逻辑提的问题。
@@ -85,22 +81,20 @@ export function StartScene(props: {
     return current.kind === 'saved' ? current : null;
   };
 
-  const start = () => {
-    props.onLaunch({
-      kind: 'new',
-      heroClass: selected(),
-      challenges: challenges(),
-      skipFirstStory: false,
-    });
-  };
+  const newLaunch = (): NewGame => ({
+    kind: 'new',
+    heroClass: selected(),
+    challenges: challenges(),
+    skipFirstStory: false,
+  });
 
   const newGame = (confirmed: boolean) => {
     const step = newGameStep(saved() !== null, confirmed, props.settings.intro());
     if (step === 'intro') {
       props.settings.setIntro(false);
-      openIntro(stack, start);
+      props.onIntro(newLaunch());
     } else if (step === 'start') {
-      start();
+      props.onLaunch(newLaunch());
     } else {
       openConfirm(stack, () => {
         newGame(true);

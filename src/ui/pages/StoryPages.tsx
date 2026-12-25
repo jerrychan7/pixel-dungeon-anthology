@@ -1,4 +1,4 @@
-// 结局页、护身符页接到页面切换上。新写的。
+// 介绍页、结局页、护身符页接到页面切换上。新写的。
 
 import { FAILURE, type Text } from '../failure-messages';
 import { GameInput } from '@logic/GameInput';
@@ -6,6 +6,7 @@ import type { ImageStore } from '@render/textures/ImageStore';
 import { Show } from 'solid-js';
 import { endWithAmulet } from '../leave-dungeon';
 import { AmuletScene } from './AmuletScene';
+import { IntroScene } from './IntroScene';
 import type { Page } from './navigation';
 import { pageAfterAmulet } from './scene-data';
 import { SurfaceScene } from './SurfaceScene';
@@ -41,6 +42,15 @@ export function StoryPages(props: {
 
   return (
     <>
+      <Show when={pageOf('intro')} keyed>
+        {(current) => (
+          <IntroScene
+            onDone={() => {
+              props.go({ kind: 'dungeon', launch: current.launch });
+            }}
+          />
+        )}
+      </Show>
       <Show when={pageOf('surface')} keyed>
         {(current) => (
           <SurfaceScene

@@ -169,7 +169,13 @@ test.each([
   [
     '选职业页',
     (onBack: () => void) => (
-      <StartScene settings={appSettings} error={null} onLaunch={none} onBack={onBack} />
+      <StartScene
+        settings={appSettings}
+        error={null}
+        onLaunch={none}
+        onIntro={none}
+        onBack={onBack}
+      />
     ),
   ],
   ['护身符页', (onStay: () => void) => <AmuletScene noText onExit={none} onStay={onStay} />],

@@ -5,7 +5,7 @@
 // 对应 [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#noFade)。
 
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
-import type { DungeonExit, Launch } from './pages';
+import type { DungeonExit, Launch, NewGame } from './pages';
 
 export type Page =
   | { readonly kind: 'title' }
@@ -13,6 +13,8 @@ export type Page =
   | { readonly kind: 'rankings' }
   | { readonly kind: 'badges' }
   | { readonly kind: 'about' }
+  /** 第一次玩时开局前的介绍页，关掉以后照 launch 进地牢 */
+  | { readonly kind: 'intro'; readonly launch: NewGame }
   | { readonly kind: 'dungeon'; readonly launch: Launch }
   | {
       readonly kind: 'surface';
@@ -32,10 +34,10 @@ const MENU_PAGES: ReadonlySet<Page['kind']> = new Set([
 
 /**
  * 换页时新的一页要不要从黑色淡入，from 是 null 表示刚打开网页。菜单类页面之间直接换；
- * 启动、从地牢、结局页、护身符页回来，以及进结局页、护身符页时淡入。地牢页的淡入归画面。
+ * 启动、从地牢、结局页、护身符页回来，以及进介绍页、结局页、护身符页时淡入。地牢页的淡入归画面。
  */
 export function fadesIn(from: Page['kind'] | null, to: Page['kind']): boolean {
-  if (to === 'surface' || to === 'amulet') {
+  if (to === 'intro' || to === 'surface' || to === 'amulet') {
     return true;
   }
   return MENU_PAGES.has(to) && (from === null || !MENU_PAGES.has(from));

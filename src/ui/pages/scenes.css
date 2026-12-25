@@ -4,6 +4,18 @@
   background: #000;
 }
 
+/* 介绍页的故事窗口是模态对话框，在最上层，.pd-fading 的黑色盖层盖不到它。背景是纯黑的，所以让
+   窗口自己从透明变出来，看上去和原版盖一层黑色再变透明一样。 */
+.pd-fading .pd-intro-page .pd-window {
+  animation: pd-intro-fade 1s linear;
+}
+
+@keyframes pd-intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .pd-interlevel {
   position: fixed;
   inset: 0;

@@ -22,6 +22,7 @@ export const COMPONENTS = {
   Hud: '.pd-hud',
   'hud-sprite': '.pd-tool .pd-sprite',
   InterlevelScene: '.pd-interlevel',
+  IntroScene: '.pd-intro-page',
   LanguageButton: '.pd-lang',
   LanguageList: '.pd-languages',
   LanguageNotice: '.bottom-notices [role="alert"] .pd-notice-actions > button + button',

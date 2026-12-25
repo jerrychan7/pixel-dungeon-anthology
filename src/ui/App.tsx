@@ -273,7 +273,7 @@ export default function App() {
           }}
         >
           <Archs
-            hidden={page().kind === 'dungeon' || page().kind === 'amulet'}
+            hidden={['dungeon', 'intro', 'amulet'].includes(page().kind)}
             reversed={page().kind === 'surface'}
           />
           <div class={{ 'pd-fading': fading() }}>
@@ -290,6 +290,9 @@ export default function App() {
                         settings={settings}
                         error={current.error}
                         onLaunch={launch}
+                        onIntro={(next) => {
+                          go({ kind: 'intro', launch: next });
+                        }}
                         onBack={toTitle}
                       />
                     )}

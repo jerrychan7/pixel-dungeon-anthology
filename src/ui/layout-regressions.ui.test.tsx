@@ -160,7 +160,9 @@ test('横屏选职业页的内容高 124、底下的按钮区宽 224（原版的
   await setUp(DESKTOP, 'en');
   startGame();
   await setUp(DESKTOP, 'en');
-  show(() => <StartScene settings={appSettings} error={null} onLaunch={none} onBack={none} />);
+  show(() => (
+    <StartScene settings={appSettings} error={null} onLaunch={none} onIntro={none} onBack={none} />
+  ));
   await settle();
   const px = Number.parseFloat(document.documentElement.style.getPropertyValue('--px'));
   const actions = rect('.pd-start-actions');

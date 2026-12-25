@@ -2,15 +2,16 @@
 
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 
+/** 开新的一局。 */
+export interface NewGame {
+  readonly kind: 'new';
+  readonly heroClass: HeroClass;
+  readonly challenges: number;
+  readonly skipFirstStory: boolean;
+}
+
 /** 进地牢时做什么。 */
-export type Launch =
-  | {
-      readonly kind: 'new';
-      readonly heroClass: HeroClass;
-      readonly challenges: number;
-      readonly skipFirstStory: boolean;
-    }
-  | { readonly kind: 'continue'; readonly heroClass: HeroClass };
+export type Launch = NewGame | { readonly kind: 'continue'; readonly heroClass: HeroClass };
 
 /** 离开地牢去哪里。离开以前，这一层已经关掉了。 */
 export type DungeonExit =

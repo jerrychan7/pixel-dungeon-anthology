@@ -37,6 +37,7 @@ import { AboutScene } from '../pages/AboutScene';
 import { AmuletScene } from '../pages/AmuletScene';
 import { BadgesScene } from '../pages/BadgesScene';
 import { InterlevelScene } from '../pages/InterlevelScene';
+import { IntroScene } from '../pages/IntroScene';
 import { RankingsScene } from '../pages/RankingsScene';
 import { StartScene } from '../pages/StartScene';
 import { SurfaceScene } from '../pages/SurfaceScene';
@@ -143,7 +144,7 @@ function page(
 }
 
 const startPage = () => (
-  <StartScene settings={appSettings} error={null} onLaunch={none} onBack={none} />
+  <StartScene settings={appSettings} error={null} onLaunch={none} onIntro={none} onBack={none} />
 );
 
 /** 有一份战士的存档，上次选的是它。 */
@@ -187,6 +188,7 @@ function startScreens(): Screen[] {
           settings={appSettings}
           error={uiText('Failure.openSavesDetail')}
           onLaunch={none}
+          onIntro={none}
           onBack={none}
         />
       ),
@@ -336,6 +338,7 @@ function otherPages(): Screen[] {
     }),
     page('许可原文', 'WndLicenseText', about, { after: () => licenseText('Pixel Dungeon') }),
     page('许可原文取不到', 'WndLicenseText', about, { after: () => licenseText('seroval') }),
+    page('介绍页', 'IntroScene', () => <IntroScene onDone={none} />),
     page('护身符页', 'AmuletScene', () => (
       <AmuletScene noText={false} onExit={none} onStay={none} />
     )),

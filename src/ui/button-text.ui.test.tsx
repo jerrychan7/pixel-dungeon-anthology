@@ -15,7 +15,9 @@ test('德语的选职业页两个按钮上的字不伸出、不叠在一起', as
   GameInput.save();
   GameInput.closeLevel();
   await setUp({ width: 320, height: 568, density: 2 }, 'de');
-  show(() => <StartScene settings={appSettings} error={null} onLaunch={none} onBack={none} />);
+  show(() => (
+    <StartScene settings={appSettings} error={null} onLaunch={none} onIntro={none} onBack={none} />
+  ));
   await settle();
   expect(document.querySelectorAll('.pd-start-actions button'), '前提：有存档').toHaveLength(2);
   expect(textProblems().map((p) => `${p.element} ${p.detail}`)).toEqual([]);
