@@ -21,7 +21,7 @@ import { validateHtml } from './validate.ts';
 const root = join(import.meta.dirname, '../..');
 // 繁体中文没译时页面显示英文，标题长度等规则不能按中文查它。
 const LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
-// 指定收录哪两种，日语译完以后这里也还有一种不收录的语言。
+// 指定收录哪两种，收录语言表也照这两种：这里要有不收录的语言，实际上各种语言都已经译全。
 const TRANSLATED: readonly LanguageCode[] = ['en', 'zh-Hans'];
 
 const good = new Map<string, Buffer>();
@@ -102,7 +102,7 @@ beforeAll(async () => {
   put('sitemap.xml', sitemapXml(site.pages));
   put('licenses/README.txt', 'licences');
   put('licenses/GPL-3.0.txt', 'licence');
-  expected = expectedPages(module, LANGUAGES, TRANSLATED);
+  expected = expectedPages(module, LANGUAGES, TRANSLATED, TRANSLATED);
   // 要载入生成器、生成四种语言的全部页面；和别的测试文件同时跑时超过默认的 30 秒。
 }, 180_000);
 

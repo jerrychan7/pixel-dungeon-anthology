@@ -6,4 +6,31 @@
 
 import type { LanguageCode } from '../../src/shared/languages.ts';
 
-export const INDEXED_LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans'];
+export const INDEXED_LANGUAGES: readonly LanguageCode[] = [
+  'en',
+  'zh-Hans',
+  'zh-Hant',
+  'ja',
+  'ko',
+  'ru',
+  'de',
+  'fr',
+  'es',
+  'pt-BR',
+  'it',
+  'nl',
+  'pl',
+  'uk',
+  'tr',
+  'el',
+  'hu',
+  'id',
+  'ms',
+  'vi',
+  'cs',
+  'sv',
+  'be',
+  'eo',
+  'ar',
+  'he',
+];
