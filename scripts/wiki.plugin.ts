@@ -96,6 +96,9 @@ async function respond(
   if (path === module.ICONS_FILE) {
     return { type: 'image/svg+xml', body: module.headerIcons() };
   }
+  if (path === module.HEAD_SCRIPT) {
+    return { type: 'text/javascript', body: module.headScript() };
+  }
   if (path === module.CLIENT_SCRIPT) {
     const result = await server.transformRequest(`/${module.CLIENT_ENTRY}`);
     return result === null ? null : { type: 'text/javascript', body: result.code };

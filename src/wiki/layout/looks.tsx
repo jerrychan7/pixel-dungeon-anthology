@@ -1,11 +1,9 @@
-// 三种外观：名字、浏览器工具栏的颜色、写在 <head> 里的脚本，和选外观的一栏。
+// 三种外观：名字、浏览器工具栏的颜色、<head> 里引用脚本的标签，和选外观的一栏。
 // 三种用同一份 HTML，差别只在样式表（style/）。设计见 docs/architecture/wiki-looks.md。
 
-import { readFileSync } from 'node:fs';
 import type { LanguageCode } from '@shared/languages';
 import { siteKey } from '@shared/storage-names';
 import { draftText } from '../core/draft-format';
-import { scriptCode } from '../core/markup';
 import { draft } from './draft';
 
 /**
@@ -23,22 +21,16 @@ export const DEFAULT_LOOK = LOOKS[0];
 /** 选过的外观存在这个名字下，全部语言共用。 */
 export const LOOK_KEY = siteKey('wiki-look');
 
-// 每一页都带着这段脚本，去掉整行的注释和缩进。
-const SCRIPT = scriptCode(
-  readFileSync(new URL('./look-inline.js', import.meta.url), 'utf8')
-    .replaceAll(/^ *\/\/.*\n/gm, '')
-    .replaceAll(/^ +/gm, ''),
-);
-
 /** 放进 <head>，在样式表前面。 */
-export function LookHead() {
+export function LookHead(props: { script: string }) {
   return (
     <>
       <meta name="theme-color" content={DEFAULT_LOOK.color} />
+      {/* 外部的普通脚本，同步运行。它从自己这个标签的 data- 属性取参数。 */}
       <script
+        src={props.script}
         data-key={LOOK_KEY}
         data-colors={LOOKS.map(({ name, color }) => `${name}=${color}`).join(' ')}
-        innerHTML={SCRIPT}
       />
     </>
   );

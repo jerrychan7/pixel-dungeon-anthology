@@ -35,7 +35,7 @@ wiki 有三种外观，读者可以换，默认是「走进地牢」。选过的
 规则：
 
 1. `<html>` 上写着默认的 `dungeon`。没有脚本、浏览器不许存数据、存着不认识的名字时就是它。
-2. 换外观的脚本 [look-inline.js](../../src/wiki/layout/look-inline.js) 直接写在 `<head>` 里、样式表前面，同步运行，所以第一次画页面以前就换好了，不会先闪一下默认的外观。它也管选外观的那一栏，不等别的脚本。
+2. 换外观的脚本 [look-script.js](../../src/wiki/layout/look-script.js) 在 `assets/wiki-head.哈希.js` 里，`<head>` 里样式表前面用普通的 `<script src>` 引用它（不写 `defer`、`async`、`type`），同步运行，所以第一次画页面以前就换好了，不会先闪一下默认的外观。它也管选外观的那一栏，不等别的脚本。这个文件取不到时页面是默认外观，外观按钮不出现。
 3. 存的名字是 `siteKey('wiki-look')`，见 [storage-names.ts](../../src/shared/storage-names.ts)。存的值就是上表里代码的名字，发布以后不改。
 4. 别的标签页里换了、清掉了网站数据，用 `storage` 事件跟着变。后退、前进时浏览器原样恢复的页面，在 `pageshow` 里再看一次。
 5. 浏览器不许存数据时也能换，只管当前这一页。

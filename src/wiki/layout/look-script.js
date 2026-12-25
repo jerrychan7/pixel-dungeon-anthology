@@ -1,5 +1,6 @@
-// 直接写在 <head> 里的脚本，在样式表前面同步运行：第一次画页面以前就换成读者选过的样子，不会先闪一下
-// 默认的样子。选外观的那一栏也由它管，不等别的脚本。
+// wiki-head.js 的前一半（head-script.ts 拼出）。它在 <head> 里、样式表前面同步运行：第一次画页面以前就换成
+// 读者选过的样子，不会先闪一下默认的样子。选外观的那一栏也由它管，不等别的脚本。
+// 取参数靠 document.currentScript，只在开头读得到。
 // 没有脚本时 <html> 上写着默认的样子，选外观的按钮不出现。做法见 docs/architecture/wiki-looks.md。
 (() => {
   const root = document.documentElement;

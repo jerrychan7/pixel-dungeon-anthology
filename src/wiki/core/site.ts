@@ -9,6 +9,7 @@ import { renderDirectory, renderPage } from '../layout/shell';
 import { stylesheet } from '../layout/style';
 import { headingFont } from '../layout/fonts';
 import { headerIcons } from '../layout/header-icons';
+import { headScript } from '../layout/head-script';
 import { breadcrumbList } from '../layout/breadcrumb';
 import { type SeoPage, seoText } from '../layout/page-seo';
 import { isIndexed, translatedLanguages } from './indexing';
@@ -42,10 +43,11 @@ export { digestOf } from './draft-format';
 export { isIndexed, translatedLanguages } from './indexing';
 export { picturePath } from './pages';
 export type { SpriteAtlas } from './sprite-atlas';
-export { headerIcons, headingFont };
+export { headerIcons, headingFont, headScript };
 
 export const STYLESHEET = 'assets/wiki-style.css';
 export const ICONS_FILE = 'assets/wiki-icons.svg';
+export const HEAD_SCRIPT = 'assets/wiki-head.js';
 /** 浏览器脚本：源文件和产物路径。打包由调用方做。 */
 export const CLIENT_ENTRY = 'src/wiki/layout/client.ts';
 export const CLIENT_SCRIPT = 'assets/wiki-client.js';
@@ -269,6 +271,7 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
     stylesheet: relativeUrl(path, STYLESHEET),
     script: relativeUrl(path, CLIENT_SCRIPT),
     iconsUrl: relativeUrl(path, ICONS_FILE),
+    headScriptUrl: relativeUrl(path, HEAD_SCRIPT),
     siteHomeUrl: relativeUrl(path, ''),
     homeUrl: relativeUrl(path, pagePath('', language)),
     licencesUrl: relativeUrl(path, LICENCES),
@@ -332,6 +335,7 @@ function directoryPage(build: Build, code: LanguageCode): PageOutput {
     title: draftText(common.wiki, code),
     seo,
     stylesheet: relativeUrl(path, STYLESHEET),
+    headScriptUrl: relativeUrl(path, HEAD_SCRIPT),
     siteHomeUrl: relativeUrl(path, ''),
     wikis: [
       {
@@ -489,7 +493,10 @@ export function generateSite(options: SiteOptions): Site {
 function generateAll(build: Build): Site {
   const { options, selected } = build;
   const pages: PageOutput[] = [];
-  const files = new Map<string, string>([[ICONS_FILE, headerIcons()]]);
+  const files = new Map<string, string>([
+    [ICONS_FILE, headerIcons()],
+    [HEAD_SCRIPT, headScript()],
+  ]);
   for (const { code } of options.languages) {
     for (const category of selected) {
       for (const page of category.pages) {

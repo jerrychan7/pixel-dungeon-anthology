@@ -1,12 +1,13 @@
-// 含剧透的页面上直接写在页面里的脚本。它紧跟在提示后面、内容前面同步运行：选过“显示内容”的读者，
-// 内容一解析出来就看得到，不会先看到提示再跳成内容。页面的结构和没有脚本时的做法见 spoiler.tsx。
-(() => {
+// wiki-head.js 的后一半（head-script.ts 拼出）：含剧透的页面在提示后面、内容前面写一行调用，同步运行它，
+// 选过“显示内容”的读者在内容一解析出来就看得到，不会先看到提示再跳成内容。正文里不能引用外部脚本：
+// 提示会先画出来。页面的结构和没有脚本时的做法见 spoiler.tsx。
+const wiki = /** @type {Window & { wikiSpoiler?: (root: HTMLElement) => void }} */ (window);
+wiki.wikiSpoiler = (root) => {
   // Navigation API 里这里用到的部分。类型检查带的浏览器类型里没有它。
   /** @typedef {{ key: string, url: string | null, index: number }} Entry */
   /** @typedef {{ currentEntry: Entry | null, entries: () => Entry[], traverseTo: (key: string) => unknown }} Nav */
 
-  // 这几个元素都写在脚本前面，一定找得到。
-  const root = /** @type {HTMLElement} */ (document.currentScript?.parentElement);
+  // 这几个元素都写在调用前面，一定找得到。
   const { key = '' } = root.dataset;
   const find = (/** @type {string} */ selector) =>
     /** @type {HTMLElement} */ (root.querySelector(selector));
@@ -210,4 +211,4 @@
       reveal();
     }
   });
-})();
+};

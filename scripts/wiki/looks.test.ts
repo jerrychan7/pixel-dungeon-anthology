@@ -20,12 +20,18 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
   /** 不为空时，页面发到正文开头就停住，调用它才发完。 */
   let hold: ((finish: () => void) => void) | null = null;
   const contexts: BrowserContext[] = [];
+  /** 为 true 时 wiki-head.js 取不到。 */
+  let missing = false;
 
   beforeAll(async () => {
     server = await serveWiki({
       categories: ['layout', 'equipment', 'monsters', 'bosses-characters', 'interface'],
       languages: ['en', 'zh-Hans', 'ar'],
-      special(_path, html, response) {
+      special(path, html, response) {
+        if (missing && path === 'assets/wiki-head.js') {
+          response.writeHead(404).end();
+          return true;
+        }
         if (html === undefined || hold === null) {
           return false;
         }
@@ -42,6 +48,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
 
   afterEach(async () => {
     hold = null;
+    missing = false;
     await Promise.all(contexts.splice(0).map((context) => context.close()));
   });
 
@@ -197,6 +204,14 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     expect(await list.isVisible()).toBe(false);
     await page.getByRole('button', { name: '语言' }).click();
     expect(await page.locator('a[data-language][lang="ar"]').isVisible()).toBe(true);
+  });
+
+  it('换外观的脚本取不到时是默认的外观，没有选外观的按钮', async () => {
+    missing = true;
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    expect(await page.locator('html').getAttribute('data-look')).toBe('dungeon');
+    expect(await button(page).isVisible()).toBe(false);
   });
 
   it('换了以后正在看的那一段留在原处', async () => {

@@ -23,6 +23,8 @@ function Document(props: {
   language: LanguageCode;
   page: string;
   region: number;
+  /** wiki-head.js 的相对地址。 */
+  headScript: string;
   head: JSX.Element;
   children: JSX.Element;
 }) {
@@ -37,7 +39,7 @@ function Document(props: {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <LookHead />
+        <LookHead script={props.headScript} />
         {props.head}
       </head>
       <body>{props.children}</body>
@@ -275,6 +277,7 @@ export function renderPage(input: ShellInput, info: PageInfo): string {
       language={input.language}
       page={info.page === '' ? 'home' : info.page}
       region={regionOf(info.page)}
+      headScript={input.headScriptUrl}
       head={
         <Head seo={input.seo} siteHomeUrl={input.siteHomeUrl} stylesheet={input.stylesheet}>
           <script type="module" src={input.script} />
@@ -294,6 +297,7 @@ export interface DirectoryInput {
   readonly title: string;
   readonly seo: PageSeo;
   readonly stylesheet: string;
+  readonly headScriptUrl: string;
   readonly siteHomeUrl: string;
   readonly wikis: readonly { readonly url: string; readonly title: string }[];
   readonly languages: ShellInput['languages'];
@@ -307,6 +311,7 @@ export function renderDirectory(input: DirectoryInput): string {
       language={language}
       page="directory"
       region={0}
+      headScript={input.headScriptUrl}
       head={<Head seo={input.seo} siteHomeUrl={input.siteHomeUrl} stylesheet={input.stylesheet} />}
     >
       <main class="directory">

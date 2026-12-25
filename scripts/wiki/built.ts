@@ -10,6 +10,7 @@ import { LANGUAGE_CODES } from '../../src/shared/languages.ts';
 import { ASSET_PATH } from '../../src/ui/asset-path.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { type Route, routes } from '../../src/wiki/core/pages.ts';
+import { SPOILER_CALL } from '../../src/wiki/layout/head-script.ts';
 
 /**
  * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 37 MB，最大的一页约 120 KB，
@@ -401,8 +402,8 @@ function headProblems(route: Route, html: string): string[] {
   }
   const counted = [
     ['样式表', /<link\s+rel="stylesheet"/g, 1],
-    // 目录页没有搜索，不带脚本。
-    ['脚本', /<script\s[^>]*src=/g, route.page === null ? 0 : 1],
+    // 每页都有 wiki-head.js。目录页没有搜索，只有这一个。
+    ['脚本', /<script\s[^>]*src=/g, route.page === null ? 1 : 2],
     ['图标', /<link\s+rel="icon"/g, 1],
   ] as const;
   for (const [name, pattern, wanted] of counted) {
@@ -415,6 +416,13 @@ function headProblems(route: Route, html: string): string[] {
   const left = /\s_hk=|<!--|_\$HY/.exec(html);
   if (left !== null) {
     problems.push(`留下了 Solid 给浏览器用的 ${left[0].trim()}`);
+  }
+  // 能运行的内联脚本只能是含剧透页面里那一行调用：脚本写进页面里，每页都要重复下载。
+  const inline = html.matchAll(
+    /<script(?![^>]*\ssrc=)(?![^>]*type="application\/ld\+json")[^>]*>[\s\S]*?<\/script>/g,
+  );
+  if ([...inline].some(([tag]) => tag !== `<script>${SPOILER_CALL}</script>`)) {
+    problems.push('有别的内联脚本');
   }
   // 和不写这个属性的意思一样，页面列表和语言列表每页几十处，写了只是白占字节。
   if (html.includes('aria-current="false"')) {

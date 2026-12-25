@@ -3,21 +3,18 @@
 // 内容一直写在 HTML 里，用样式不显示。不用 <details>：地址带锚点或用浏览器的页内查找时，一些浏览器会
 // 自己把它展开，读者还没选就看到了内容。
 // - 没有脚本时“显示内容”是一个复选框，勾上由样式显示内容。
-// - 有脚本时换成按钮，并记住选过的页面，见 spoiler-inline.js。
+// - 有脚本时换成按钮，并记住选过的页面，见 spoiler-script.js。
 // 不显示内容的样式写在页面里，样式表没有载入时内容也不会露出来。按钮和文字的样子在 style/ 里。
 
-import { readFileSync } from 'node:fs';
 import type { LanguageCode } from '@shared/languages';
 import { gameKey } from '@shared/storage-names';
 import type { JSX } from '@solidjs/web';
 import { Sprite } from '../components/Sprite';
 import { draftText } from '../core/draft-format';
-import { scriptCode } from '../core/markup';
 import { GAME, type PageId } from '../core/pages';
 import { draft } from './draft';
+import { SPOILER_CALL } from './head-script';
 import { LOCKED_DOOR } from './Scene';
-
-const SCRIPT = scriptCode(readFileSync(new URL('./spoiler-inline.js', import.meta.url), 'utf8'));
 
 const STYLE = `
 .spoiler-content { display: none; }
@@ -80,7 +77,7 @@ export function Spoiler(props: {
           {own('spoilerRemember')}
         </p>
       </div>
-      <script innerHTML={`${SCRIPT};`} />
+      <script innerHTML={SPOILER_CALL} />
       <div class="spoiler-content" data-nosnippet>
         <button type="button" class="spoiler-again">
           {own('spoilerAgain')}

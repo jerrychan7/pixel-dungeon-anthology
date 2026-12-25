@@ -63,15 +63,3 @@ export function plainText(value: JSX.Element): string {
 export function scriptData(value: unknown): string {
   return JSON.stringify(value).replaceAll('<', String.raw`\u003c`);
 }
-
-/**
- * 写进 <script> 的代码，原样写出。代码不能像数据那样换掉 <，所以里面有会让标签提前结束的写法时抛错。
- * 只给本项目自己的脚本文件用；要带数据时写在元素的 data- 属性里，由脚本去读。
- */
-export function scriptCode(source: string): string {
-  const found = /<\/script|<!--/i.exec(source);
-  if (found !== null) {
-    throw new Error(`写进页面的脚本里不能有 ${found[0]}。`);
-  }
-  return source;
-}

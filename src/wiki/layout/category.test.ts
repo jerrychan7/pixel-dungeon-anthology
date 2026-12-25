@@ -1,3 +1,4 @@
+import { SPOILER_CALL } from './head-script';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildLanguages } from '../../../scripts/lib/i18n/bundle';
 import type { Messages } from '@shared/i18n';
@@ -174,7 +175,7 @@ describe('生成出的整站', () => {
       const order = [
         '<h1>首领</h1>',
         'class="spoiler-notice',
-        '<script>',
+        `<script>${SPOILER_CALL}</script>`,
         'class="spoiler-content" data-nosnippet',
         'class="contents pack"',
         'id="goo"',
@@ -263,6 +264,8 @@ describe('生成出的整站', () => {
       for (const { path, html } of site().pages) {
         expect(html, path).toMatch(/^<!doctype html>\n<html [^>]*data-look="dungeon"/);
         expect(html, path).toContain('<meta name="theme-color" content="#0b0c0f">');
+        // 外部的普通脚本，不带 defer、async、type：第一次画页面以前运行完。
+        expect(html, path).toMatch(/<script src="[./]*assets\/wiki-head\.js" data-key=/);
         const [script, style] = [
           'data-key="pixel-dungeon-anthology:wiki-look"',
           '"stylesheet"',

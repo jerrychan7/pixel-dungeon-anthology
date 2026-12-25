@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { LANGUAGE_CODES, type LanguageCode } from '../../src/shared/languages.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { type Route, routes } from '../../src/wiki/core/pages.ts';
+import { SPOILER_CALL } from '../../src/wiki/layout/head-script.ts';
 import { LIMITS, wikiProblems } from './built.ts';
 
 const work = mkdtempSync(join(tmpdir(), 'pd-wiki-built-'));
@@ -15,6 +16,7 @@ const ALL = routes(LANGUAGE_CODES);
 
 const STYLE = 'assets/wiki-style.0000000000.css';
 const SCRIPT = 'assets/wiki-client-abc.js';
+const HEAD = 'assets/wiki-head.0000000000.js';
 const FONT = 'fonts/wiki-title-en.0000000000.woff2';
 const IMAGE = 'original-assets/atlas-0000000000000000.webp';
 const MANIFEST = 'original-assets/atlas.0000000000.json';
@@ -51,10 +53,12 @@ function pageOf(route: Route): string {
     `<html lang="${route.language}"><head>`,
     // 页面里的标签可能分几行写。
     `<link\n  rel="icon"\n  type="image/png"\n  href="${up}${ICON}"\n/>`,
+    `<script src="${up}${HEAD}" data-key="k"></script>`,
     `<link rel="stylesheet" href="${up}${STYLE}" />`,
     route.page === null ? '' : `<script type="module" src="${up}${SCRIPT}"></script>`,
     `</head><body><a href="${up}">home</a>`,
     sprite,
+    `<script>${SPOILER_CALL}</script>`,
     `<svg width="18" height="18"><use href="${up}${SHAPES}#menu"></use></svg>`,
     route.page === null ? '' : `<search data-url="${up}${search(route.language)}"></search>`,
     '</body></html>',
@@ -70,6 +74,7 @@ beforeAll(() => {
   }
   write(good, STYLE, `@font-face{src:url(../${FONT})}\n${SPRITE_STYLE}`);
   write(good, SCRIPT, 'console.log(1)');
+  write(good, HEAD, 'window.wikiSpoiler = () => {};');
   write(good, SHAPES, '<svg><symbol id="menu"></symbol></svg>');
   write(good, FONT, 'font');
   write(good, IMAGE, 'webp');
@@ -183,7 +188,10 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
   ['搜索数据是空的', put(search('ja'), '[]'), '只有 0 项'],
   ['搜索数据只剩几项', put(search('ja'), '[["a","a","./"]]'), '只有 1 项'],
   ['一页没有样式表链接', edit(JA, /<link rel="stylesheet"[^>]*>/, ''), '样式表有 0 个'],
-  ['一页没有脚本', edit(JA, /<script[^>]*><\/script>/, ''), '脚本有 0 个'],
+  ['一页没有脚本', edit(JA, /<script type="module"[^>]*><\/script>/, ''), '脚本有 1 个'],
+  ['删页首脚本', drop(HEAD), '指到的文件不存在'],
+  ['多出内联脚本', edit(JA, '</head>', '<script>go()</script></head>'), '有别的内联脚本'],
+  ['那一行调用改了', edit(JA, SPOILER_CALL, `${SPOILER_CALL};x()`), '有别的内联脚本'],
   ['脚本是空文件', put(SCRIPT, ''), '指到的是空文件'],
   ['样式表里的 @font-face 没了', edit(STYLE, /@font-face\{[^}]*\}/, ''), `没有页面用到 ${FONT}`],
   ['大图是 0 字节', put(IMAGE, ''), '指到的是空文件'],

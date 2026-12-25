@@ -24,7 +24,7 @@ import { fill } from './fill';
 import { floorSpans } from './floor-spans';
 import { checkLinks } from './links';
 import { markdownProblems, rulesProblems } from './markdown';
-import { markupOf, plainText, scriptCode, scriptData } from './markup';
+import { markupOf, plainText, scriptData } from './markup';
 import { markupIn } from './page-context';
 import { createPageInfo, type PageOptions } from './page-info';
 import { MECHANICS_LANGUAGES, pageLanguage, pagePath, relativeUrl } from './pages';
@@ -209,19 +209,13 @@ describe('几个分类都用的写法', () => {
   });
 });
 
-describe('写进 <script> 的内容', () => {
+describe('写进 <script> 的数据', () => {
   it('数据里的 < 换成 JSON 的写法，读出来不变', () => {
     const data = { name: '</script><!-- a & "b"' };
     const written = markupOf(() => <script type="application/json" innerHTML={scriptData(data)} />);
     const [, inside = ''] = /<script[^>]*>(.*)<\/script>$/.exec(written) ?? [];
     expect(inside).not.toContain('<');
     expect(JSON.parse(inside)).toEqual(data);
-  });
-
-  it('代码原样写出，会让标签提前结束时抛错', () => {
-    expect(scriptCode('if (a < b && c) {}')).toBe('if (a < b && c) {}');
-    expect(() => scriptCode('"</SCRIPT>"')).toThrow('</SCRIPT');
-    expect(() => scriptCode('"<!--"')).toThrow('<!--');
   });
 });
 

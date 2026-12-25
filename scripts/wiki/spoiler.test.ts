@@ -19,6 +19,8 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
   /** 不为空时，页面发到第一个条目标题后面就停住，调用它才发完。 */
   let hold: ((finish: () => void) => void) | null = null;
   const contexts: BrowserContext[] = [];
+  /** 为 true 时 wiki-head.js 取不到。 */
+  let missing = false;
 
   beforeAll(async () => {
     server = await serveWiki({
@@ -27,6 +29,10 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
         if (path === 'results') {
           // 代替搜索引擎的结果页。
           send(response, 'text/html', `<a href="${base}${BOSSES}#tengu">result</a>`);
+          return true;
+        }
+        if (missing && path === 'assets/wiki-head.js') {
+          response.writeHead(404).end();
           return true;
         }
         if (html === undefined || hold === null) {
@@ -47,6 +53,7 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
 
   afterEach(async () => {
     hold = null;
+    missing = false;
     await Promise.all(contexts.splice(0).map((context) => context.close()));
   });
 
@@ -110,6 +117,16 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
     await page.locator('a').click();
     await page.waitForURL(`${base}${BOSSES}#tengu`);
     await expectNotice(page);
+  });
+
+  it('wiki-head.js 取不到时仍能用复选框显示内容', async () => {
+    missing = true;
+    const page = await open();
+    await page.goto(`${base}${BOSSES}`);
+    expect(await shown(page)).toBe(false);
+    expect(await showButton(page).isVisible()).toBe(false);
+    await page.locator('label[for="spoiler-check"]').click();
+    expect(await shown(page)).toBe(true);
   });
 
   it('按回车显示内容，焦点移到锚点指的那一节，并滚到它', async () => {
