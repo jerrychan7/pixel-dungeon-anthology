@@ -69,7 +69,7 @@ beforeAll(async () => {
     put(file, insertVersions(fillSite(read(file)), versions));
   }
   put('404.html', fillSite(read('public/404.html')));
-  put('preview.png', readFileSync(join(root, 'public/preview.png')));
+  put('preview.webp', readFileSync(join(root, 'public/preview.webp')));
   put('sitemap.xml', sitemapXml(site.pages));
   put('licenses/README.txt', 'licences');
   put('licenses/GPL-3.0.txt', 'licence');
@@ -207,12 +207,12 @@ const DAMAGES: Readonly<Record<RuleName, Damage>> = {
   ),
   'share-tags': edit(POTIONS, /<meta property="og:type"[^>]*>/, ''),
   'share-same': edit(POTIONS, 'property="og:title" content="', 'property="og:title" content="x'),
-  'image-file': edit(POTIONS, `content="${SITE_URL}preview.png"`, 'content="preview.png"'),
+  'image-file': edit(POTIONS, `content="${SITE_URL}preview.webp"`, 'content="preview.webp"'),
   'image-size': {
     page: HUB,
     // 只留文件头：宽高还对，字节数太少。
     break: (site) =>
-      site.set('preview.png', site.get('preview.png')?.subarray(0, 100) ?? Buffer.alloc(0)),
+      site.set('preview.webp', site.get('preview.webp')?.subarray(0, 100) ?? Buffer.alloc(0)),
   },
   'language-attributes': edit(POTIONS, '<html lang="en"', '<html lang="ko"'),
   'heading-single': addToBody(POTIONS, '<h1>again</h1>'),

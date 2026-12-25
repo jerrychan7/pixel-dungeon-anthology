@@ -85,6 +85,7 @@ function Head(props: {
       <meta property="og:description" content={props.seo.description} />
       <meta property="og:url" content={props.seo.canonical} />
       <meta property="og:image" content={image.url} />
+      <meta property="og:image:type" content={image.type} />
       <meta property="og:image:width" content={String(image.width)} />
       <meta property="og:image:height" content={String(image.height)} />
       <meta property="og:image:alt" content={image.alt} />

@@ -18,7 +18,7 @@ const UNLISTED: readonly RegExp[] = [
   /^wiki\//,
   /^(assets|fonts)\/wiki-/,
   /^sitemap\.xml$/,
-  /^preview\.png$/,
+  /^preview\.webp$/,
 ];
 
 /**

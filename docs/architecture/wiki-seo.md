@@ -138,9 +138,9 @@ wiki 页面的 `<head>` 由外壳里的 `Head` 组件写出，分类和页面都
 
 | 规则 | 依据或原因 |
 |---|---|
-| `og:type`、`og:site_name`、`og:title`、`og:description`、`og:url`、`og:image` 和它的宽、高、说明，加上 `twitter:card`，各正好一个，不空 | |
+| `og:type`、`og:site_name`、`og:title`、`og:description`、`og:url`、`og:image` 和它的格式、宽、高、说明，加上 `twitter:card`，各正好一个，不空 | |
 | `og:title`、`og:description` 和标题、描述相同 | |
-| 预览图是完整网址，文件在产物里，真的宽高和写的相同 | 写成相对地址是常见的错 |
+| 预览图是完整网址，文件在产物里，是无损 WebP，`og:image:type` 是 `image/webp`，真的宽高和写的相同 | 写成相对地址是常见的错 |
 | 图不小于 1200×630，不小于 5000 字节，宽高比不超过 3:1 | Facebook 和 Naver |
 
 ### 正文和链接
@@ -186,7 +186,7 @@ wiki 页面的 `<head>` 由外壳里的 `Head` 组件写出，分类和页面都
 - 没译好的语言显示英文，只是不收录。
 - 首页和游戏页的标题、描述和分享标签直接写在 [index.html](../../index.html) 和 [original/index.html](../../original/index.html) 里。
 - 面包屑三项：「像素地牢合集·网页版 › 像素地牢 Wiki › 药剂」。wiki 首页只有前两项。中间不放 `/wiki/`，读者走不到那里。
-- 预览图全站共用一张，`public/preview.png`，1200×630。改图时改 [preview-image.ts](../../scripts/preview-image.ts)，运行 `node scripts/preview-image.ts`，看过图再提交。Naver 说全站共用的图它可能不用，这一点接受。
+- 预览图全站共用一张，`public/preview.webp`，1200×630 的无损 WebP。图上的字和首页的英文一样用原版的位图字体，字和图都按整数倍放大。[preview-image.ts](../../scripts/preview-image.ts) 用几种参数编码，取解出来和截图逐像素相同、又最小的一个，和界面指南的截图用同一段代码（[smallest-webp.ts](../../scripts/lib/smallest-webp.ts)）。改图时改 preview-image.ts，运行 `node scripts/preview-image.ts`，看过图再提交。Naver 说全站共用的图它可能不用，这一点接受。
 
 ## 各家搜索引擎：做什么，不做什么
 

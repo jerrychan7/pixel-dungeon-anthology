@@ -17,6 +17,7 @@ export interface PageSeo {
   /** 分享链接时显示的图。 */
   readonly image: {
     readonly url: PageUrl;
+    readonly type: string;
     readonly width: number;
     readonly height: number;
     readonly alt: string;

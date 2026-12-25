@@ -189,6 +189,7 @@ function sharedSeo(siteUrl: string, language: LanguageCode) {
   return {
     image: {
       url: pageUrl(PREVIEW_IMAGE.file, siteUrl),
+      type: PREVIEW_IMAGE.type,
       width: PREVIEW_IMAGE.width,
       height: PREVIEW_IMAGE.height,
       alt: seoText('image.alt', language),

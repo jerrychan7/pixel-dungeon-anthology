@@ -31,7 +31,7 @@ test('wiki 的页面、脚本和字体，站点地图和分享图不进清单', 
     'assets/wiki-abc.js',
     'fonts/wiki-ja.woff2',
     'sitemap.xml',
-    'preview.png',
+    'preview.webp',
     'assets/a.js',
     'original/index.html',
   ]) {

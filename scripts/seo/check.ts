@@ -425,21 +425,24 @@ const SHARE_TAGS = [
   'og:description',
   'og:url',
   'og:image',
+  'og:image:type',
   'og:image:width',
   'og:image:height',
   'og:image:alt',
   'twitter:card',
 ] as const;
 
-/** PNG 文件头里的宽和高；不是 PNG 时是 null。 */
-function pngSize(bytes: Buffer): { width: number; height: number } | null {
-  return bytes.length > 24 && bytes.toString('latin1', 1, 4) === 'PNG'
-    ? { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
-    : null;
+/** 无损 WebP 文件头里的宽和高；不是这种文件时是 null。 */
+function webpSize(bytes: Buffer): { width: number; height: number } | null {
+  const tag = (from: number, to: number): string => bytes.toString('latin1', from, to);
+  if (bytes.length < 25 || tag(0, 4) !== 'RIFF' || tag(8, 16) !== 'WEBPVP8L') return null;
+  // 第 21 字节起的 28 位：宽减一占低 14 位，高减一占接下来的 14 位。
+  const bits = bytes.readUInt32LE(21);
+  return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
 }
 
 function checkShare(page: Page, context: Context): void {
-  const { expected, files, report } = context;
+  const { report } = context;
   const { file, document } = page;
   const missing = SHARE_TAGS.filter((tag) => {
     const all = metas(document, tag);
@@ -455,6 +458,13 @@ function checkShare(page: Page, context: Context): void {
   if (!same('og:title', titleOf(document)) || !same('og:description', descriptionOf(document))) {
     report('share-same', file, 'og:title 和 og:description 要和标题、描述相同');
   }
+  checkPreview(page, context);
+}
+
+/** 分享时显示的那张图。 */
+function checkPreview(page: Page, context: Context): void {
+  const { expected, files, report } = context;
+  const { file, document } = page;
   const [url] = metas(document, 'og:image');
   if (url === undefined) return;
   const name = fileOfUrl(expected.siteUrl, url);
@@ -463,7 +473,11 @@ function checkShare(page: Page, context: Context): void {
     return;
   }
   const bytes = files.read(name);
-  const size = pngSize(bytes);
+  const size = webpSize(bytes);
+  const [type = PREVIEW_IMAGE.type] = metas(document, 'og:image:type');
+  if (type !== PREVIEW_IMAGE.type) {
+    report('image-file', file, `og:image:type 要是 ${PREVIEW_IMAGE.type}`);
+  }
   const written = [metas(document, 'og:image:width')[0], metas(document, 'og:image:height')[0]];
   if (size === null || written[0] !== String(size.width) || written[1] !== String(size.height)) {
     report('image-file', file, `写的宽高和图的真实宽高不同：${written.join('×')}`);
