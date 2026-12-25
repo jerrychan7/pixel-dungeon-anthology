@@ -18,6 +18,7 @@ import { monsters } from '../monsters';
 import { potionsScrolls } from '../potions-scrolls';
 import { wandsRings } from '../wands-rings';
 import type { Category } from './category';
+import { tactics } from '../tactics';
 
 export const CATEGORIES: readonly Category[] = [
   layout,
@@ -36,5 +37,6 @@ export const CATEGORIES: readonly Category[] = [
   hunger,
   levelling,
   identification,
+  tactics,
   example,
 ];

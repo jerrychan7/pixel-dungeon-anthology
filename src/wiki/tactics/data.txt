@@ -1,0 +1,43 @@
+{
+  "regen": 10,
+  "food": 260,
+  "hungry": 260,
+  "starving": 360,
+  "enchantSafe": 1,
+  "cavesView": 6,
+  "goo": {
+    "healing": 1,
+    "pumpTurns": 2,
+    "reach": 2,
+    "away": 3
+  },
+  "tenguAttacks": 5,
+  "ghost": {
+    "floors": {
+      "min": 2,
+      "max": 4
+    },
+    "kills": 8
+  },
+  "wandmaker": {
+    "floors": {
+      "min": 7,
+      "max": 9
+    }
+  },
+  "blacksmith": {
+    "floors": {
+      "min": 12,
+      "max": 14
+    },
+    "gold": 15
+  },
+  "imp": {
+    "floors": {
+      "min": 17,
+      "max": 19
+    },
+    "golem": 6,
+    "monk": 8
+  }
+}

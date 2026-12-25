@@ -31,18 +31,22 @@ export const PAGES = {
   'mechanics/hunger': 'mechanics/hunger',
   'mechanics/levelling': 'mechanics/levelling',
   'mechanics/identification': 'mechanics/identification',
+  'tactics/start': 'tactics',
+  'tactics/regions': 'tactics',
+  'tactics/bosses': 'tactics',
+  'tactics/classes': 'tactics',
   // 只在本地预览里生成，见 src/wiki/example/。
   example: 'example',
 } as const satisfies Readonly<Record<string, CategoryName>>;
 
 export type PageId = keyof typeof PAGES;
 
-/** 只有部分语言有的页面：机制说明。没有的语言链到 fallback 指的那一种。 */
+/** 只有部分语言有的页面：机制说明和打法。没有的语言链到 fallback 指的那一种。 */
 export const MECHANICS_LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans'];
 
 /** 这一页在这种语言里实际用哪种语言的版本。 */
 export function pageLanguage(page: PageId, language: LanguageCode): LanguageCode {
-  if (!page.startsWith('mechanics/') || MECHANICS_LANGUAGES.includes(language)) {
+  if (!/^(mechanics|tactics)\//.test(page) || MECHANICS_LANGUAGES.includes(language)) {
     return language;
   }
   return language === 'zh-Hant' ? 'zh-Hans' : 'en';

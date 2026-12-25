@@ -24,6 +24,7 @@ const GROUPS: readonly (readonly [keyof typeof draft, readonly PageId[]])[] = [
     'groupRules',
     ['mechanics/combat', 'mechanics/hunger', 'mechanics/levelling', 'mechanics/identification'],
   ],
+  ['groupTactics', ['tactics/start', 'tactics/regions', 'tactics/bosses', 'tactics/classes']],
 ];
 
 const item = (id: string): SpriteRef => itemSprite(itemOf(id).image());
@@ -71,6 +72,10 @@ export function collect(): Partial<Record<PageId, SpriteRef>> {
     'mechanics/hunger': item('items.food.Pasty'),
     'mechanics/levelling': item('items.potions.PotionOfExperience'),
     'mechanics/identification': item('items.scrolls.ScrollOfIdentify'),
+    'tactics/start': item('items.DewVial'),
+    'tactics/regions': item('items.Torch'),
+    'tactics/bosses': item('items.keys.SkeletonKey'),
+    'tactics/classes': item('items.TomeOfMastery'),
   };
 }
 

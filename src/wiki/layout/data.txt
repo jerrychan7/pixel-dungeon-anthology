@@ -152,5 +152,33 @@
     "y": 80,
     "width": 16,
     "height": 16
+  },
+  "tactics/start": {
+    "sheet": "items.png",
+    "x": 0,
+    "y": 240,
+    "width": 16,
+    "height": 16
+  },
+  "tactics/regions": {
+    "sheet": "items.png",
+    "x": 64,
+    "y": 160,
+    "width": 16,
+    "height": 16
+  },
+  "tactics/bosses": {
+    "sheet": "items.png",
+    "x": 0,
+    "y": 16,
+    "width": 16,
+    "height": 16
+  },
+  "tactics/classes": {
+    "sheet": "items.png",
+    "x": 32,
+    "y": 160,
+    "width": 16,
+    "height": 16
   }
 }

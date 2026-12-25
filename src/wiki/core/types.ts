@@ -24,6 +24,7 @@ export type CategoryName =
   | 'enchantments'
   | 'levels'
   | 'layout'
+  | 'tactics'
   | 'mechanics/combat'
   | 'mechanics/hunger'
   | 'mechanics/levelling'
