@@ -14,7 +14,8 @@ export const draft = {
   where: { en: 'Where to get it', 'zh-Hans': '从哪里来' },
   potionShare: { en: 'Share of random potions', 'zh-Hans': '随机药剂占比' },
   scrollShare: { en: 'Share of random scrolls', 'zh-Hans': '随机卷轴占比' },
-  notRandom: { en: 'Never generated at random.', 'zh-Hans': '不会随机生成。' },
+  notRandom: { en: 'never appears at random', 'zh-Hans': '不会随机出现' },
+  notSold: { en: 'not sold', 'zh-Hans': '不出售' },
   startKnown: {
     en: 'Identified from the start by: {classes}',
     'zh-Hans': '开局就认识它的职业：{classes}',

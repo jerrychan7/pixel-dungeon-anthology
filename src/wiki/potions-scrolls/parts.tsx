@@ -55,10 +55,12 @@ export function Looks(props: { page: 'potions' | 'scrolls' }) {
 
 type Price = { readonly sell: number; readonly shop: ScrollData['shop'] };
 
-/** 卖价和商店价各一行，放进 Facts。商店不出售的没有商店价那一行。 */
+/** 卖价和商店价各一行，放进 Facts。 */
 export function priceRows(ctx: PageInfo, price: Price): [JSX.Element, JSX.Element][] {
   const rows: [JSX.Element, JSX.Element][] = [[ctx.common('price'), price.sell]];
-  if (price.shop.length > 0) {
+  if (price.shop.length === 0) {
+    rows.push([ctx.common('shopPrice'), ctx.text('notSold')]);
+  } else {
     const floors = price.shop.map(({ depth }) => depth).join(' / ');
     rows.push([
       ctx.text('shopOnFloors', { floors }),

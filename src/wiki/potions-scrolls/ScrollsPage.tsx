@@ -125,9 +125,10 @@ function ScrollEntry(props: { data: Data; id: EntryId }) {
     throw new Error(`不知道怎样写 ${id}。`);
   }
   const rows = priceRows(ctx, scroll);
-  if (scroll.chance > 0) {
-    rows.push([ctx.text('scrollShare'), percent(scroll.chance)]);
-  }
+  rows.push([
+    ctx.text('scrollShare'),
+    scroll.chance > 0 ? percent(scroll.chance) : ctx.text('notRandom'),
+  ]);
   return (
     <Entry id={id}>
       <Intro picture={id === WIPE_OUT ? itemSprite(item.image()) : undefined}>{item.desc()}</Intro>

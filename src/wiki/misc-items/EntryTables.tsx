@@ -156,12 +156,5 @@ export function Holds(props: { entry: Entry }) {
     }
     return <EntryLinks ids={ids} traditional />;
   });
-  return (
-    <p>
-      {ctx.text('holds', {
-        size: must(entry.size),
-        list: joined(parts, marksOf(ctx.language, true).comma),
-      })}
-    </p>
-  );
+  return <p>{ctx.text('holds', { list: joined(parts, marksOf(ctx.language, true).comma) })}</p>;
 }

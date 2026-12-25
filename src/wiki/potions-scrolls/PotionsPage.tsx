@@ -213,9 +213,10 @@ function PotionEntry(props: { data: Data; id: EntryId }) {
     throw new Error(`没有 ${id} 的数据。`);
   }
   const rows = priceRows(ctx, potion);
-  if (potion.chance > 0) {
-    rows.push([ctx.text('potionShare'), percent(potion.chance)]);
-  }
+  rows.push([
+    ctx.text('potionShare'),
+    potion.chance > 0 ? percent(potion.chance) : ctx.text('notRandom'),
+  ]);
   return (
     <Entry id={id}>
       <Description>{itemOf(id).desc()}</Description>

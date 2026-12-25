@@ -201,9 +201,14 @@ export const draft = {
     'zh-Hans': '袋子本身占背包一格。',
     rules: { files: ['logic/items/bags/Bag.ts', 'logic/items/Item.ts'], digest: '1604ab7cdfc9' },
   },
+  slots: {
+    en: 'Slots',
+    'zh-Hans': '格数',
+    rules: { files: ['logic/items/bags/Bag.ts', 'logic/items/Item.ts'], digest: '1604ab7cdfc9' },
+  },
   holds: {
-    en: 'Has {size} slots, for: {list}.',
-    'zh-Hans': '有 {size} 格，能放：{list}。',
+    en: 'Holds: {list}.',
+    'zh-Hans': '能放：{list}。',
     rules: { files: ['logic/items/bags/Bag.ts', 'logic/items/Item.ts'], digest: '1604ab7cdfc9' },
   },
   byHealthPoison: {

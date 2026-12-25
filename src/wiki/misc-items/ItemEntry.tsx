@@ -9,6 +9,7 @@ import { percent, range } from '../components/numbers';
 import { Entry as EntrySection } from '../components/sections';
 import { Facts, Table } from '../components/Table';
 import { itemOf } from '../core/game';
+import { must } from '../core/must';
 import { plainText } from '../core/markup';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { collect, Entry } from './collect';
@@ -180,6 +181,9 @@ function factsOf(ctx: PageInfo, id: string, entry: Entry): [JSX.Element, JSX.Ele
   }
   if (entry.restores !== undefined) {
     rows.push([ctx.text('restores'), entry.restores]);
+  }
+  if (entry.holds !== undefined) {
+    rows.push([ctx.text('slots'), must(entry.size)]);
   }
   // 露珠瓶和护符在哪几层已经写在句子里。
   if (!isSeed(id) && id !== 'items.DewVial' && id !== 'items.Amulet') {

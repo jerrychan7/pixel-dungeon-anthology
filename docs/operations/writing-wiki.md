@@ -190,9 +190,7 @@ function Luck(props: { rows: Data['luck'] }) {
 
 | 分类 | 改什么 | 不动什么 |
 |---|---|---|
-| `misc-items` | `ItemEntry` 里在 `<ItemIntro>` 后面加 `Facts`：卖价（`Sourcing` 里手拼的那一行）、恢复的生命（`restores`）、每层捡到的概率（`PickupLine` 的内容，名称用 `pickupTitle`） | 种子的价钱和概率写在页首，条目里仍不写。`DropLine` 带条件，留作句子。`ShopTable` 是有表头的表 |
 | `wands-rings` | `Wands.tsx`：随机出现的比例（`share`）。`parts.tsx` 的 `FoundSentence`：改成给出一行 `[名称, 值]`，由法杖和戒指的条目放进 `Facts` | 掉落来源列表 `DroppedBy` |
-| `potions-scrolls` | 卖价、商店价（`PriceLine` 拆成两行，要新写两个标签，不再用 `prices`、`pricesUnsold` 两句）、随机抽到的概率（`Sources` 开头的 `randomChance`，同样要一个标签） | 页首通用规则里的 `PriceLine` 跟着改成 `Facts`。升级卷轴、力量药剂的数量表，酿造、泉、祭坛的句子。药剂图的外观每局随机，条目仍没有图 |
 | `enchantments` | 条目开头加 `Facts`：随机抽到的比例、发光颜色，两样现在只在页首总表里，总表照旧。友爱刻印和反熵刻印（`ArmorGlyphs.tsx`）现有的两张 `Facts` 并进开头这一张 | 各强化等级的表、触发条件的句子 |
 | `levels` | `Floors.tsx`：开局怪物数（`startCount`）、视野（`view`）。这两句改成标签和值 | 楼层没有图，也没有游戏里的说明，`Facts` 写在 `<Entry>` 的最前面。房间没有要改的 |
 | `effects` | 树肤的强度和减伤、残废的速度、狂怒的伤害这类「一个状态一两个固定的数」 | 随等级、生命变的表；要说明何时发生的句子 |

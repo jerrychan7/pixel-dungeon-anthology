@@ -158,8 +158,6 @@ const FROM_WELL: Readonly<Record<string, EntryId>> = {
 export function Sources(props: { data: Data; id: EntryId }) {
   const ctx = usePage();
   const { data, id } = props;
-  const isPotion = id.startsWith('items.potions.');
-  const chance = (isPotion ? data.potions[id] : data.scrolls[id])?.chance ?? 0;
   const shop = [...data.shop.potions.each, ...data.shop.scrolls.each].find((one) => one.id === id);
   const room = ROOMS[id];
   const quota = QUOTAS[id];
@@ -168,7 +166,6 @@ export function Sources(props: { data: Data; id: EntryId }) {
   return (
     <>
       <Heading>{ctx.text('where')}</Heading>
-      {chance === 0 && <p>{ctx.text('notRandom')}</p>}
       {quota !== undefined && <QuotaBlock data={data} kind={quota} />}
       {shop !== undefined && shop.count > 0 && <p>{ctx.text('inShop', { n: shop.count })}</p>}
       {room !== undefined && <p>{ctx.text('inRoom', { room: <EntryLink id={room} /> })}</p>}
