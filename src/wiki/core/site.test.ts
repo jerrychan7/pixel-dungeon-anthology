@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { generateSite, headingTexts, type SiteOptions, styleProblems } from './site';
+import { headingTexts } from './body';
+import { generateSite, type SiteOptions, styleProblems } from './site';
 import { storedCollect, TEST_ATLAS } from './testing';
 
 const siteUrl = 'https://example.test/sub/';

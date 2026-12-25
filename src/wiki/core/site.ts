@@ -7,16 +7,9 @@ import { SOURCE_URL } from '@shared/project-url';
 import { renderDirectory, renderPage, stylesheet } from '../layout/shell';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
-import {
-  type ContentsItem,
-  contentsOf,
-  listedOf,
-  createContext,
-  type SpriteAtlas,
-  picturePath,
-} from './context';
+import { type ContentsItem, contentsOf, emphasize, headingTexts, listedOf } from './body';
+import { createContext } from './context';
 import { englishGrammar } from './english';
-import { emphasize, plainText, trustedHtml } from './html';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { checkLinks } from './links';
@@ -31,14 +24,16 @@ import {
   PAGES,
   pageLanguage,
   pagePath,
+  picturePath,
   relativeUrl,
 } from './pages';
 import { openScene } from './scene';
+import type { SpriteAtlas } from './sprite-atlas';
 import type { CategoryName, SharedData } from './types';
 
 export { digestOf } from './draft-format';
-export type { SpriteAtlas } from './context';
-export { picturePath };
+export { picturePath } from './pages';
+export type { SpriteAtlas } from './sprite-atlas';
 export { headingFont, stylesheet };
 
 export const STYLESHEET = 'assets/wiki-style.css';
@@ -156,17 +151,6 @@ function findableFor(build: Build, category: Category, page: PageId, language: L
   return (
     build.findable.get(`${language} ${page}`) ??
     renderBody(build, category, page, language).findable
-  );
-}
-
-/**
- * 页面里用标题字体显示的文字。从最后的 HTML 里取，不经 ctx.heading 直接写的标题也算得到。
- * 标签之间和属性里的 < 都转义过，不会把别处当成标题。
- */
-export function headingTexts(html: string): string[] {
-  return [...html.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/g)].map((match) =>
-    // 不断行空格按空格画。
-    plainText(trustedHtml((match[2] ?? '').replaceAll('&nbsp;', ' '))),
   );
 }
 

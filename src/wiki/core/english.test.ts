@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { englishGrammar } from './english';
-import { trustedHtml } from './html';
 
-const fixed = (text: string): string => String(englishGrammar(trustedHtml(text)));
+const fixed = englishGrammar;
 
 describe('英文的单复数和冠词', () => {
   it('恰好一个时用单数，范围、小数和别的数不动', () => {

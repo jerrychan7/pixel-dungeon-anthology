@@ -4,12 +4,12 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '@shared/i18n';
-import { ANCHORS } from './anchors';
+import { anchorOf, ANCHORS } from './anchors';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
-import { toHtml } from './html';
 import { rulesProblems } from './markdown';
-import { anchorOf, createContext, type SpriteAtlas } from './context';
+import { createContext } from './context';
+import type { SpriteAtlas } from './sprite-atlas';
 import { ASSETS, sheetSize } from './png';
 import { draftProblems } from './draft-format';
 import { pageLanguage } from './pages';
@@ -45,7 +45,7 @@ export function dataFile(category: Category): string {
  */
 export function storedCollect(category: Category): Collected {
   if (!category.implemented) {
-    return { data: null, shared: {}, render: () => toHtml('') };
+    return { data: null, shared: {}, render: () => '' };
   }
   return category.restore(JSON.parse(readFileSync(dataFile(category), 'utf8')));
 }
@@ -98,7 +98,7 @@ export function testCategory(category: Category): void {
           drafts,
           atlas: TEST_ATLAS,
         });
-        const html = String(collected.render(page, ctx));
+        const html = collected.render(page, ctx);
         return Object.keys(ANCHORS)
           .filter((id) => anchorOf(id).page === page)
           .filter((id) => !html.includes(`id="${anchorOf(id).anchor}"`));

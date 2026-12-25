@@ -1,5 +1,10 @@
-// 拼 HTML 的模板标签。填进去的字符串默认转义；只有 Html 原样接上。
-// 数值、范围这类从右往左排版时不能颠倒的内容用 ltr、range、percent。
+// 旧写法：拼 HTML 的模板标签。新写的和改过的页面用组件，见 docs/operations/writing-wiki.md。
+// 还有分类没改成组件时留着，全部改完以后连同 context.tsx 一起删掉。
+// 两种写法的结果可以互相放：Html 能写在组件的花括号里，组件能填进 html 模板。
+
+import { type JSX, ssr } from '@solidjs/web';
+import * as numbers from '../components/numbers';
+import { Table } from '../components/Table';
 
 /** 已经是 HTML 的一段。只能由本文件造出来。 */
 class Markup {
@@ -7,6 +12,8 @@ class Markup {
 
   constructor(source: string) {
     this.source = source;
+    // 带上 Solid 给渲染好的一段加的记号，写在组件里时原样接上，不再转义。
+    Object.assign(this, ssr(source));
   }
 
   toString(): string {
@@ -16,9 +23,9 @@ class Markup {
 
 export type Html = Markup;
 
-export type HtmlValue = Html | string | number | null | undefined | false | readonly HtmlValue[];
+export type HtmlValue = JSX.Element;
 
-export function escapeText(text: string): string {
+function escapeText(text: string): string {
   return text
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -27,18 +34,24 @@ export function escapeText(text: string): string {
     .replaceAll("'", '&#39;');
 }
 
-function isList(value: HtmlValue): value is readonly HtmlValue[] {
-  return Array.isArray(value);
-}
-
-function render(value: HtmlValue): string {
+function render(value: unknown): string {
   if (value instanceof Markup) {
     return value.source;
   }
-  if (isList(value)) {
+  if (Array.isArray(value)) {
     return value.map(render).join('');
   }
-  return value === null || value === undefined || value === false ? '' : escapeText(String(value));
+  // 组件的片段里，要算的一格是函数。
+  if (typeof value === 'function') {
+    return render(Reflect.apply(value, undefined, []));
+  }
+  if (typeof value === 'object' && value !== null) {
+    if ('t' in value && typeof value.t === 'string') {
+      return value.t;
+    }
+    throw new TypeError(`填进页面的不是文字也不是组件：${JSON.stringify(value)}`);
+  }
+  return typeof value === 'string' || typeof value === 'number' ? escapeText(String(value)) : '';
 }
 
 export function html(strings: TemplateStringsArray, ...values: HtmlValue[]): Html {
@@ -49,105 +62,20 @@ export function html(strings: TemplateStringsArray, ...values: HtmlValue[]): Htm
 
 /** 把一个值变成 Html：字符串转义，数组接在一起。 */
 export function toHtml(value: HtmlValue): Html {
-  return new Markup(render(value));
+  return value instanceof Markup ? value : new Markup(render(value));
 }
 
-/** 原样当 HTML 用。只给自己生成的标记用（文档类型这类模板写不出的），不能传游戏或草稿里的文字。 */
+/** 原样当 HTML 用。只给自己生成的标记用，不能传游戏或草稿里的文字。 */
 export function trustedHtml(source: string): Html {
   return new Markup(source);
 }
 
-/** 从右往左的页面里也从左往右排：数值、+1、12/20。 */
-export function ltr(value: string | number): Html {
-  return html`<bdi dir="ltr">${value}</bdi>`;
-}
+export const ltr = (value: string | number): Html => toHtml(numbers.ltr(value));
 
-// 最多保留 digits 位小数，去掉多余的零。
-function trim(value: number, digits: number): string {
-  return String(Number(value.toFixed(digits)));
-}
+export const range = (min: number, max: number): Html => toHtml(numbers.range(min, max));
 
-/** 一个数或者一个范围。两端相同时只写一个数。 */
-export function range(min: number, max: number): Html {
-  return ltr(min === max ? trim(min, 2) : `${trim(min, 2)}–${trim(max, 2)}`);
-}
+export const percent = (p: number): Html => toHtml(numbers.percent(p));
 
-/** 0 到 1 之间的概率写成百分数。不是零但舍入成零的写 <0.1%。 */
-export function percent(p: number): Html {
-  if (p > 0 && p < 0.0005) {
-    return ltr('<0.1%');
-  }
-  return ltr(`${trim(p * 100, 1)}%`);
-}
-
-/** 表格。外面包一层可以横向滚动的框，窄屏时页面本身不横向滚动。 */
 export function table(head: readonly HtmlValue[], rows: readonly (readonly HtmlValue[])[]): Html {
-  return html`<div class="scroll">
-    <table>
-      ${
-        head.length > 0 &&
-        html`<thead>
-          <tr>
-            ${head.map((cell) => html`<th>${cell}</th>`)}
-          </tr>
-        </thead>`
-      }
-      <tbody>
-        ${rows.map(
-          (row) =>
-            html`<tr>
-              ${row.map((cell) => html`<td>${cell}</td>`)}
-            </tr>`,
-        )}
-      </tbody>
-    </table>
-  </div>`;
-}
-
-/** 按占位符拆开模板，逐段填值。占位符写成 {name}。缺值时抛错。 */
-export function fill(template: string, params: Readonly<Record<string, HtmlValue>>): Html {
-  const pieces = template.split(/\{([\w.-]+)\}/);
-  return toHtml(
-    pieces.map((piece, i) => {
-      if (i % 2 === 0) {
-        return piece;
-      }
-      if (!Object.hasOwn(params, piece)) {
-        throw new Error(`「${template}」的占位符 {${piece}} 没有值。`);
-      }
-      return params[piece];
-    }),
-  );
-}
-
-/** 模板里用到的占位符名字，去掉重复、排好序。 */
-export function placeholders(template: string): string[] {
-  return [...new Set([...template.matchAll(/\{([\w.-]+)\}/g)].map((m) => m[1] ?? ''))].toSorted(
-    (a, b) => a.localeCompare(b, 'en'),
-  );
-}
-
-/** 去掉标记、还原转义，得到显示出来的文字。 */
-export function plainText(value: HtmlValue): string {
-  return render(value)
-    .replaceAll(/<[^>]*>/g, '')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&amp;', '&')
-    .trim();
-}
-
-/**
- * 游戏的说明原文用一对下划线括起要强调的部分（画面上的做法见 ui/widgets/highlight.ts）。
- * 把正文里标记以外的这种写法换成 strong；页面生成时对整页正文做一次，分类不用自己处理。
- */
-export function emphasize(body: Html): Html {
-  const parts = String(body).split(/(<[^>]*>)/);
-  return trustedHtml(
-    parts
-      .map((part, i) => (i % 2 === 1 ? part : part.replaceAll(/_([^_]+)_/g, '<strong>$1</strong>')))
-      .join(''),
-  );
+  return toHtml(Table({ head: head.length > 0 ? head : undefined, rows }));
 }

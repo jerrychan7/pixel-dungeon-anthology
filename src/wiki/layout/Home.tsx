@@ -3,10 +3,12 @@
 import { GAME_INFO } from '@content/game-info';
 import { Icons } from '@content/Icons';
 import { TOOLBAR_SPRITES } from '@content/interface-values';
+import { PageLink } from '../components/links';
+import { Heading } from '../components/sections';
+import { Sprite } from '../components/Sprite';
 import { ANCHORS } from '../core/anchors';
-import type { RenderContext } from '../core/category';
 import { itemOf, objectOf } from '../core/game';
-import { html, type Html } from '../core/html';
+import { usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
 import { badgeSprite, heroSprite, itemSprite, mobSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
@@ -85,43 +87,54 @@ export function collect(): Partial<Record<PageId, SpriteRef>> {
   };
 }
 
-export function render(icons: ReturnType<typeof collect>, ctx: RenderContext): Html {
+// 一页的格子：图、名字、条目数。count 不给时不写条目数。
+function Tile(props: { page: PageId; icon: SpriteRef | undefined; count: number | undefined }) {
+  const ctx = usePage();
+  const { icon, page } = props;
+  return (
+    <li>
+      <span class="icon" aria-hidden="true">
+        {icon !== undefined && <Sprite of={icon} scale={icon.width < 10 ? 4 : 2} />}
+      </span>
+      <span>
+        {ctx.spoils(page) ? (
+          <PageLink page={page}>
+            {ctx.common(`page.${page === '' ? 'home' : page}`)}{' '}
+            <small class="spoiler-tag">{ctx.text('spoilerTag')}</small>
+          </PageLink>
+        ) : (
+          <PageLink page={page} />
+        )}
+      </span>
+      {props.count !== undefined && (
+        <small>
+          <bdi>{props.count}</bdi>
+        </small>
+      )}
+    </li>
+  );
+}
+
+export function Home(props: { icons: ReturnType<typeof collect> }) {
+  const ctx = usePage();
   const counts = new Map<PageId, number>();
   for (const [page] of Object.values(ANCHORS)) {
     counts.set(page, (counts.get(page) ?? 0) + 1);
   }
-  const tileOf = (page: PageId): Html => {
-    const icon = icons[page];
-    const count = counts.get(page);
-    return html`<li>
-      <span class="icon" aria-hidden="true">
-        ${icon !== undefined && ctx.sprite(icon, '', icon.width < 10 ? 4 : 2)}
-      </span>
-      <span>
-        ${
-          ctx.spoils(page)
-            ? ctx.pageLink(
-                page,
-                html`${ctx.common(`page.${page === '' ? 'home' : page}`)}
-                  <small class="spoiler-tag">${ctx.text('spoilerTag')}</small>`,
-              )
-            : ctx.pageLink(page)
-        }
-      </span>
-      ${count !== undefined && html`<small><bdi>${count}</bdi></small>`}
-    </li>`;
-  };
-  return html`<p>
-      ${ctx.text('version', { game: GAME_INFO.name, version: GAME_INFO.originalVersion })}
-    </p>
-    <p>${ctx.text('intro')}</p>
-    ${GROUPS.map(
-      ([name, pages]) =>
-        html`<section>
-          ${ctx.heading(ctx.text(name))}
+  return (
+    <>
+      <p>{ctx.text('version', { game: GAME_INFO.name, version: GAME_INFO.originalVersion })}</p>
+      <p>{ctx.text('intro')}</p>
+      {GROUPS.map(([name, pages]) => (
+        <section>
+          <Heading>{ctx.text(name)}</Heading>
           <ul class="tiles">
-            ${pages.map(tileOf)}
+            {pages.map((page) => (
+              <Tile page={page} icon={props.icons[page]} count={counts.get(page)} />
+            ))}
           </ul>
-        </section>`,
-    )}`;
+        </section>
+      ))}
+    </>
+  );
 }

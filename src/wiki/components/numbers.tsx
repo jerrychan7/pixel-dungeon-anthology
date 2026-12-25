@@ -1,0 +1,27 @@
+// 数值的写法。从右往左的页面里数值也从左往右排，所以都套一层 <bdi dir="ltr">。
+// 它们是函数，不是组件：常常直接填进草稿的占位符，写成 { n: range(1, 3) }。
+
+import type { JSX } from '@solidjs/web';
+
+/** 从右往左的页面里也从左往右排：数值、+1、12/20。 */
+export function ltr(value: string | number): JSX.Element {
+  return <bdi dir="ltr">{value}</bdi>;
+}
+
+// 最多保留 digits 位小数，去掉多余的零。
+function trim(value: number, digits: number): string {
+  return String(Number(value.toFixed(digits)));
+}
+
+/** 一个数或者一个范围。两端相同时只写一个数。 */
+export function range(min: number, max: number): JSX.Element {
+  return ltr(min === max ? trim(min, 2) : `${trim(min, 2)}–${trim(max, 2)}`);
+}
+
+/** 0 到 1 之间的概率写成百分数。不是零但舍入成零的写 <0.1%。 */
+export function percent(p: number): JSX.Element {
+  if (p > 0 && p < 0.0005) {
+    return ltr('<0.1%');
+  }
+  return ltr(`${trim(p * 100, 1)}%`);
+}

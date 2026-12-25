@@ -3,13 +3,10 @@
 // **粗体**、`代码`、链接。链接的地址写 entry:条目编号、page:页面名
 // 或 page:页面名#锚点。文字里的 {名字} 是占位符，
 // 由取数结果填；正文里的数字只能来自占位符。
+// 这里是认标题的办法和各项检查，变成页面在 components/Markdown.tsx。
 
-import type { RenderContext } from './category';
 import { digestOf } from './draft-format';
-import { html, type Html, type HtmlValue, ltr, placeholders, table, toHtml } from './html';
-import { isPage } from './pages';
-
-export type Values = Readonly<Record<string, HtmlValue>>;
+import { placeholders } from './fill';
 
 const HEADING = /^(#{1,4}) +(.*)$/;
 // 标题末尾手写的锚点。
@@ -17,13 +14,13 @@ const ANCHOR = / *\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}$/;
 // 写依据文件和摘要的注释行。
 const RULES = /^<!-- *rules: *([^|]*?) *\| *digest: *([0-9a-f]*) *-->$/;
 
-interface Heading {
+export interface MarkdownHeading {
   readonly depth: number;
   readonly text: string;
   readonly anchor: string | null;
 }
 
-function headingOf(line: string): Heading | null {
+export function headingOf(line: string): MarkdownHeading | null {
   const found = HEADING.exec(line.trim());
   if (found === null) {
     return null;
@@ -36,12 +33,12 @@ function headingOf(line: string): Heading | null {
   };
 }
 
-function headings(source: string): Heading[] {
+export function headings(source: string): MarkdownHeading[] {
   return source.split('\n').flatMap((line) => headingOf(line) ?? []);
 }
 
 interface Section {
-  readonly heading: Heading | null;
+  readonly heading: MarkdownHeading | null;
   /** 这一节自己写了依据文件，或者它上面某一级写了。 */
   covered: boolean;
   hasText: boolean;
@@ -108,100 +105,6 @@ function staleRules(where: string, files: readonly string[], digest: string): st
   return now === digest
     ? []
     : [`${where}依据的规则文件改过（${files.join('、')}），核对以后把 digest 改成 ${now}`];
-}
-
-function link(label: Html, target: string, ctx: RenderContext): Html {
-  if (target.startsWith('entry:')) {
-    return ctx.link(target.slice('entry:'.length), label);
-  }
-  const [page = '', anchor] = target.slice('page:'.length).split('#');
-  if (!target.startsWith('page:') || !isPage(page)) {
-    throw new Error(`机制说明的链接只能写 entry: 或 page:，收到 ${target}。`);
-  }
-  return ctx.pageLink(page, label, anchor);
-}
-
-function inline(text: string, values: Values, ctx: RenderContext): Html {
-  const pattern = /\{([\w.-]+)\}|\*\*(.+?)\*\*|`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)/g;
-  const parts: HtmlValue[] = [];
-  let last = 0;
-  for (const match of text.matchAll(pattern)) {
-    const [whole, name, bold, code, label, target] = match;
-    parts.push(text.slice(last, match.index));
-    last = match.index + whole.length;
-    if (name !== undefined) {
-      const value = values[name];
-      if (value === undefined) {
-        throw new Error(`占位符 {${name}} 没有值。`);
-      }
-      parts.push(typeof value === 'number' ? ltr(value) : value);
-    } else if (bold !== undefined) {
-      parts.push(html`<strong>${inline(bold, values, ctx)}</strong>`);
-    } else if (code !== undefined) {
-      parts.push(html`<code>${code}</code>`);
-    } else if (label !== undefined && target !== undefined) {
-      parts.push(link(inline(label, values, ctx), target, ctx));
-    }
-  }
-  parts.push(text.slice(last));
-  return toHtml(parts);
-}
-
-function cells(line: string): string[] {
-  return line
-    .trim()
-    .replace(/^\||\|$/g, '')
-    .split('|')
-    .map((cell) => cell.trim());
-}
-
-// top 是这篇里最浅的标题有几个 #，它对应页面上的顶层小标题。
-function block(lines: readonly string[], values: Values, ctx: RenderContext, top: number): Html {
-  const [first = ''] = lines;
-  const heading = headingOf(first);
-  if (heading !== null && lines.length === 1) {
-    const { depth, text, anchor } = heading;
-    if (anchor === null) {
-      throw new Error(`机制说明的标题「${text}」没有写 {#锚点}。`);
-    }
-    return ctx.heading(inline(text, values, ctx), anchor, depth - top);
-  }
-  if (first.startsWith('- ')) {
-    const items: string[] = [];
-    for (const line of lines) {
-      if (line.startsWith('- ')) {
-        items.push(line.slice(2));
-      } else {
-        items.push(`${items.pop() ?? ''} ${line.trim()}`);
-      }
-    }
-    return html`<ul>
-      ${items.map((item) => html`<li>${inline(item, values, ctx)}</li>`)}
-    </ul>`;
-  }
-  if (first.startsWith('|')) {
-    const [head = '', , ...rows] = lines;
-    const row = (line: string): Html[] => cells(line).map((cell) => inline(cell, values, ctx));
-    return table(row(head), rows.map(row));
-  }
-  // 中日韩文字之间换行不加空格。
-  const text = lines
-    .join('\n')
-    .replaceAll(/(?<=[\u3000-\u9fff\uff00-\uffef])\n(?=[\u3000-\u9fff\uff00-\uffef])/g, '')
-    .replaceAll('\n', ' ');
-  return html`<p>${inline(text, values, ctx)}</p>`;
-}
-
-export function renderMarkdown(source: string, values: Values, ctx: RenderContext): Html {
-  const blocks = source
-    .replaceAll('\r\n', '\n')
-    .replaceAll(/^ *<!--.*--> *$/gm, '')
-    .replaceAll(/^(#{1,4} .*)$/gm, '\n$1\n')
-    .split(/\n\s*\n/)
-    .map((part) => part.trim())
-    .filter((part) => part !== '');
-  const top = Math.min(...headings(source).map(({ depth }) => depth));
-  return toHtml(blocks.map((part) => block(part.split('\n'), values, ctx, top)));
 }
 
 function anchorProblems(sources: Readonly<Record<string, string>>): string[] {

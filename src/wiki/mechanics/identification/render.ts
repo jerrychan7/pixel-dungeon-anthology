@@ -4,7 +4,7 @@ import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { JournalFeature } from '@logic/Journal';
 import type { RenderContext } from '../../core/category';
 import { type Html, type HtmlValue, ltr, percent, table, toHtml } from '../../core/html';
-import { renderMarkdown, type Values } from '../../core/markdown';
+import { renderMarkdown, type Values } from '../../core/context';
 import type { Identification } from './collect';
 
 const signed = (value: number): Html =>

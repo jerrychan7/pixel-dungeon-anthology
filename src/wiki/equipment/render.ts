@@ -4,7 +4,8 @@ import { itemChances } from '@content/item-chances';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { capitalizeShown } from '@shared/i18n';
-import { overview, type OverviewRow } from '../layout/overview';
+import type { OverviewRow } from '../components/Overview';
+import { overview } from '../core/context';
 import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
 import { COMMON_NUMBERS } from '../core/draft';
@@ -538,7 +539,7 @@ function weaponOverview(
       cells: [weapon.strength, span(weapon.damage), ltr(weapon.attackTime), onHit(data, ctx, id)],
     };
   });
-  return overview(ctx.common('contents'), [
+  return overview(ctx, [
     {
       caption: html`${ctx.text('meleeTitle')} · ${ctx.common('level')} ${signed(0)}`,
       columns: columns(ctx.text('attackTime'), ctx.text('accuracy')),

@@ -1,6 +1,6 @@
 import { defineCategory } from '../core/category';
 import { draft } from './draft';
-import { collect, render } from './home';
+import { collect, Home } from './Home';
 import { sites } from './sites';
 
 export const layout = defineCategory({
@@ -10,5 +10,5 @@ export const layout = defineCategory({
   draft,
   sites,
   collect,
-  render: (_page, data, ctx) => render(data, ctx),
+  render: (_page, icons) => Home({ icons }),
 });

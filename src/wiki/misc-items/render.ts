@@ -9,7 +9,7 @@ import { itemSprite } from '../core/png';
 import { capitalizeShown } from '@shared/i18n';
 import { Challenges } from '@content/Challenges';
 import { t as levelText } from '@logic/levels/i18n';
-import { anchorOf } from '../core/context';
+import { anchorOf } from '../core/anchors';
 import { marks, pickupFloors, pickupLine } from './found';
 import { type collect, type Effect, type Entry, IDS } from './collect';
 

@@ -3,7 +3,6 @@ import { buildLanguages } from '../../../scripts/lib/i18n/bundle';
 import type { Messages } from '@shared/i18n';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { defineCategory } from '../core/category';
-import { trustedHtml } from '../core/html';
 import { TOPIC_WORDS } from '../core/aliases';
 import { generateSite, type Site } from '../core/site';
 import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
@@ -128,7 +127,7 @@ describe('生成出的整站', () => {
 
     it('标签名以数字结尾时，标签里的空格不动', () => {
       const body = '<h2 id="a" data-sub>1 turn</h2>';
-      expect(String(keepUnits(trustedHtml(body)))).toBe('<h2 id="a" data-sub>1&nbsp;turn</h2>');
+      expect(keepUnits(body)).toBe('<h2 id="a" data-sub>1&nbsp;turn</h2>');
     });
 
     it('页首目录列出条目和小标题，超过 12 项时先收起来', () => {
@@ -188,7 +187,7 @@ describe('生成出的整站', () => {
           sites: {},
           spoilers: { bosses: 'spoiler' },
           collect: () => null,
-          render: () => trustedHtml(''),
+          render: () => '',
         }),
       ).toThrow('不属于它的页面');
     });

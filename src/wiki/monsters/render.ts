@@ -7,7 +7,8 @@ import type { RenderContext } from '../core/category';
 import { objectOf } from '../core/game';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import { mobSprite } from '../core/png';
-import { overview, type OverviewRow } from '../layout/overview';
+import type { OverviewRow } from '../components/Overview';
+import { overview } from '../core/context';
 import type { Drop, Range } from '../core/types';
 import { type Data, type MonsterRow, QUEST_DEPTHS } from './collect';
 import { REGULAR_DEPTHS } from './floors';
@@ -702,7 +703,7 @@ function overviewRow(monster: MonsterRow, ctx: RenderContext): OverviewRow {
 }
 
 function monsterOverview(data: Data, ctx: RenderContext): Html {
-  return overview(ctx.common('contents'), [
+  return overview(ctx, [
     {
       caption: ctx.common('page.monsters'),
       columns: [

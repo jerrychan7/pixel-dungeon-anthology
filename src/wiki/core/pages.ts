@@ -66,6 +66,11 @@ export function directoryPath(language: LanguageCode): string {
   return language === 'en' ? 'wiki/' : `wiki/${language}/`;
 }
 
+/** wiki 自己的图在产物里的路径，从站点根算。名字以 wiki- 开头，不会被当成装游戏时要下载的文件。 */
+export function picturePath(file: string): string {
+  return `assets/wiki-${file}`;
+}
+
 export interface Route {
   /** 页面所在的目录，从站点根算，以 / 结尾。 */
   readonly path: string;

@@ -9,12 +9,13 @@
 import { readFileSync } from 'node:fs';
 import type { LanguageCode } from '@shared/languages';
 import { gameKey } from '@shared/storage-names';
+import type { JSX } from '@solidjs/web';
 import { draftText } from '../core/draft-format';
-import { html, type Html, trustedHtml } from '../core/html';
+import { scriptCode } from '../core/markup';
 import { GAME, type PageId } from '../core/pages';
 import { draft } from './draft';
 
-const SCRIPT = readFileSync(new URL('./spoiler-inline.js', import.meta.url), 'utf8');
+const SCRIPT = scriptCode(readFileSync(new URL('./spoiler-inline.js', import.meta.url), 'utf8'));
 
 const STYLE = `
 .spoiler-content { display: none; }
@@ -50,47 +51,55 @@ const STYLE = `
 `;
 
 /** 放进 <head>。搜索结果和链接预览用提示的那句话，不从内容里摘。 */
-export function spoilerHead(kind: string): Html {
-  return html`<meta name="description" content="${kind}" />
-    <style>
-      ${trustedHtml(STYLE)}
-    </style>`;
+export function SpoilerHead(props: { kind: string }) {
+  return (
+    <>
+      <meta name="description" content={props.kind} />
+      <style innerHTML={STYLE} />
+    </>
+  );
 }
 
-export interface SpoilerInput {
-  readonly language: LanguageCode;
-  readonly page: PageId;
+/** 提示、选择和被挡住的内容。内容里的东西照常写在这个标签里面。 */
+export function Spoiler(props: {
+  language: LanguageCode;
+  page: PageId;
   /** 这一页会透露哪一类内容。 */
-  readonly kind: string;
+  kind: string;
   /** 本语言 wiki 首页的相对地址：没有上一页时“返回”去这里。 */
-  readonly homeUrl: string;
-  readonly content: Html;
-}
-
-export function spoilerBlock(input: SpoilerInput): Html {
-  const own = (key: keyof typeof draft): string => draftText(draft[key], input.language);
-  // 各语言的版本共用一个名字：在一种语言里选过，换语言不再问。
-  const key = gameKey(GAME, `wiki-spoiler:${input.page}`);
-  return html`<div class="spoiler" data-key="${key}">
-    <input type="checkbox" class="spoiler-check" id="spoiler-check" autocomplete="off" />
-    <div class="spoiler-notice frame">
-      <p><strong>${own('spoilerWarning')}</strong></p>
-      <p>${input.kind}</p>
-      <p class="spoiler-choices">
-        <label for="spoiler-check">${own('spoilerShow')}</label>
-        <button type="button" class="spoiler-show" hidden>${own('spoilerShow')}</button>
-        <a class="spoiler-back" href="${input.homeUrl}" data-back="${own('spoilerBack')}"
-          >${own('spoilerHome')}</a
-        >
-      </p>
-      <p class="spoiler-remember" hidden>${own('spoilerRemember')}</p>
+  homeUrl: string;
+  children: JSX.Element;
+}) {
+  const own = (key: keyof typeof draft): string => draftText(draft[key], props.language);
+  return (
+    // 各语言的版本共用一个名字：在一种语言里选过，换语言不再问。
+    <div class="spoiler" data-key={gameKey(GAME, `wiki-spoiler:${props.page}`)}>
+      <input type="checkbox" class="spoiler-check" id="spoiler-check" autocomplete="off" />
+      <div class="spoiler-notice frame">
+        <p>
+          <strong>{own('spoilerWarning')}</strong>
+        </p>
+        <p>{props.kind}</p>
+        <p class="spoiler-choices">
+          <label for="spoiler-check">{own('spoilerShow')}</label>
+          <button type="button" class="spoiler-show" hidden>
+            {own('spoilerShow')}
+          </button>
+          <a class="spoiler-back" href={props.homeUrl} data-back={own('spoilerBack')}>
+            {own('spoilerHome')}
+          </a>
+        </p>
+        <p class="spoiler-remember" hidden>
+          {own('spoilerRemember')}
+        </p>
+      </div>
+      <script innerHTML={`${SCRIPT};`} />
+      <div class="spoiler-content" data-nosnippet>
+        <button type="button" class="spoiler-again">
+          {own('spoilerAgain')}
+        </button>
+        {props.children}
+      </div>
     </div>
-    <script>
-      ${trustedHtml(SCRIPT)};
-    </script>
-    <div class="spoiler-content" data-nosnippet>
-      <button type="button" class="spoiler-again">${own('spoilerAgain')}</button>
-      ${input.content}
-    </div>
-  </div>`;
+  );
 }

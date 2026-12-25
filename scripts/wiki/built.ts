@@ -257,6 +257,11 @@ function headProblems(route: Route, html: string): string[] {
       problems.push(`${name}有 ${found} 个，应当是 ${wanted} 个`);
     }
   }
+  // 页面是用 Solid 的组件生成的，但读者的浏览器里不运行它，不能留下它给浏览器用的编号、注释和脚本。
+  const left = /\s_hk=|<!--|_\$HY/.exec(html);
+  if (left !== null) {
+    problems.push(`留下了 Solid 给浏览器用的 ${left[0].trim()}`);
+  }
   // 装成应用以后 iOS 上没有后退按钮，每页都要能回网站首页。
   const home = '../'.repeat(route.path.split('/').length - 1);
   if (!html.includes(`href="${home}"`)) {

@@ -1,8 +1,7 @@
 // 页面外壳收到的数据。外壳本身在 src/wiki/layout/，这里只定它的输入，改版面不用改公共部分。
 
 import type { LanguageCode } from '@shared/languages';
-import type { ContentsItem } from './context';
-import type { Html } from './html';
+import type { ContentsItem } from './body';
 import type { PageId } from './pages';
 
 export interface ShellInput {
@@ -45,5 +44,6 @@ export interface ShellInput {
    * （2 是顶层，更大的缩进在它前面那一项下面）。
    */
   readonly contents: readonly ContentsItem[];
-  readonly body: Html;
+  /** 正文的 HTML。 */
+  readonly body: string;
 }

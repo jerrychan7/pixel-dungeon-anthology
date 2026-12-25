@@ -7,7 +7,7 @@ import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { at } from '@shared/at';
 import type { RenderContext } from '../../core/category';
 import { type Html, type HtmlValue, ltr, percent } from '../../core/html';
-import { renderMarkdown, type Values } from '../../core/markdown';
+import { renderMarkdown, type Values } from '../../core/context';
 import type { collect } from './collect';
 
 type Data = ReturnType<typeof collect>;

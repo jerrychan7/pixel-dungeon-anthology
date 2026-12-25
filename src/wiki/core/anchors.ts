@@ -282,6 +282,15 @@ export const SAME_AS: Readonly<Record<EntryId, EntryId>> = {
   'actors.mobs.npcs.ImpShopkeeper': 'actors.mobs.npcs.Imp',
 };
 
+/** 条目在哪一页、锚点是什么。指到没有条目的编号时抛错。 */
+export function anchorOf(id: EntryId): { page: PageId; anchor: string } {
+  const found = ANCHORS[SAME_AS[id] ?? id];
+  if (found === undefined) {
+    throw new Error(`链接指向没有条目的编号 ${id}。`);
+  }
+  return { page: found[0], anchor: found[1] };
+}
+
 /** 不列条目的编号和原因。名字以 . 结尾的是这个前缀下的全部。 */
 export const UNLISTED: Readonly<Record<string, string>> = {
   'actors.blobs.': '气体和火写在楼层里（献祭标记单独列在状态里）',

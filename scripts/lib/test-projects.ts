@@ -14,7 +14,8 @@ const nodeProject = (setupFiles: string[]): TestProjectInlineConfiguration => ({
   test: {
     name: 'node',
     environment: 'node',
-    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
+    // wiki 的页面在 Node 里生成，它的组件也在这里测，不开浏览器。
+    include: ['src/**/*.test.ts', 'src/wiki/**/*.test.tsx', 'scripts/**/*.test.ts'],
     setupFiles,
   },
 });

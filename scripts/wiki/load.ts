@@ -2,6 +2,7 @@
 // src/wiki/ 按 tsconfig 的别名引用别的部分，node 直接跑解析不了，交给 vite。
 
 import { join } from 'node:path';
+import solid from '@solidjs/vite-plugin';
 import { runnerImport } from 'vite';
 import type { Messages } from '../../src/shared/i18n.ts';
 import { LANGUAGE_CODES, type LanguageCode } from '../../src/shared/languages.ts';
@@ -15,7 +16,12 @@ export async function loadSite(root: string): Promise<SiteModule> {
     root,
     configFile: false,
     logLevel: 'error',
+    // 页面用 Solid 的组件写。这里在 Node 里执行，插件把组件编译成直接拼出 HTML 的代码，不带给浏览器接着
+    // 运行用的编号。游戏的界面由 vite.config.ts 里的那一份插件编译，两边不共用编译结果。
+    plugins: [solid({ dev: false })],
     resolve: {
+      // Solid 的几个包由同一处载入。有的交给 Node 自己载入时会同时有两份 Solid，组件找不到上级。
+      noExternal: [/solid/],
       alias: Object.fromEntries(
         ['logic', 'render', 'platform', 'content', 'shared', 'ui'].map((part) => [
           `@${part}`,

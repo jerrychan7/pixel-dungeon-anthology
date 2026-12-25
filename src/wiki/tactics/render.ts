@@ -7,7 +7,7 @@ import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import type { RenderContext } from '../core/category';
 import { draftText } from '../core/draft-format';
 import { html, type Html, type HtmlValue, range, table } from '../core/html';
-import { renderMarkdown, type Values } from '../core/markdown';
+import { renderMarkdown, type Values } from '../core/context';
 import type { PageId } from '../core/pages';
 import { draft as levels } from '../levels/draft';
 import type { Tactics } from './collect';

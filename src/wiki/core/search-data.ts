@@ -4,11 +4,11 @@
 import { type Messages, setLanguage } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
 import { aliasesOf, GAME_WORDS } from './aliases';
-import { ANCHORS } from './anchors';
+import { anchorOf, ANCHORS } from './anchors';
+import type { ContentsItem } from './body';
 import type { Category } from './category';
 import { common } from './draft';
 import { draftText } from './draft-format';
-import { anchorOf, type ContentsItem } from './context';
 import { titleOf } from './game';
 import { type PageId, pageLanguage, pagePath, relativeUrl } from './pages';
 import { openScene } from './scene';

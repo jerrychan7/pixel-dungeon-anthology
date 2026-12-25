@@ -1,0 +1,442 @@
+import { describe, expect, it } from 'vitest';
+import { EntryLink, PageLink } from '../components/links';
+import { Markdown } from '../components/Markdown';
+import { percent, range } from '../components/numbers';
+import { Entry, Heading, Rules } from '../components/sections';
+import { Sprite } from '../components/Sprite';
+import { Table } from '../components/Table';
+import { checkBody, contentsOf, emphasize } from './body';
+import { createContext } from './context';
+import { common } from './draft';
+import { digestOf, draftProblems } from './draft-format';
+import { fill } from './fill';
+import { html } from './html';
+import { checkLinks } from './links';
+import { markdownProblems, rulesProblems } from './markdown';
+import { markupOf, plainText, scriptCode, scriptData } from './markup';
+import { markupIn } from './page-context';
+import { createPageInfo, type PageOptions } from './page-info';
+import { pageLanguage, pagePath, relativeUrl } from './pages';
+import { sharedProblems } from './shared-check';
+import { openScene } from './scene';
+import { TEST_ATLAS } from './testing';
+
+const options = (language: 'en' | 'ar' | 'zh-Hant' | 'ja'): PageOptions => {
+  openScene();
+  return {
+    language,
+    page: 'potions',
+    shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+    category: 'potions-scrolls',
+    drafts: new Map(),
+    atlas: TEST_ATLAS,
+  };
+};
+const english = (view: Parameters<typeof markupIn>[1]): string =>
+  markupIn(createPageInfo(options('en')), view);
+
+describe('组件变成 HTML', () => {
+  it('填进去的文字和属性都转义，不会变成标签', () => {
+    const text = '<a href="x">&\'';
+    expect(markupOf(() => <b title={text}>{text}</b>)).toBe(
+      `<b title="&lt;a href=&quot;x&quot;>&amp;'">&lt;a href="x">&amp;'</b>`,
+    );
+    expect(plainText(<b title="a > b">{text}</b>)).toBe(text);
+  });
+
+  it('没有注释和编号，挨着的文字直接接上，空值不显示', () => {
+    const parts = ['a', 'b', 1, null, undefined, false];
+    expect(markupOf(() => <p>{parts}</p>)).toBe('<p>ab1</p>');
+    expect(
+      markupOf(() => (
+        <>
+          {parts[0]}
+          {parts[1]} c<br />
+        </>
+      )),
+    ).toBe('ab c<br>');
+  });
+
+  it('占位符填组件，缺值时抛错', () => {
+    expect(markupOf(() => fill('{a} & {b}', { a: <i>1</i>, b: '<' }))).toBe('<i>1</i> &amp; &lt;');
+    expect(() => fill('{a}', {})).toThrow('{a}');
+  });
+
+  it('范围和百分数从左往右', () => {
+    expect(markupOf(() => range(1, 5))).toBe('<bdi dir="ltr">1–5</bdi>');
+    expect(markupOf(() => range(3, 3))).toBe('<bdi dir="ltr">3</bdi>');
+    expect(markupOf(() => percent(10 / 42))).toBe('<bdi dir="ltr">23.8%</bdi>');
+    expect(markupOf(() => percent(0.0001))).toBe('<bdi dir="ltr">&lt;0.1%</bdi>');
+  });
+
+  it('表格没有表头时不写 thead', () => {
+    expect(markupOf(() => <Table head={['a']} rows={[['b']]} />)).toBe(
+      '<div class="scroll"><table><thead><tr><th>a</th></tr></thead><tbody><tr><td>b</td></tr></tbody></table></div>',
+    );
+    expect(markupOf(() => <Table rows={[['b']]} />)).not.toContain('<thead>');
+  });
+});
+
+describe('写进 <script> 的内容', () => {
+  it('数据里的 < 换成 JSON 的写法，读出来不变', () => {
+    const data = { name: '</script><!-- a & "b"' };
+    const written = markupOf(() => <script type="application/json" innerHTML={scriptData(data)} />);
+    const [, inside = ''] = /<script[^>]*>(.*)<\/script>$/.exec(written) ?? [];
+    expect(inside).not.toContain('<');
+    expect(JSON.parse(inside)).toEqual(data);
+  });
+
+  it('代码原样写出，会让标签提前结束时抛错', () => {
+    expect(scriptCode('if (a < b && c) {}')).toBe('if (a < b && c) {}');
+    expect(() => scriptCode('"</SCRIPT>"')).toThrow('</SCRIPT');
+    expect(() => scriptCode('"<!--"')).toThrow('<!--');
+  });
+});
+
+// 还有分类没改成组件时两种写法会互相放。html.ts 和 context.tsx 删掉时这一组一起删。
+describe('旧写法和组件互相放', () => {
+  const inner = html`<b>${'<a href="x">&'}</b>`;
+  const escaped = '<b>&lt;a href=&quot;x&quot;&gt;&amp;</b>';
+
+  it('html 模板写在组件里原样接上，组件填进 html 模板也是', () => {
+    expect(String(html`<p>${inner}${[1, null, false]}</p>`)).toBe(`<p>${escaped}1</p>`);
+    expect(markupOf(() => <p>{inner}</p>)).toBe(`<p>${escaped}</p>`);
+    const parts = ['x', '<'];
+    const mixed = (
+      <>
+        {parts[0]}
+        {parts[1]} <i>{parts}</i>
+      </>
+    );
+    expect(String(html`<p>${mixed}</p>`)).toBe('<p>x&lt; <i>x<!--!$-->&lt;</i></p>');
+  });
+
+  it('不是文字也不是组件的对象填进模板时抛错', () => {
+    const data = { min: 1 };
+    expect(() => html`${data}`).toThrow('min');
+  });
+
+  it('ctx 的方法给出和组件一样的结果，条目里的小标题降一级', () => {
+    const ctx = createContext(options('en'));
+    expect(String(ctx.link('items.potions.PotionOfMight', 'x'))).toBe(
+      '<a href="#potion-of-might">x</a>',
+    );
+    const body = html`${ctx.heading('a & b', 'might-rules')}${ctx.heading('plain')}`;
+    expect(String(ctx.entry('items.potions.PotionOfMight', body))).toContain(
+      '<h3 id="might-rules" data-sub>a &amp; b</h3><h3 data-sub>',
+    );
+    expect(() => ctx.entry('items.potions.PotionOfHealing', '')).toThrow('空');
+    expect(() => ctx.rules('x', '')).toThrow('通用规则');
+  });
+});
+
+describe('地址', () => {
+  it('英文不带语言一段，相对地址从本页目录算', () => {
+    expect(pagePath('potions', 'en')).toBe('wiki/original/potions/');
+    expect(pagePath('', 'ja')).toBe('wiki/original/ja/');
+    expect(relativeUrl('wiki/original/ja/potions/', 'wiki/original/ja/wands/')).toBe('../wands/');
+    expect(relativeUrl('wiki/original/potions/', 'assets/wiki-style.css')).toBe(
+      '../../../assets/wiki-style.css',
+    );
+    expect(relativeUrl('wiki/original/', 'wiki/original/')).toBe('./');
+  });
+
+  it('没有某种语言的机制说明时繁体退到简体，别的退到英文', () => {
+    expect(pageLanguage('mechanics/hunger', 'zh-Hant')).toBe('zh-Hans');
+    expect(pageLanguage('mechanics/hunger', 'ja')).toBe('en');
+    expect(pageLanguage('potions', 'ja')).toBe('ja');
+  });
+
+  it('链到退回语言的页面时注明语言', () => {
+    const page = createPageInfo(options('zh-Hant'));
+    expect(markupIn(page, () => <PageLink page="mechanics/hunger" />)).toMatch(
+      /^<a href="..\/..\/zh-Hans\/mechanics\/hunger\/">[^<]+<\/a> \(<span lang="zh-Hans">简体中文<\/span>\)$/,
+    );
+  });
+
+  it('同一页的链接只写锚点，指到没有条目的编号时抛错', () => {
+    expect(english(() => <EntryLink id="items.potions.PotionOfMight">x</EntryLink>)).toBe(
+      '<a href="#potion-of-might">x</a>',
+    );
+    expect(english(() => <EntryLink id="items.wands.WandOfBlink" />)).toBe(
+      '<a href="../wands/#wand-of-blink">Wand of Blink</a>',
+    );
+    expect(() => english(() => <EntryLink id="items.potions.PotionOfNothing" />)).toThrow(
+      'PotionOfNothing',
+    );
+  });
+});
+
+describe('小标题的级别和目录', () => {
+  it('条目外是 h2，条目里是 h3，带锚点的进目录', () => {
+    // 小标题写在另一个组件里、放在列表里，级别也跟着位置。
+    const Part = () => <Heading anchor="might-rules">a & b</Heading>;
+    const body = english(() => (
+      <>
+        <Heading anchor="rules">Rules</Heading>
+        <Entry id="items.potions.PotionOfMight">
+          <Part />
+          {['plain'].map((text) => (
+            <Heading depth={1}>{text}</Heading>
+          ))}
+        </Entry>
+      </>
+    ));
+    expect(body).toBe(
+      '<h2 id="rules" data-sub>Rules</h2><section id="potion-of-might"><h2>Potion of Might</h2>' +
+        '<h3 id="might-rules" data-sub>a &amp; b</h3><h4 data-sub>plain</h4></section>',
+    );
+    expect(contentsOf(body)).toEqual([
+      { anchor: 'rules', title: 'Rules', level: 2 },
+      { anchor: 'potion-of-might', title: 'Potion of Might', level: 2 },
+      { anchor: 'might-rules', title: 'a & b', level: 3 },
+    ]);
+  });
+
+  it('锚点写了两次、不是小写时抛错', () => {
+    const twice = () => ['x', 'y'].map((text) => <Heading anchor="rules">{text}</Heading>);
+    expect(() => english(twice)).toThrow('两次');
+    expect(() => english(() => <Heading anchor="Bad Anchor">x</Heading>)).toThrow('小写');
+  });
+
+  it('条目没有正文、先算好小标题再放进条目、通用规则没有正文时抛错', () => {
+    const id = 'items.potions.PotionOfMight';
+    expect(() => {
+      checkBody(english(() => <Entry id={id}>{''}</Entry>));
+    }).toThrow('空');
+    expect(() => {
+      checkBody(
+        english(() => {
+          const early = <Heading>early</Heading>;
+          return <Entry id={id}>{early}</Entry>;
+        }),
+      );
+    }).toThrow('early');
+    expect(() => {
+      checkBody(english(() => <Rules title="x">{null}</Rules>));
+    }).toThrow('通用规则');
+    checkBody(
+      english(() => (
+        <>
+          <Rules title="x">y</Rules>
+          <Entry id={id}>
+            <Heading>fine</Heading>
+          </Entry>
+        </>
+      )),
+    );
+  });
+
+  it('机制说明的标题没写锚点、重复、两种语言不同时报', () => {
+    expect(() => english(() => <Markdown source="## 标题" values={{}} />)).toThrow('锚点');
+    const out = english(() => <Markdown source={'## A {#a}\n\n### B {#b}'} values={{}} />);
+    expect(out).toBe('<h2 id="a" data-sub>A</h2><h3 id="b" data-sub>B</h3>');
+    expect(
+      markdownProblems({ en: '## A {#a-2}\n## B', 'zh-Hans': '## 甲 {#x}\n## 乙 {#x}' }),
+    ).toEqual([
+      'en 的标题「B」没有写 {#锚点}',
+      'zh-Hans 里锚点 x 写了两次',
+      'zh-Hans 的标题锚点和 en 不一样',
+    ]);
+  });
+});
+
+describe('游戏说明里的强调', () => {
+  it('一对下划线换成 strong，标记里的下划线不动', () => {
+    const body = '<p title="a_b_c > d_e_f">deals _damage_ to a_b</p>';
+    expect(emphasize(body)).toBe(
+      '<p title="a_b_c > d_e_f">deals <strong>damage</strong> to a_b</p>',
+    );
+  });
+});
+
+describe('单复数', () => {
+  it('数量是一时用单数，别的语言跟着英文，中文只有一种', () => {
+    const turns = (language: 'en' | 'ja', n: number) =>
+      plainText(createPageInfo(options(language)).common('turns', { n }));
+    expect(turns('en', 1)).toBe('1 turn');
+    expect(turns('en', 2)).toBe('2 turns');
+    expect(turns('ja', 1)).toBe('1 turn');
+    const page = createPageInfo(options('en'));
+    expect(plainText(page.common('turns', { n: range(1, 3) }))).toBe('1–3 turns');
+    expect(plainText(page.common('turns', { n: range(1, 1) }))).toBe('1 turn');
+  });
+});
+
+describe('共用数据的检查', () => {
+  it('编号、状态页和草稿键不存在时报', () => {
+    const source = {
+      buff: 'actors.buffs.Nothing',
+      from: { draft: 'effects' as const, key: 'none' },
+      turns: null,
+      strength: null,
+      chance: 1,
+      sampled: false,
+      condition: null,
+      byLevel: null,
+    };
+    expect(sharedProblems({ buffSources: [source] }, new Map())).toHaveLength(3);
+  });
+});
+
+describe('机制说明', () => {
+  const file = 'logic/items/wands/WandOfLightning.ts';
+
+  it('有文字的每一节要写依据的规则文件，摘要对不上时报', () => {
+    const good = `<!-- rules: ${file} | digest: ${digestOf([file])} -->`;
+    const stale = `<!-- rules: ${file} | digest: 000000000000 -->`;
+    expect(rulesProblems({ en: `## A {#a}\n${good}\ntext\n### B {#b}\nmore` })).toEqual([]);
+    expect(rulesProblems({ en: '## A {#a}\ntext' })).toHaveLength(1);
+    expect(rulesProblems({ en: `## A {#a}\n${good}\nx\n## B {#b}\ny` })).toHaveLength(1);
+    expect(rulesProblems({ en: `${stale}\n## A {#a}\ny` })).toEqual([
+      expect.stringContaining(digestOf([file])),
+    ]);
+    expect(rulesProblems({ en: '<!-- rules: logic/none.ts | digest: ab -->\ny' })).toEqual([
+      expect.stringContaining('读不到'),
+    ]);
+    expect(english(() => <Markdown source={`${good}\ny`} values={{}} />)).toBe('<p>y</p>');
+  });
+
+  const source =
+    '## 标题 {#first-part}\n第一行\n第二行 {a.b} **粗**\n\n- [法杖](page:wands)\n\n|x|y|\n|-|-|\n|1|2|';
+
+  it('渲染标题、段落、列表、表格，占位符填上', () => {
+    const out = english(() => <Markdown source={source} values={{ 'a.b': 7 }} />);
+    expect(out).toContain('<h2 id="first-part" data-sub>标题</h2>');
+    expect(out).toContain('<p>第一行第二行 <bdi dir="ltr">7</bdi> <strong>粗</strong></p>');
+    expect(out).toContain('<li><a href="../wands/">法杖</a></li>');
+    expect(out).toContain('<th>x</th>');
+    expect(() => english(() => <Markdown source="{c}" values={{}} />)).toThrow('{c}');
+  });
+
+  it('两种语言的占位符不同、正文直接写数字时报', () => {
+    const rules = `<!-- rules: ${file} | digest: ${digestOf([file])} -->\n`;
+    expect(markdownProblems({ en: `${rules}{a} and 3`, 'zh-Hans': `${rules}{b}` })).toEqual([
+      'zh-Hans 用的占位符和 en 不一样',
+      'en 正文里直接写了数字 3',
+    ]);
+    expect(markdownProblems({ en: `${rules}x 3` }, ['3'])).toEqual([]);
+  });
+});
+
+describe('草稿检查', () => {
+  it('共用标签没有问题', () => {
+    expect(draftProblems(common)).toEqual([]);
+  });
+
+  it('缺译、占位符、数字、摘要不对都报', () => {
+    const rules = { files: ['logic/items/wands/WandOfLightning.ts'], digest: 'old' };
+    const problems = draftProblems({
+      a: { en: '', 'zh-Hans': '甲' },
+      b: { en: '{n} turns', 'zh-Hans': '回合' },
+      c: { en: 'deals 5', 'zh-Hans': '造成伤害', rules },
+    });
+    expect(problems).toHaveLength(4);
+    expect(problems.at(-1)).toMatch(/改过.*'[0-9a-f]{12}'/);
+  });
+});
+
+describe('checkLinks', () => {
+  const rules = {
+    game: 'wiki/original/',
+    unfinished: new Set(['wiki/original/wands/']),
+    absent: new Set(['wiki/original/rings/']),
+    files: new Set(['assets/wiki-style.css']),
+    source: 'https://github.com/x',
+  };
+  const page = (path: string, html: string) => ({ path, html });
+
+  it('页面、锚点和文件不存在时报；没做完和没生成的页面放过', () => {
+    const problems = checkLinks(
+      [
+        page(
+          'wiki/original/potions/index.html',
+          '<a href="#a">1</a><a href="../wands/#gone">2</a><a href="../rings/#x">3</a>' +
+            '<a href="#gone">4</a><a href="../nothing/">5</a>' +
+            '<link rel="stylesheet" href="../../../assets/wiki-style.css" /><i id="a"></i>' +
+            '<span style="background-image:url(../../../assets/wiki-none.png)"></span>',
+        ),
+        page('wiki/original/wands/index.html', ''),
+      ],
+      rules,
+    );
+    expect(problems.map((line) => line.split('链接 ')[1]?.split(' ')[0])).toEqual([
+      '#gone',
+      '../nothing/',
+      '../../../assets/wiki-none.png',
+    ]);
+  });
+});
+
+describe('页首收起的通用规则', () => {
+  it('默认收起，标题和正文照给', () => {
+    const page = createPageInfo(options('en'));
+    const out = markupIn(page, () => (
+      <Rules title="General rules">{page.common('timerRestarts')}</Rules>
+    ));
+    expect(out).toContain('<details class="rules"><summary>General rules</summary>');
+    expect(out).toContain('durations do not add up');
+    expect(markupOf(() => page.common('shopFloor21'))).toContain('floor <bdi dir="ltr">21</bdi>');
+    expect(plainText(page.common('pickupNote'))).not.toContain('{');
+  });
+});
+
+describe('链到别的页的某一节', () => {
+  it('地址带锚点，同一页只写锚点', () => {
+    expect(
+      english(() => (
+        <PageLink page="mechanics/levelling" anchor="enchantment-loss">
+          x
+        </PageLink>
+      )),
+    ).toBe('<a href="../mechanics/levelling/#enchantment-loss">x</a>');
+    expect(
+      english(() => (
+        <PageLink page="potions" anchor="top">
+          x
+        </PageLink>
+      )),
+    ).toBe('<a href="#top">x</a>');
+  });
+
+  it('那一页没有这个锚点时整站生成报问题', () => {
+    const problems = checkLinks(
+      [
+        { path: 'wiki/original/a/index.html', html: '<a href="../b/#nothing">x</a>' },
+        { path: 'wiki/original/b/index.html', html: '<h2 id="other">y</h2>' },
+      ],
+      {
+        game: 'wiki/original/',
+        unfinished: new Set(),
+        absent: new Set(),
+        files: new Set(),
+        source: 'https://example.test/',
+      },
+    );
+    expect(problems).toEqual(['wiki/original/a/index.html：链接 ../b/#nothing 指到的锚点不存在']);
+  });
+});
+
+describe('图从大图上切', () => {
+  const ref = { sheet: 'items.png', x: 32, y: 16, width: 16, height: 16 };
+
+  it('背景位置是原图在大图里的位置加图块在原图里的位置，背景大小按整张大图放大', () => {
+    const atlas = { ...TEST_ATLAS, images: { 'items.png': [100, 200, 128, 112] as const } };
+    const page = createPageInfo({ ...options('en'), atlas });
+    const out = markupIn(page, () => <Sprite of={ref} />);
+    expect(out).toMatch(/^<span class="sprite" data-sheet="items.png" aria-hidden="true" style="/);
+    expect(out).toContain('background-image:url(../../../original-assets/atlas-test.webp)');
+    expect(out).toContain('background-position:-264px -432px');
+    expect(out).toContain(`background-size:${atlas.width * 2}px ${atlas.height * 2}px`);
+    expect(out).toContain('width:32px;height:32px');
+  });
+
+  it('大图里没有的原图、超出原图的图块都抛错', () => {
+    const cut = (change: Partial<typeof ref>) => () =>
+      english(() => <Sprite of={{ ...ref, ...change }} name="x" />);
+    expect(cut({})).not.toThrow();
+    expect(cut({ sheet: 'none.png' })).toThrow('none.png');
+    expect(cut({ x: 120 })).toThrow('超出了原图');
+    expect(cut({ y: -1 })).toThrow('超出了原图');
+  });
+});

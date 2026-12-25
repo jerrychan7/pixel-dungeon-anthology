@@ -112,6 +112,12 @@ const drop =
 
 const DAMAGES: readonly (readonly [string, Damage, string])[] = [
   ['删一页', drop(JA), `缺 ${JA}`],
+  ['留下 Solid 的编号', edit(JA, '<a href', '<a _hk="00" href'), '留下了 Solid 给浏览器用的 _hk='],
+  [
+    '留下 Solid 的注释',
+    edit(JA, 'home</a>', 'ho<!--!$-->me</a>'),
+    '留下了 Solid 给浏览器用的 <!--',
+  ],
   ['删字体', drop(FONT), '指到的文件不存在'],
   ['删大图', drop(IMAGE), '指到的文件不存在'],
   ['删坐标表', drop(MANIFEST), '产物里没有图片坐标表'],

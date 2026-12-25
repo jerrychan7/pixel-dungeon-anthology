@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { LanguageCode } from '@shared/languages';
-import { placeholders } from './html';
+import { placeholders } from './fill';
 
 /** 随数量变的写法，和词条里的复数一样按 Intl.PluralRules 选；数量取占位符 {n} 或 {count}。 */
 export interface PluralText {

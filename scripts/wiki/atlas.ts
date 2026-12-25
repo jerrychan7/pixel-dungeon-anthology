@@ -4,7 +4,7 @@
 import { join } from 'node:path';
 import { ATLAS_MANIFEST, parseAtlasManifest } from '../../src/shared/atlas.ts';
 import { ASSET_PATH } from '../../src/ui/asset-path.ts';
-import type { SpriteAtlas } from '../../src/wiki/core/context.ts';
+import type { SpriteAtlas } from '../../src/wiki/core/sprite-atlas.ts';
 import { atlas } from '../lib/generated-assets/atlas.ts';
 import { createAssetCache } from '../lib/generated-assets/cache.ts';
 

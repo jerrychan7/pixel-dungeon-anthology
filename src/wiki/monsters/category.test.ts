@@ -5,8 +5,10 @@ import { Char } from '@logic/actors/Char';
 import { idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
 import { setLanguage } from '@shared/i18n';
-import { anchorOf, contentsOf, createContext } from '../core/context';
-import { plainText, trustedHtml } from '../core/html';
+import { anchorOf } from '../core/anchors';
+import { contentsOf } from '../core/body';
+import { createContext } from '../core/context';
+import { textOfMarkup } from '../core/markup';
 import { Generator } from '@logic/items/Generator';
 import { seededRandom, withRandom } from '../core/random';
 import { TEST_ATLAS, testCategory } from '../core/testing';
@@ -170,9 +172,7 @@ describe('怪物页的总表', () => {
   const html = String(render(data, ctx));
   const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
   const text = (source: string): string =>
-    plainText(
-      trustedHtml(source.replaceAll(/<small>[\s\S]*?<\/small>/g, '').replaceAll(/\s+/g, ' ')),
-    );
+    textOfMarkup(source.replaceAll(/<small>[\s\S]*?<\/small>/g, '').replaceAll(/\s+/g, ' '));
   const cellsOf = (row: string): string[] =>
     [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => text(cell[1] ?? ''));
   const rowsOf = (source: string): string[] =>
@@ -219,7 +219,7 @@ describe('怪物页的总表', () => {
         /<td\b[^>]*>([\s\S]*?)<\/td>/g,
       ),
     ].map((cell) =>
-      plainText(trustedHtml((cell[1] ?? '').replaceAll('<br />', ' ').replaceAll(/\s+/g, ' '))),
+      textOfMarkup((cell[1] ?? '').replaceAll('<br />', ' ').replaceAll(/\s+/g, ' ')),
     );
   const fixed = data.monsters.filter((one) => one.byDepth === undefined);
   const ofBase = (one: MonsterRow): MonsterRow =>
@@ -285,7 +285,7 @@ describe('怪物页的总表', () => {
   });
 
   it('页首目录里的每个锚点总表里都有，藏起目录不丢跳转', () => {
-    const anchors = contentsOf(trustedHtml(html)).map((item) => item.anchor);
+    const anchors = contentsOf(html).map((item) => item.anchor);
     expect(anchors.filter((name) => !order.includes(name))).toEqual([]);
   });
 

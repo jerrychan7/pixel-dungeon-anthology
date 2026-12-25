@@ -18,8 +18,15 @@ export const PAGES = {
  */
 const FORBIDDEN: Readonly<Record<string, readonly string[]>> = {
   hub: ['src/logic/', 'src/render/'],
-  // wiki 的浏览器脚本只做搜索，见 scripts/wiki.plugin.ts。
-  'wiki-client': ['src/logic/', 'src/render/', 'src/content/'],
+  // wiki 的浏览器脚本只做搜索，见 scripts/wiki.plugin.ts。页面的组件只在打包时运行，不能把它们和 Solid 发给读者。
+  'wiki-client': [
+    'src/logic/',
+    'src/render/',
+    'src/content/',
+    'src/wiki/components/',
+    'src/wiki/core/',
+    'node_modules/',
+  ],
 };
 
 /** 打包产物里的一个文件，这里只用到这几项。 */

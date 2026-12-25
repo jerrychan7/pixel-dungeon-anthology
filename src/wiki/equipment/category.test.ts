@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '@shared/i18n';
-import { anchorOf, contentsOf, createContext } from '../core/context';
-import { plainText, trustedHtml } from '../core/html';
+import { anchorOf } from '../core/anchors';
+import { contentsOf } from '../core/body';
+import { createContext } from '../core/context';
+import { textOfMarkup } from '../core/markup';
 import { openScene } from '../core/scene';
 import { TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
@@ -47,7 +49,7 @@ describe('句子里用文字写的数', () => {
 // 一行里各格显示出来的文字。
 const cellsOf = (row: string): string[] =>
   [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) =>
-    plainText(trustedHtml((cell[1] ?? '').replaceAll(/\s+/g, ' '))),
+    textOfMarkup((cell[1] ?? '').replaceAll(/\s+/g, ' ')),
   );
 const rowsOf = (html: string): string[] =>
   [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) => row[1] ?? '');
@@ -113,7 +115,7 @@ describe('武器页的总表', () => {
   });
 
   it('页首目录里的每个锚点总表里都有，藏起目录不丢跳转', () => {
-    const anchors = contentsOf(trustedHtml(html)).map((item) => item.anchor);
+    const anchors = contentsOf(html).map((item) => item.anchor);
     expect(anchors.filter((name) => !order.includes(name))).toEqual([]);
   });
 
