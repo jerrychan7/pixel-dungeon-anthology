@@ -105,7 +105,7 @@ function notesOf(ctx: PageInfo, sites: readonly AttachSite[], row: Row): string[
 }
 
 // 元素之戒能缩短的来源后面放记号；看得见的是菱形，读屏读出的是整句。
-const SHAPE = <span aria-hidden="true">◆</span>;
+const Diamond = () => <span aria-hidden="true">◆</span>;
 
 // 陷阱没有自己的条目，链到楼层页讲它的那一节。
 const TRAP_ANCHORS: Readonly<Record<string, string>> = {
@@ -157,7 +157,7 @@ function SourceLine(props: { source: BuffSource; notes: readonly string[]; short
       {props.shorter && (
         <>
           {' '}
-          {SHAPE}
+          <Diamond />
           <span class="hidden-text">{ctx.common('elementsShorten')}</span>
         </>
       )}
@@ -185,7 +185,7 @@ export function Sources(props: { id: EntryId; sites: readonly AttachSite[] }) {
         <Heading>{ctx.common('causedBy')}</Heading>
         {shorter.includes(true) && (
           <p>
-            {SHAPE} {ctx.common('elementsShorten')}
+            <Diamond /> {ctx.common('elementsShorten')}
           </p>
         )}
         {common.length > 0 && (

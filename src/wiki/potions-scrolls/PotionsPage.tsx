@@ -190,21 +190,17 @@ const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
   }),
 };
 
-function PotionEntry(props: { data: Data; id: EntryId }) {
+// 喝下去和扔出去各会怎样。
+function DrinkAndThrow(props: { data: Data; id: EntryId; potion: PotionData }) {
   const ctx = usePage();
-  const { data, id } = props;
-  const potion = data.potions[id];
-  if (potion === undefined) {
-    throw new Error(`没有 ${id} 的数据。`);
-  }
+  const { data, id, potion } = props;
   const write = POTIONS[id.slice(P.length)];
   if (write === undefined) {
     throw new Error(`不知道怎样写 ${id}。`);
   }
   const { drink, thrown } = write({ data, ctx, potion });
   return (
-    <Entry id={id}>
-      <Description>{itemOf(id).desc()}</Description>
+    <>
       {drink !== false && (
         <>
           <Heading>{ctx.text('drinking')}</Heading>
@@ -217,6 +213,21 @@ function PotionEntry(props: { data: Data; id: EntryId }) {
           {thrown}
         </>
       )}
+    </>
+  );
+}
+
+function PotionEntry(props: { data: Data; id: EntryId }) {
+  const ctx = usePage();
+  const { data, id } = props;
+  const potion = data.potions[id];
+  if (potion === undefined) {
+    throw new Error(`没有 ${id} 的数据。`);
+  }
+  return (
+    <Entry id={id}>
+      <Description>{itemOf(id).desc()}</Description>
+      <DrinkAndThrow data={data} id={id} potion={potion} />
       <Sources data={data} id={id} />
       {id === `${P}Healing` && (
         <p>{ctx.text('noHealing', { challenge: contentText('Challenges.noHealing') })}</p>

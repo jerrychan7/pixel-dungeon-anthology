@@ -39,7 +39,8 @@ function luckTables(
   });
 }
 
-export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Element> {
+/** 附魔的编号 → 怎样写它的正文。要在 <Entry> 里面调用。 */
+export function enchantmentBodies(data: Data): Record<EnchantmentKey, () => JSX.Element> {
   const ctx = usePage();
   const fire = data.enchantments['items.weapon.enchantments.Fire'];
   const poison = data.enchantments['items.weapon.enchantments.Poison'];
@@ -53,7 +54,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
   const luck = data.enchantments['items.weapon.enchantments.Luck'];
   const tempering = data.enchantments['items.weapon.enchantments.Tempering'];
   return {
-    'items.weapon.enchantments.Fire': (
+    'items.weapon.enchantments.Fire': () => (
       <>
         <p>{ctx.text('fire', { burn: <EntryLink id="actors.buffs.Burning" /> })}</p>
         <ByLevel
@@ -66,7 +67,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         />
       </>
     ),
-    'items.weapon.enchantments.Poison': (
+    'items.weapon.enchantments.Poison': () => (
       <>
         <p>{ctx.text('poison', { poison: <EntryLink id="actors.buffs.Poison" /> })}</p>
         <ByLevel
@@ -79,13 +80,13 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         />
       </>
     ),
-    'items.weapon.enchantments.Death': (
+    'items.weapon.enchantments.Death': () => (
       <>
         <p>{ctx.text('death', { statue: <EntryLink id="actors.mobs.Statue" /> })}</p>
         <Chances rows={death.levels} />
       </>
     ),
-    'items.weapon.enchantments.Paralysis': (
+    'items.weapon.enchantments.Paralysis': () => (
       <>
         <p>{ctx.text('paralysis', { paralysis: <EntryLink id="actors.buffs.Paralysis" /> })}</p>
         <ByLevel
@@ -94,7 +95,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         />
       </>
     ),
-    'items.weapon.enchantments.Slowness': (
+    'items.weapon.enchantments.Slowness': () => (
       <>
         <p>{ctx.text('slowness', { slow: <EntryLink id="actors.buffs.Slow" /> })}</p>
         <ByLevel
@@ -103,7 +104,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         />
       </>
     ),
-    'items.weapon.enchantments.Leech': (
+    'items.weapon.enchantments.Leech': () => (
       <>
         <p>{ctx.text('leech')}</p>
         <ByLevel
@@ -112,7 +113,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         />
       </>
     ),
-    'items.weapon.enchantments.Shock': (
+    'items.weapon.enchantments.Shock': () => (
       <>
         <p>{ctx.text('shock')}</p>
         <Chances rows={shock.levels} />
@@ -122,7 +123,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         />
       </>
     ),
-    'items.weapon.enchantments.Instability': (
+    'items.weapon.enchantments.Instability': () => (
       <>
         <p>{ctx.text('instability')}</p>
         <Chances rows={instability.levels} />
@@ -140,7 +141,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         />
       </>
     ),
-    'items.weapon.enchantments.Horror': (
+    'items.weapon.enchantments.Horror': () => (
       <>
         <p>
           {ctx.text('horror', {
@@ -154,7 +155,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         <Chances rows={horror.levels} />
       </>
     ),
-    'items.weapon.enchantments.Luck': (
+    'items.weapon.enchantments.Luck': () => (
       <>
         <p>{ctx.text('luck')}</p>
         <p>{ctx.text('luckStrength')}</p>
@@ -162,7 +163,7 @@ export function enchantmentBodies(data: Data): Record<EnchantmentKey, JSX.Elemen
         <p>{ctx.common('sampled')}</p>
       </>
     ),
-    'items.weapon.enchantments.Tempering': (
+    'items.weapon.enchantments.Tempering': () => (
       <p>
         {ctx.text('tempering', {
           restored: Math.max(...tempering.levels.map((row) => row.restored)),

@@ -201,10 +201,10 @@ export function Enchantments(props: { data: Data }) {
   const section = (
     id: EnchantmentKey | GlyphKey,
     entry: Omit<Head, 'harm'>,
-    body: JSX.Element,
+    body: () => JSX.Element,
   ): JSX.Element => (
     <Entry id={id}>
-      {body}
+      {body()}
       <Statuses sources={data.buffSources} id={id} />
       <Immunity id={id} entry={entry} />
     </Entry>

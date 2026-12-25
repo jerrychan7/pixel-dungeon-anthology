@@ -5,6 +5,7 @@ import { EntryLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent, span, Turns } from '../components/numbers';
 import { Facts, Table } from '../components/Table';
+import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import { ByLevel, Chances, type Data, levelLabel } from './parts';
 
@@ -16,7 +17,8 @@ function capLevel(rows: readonly { level: number; chance: number }[]): number {
   return rows.find(({ chance }) => chance === top)?.level ?? 0;
 }
 
-export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
+/** 刻印的编号 → 怎样写它的正文。要在 <Entry> 里面调用。 */
+export function glyphBodies(data: Data): Record<GlyphKey, () => JSX.Element> {
   const ctx = usePage();
   const affection = data.glyphs['items.armor.glyphs.Affection'];
   const antiEntropy = data.glyphs['items.armor.glyphs.AntiEntropy'];
@@ -29,7 +31,7 @@ export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
   const stench = data.glyphs['items.armor.glyphs.Stench'];
   const viscosity = data.glyphs['items.armor.glyphs.Viscosity'];
   return {
-    'items.armor.glyphs.Affection': (
+    'items.armor.glyphs.Affection': () => (
       <>
         <p>
           {ctx.text('affection', {
@@ -56,7 +58,7 @@ export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
         />
       </>
     ),
-    'items.armor.glyphs.AntiEntropy': (
+    'items.armor.glyphs.AntiEntropy': () => (
       <>
         <p>
           {ctx.text('antiEntropy', {
@@ -85,7 +87,7 @@ export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
         />
       </>
     ),
-    'items.armor.glyphs.AutoRepair': (
+    'items.armor.glyphs.AutoRepair': () => (
       <>
         <p>{ctx.text('autoRepair')}</p>
         <Table
@@ -95,25 +97,25 @@ export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
         <p>{ctx.text('classGold', { gold: data.classArmor.gold })}</p>
       </>
     ),
-    'items.armor.glyphs.Bounce': (
+    'items.armor.glyphs.Bounce': () => (
       <>
         <p>{ctx.text('bounce')}</p>
         <Chances rows={bounce.levels} />
       </>
     ),
-    'items.armor.glyphs.Displacement': (
+    'items.armor.glyphs.Displacement': () => (
       <>
         <p>{ctx.text('displacement')}</p>
         <ByLevel
           rows={displacement.levels}
           lines={(displacement.levels[0]?.chances ?? []).map(({ cells }, i) => [
             ctx.text('openCells', { cells }),
-            (row: (typeof displacement.levels)[number]) => percent(row.chances[i]?.chance ?? 0),
+            (row: (typeof displacement.levels)[number]) => percent(must(row.chances[i]).chance),
           ])}
         />
       </>
     ),
-    'items.armor.glyphs.Entanglement': (
+    'items.armor.glyphs.Entanglement': () => (
       <>
         <p>
           {ctx.text('entanglement', {
@@ -121,7 +123,7 @@ export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
             shield: <EntryLink id="plants.Earthroot.Armor" />,
           })}
         </p>
-        <p>{ctx.text('always', { chance: percent(entanglement.levels[0]?.chance ?? 0) })}</p>
+        <p>{ctx.text('always', { chance: percent(must(entanglement.levels[0]).chance) })}</p>
         <ByLevel
           rows={entanglement.levels}
           lines={[
@@ -134,7 +136,7 @@ export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
         />
       </>
     ),
-    'items.armor.glyphs.Metabolism': (
+    'items.armor.glyphs.Metabolism': () => (
       <>
         <p>
           {ctx.text('metabolism', {
@@ -145,7 +147,7 @@ export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
         <Chances rows={metabolism.levels} />
       </>
     ),
-    'items.armor.glyphs.Multiplicity': (
+    'items.armor.glyphs.Multiplicity': () => (
       <>
         <p>
           {ctx.text('multiplicity', {
@@ -156,19 +158,19 @@ export function glyphBodies(data: Data): Record<GlyphKey, JSX.Element> {
         <Chances rows={multiplicity.levels} />
       </>
     ),
-    'items.armor.glyphs.Potential': (
+    'items.armor.glyphs.Potential': () => (
       <>
         <p>{ctx.text('potential')}</p>
         <Chances rows={potential.levels} />
       </>
     ),
-    'items.armor.glyphs.Stench': (
+    'items.armor.glyphs.Stench': () => (
       <>
         <p>{ctx.text('stench')}</p>
         <Chances rows={stench.levels} />
       </>
     ),
-    'items.armor.glyphs.Viscosity': (
+    'items.armor.glyphs.Viscosity': () => (
       <>
         <p>{ctx.text('viscosity', { n: viscosity.perTurn })}</p>
         <Chances rows={viscosity.levels} />
