@@ -88,7 +88,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      gap: 3rem 0.75rem;
+      /* 站不下的折到第二排，行距要够大，第二排才整个落在画面外面。 */
+      gap: 6rem 0.75rem;
       height: 48px;
     }
     &[data-page='home'] {
@@ -262,7 +263,7 @@
         padding-block-end: calc(1.75rem + var(--tile) / 2);
       }
       .cast {
-        gap: 3rem 2rem;
+        gap: 6rem 2rem;
       }
       .tiles {
         grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
