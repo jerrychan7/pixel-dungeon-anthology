@@ -54,6 +54,9 @@ export default {
       'Kaydedilemedi: tarayıcı depolama alanı dolu. Biraz yer açın. Bu sitenin verilerini silmeyin, yoksa kayıtlarınız kaybolur.',
     close: 'Kapat',
     pageFailed: 'Sayfa yüklenemedi. Bağlantını kontrol edip tekrar dene.',
+    newerSave:
+      'Bu kayıt, oyunun daha yeni bir sürümü tarafından yazılmış. En son sürümü almak için sayfayı yenileyin. Kaydınız değiştirilmedi. Yeniledikten sonra hâlâ bunu görüyorsanız daha sonra tekrar deneyin.',
+    refresh: 'Yenile',
   },
   Failure: {
     openSavesDetail: 'Tarayıcı, kayıtlı oyunlar veritabanını açamadı.',

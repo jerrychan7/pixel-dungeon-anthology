@@ -76,6 +76,9 @@ export const en = {
       "Couldn't save: browser storage is full. Free up some space. Do not clear this site's data, or your saves will be lost.",
     close: 'Close',
     pageFailed: 'The page failed to load. Check your connection and try again.',
+    newerSave:
+      'This save was written by a newer version of the game. Refresh to get the latest version. Your save has not been changed. If you still see this after refreshing, try again later.',
+    refresh: 'Refresh',
   },
   Failure: {
     openSavesDetail: "The browser couldn't open the saved-game database.",

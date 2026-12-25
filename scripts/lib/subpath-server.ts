@@ -28,6 +28,8 @@ export interface Deployment {
   stale: number;
   /** 为 true 时收到请求就断开，当作断网。 */
   down: boolean;
+  /** 游戏页的 HTML 过这么多毫秒才应答。 */
+  slow?: number;
 }
 
 /** 游戏页的 HTML，相对部署根。 */
@@ -98,7 +100,13 @@ export function serve(deployment: Deployment): Server {
       response.end(outdated(readFileSync(file, 'utf8')));
       return;
     }
-    response.end(readFileSync(file));
+    const body = readFileSync(file);
+    const delay = file === join(directory, GAME_HTML) ? (deployment.slow ?? 0) : 0;
+    if (delay > 0) {
+      setTimeout(() => response.end(body), delay);
+    } else {
+      response.end(body);
+    }
   });
 }
 

@@ -58,6 +58,9 @@ export default {
       'Não foi possível salvar: o armazenamento do navegador está cheio. Libere espaço. Não limpe os dados deste site, ou seus jogos salvos serão perdidos.',
     close: 'Fechar',
     pageFailed: 'Não foi possível carregar a página. Verifique sua conexão e tente de novo.',
+    newerSave:
+      'Este jogo salvo foi gravado por uma versão mais nova do jogo. Recarregue a página para obter a versão mais recente. Seu jogo salvo não foi alterado. Se esta mensagem continuar aparecendo depois de recarregar, tente de novo mais tarde.',
+    refresh: 'Recarregar',
   },
   Failure: {
     openSavesDetail: 'O navegador não conseguiu abrir o banco de dados de jogos salvos.',

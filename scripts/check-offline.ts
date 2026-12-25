@@ -1,5 +1,5 @@
 // 用无头 Chrome 查 service worker：打开过一次后断网能不能玩，发布新版本以后开着的页面和下次打开各是哪一版，
-// 两个标签页时旧的那个怎样，
+// 两个标签页时旧的那个怎样，存档是新版本写的时刷新按钮能不能换到新版，
 // 撤掉 service worker 以后是不是清理干净。由 check-subpath.ts 调用。新写的。
 // 玩过以后看 wiki，缓存里不能有 wiki 的文件。
 // OFFLINE_ENABLED 关掉时只查撤掉版。
@@ -18,6 +18,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
+import { PAGE_TIMEOUT_MS } from '../src/platform/service-worker.ts';
 import { OFFLINE_ENABLED } from '../src/shared/offline.ts';
 import { checkHubShown, checkNoProblems, watchPage } from './lib/hub-check.ts';
 import { check, type Deployment, TIMEOUT } from './lib/subpath-server.ts';
@@ -408,6 +409,83 @@ async function checkRemoved(
   await context.close();
 }
 
+const NEWER = '.pd-newer[open] button';
+const NEWER_SAVE = '{"saveFormat":1000}';
+
+/** 在不打开游戏的页面上读写游戏的存档数据库：写进 text，返回现在的内容。 */
+function badgesFile(page: Page, text?: string): Promise<unknown> {
+  return page.evaluate(async (written) => {
+    const wait = <T>(request: IDBRequest<T>): Promise<T> =>
+      new Promise((done, fail) => {
+        request.addEventListener('success', () => {
+          done(request.result);
+        });
+        request.addEventListener('error', () => {
+          fail(new Error('读写不了数据库'));
+        });
+      });
+    const database = await wait(indexedDB.open('pixel-dungeon-anthology:original', 1));
+    const transaction = database.transaction('files', 'readwrite');
+    const store = transaction.objectStore('files');
+    if (written !== null) {
+      await wait(store.put(written, 'badges.dat'));
+    }
+    const found: unknown = await wait(store.get('badges.dat'));
+    database.close();
+    return found;
+  }, text ?? null);
+}
+
+/**
+ * 存档是新版本写的，打开的又是缓存里的旧页面（服务器应答太慢或者断网）：点刷新先换到新的 service worker，
+ * 拿到服务器上的新版页面；断网时点了照样刷新、照样提示。存档一直原样。
+ */
+async function newerSave(
+  browser: Browser,
+  base: string,
+  deployment: Deployment,
+  { first, second }: Versions,
+): Promise<void> {
+  deployment.directory = first;
+  const context = await browser.newContext({ locale: 'zh-CN' });
+  const before = await open(context, gameOf(base));
+  await waitCached(before, FIRST_VISIT);
+  await before.goto(`${base}licenses/README.txt`);
+  await badgesFile(before, NEWER_SAVE);
+  await before.close();
+
+  deployment.down = true;
+  const page = await context.newPage();
+  page.setDefaultTimeout(TIMEOUT);
+  await page.goto(gameOf(base));
+  await page.locator(NEWER).waitFor();
+  check((await page.locator('.pd-title-page').count()) === 0, '存档是新版本写的却进了标题页。');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  check(await page.locator(NEWER).isVisible(), '按 Esc 关掉了窗口。');
+
+  // 断网时点刷新：页面照样刷新，还能从缓存打开。
+  await mark(page);
+  await page.locator(NEWER).click();
+  await page.waitForFunction(() => Reflect.get(window, 'pdMarker') !== true);
+  await page.locator(NEWER).waitFor();
+  check((await running(page)) === entryOf(first), '断网时应当还是旧版。');
+
+  // 服务器有新版，但游戏页应答得比 service worker 肯等的时间长。
+  deployment.down = false;
+  deployment.directory = second;
+  deployment.slow = PAGE_TIMEOUT_MS + 2000;
+  await mark(page);
+  await page.locator(NEWER).click();
+  await page.waitForFunction(() => Reflect.get(window, 'pdMarker') !== true);
+  await page.locator(NEWER).waitFor();
+  check((await running(page)) === entryOf(second), '点刷新以后拿到的还是缓存里的旧页面。');
+  deployment.slow = 0;
+  await page.goto(`${base}licenses/README.txt`);
+  check((await badgesFile(page)) === NEWER_SAVE, '存档被改了。');
+  await context.close();
+}
+
 export async function checkOffline(
   browser: Browser,
   base: string,
@@ -430,9 +508,10 @@ export async function checkOffline(
     await twoTabs(browser, base, deployment, versions);
     await clickUpdate(browser, base, deployment, versions);
     await openNewPage(browser, base, deployment, versions, work);
+    await newerSave(browser, base, deployment, versions);
     await laterAndRemoval(browser, base, deployment, versions, removed);
   } finally {
-    Object.assign(deployment, { directory: built, down: false, stale: 0 });
+    Object.assign(deployment, { directory: built, down: false, stale: 0, slow: 0 });
     rmSync(work, { recursive: true, force: true });
   }
 }

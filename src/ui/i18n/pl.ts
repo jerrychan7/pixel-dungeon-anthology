@@ -57,6 +57,9 @@ export default {
       'Nie udało się zapisać: pamięć przeglądarki jest pełna. Zwolnij trochę miejsca. Nie czyść danych tej strony, bo stracisz zapisane gry.',
     close: 'Zamknij',
     pageFailed: 'Nie udało się wczytać strony. Sprawdź połączenie i spróbuj ponownie.',
+    newerSave:
+      'Ten zapis utworzyła nowsza wersja gry. Odśwież stronę, aby pobrać najnowszą wersję. Zapis nie został zmieniony. Jeśli po odświeżeniu nadal widzisz ten komunikat, spróbuj ponownie później.',
+    refresh: 'Odśwież',
   },
   Failure: {
     openSavesDetail: 'Przeglądarka nie mogła otworzyć bazy zapisów.',

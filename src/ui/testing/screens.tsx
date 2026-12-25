@@ -26,6 +26,7 @@ import { vi } from 'vitest';
 import { appSettings } from '../app-settings';
 import { BottomNotices } from '../BottomNotices';
 import { FAILURE } from '../failure-messages';
+import { NewerSave } from '../NewerSave';
 import { setSaveFlush } from '../save-wait';
 import { failed, type StartupState } from '../startup';
 import { StartupPhase } from '../StartupPhase';
@@ -309,6 +310,7 @@ function otherPages(): Screen[] {
       after: () => click('button.pd-badge-cell'),
     }),
     startup('启动时读存档', { phase: 'opening' }),
+    page('存档是新版本写的', 'NewerSave', () => <NewerSave loadLook={() => Promise.resolve()} />),
     startup('启动时载入图片', { phase: 'loading', done: 3, total: 10 }),
     startup(
       '启动失败可以重试',

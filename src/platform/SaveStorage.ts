@@ -36,6 +36,40 @@ export interface SaveBackend {
 export const SAVE_FORMAT_VERSION = 1;
 export const SAVE_FORMAT_KEY = 'saveFormat';
 
+/** 存档是比正在运行的代码新的版本写的。这时不能写、删、合并任何存档内容，界面要玩家刷新页面。 */
+export class SaveNewerError extends Error {
+  override readonly name = 'SaveNewerError';
+}
+
+// write 把版本号放在最后，绝大多数文件看结尾就知道，不用把整个文件解析一遍。
+const TRAILING_FORMAT = new RegExp(`"${SAVE_FORMAT_KEY}":(\\d+)\\}$`);
+
+/**
+ * 这个文件内容的 saveFormat 是不是比 SAVE_FORMAT_VERSION 大。没有这一项、不是整数、内容不是
+ * 完整的 JSON 都返回 false：坏文件照原来读坏文件的办法处理。
+ */
+export function isNewerSave(text: string): boolean {
+  const trailing = TRAILING_FORMAT.exec(text.slice(-40))?.[1];
+  // 结尾这样写的完整 JSON，这一项一定在最外层；不完整的本来就不算新版本。
+  if (trailing !== undefined && Number(trailing) <= SAVE_FORMAT_VERSION) {
+    return false;
+  }
+  if (!text.includes(`"${SAVE_FORMAT_KEY}"`)) {
+    return false;
+  }
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return false;
+  }
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+    return false;
+  }
+  const format: unknown = Reflect.get(data, SAVE_FORMAT_KEY);
+  return Number.isInteger(format) && Number(format) > SAVE_FORMAT_VERSION;
+}
+
 // 一个事务过了这么久还没有结果，就提示玩家。
 const SLOW_MS = 10_000;
 
@@ -76,8 +110,8 @@ export class SaveStorage {
   // 正在写的那个事务里的文件名。
   private writing: readonly string[] = [];
   private hadUnwritten = false;
-  // 调用过 leave。
-  private left = false;
+  // 调用过 leave，或者写的时候发现存档是新版本写的。以后不再写进浏览器存储。
+  private stopped = false;
   private lastError: Error | null = null;
 
   // 正在写的那一轮。同一时间只有一个事务，先后才不会乱。
@@ -159,10 +193,10 @@ export class SaveStorage {
   // 页面要离开时调用：没写成功的和正在写的文件一起交给 backend 写最后一次。以后内存里照常读写，
   // 但不再写进浏览器存储：离开以后别的页面可能接着玩，回来的这个页面内容是旧的。
   leave(): void {
-    if (this.left) {
+    if (this.stopped) {
       return;
     }
-    this.left = true;
+    this.stopped = true;
     const names = [...new Set([...this.writing, ...this.unsaved])];
     const changes = this.files === null ? new Map<string, null>() : this.latest(names);
     this.backend.leave(changes, () => this.files ?? new Map<string, string>());
@@ -171,6 +205,7 @@ export class SaveStorage {
 
   // 等所有还没写成功的文件写完，包括以前失败的。仍然写不进去时抛错。
   // 页面离开过时也抛错，包括等的途中离开的：调用它的一方不能再接着换页。
+  // 发现存档是新版本写的以后同样抛错。
   async flush(): Promise<void> {
     // 写成功的通知里可能又写了文件，那不是失败，接着等。
     do {
@@ -184,7 +219,11 @@ export class SaveStorage {
   }
 
   private refuseAfterLeave(): void {
-    if (this.left) {
+    // 发现新版本的那一次抛 SaveNewerError，和其他写失败一样。
+    if (this.lastError instanceof SaveNewerError) {
+      throw this.lastError;
+    }
+    if (this.stopped) {
       throw new Error('页面已经离开过，不再写存档。');
     }
   }
@@ -217,7 +256,7 @@ export class SaveStorage {
   private async run(): Promise<void> {
     // 等当前这段同步代码执行完，这样接连写的游戏文件和关卡文件会进同一个事务。
     await Promise.resolve();
-    while (!this.left && this.again && this.unsaved.size > 0) {
+    while (!this.stopped && this.again && this.unsaved.size > 0) {
       this.again = false;
       const names = [...this.unsaved];
       this.unsaved.clear();
@@ -235,6 +274,10 @@ export class SaveStorage {
           this.unsaved.add(name);
         }
         this.report(error instanceof Error ? error : new Error(String(error)));
+        // 放在 report 后面：停下以后 report 什么也不发。
+        if (error instanceof SaveNewerError) {
+          this.stopped = true;
+        }
       } finally {
         clearTimeout(slow);
         this.writing = [];
@@ -250,9 +293,9 @@ export class SaveStorage {
     return new Map(names.map((name) => [name, files.get(name) ?? null]));
   }
 
-  // 离开以后一律当作没有：剩下的已经交给 leave，不该再拦着刷新。
+  // 停下以后一律当作没有：离开时剩下的已经交给 leave，发现新版本时不会再写，都不该拦着刷新。
   private track(): void {
-    const now = !this.left && (this.writing.length > 0 || this.unsaved.size > 0);
+    const now = !this.stopped && (this.writing.length > 0 || this.unsaved.size > 0);
     if (now !== this.hadUnwritten) {
       this.hadUnwritten = now;
       this.unwritten.dispatch(now);
@@ -261,7 +304,7 @@ export class SaveStorage {
 
   private report(error: Error | null): void {
     // 离开以后的失败不提示：回来时页面整个刷新。
-    if (this.left) {
+    if (this.stopped) {
       return;
     }
     const recovered = error === null && this.lastError !== null;

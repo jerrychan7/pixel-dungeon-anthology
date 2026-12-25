@@ -946,8 +946,11 @@ test('离开时还在写的那一次后来成功了：不删离开时写在旧�
   site.server.commitError = null;
   const before = site.server.transactions.length;
   const flushed = saves.flush();
-  // 等到事务已经提交、还没有结果时离开。
-  while (site.server.transactions.length === before) {
+  // 等到事务已经提交、还没有结果时离开。写事务先读记着的编号，读到以后才提交。
+  while (
+    site.server.transactions.length === before ||
+    site.server.transactions.at(-1)?.committed !== true
+  ) {
     await new Promise((resolve) => {
       setTimeout(resolve, 0);
     });

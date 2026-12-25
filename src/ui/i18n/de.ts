@@ -59,6 +59,9 @@ export default {
     close: 'Schließen',
     pageFailed:
       'Die Seite konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.',
+    newerSave:
+      'Dieser Spielstand wurde von einer neueren Version des Spiels geschrieben. Lade die Seite neu, um die neueste Version zu erhalten. Dein Spielstand wurde nicht verändert. Wenn du diese Meldung danach noch siehst, versuche es später noch einmal.',
+    refresh: 'Neu laden',
   },
   Failure: {
     openSavesDetail: 'Der Browser konnte die Spielstand-Datenbank nicht öffnen.',

@@ -58,6 +58,9 @@ export default {
       'Échec de la sauvegarde : le stockage du navigateur est plein. Libérez de l’espace. N’effacez pas les données de ce site, sinon vos sauvegardes seront perdues.',
     close: 'Fermer',
     pageFailed: "La page n'a pas pu être chargée. Vérifiez votre connexion et réessayez.",
+    newerSave:
+      "Cette sauvegarde a été écrite par une version plus récente du jeu. Actualisez la page pour obtenir la dernière version. Votre sauvegarde n'a pas été modifiée. Si ce message s'affiche encore après l'actualisation, réessayez plus tard.",
+    refresh: 'Actualiser',
   },
   Failure: {
     openSavesDetail: "Le navigateur n'a pas pu ouvrir la base de données des sauvegardes.",

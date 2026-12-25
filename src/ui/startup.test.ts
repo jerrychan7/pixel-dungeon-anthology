@@ -1,6 +1,7 @@
 import { beforeEach, expect, test, vi, type Mock } from 'vitest';
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
 import { NoCompressionError } from '@shared/encode-png';
+import { SaveNewerError } from '@platform/SaveStorage';
 import { createStartup, SLOW_MS, type StartupState, type StartupSteps } from './startup';
 
 let states: StartupState[];
@@ -138,4 +139,20 @@ test('浏览器没有 CompressionStream 时归到浏览器不支持，不能重�
   expect(state?.phase === 'failed' ? state.message() : '').toContain("can't run");
   expect(state?.phase === 'failed' ? state.detail?.() : '').toContain('too old');
   expect(loadImages).not.toHaveBeenCalled();
+});
+
+test('存档是新版本写的：停在单独的一步，不准备、不载图片', async () => {
+  const prepare = vi.fn();
+  const loadImages = vi.fn(() => Promise.resolve());
+  const states: StartupState[] = [];
+  await createStartup(
+    {
+      openSaves: () => Promise.reject(new SaveNewerError('新')),
+      prepare,
+      loadImages,
+    },
+    (state) => states.push(state),
+  )();
+  expect(states.at(-1)).toEqual({ phase: 'newer' });
+  expect([prepare.mock.calls.length, loadImages.mock.calls.length]).toEqual([0, 0]);
 });

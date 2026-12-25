@@ -140,8 +140,8 @@ export class Leftovers {
     return true;
   }
 
-  /** 全部备份。读不出来的直接删掉。 */
-  read(): { key: string; leftover: Leftover }[] {
+  /** 全部备份。读不出来的直接删掉；keepUnreadable 时只跳过，localStorage 里一个字节也不改。 */
+  read({ keepUnreadable = false } = {}): { key: string; leftover: Leftover }[] {
     const found: { key: string; leftover: Leftover }[] = [];
     try {
       const { store } = this;
@@ -156,11 +156,11 @@ export class Leftovers {
         }
         const text = store.getItem(key);
         const leftover = text === null ? null : parse(text);
-        if (leftover === null) {
+        if (leftover !== null) {
+          found.push({ key, leftover });
+        } else if (!keepUnreadable) {
           console.error(`存档的备份读不出来，删掉：${key}`);
           this.remove(key);
-        } else {
-          found.push({ key, leftover });
         }
       }
     } catch (error) {

@@ -4,6 +4,7 @@
 
 import { errorDetail, FAILURE, type Text } from './failure-messages';
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
+import { SaveNewerError } from '@platform/SaveStorage';
 import { NoCompressionError } from '@shared/encode-png';
 
 /** 这么久没有进展就提示玩家。 */
@@ -19,6 +20,8 @@ export type StartupState =
       readonly slow?: true;
     }
   | { readonly phase: 'ready' }
+  /** 存档是比现在的代码新的版本写的，只能刷新页面，见 NewerSave.tsx。 */
+  | { readonly phase: 'newer' }
   | {
       readonly phase: 'failed';
       /** 显示时调用，取当前语言的话。 */
@@ -71,6 +74,10 @@ async function run<S>(
     saves = await steps.openSaves();
   } catch (error) {
     stop();
+    if (error instanceof SaveNewerError) {
+      report({ phase: 'newer' });
+      return;
+    }
     report(
       error instanceof UnsupportedBrowserError || error instanceof NoCompressionError
         ? failed(FAILURE.unsupported, error, false)

@@ -1,0 +1,60 @@
+/*
+ * 「存档是新版本写的」窗口。可能在外框图和界面字体载好以前就显示，没有它们时用这里的纯色边框和
+ * 系统字体，见 widgets/notice.css 开头。
+ */
+
+html:has(.pd-newer) {
+  background: #000;
+}
+
+.pd-newer {
+  box-sizing: border-box;
+  width: min(calc(var(--px, 3px) * 130), 100vw);
+  max-width: 100vw;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--color-text);
+}
+
+.pd-newer::backdrop {
+  background: #000;
+}
+
+:where(.pd-newer-frame) {
+  border: 2px solid #888888;
+  background: #1c1c1c padding-box;
+}
+
+:where(.pd-newer .pd-button) {
+  border: 1px solid #cccccc;
+}
+
+.pd-newer-frame {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* 放不下时只有文字滚动，按钮一直看得见。 */
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: calc(var(--px, 3px) * 4);
+  max-height: 100dvh;
+  padding: calc(var(--px, 3px) * 2);
+  font: var(--text-paragraph);
+  text-align: center;
+}
+
+.pd-newer-text {
+  margin: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  overflow-wrap: break-word;
+  /* 见 widgets/widgets.css 里 .pd-window-frame 那条余地。 */
+  padding-bottom: 2px;
+  margin-bottom: -2px;
+}
+
+.pd-newer .pd-button {
+  min-height: max(48px, var(--px, 3px) * 16);
+}

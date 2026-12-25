@@ -27,6 +27,7 @@ export const COMPONENTS = {
   LanguageList: '.pd-languages',
   LanguageNotice: '.bottom-notices [role="alert"] .pd-notice-actions > button + button',
   LootIndicator: '.pd-tag-item',
+  NewerSave: '.pd-newer',
   PickedUpItem: '.pd-picked-up',
   QuickSlot: '.pd-quickslot',
   RankingsScene: '.pd-record, .pd-no-games',

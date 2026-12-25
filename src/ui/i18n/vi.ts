@@ -57,6 +57,9 @@ export default {
       'Không lưu được: bộ nhớ của trình duyệt đã đầy. Hãy giải phóng bớt dung lượng. Đừng xóa dữ liệu của trang này, nếu không bạn sẽ mất bản lưu.',
     close: 'Đóng',
     pageFailed: 'Không tải được trang. Hãy kiểm tra kết nối rồi thử lại.',
+    newerSave:
+      'Bản lưu này được ghi bởi một phiên bản mới hơn của trò chơi. Hãy tải lại trang để nhận phiên bản mới nhất. Bản lưu của bạn không bị thay đổi. Nếu tải lại rồi vẫn thấy thông báo này, hãy thử lại sau.',
+    refresh: 'Tải lại',
   },
   Failure: {
     openSavesDetail: 'Trình duyệt không mở được cơ sở dữ liệu lưu trò chơi.',

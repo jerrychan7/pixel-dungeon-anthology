@@ -58,6 +58,9 @@ export default {
       'A mentés nem sikerült: megtelt a böngésző tárhelye. Szabadíts fel helyet. Ne töröld a webhely adatait, mert elvesznek a mentéseid.',
     close: 'Bezárás',
     pageFailed: 'Az oldalt nem sikerült betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.',
+    newerSave:
+      'Ezt a mentést a játék egy újabb verziója írta. Frissítsd az oldalt a legújabb verzióhoz. A mentésed nem változott. Ha frissítés után is ezt látod, próbáld újra később.',
+    refresh: 'Frissítés',
   },
   Failure: {
     openSavesDetail: 'A böngésző nem tudta megnyitni a mentések adatbázisát.',

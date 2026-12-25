@@ -57,6 +57,9 @@ export default {
       'Kunde inte spara: webbläsarens lagring är full. Frigör lite utrymme. Rensa inte den här webbplatsens data, då förlorar du dina sparade spel.',
     close: 'Stäng',
     pageFailed: 'Sidan kunde inte laddas. Kontrollera anslutningen och försök igen.',
+    newerSave:
+      'Den här sparningen har skrivits av en nyare version av spelet. Ladda om sidan för att få den senaste versionen. Din sparning har inte ändrats. Om du fortfarande ser det här efter omladdningen, försök igen senare.',
+    refresh: 'Ladda om',
   },
   Failure: {
     openSavesDetail: 'Webbläsaren kunde inte öppna databasen med sparade spel.',

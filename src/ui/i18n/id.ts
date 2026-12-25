@@ -57,6 +57,9 @@ export default {
       'Gagal menyimpan: penyimpanan browser penuh. Kosongkan sebagian ruang. Jangan hapus data situs ini, nanti simpanan permainan Anda hilang.',
     close: 'Tutup',
     pageFailed: 'Halaman gagal dimuat. Periksa koneksimu lalu coba lagi.',
+    newerSave:
+      'Simpanan ini ditulis oleh versi game yang lebih baru. Muat ulang halaman untuk mendapatkan versi terbaru. Simpanan Anda tidak diubah. Jika pesan ini masih muncul setelah memuat ulang, coba lagi nanti.',
+    refresh: 'Muat ulang',
   },
   Failure: {
     openSavesDetail: 'Browser tidak bisa membuka basis data game tersimpan.',

@@ -57,6 +57,9 @@ export default {
       'Salvataggio non riuscito: lo spazio del browser è pieno. Libera un po’ di spazio. Non cancellare i dati di questo sito o perderai i salvataggi.',
     close: 'Chiudi',
     pageFailed: 'Impossibile caricare la pagina. Controlla la connessione e riprova.',
+    newerSave:
+      "Questo salvataggio è stato scritto da una versione più recente del gioco. Ricarica la pagina per ottenere l'ultima versione. Il salvataggio non è stato modificato. Se vedi ancora questo messaggio dopo aver ricaricato, riprova più tardi.",
+    refresh: 'Ricarica',
   },
   Failure: {
     openSavesDetail: 'Il browser non è riuscito ad aprire il database dei salvataggi.',

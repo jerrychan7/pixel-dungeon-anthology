@@ -19,7 +19,7 @@ import { requireCompression } from '@shared/encode-png';
 import { AtlasImages } from '@platform/atlas-images';
 import { browserAtlas, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
-import { isOutOfSpace, type SaveStorage } from '@platform/SaveStorage';
+import { isOutOfSpace, SaveNewerError, type SaveStorage } from '@platform/SaveStorage';
 import { ImageStore } from '@render/textures/ImageStore';
 import { appSettings as settings } from './app-settings';
 import { ASSET_PATH } from './asset-path';
@@ -29,6 +29,7 @@ import { deployUrl } from './deploy-url';
 import { createLanguageFailure } from './language-failure';
 import { screenShown, updateReady } from './offline-session';
 import { languageReady, onLanguageSwitched } from './language-session';
+import { NewerSave } from './NewerSave';
 import { loadInterfaceFonts } from './load-interface-fonts';
 import { loadUiFonts } from './load-fonts';
 import { setSaveFlush } from './save-wait';
@@ -86,6 +87,45 @@ function startFonts(): ReturnType<typeof loadFonts> {
   return fonts;
 }
 
+// 载入图片、外框和界面字体。启动时发现存档是新版本写的话，NewerSave 也调用它。
+async function loadLook(
+  images: ImageStore<ImageBitmap>,
+  onProgress: (done: number, total: number) => void,
+  loadLanguage: () => Promise<unknown>,
+): Promise<void> {
+  // 语言、字体和图片同时下载；字体等语言定下来就开始。外框的切图和语言无关，图片到了就做。
+  const [, , waitFonts] = await Promise.all([
+    images
+      .load(imageNames(), onProgress)
+      .finally(() => {
+        atlas.release();
+      })
+      .then(() => installChrome(document)),
+    loadLanguage(),
+    startFonts(),
+  ]);
+  // 字体在进页面以前载好，页面第一次画出来就是它。
+  await waitFonts();
+}
+
+// 写不进去时提示玩家，参数是 null 表示以前没写成功的内容已经写进去了；发现存档是新版本写的时换成
+// NewerSave。
+function watchSaves(
+  saves: SaveStorage,
+  failed: (error: Error | null) => void,
+  outdated: () => void,
+): void {
+  saves.failure.add({
+    onSignal: (error) => {
+      if (error instanceof SaveNewerError) {
+        outdated();
+      } else {
+        failed(error);
+      }
+    },
+  });
+}
+
 /** 游戏页的标题带上游戏的名字，和首页分得清。 */
 function setTitle(): void {
   document.title = `${pageText('TitleScene.name')} - ${t('App.pageTitle')}`;
@@ -141,6 +181,9 @@ export default function App() {
   const [saveError, setSaveError] = createSignal<Error | null>(null);
   const [notice, setNotice] = createSignal('');
   const languageFailure = createLanguageFailure();
+  // 玩的途中写存档时发现存档是新版本写的。启动时发现的在 state 里。
+  const [outdated, setOutdated] = createSignal(false);
+  const newer = () => outdated() || state().phase === 'newer';
 
   const images = new ImageStore<ImageBitmap>({
     decode: atlas.decode,
@@ -150,29 +193,14 @@ export default function App() {
     {
       openSaves,
       prepare: (saves) => {
-        // 参数是 null 表示以前没写成功的内容已经写进去了。
-        saves.failure.add({
-          onSignal: (error) => {
-            setSaveError(error);
-          },
-        });
+        watchSaves(saves, setSaveError, () => setOutdated(true));
         prepareLogic(saves);
         setSaveFlush(() => saves.flush(), saves.unwritten);
       },
       loadImages: async (onProgress) => {
-        // 语言、字体和图片同时下载；字体等语言定下来就开始。外框的切图和语言无关，图片到了就做。
-        const [, , waitFonts] = await Promise.all([
-          images
-            .load(imageNames(), onProgress)
-            .finally(() => {
-              atlas.release();
-            })
-            .then(() => installChrome(document)),
-          languageFailure.load(),
-          startFonts(),
-        ]);
-        // 字体在进页面以前载好，页面第一次画出来就是它。
-        await waitFonts();
+        await loadLook(images, onProgress, () => languageFailure.load());
+        // 这以后注册 service worker。NewerSave 载完不调用它：注册和发给旧 service worker 的消息
+        // 碰上刷新按钮正在装新版本时，Chrome 可能一直不启用新版本，刷新出来的页面打不开。
         screenShown();
       },
     },
@@ -185,6 +213,15 @@ export default function App() {
     });
   };
   onSettled(begin);
+  // 玩的途中发现的新版本存档，图片和字体早已载过。
+  const loadNewerLook = () =>
+    state().phase === 'newer'
+      ? loadLook(
+          images,
+          () => {},
+          () => languageFailure.load(),
+        )
+      : Promise.resolve();
 
   const spoken = useSpoken();
 
@@ -246,9 +283,17 @@ export default function App() {
     languageFailure.dismiss();
   });
 
+  // 存档是新版本写的时，页面上别的全部拆掉，只剩 NewerSave。
   // 语言文件最长要等 8 秒，这期间放一个不带字的进度条。已经失败了就不等语言，先用英文。
   return (
-    <Show when={spoken() || state().phase === 'failed'} fallback={<Waiting />}>
+    <Show
+      when={!newer() && (spoken() || state().phase === 'failed')}
+      fallback={
+        <Show when={newer() && spoken()} fallback={<Waiting />}>
+          <NewerSave loadLook={loadNewerLook} />
+        </Show>
+      }
+    >
       <Show
         when={state().phase === 'ready'}
         fallback={

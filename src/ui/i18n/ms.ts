@@ -58,6 +58,9 @@ export default {
       'Gagal menyimpan: storan pelayar penuh. Kosongkan sedikit ruang. Jangan padam data laman ini, nanti simpanan permainan anda hilang.',
     close: 'Tutup',
     pageFailed: 'Halaman gagal dimuatkan. Semak sambungan anda dan cuba lagi.',
+    newerSave:
+      'Simpanan ini ditulis oleh versi permainan yang lebih baharu. Muat semula halaman untuk mendapatkan versi terkini. Simpanan anda tidak diubah. Jika mesej ini masih kelihatan selepas memuat semula, cuba lagi kemudian.',
+    refresh: 'Muat semula',
   },
   Failure: {
     openSavesDetail: 'Pelayar tidak dapat membuka pangkalan data permainan tersimpan.',

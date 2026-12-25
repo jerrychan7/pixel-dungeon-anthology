@@ -4,7 +4,7 @@ import { gameKey, saveDatabaseName, saveLockName } from '@shared/storage-names';
 import { IndexedDbBackend, type DatabaseFactory } from './IndexedDbBackend';
 import { Leftovers, type LeftoverStore } from './leftovers';
 import { holdLock, type LockRequester } from './save-lock';
-import { SaveStorage } from './SaveStorage';
+import { SaveNewerError, SaveStorage } from './SaveStorage';
 
 /** 浏览器没有存档要用的接口。重试没有用，要换浏览器或者换网址。 */
 export class UnsupportedBrowserError extends Error {
@@ -94,6 +94,10 @@ export class SaveOpener {
     } catch (error) {
       // 离开以后不许写，并备份的事务因此失败。
       if (!this.hasLeft()) {
+        // 这个页面以后什么都不写，不占着锁：别的标签页里可能是能读这份存档的新版本。
+        if (error instanceof SaveNewerError) {
+          this.releaseLock();
+        }
         throw error;
       }
     }
@@ -101,11 +105,24 @@ export class SaveOpener {
       return new Promise(() => {});
     }
     this.saves = saves;
+    // 玩的途中发现存档是新版本写的，同样不再占着锁。
+    saves.failure.add({
+      onSignal: (error) => {
+        if (error instanceof SaveNewerError) {
+          this.releaseLock();
+        }
+      },
+    });
     this.environment.onOpened(saves);
     // 读入时可能有只并进了内存的内容，这时写一次；没有就什么也不做。放在 onOpened 以后，
     // 那里接上的监听者才收得到。
     saves.flush().catch(() => {});
     return saves;
+  }
+
+  private releaseLock(): void {
+    this.release?.();
+    this.release = null;
   }
 
   // 页面要离开时调用：写最后一次存档、不许再写、放锁。次序不能换，放锁以后别的页面就会读存档。

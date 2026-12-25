@@ -59,6 +59,9 @@ export default {
     close: 'Sluiten',
     pageFailed:
       'De pagina kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.',
+    newerSave:
+      'Dit opgeslagen spel is geschreven door een nieuwere versie van het spel. Vernieuw de pagina om de nieuwste versie te krijgen. Je opgeslagen spel is niet gewijzigd. Zie je dit na het vernieuwen nog steeds, probeer het dan later opnieuw.',
+    refresh: 'Vernieuwen',
   },
   Failure: {
     openSavesDetail: 'De browser kon de database met opgeslagen spellen niet openen.',

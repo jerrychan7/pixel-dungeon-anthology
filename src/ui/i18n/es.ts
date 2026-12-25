@@ -58,6 +58,9 @@ export default {
       'No se pudo guardar: el almacenamiento del navegador está lleno. Libera espacio. No borres los datos de este sitio o perderás tus partidas guardadas.',
     close: 'Cerrar',
     pageFailed: 'No se ha podido cargar la página. Comprueba tu conexión e inténtalo de nuevo.',
+    newerSave:
+      'Esta partida guardada la escribió una versión más nueva del juego. Recarga la página para obtener la última versión. Tu partida guardada no se ha modificado. Si sigues viendo este mensaje después de recargar, inténtalo más tarde.',
+    refresh: 'Recargar',
   },
   Failure: {
     openSavesDetail: 'El navegador no ha podido abrir la base de datos de partidas guardadas.',

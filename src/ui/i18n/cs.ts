@@ -57,6 +57,9 @@ export default {
       'Uložení se nezdařilo: úložiště prohlížeče je plné. Uvolněte místo. Nemažte data tohoto webu, jinak o uložené hry přijdete.',
     close: 'Zavřít',
     pageFailed: 'Stránku se nepodařilo načíst. Zkontroluj připojení a zkus to znovu.',
+    newerSave:
+      'Tuto uloženou hru zapsala novější verze hry. Obnovte stránku a získejte nejnovější verzi. Uložená hra nebyla změněna. Pokud tuto zprávu vidíte i po obnovení, zkuste to později.',
+    refresh: 'Obnovit',
   },
   Failure: {
     openSavesDetail: 'Prohlížeči se nepodařilo otevřít databázi uložených her.',

@@ -58,6 +58,9 @@ export default {
       'Ne eblis konservi: la memoro de la retumilo estas plena. Liberigu iom da spaco. Ne forviŝu la datumojn de ĉi tiu retejo, alie viaj konservitaj ludoj perdiĝos.',
     close: 'Fermi',
     pageFailed: 'La paĝo ne ŝargiĝis. Kontrolu vian konekton kaj reprovu.',
+    newerSave:
+      'Ĉi tiun konservon skribis pli nova versio de la ludo. Reŝargu la paĝon por ricevi la plej novan version. Via konservo ne estis ŝanĝita. Se vi ankoraŭ vidas ĉi tion post reŝargo, reprovu poste.',
+    refresh: 'Reŝargi',
   },
   Failure: {
     openSavesDetail: 'La retumilo ne povis malfermi la datumbazon de konservitaj ludoj.',

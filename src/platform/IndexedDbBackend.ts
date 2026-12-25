@@ -1,12 +1,15 @@
 // 用 IndexedDB 存取存档文件。数据库由构造时传入，测试时换成内存里的假实现。
 
 import { isStamp, type Leftovers, type Stamp, verdict } from './leftovers';
-import { SaveOpenError, type SaveBackend, type Unmerged } from './SaveStorage';
+import { isNewerSave, SaveNewerError, SaveOpenError } from './SaveStorage';
+import type { SaveBackend, Unmerged } from './SaveStorage';
 
 const STORE = 'files';
 // 另一张表只记一项：最后一次写事务的编号，见 leftovers.ts。
 const META = 'meta';
 const WRITER = 'writer';
+// 另存的坏文件（SaveStorage.setAside）。游戏不读也不改它们，检查版本时不看。
+const SET_ASIDE = /\.damaged-\d+$/;
 
 /**
  * 启动时读存档，打开数据库第一次最多等这么久。超时一次，下一次多等一倍，最多 MAX_LOAD_TIMEOUT_MS：
@@ -96,6 +99,20 @@ function finish(
   });
 }
 
+function newerError(): SaveNewerError {
+  return new SaveNewerError('存档是比现在的游戏新的版本写的。');
+}
+
+// 有一个文件是新版本写的就算。
+function anyNewer(files: Iterable<readonly [string, string | null]>): boolean {
+  for (const [name, text] of files) {
+    if (!SET_ASIDE.test(name) && text !== null && isNewerSave(text)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function apply(store: FileStore, changes: ReadonlyMap<string, string | null>): void {
   for (const [name, text] of changes) {
     if (text === null) {
@@ -138,18 +155,47 @@ export class IndexedDbBackend implements SaveBackend {
     this.session = session;
   }
 
+  // 数据库或者 localStorage 备份里有新版本写的文件时抛 SaveNewerError，什么都不改，以后也不写。
+  // 检查排在并备份以前：并备份会写数据库、删备份。
   async loadAll(): Promise<ReadonlyMap<string, string>> {
     let database = await this.connectInTime();
-    // 先把离开页面时留的备份并进去，再读。
+    let { files, writer } = await this.readAll(database);
+    // 只看不删：读不出来的备份要等确认没有新版本的内容以后再清理。
+    const backups = this.leftovers.read({ keepUnreadable: true });
+    if (backups.some(({ leftover }) => anyNewer(leftover.files))) {
+      this.sealed = true;
+      this.forget(database);
+      database.close();
+      throw newerError();
+    }
+    // 把离开页面时留的备份并进去，有备份时重新读一遍。
     let failure: Error | null = null;
+    let changed = false;
     try {
-      await this.merge(database);
+      changed = await this.merge(database);
     } catch (error) {
       // 例如空间不够。不能因此进不了游戏：下面照常读，备份并进内存。
       console.error('存档的备份没能并进数据库', error);
       failure = error instanceof Error ? error : new Error(String(error));
       database = await this.connectInTime();
     }
+    if (changed || failure !== null) {
+      ({ files, writer } = await this.readAll(database));
+    }
+    this.base = isStamp(writer) ? writer : null;
+    this.written = this.base;
+    this.absorbed = [];
+    this.pending = failure === null ? null : this.absorb(files, failure);
+    this.disconnected = false;
+    this.empty = false;
+    this.limit = LOAD_TIMEOUT_MS;
+    return files;
+  }
+
+  // 读出全部文件和记着的编号。有新版本写的文件时抛 SaveNewerError。
+  private async readAll(
+    database: Database,
+  ): Promise<{ files: Map<string, string>; writer: unknown }> {
     const files = new Map<string, string>();
     let writer: unknown;
     await this.bounded(database, 'readonly', async (transaction) => {
@@ -167,25 +213,23 @@ export class IndexedDbBackend implements SaveBackend {
             if (typeof name !== 'string' || typeof text !== 'string') {
               // 不在这里抛错：浏览器只会说事件回调里有没接住的错误，原来的说明传不出去。
               invalid.push(name);
-              return;
+            } else {
+              files.set(name, text);
             }
-            files.set(name, text);
             cursor.continue();
           }
         });
       });
+      // 排在下面的检查前面：新版本可能正是改了存法。
+      if (anyNewer(files)) {
+        this.sealed = true;
+        throw newerError();
+      }
       if (invalid.length > 0) {
         throw new TypeError('存档的数据库里有不是文本的内容。');
       }
     });
-    this.base = isStamp(writer) ? writer : null;
-    this.written = this.base;
-    this.absorbed = [];
-    this.pending = failure === null ? null : this.absorb(files, failure);
-    this.disconnected = false;
-    this.empty = false;
-    this.limit = LOAD_TIMEOUT_MS;
-    return files;
+    return { files, writer };
   }
 
   /** 读入时只并进了内存、还要写进数据库的文件名，和当时没写进去的原因。只返回一次。 */
@@ -238,10 +282,11 @@ export class IndexedDbBackend implements SaveBackend {
   }
 
   // 并进数据库的事务成功以后才删备份。中间页面没了的话，下次再读到它，编号已经记过，只删不并。
-  private async merge(database: Database): Promise<void> {
+  // 返回有没有备份要处理。
+  private async merge(database: Database): Promise<boolean> {
     const found = this.leftovers.read();
     if (found.length === 0) {
-      return;
+      return false;
     }
     const done: string[] = [];
     await this.bounded(database, 'readwrite', (transaction) =>
@@ -272,6 +317,7 @@ export class IndexedDbBackend implements SaveBackend {
     for (const key of done) {
       this.leftovers.remove(key);
     }
+    return true;
   }
 
   // 启动时的一个事务。可能一直没有结果，超时就作废并关掉连接，之后读到的内容丢掉，不能当成没有存档。
@@ -325,7 +371,7 @@ export class IndexedDbBackend implements SaveBackend {
     const stamp = this.nextStamp();
     const { losses } = this;
     await this.transaction('readwrite', (transaction) => {
-      return this.write(transaction, stamp, this.empty ? everything() : changes);
+      return this.checkedWrite(transaction, stamp, () => (this.empty ? everything() : changes));
     });
     // 事务没有成功时不能改，下一次还要写全部文件。
     this.empty = false;
@@ -414,6 +460,70 @@ export class IndexedDbBackend implements SaveBackend {
     });
   }
 
+  // 页面开着时的写事务。记着的编号不是本页面认得的，说明别处写过：在同一个事务里读一遍全部
+  // 文件，有新版本写的就整个作废，以后也不写。正常情况下独占锁让别的标签页写不了。
+  // leave 不用它：pagehide 里要当场把写请求全部发出，不能等回调；那时锁还在本页面手里。
+  private async checkedWrite(
+    transaction: Transaction,
+    stamp: Stamp,
+    changes: () => ReadonlyMap<string, string | null>,
+  ): Promise<void> {
+    // 回调里记下、等事务作废以后要抛的错误。
+    const refused: { error?: Error } = {};
+    try {
+      await finish(transaction, (store, meta) => {
+        const write = (): void => {
+          // 回调里抛的错误传不到 finish，要自己记下并作废事务。
+          try {
+            apply(store, changes());
+            meta.put(stamp, WRITER);
+            transaction.commit();
+          } catch (error) {
+            refused.error = error instanceof Error ? error : new Error(String(error));
+            transaction.abort();
+          }
+        };
+        const writer = meta.get(WRITER);
+        writer.addEventListener('success', () => {
+          if (this.wroteLast(writer.result)) {
+            write();
+            return;
+          }
+          const request = store.openCursor();
+          request.addEventListener('success', () => {
+            const cursor = request.result;
+            if (cursor === null) {
+              write();
+              return;
+            }
+            const { key: name, value: text } = cursor;
+            if (typeof name === 'string' && typeof text === 'string' && anyNewer([[name, text]])) {
+              this.sealed = true;
+              refused.error = newerError();
+              transaction.abort();
+              return;
+            }
+            cursor.continue();
+          });
+        });
+      });
+    } catch (error) {
+      throw refused.error ?? error;
+    }
+  }
+
+  // 数据库里记着的编号是不是本页面读入时的那个，或者本页面自己写的。
+  private wroteLast(writer: unknown): boolean {
+    if (!isStamp(writer)) {
+      return writer === undefined && this.base === null;
+    }
+    const { base } = this;
+    return (
+      writer.session === this.session ||
+      (writer.session === base?.session && writer.seq === base.seq)
+    );
+  }
+
   private async transaction(
     mode: Mode,
     run: (transaction: Transaction) => Promise<void>,
@@ -493,6 +603,12 @@ export class IndexedDbBackend implements SaveBackend {
         resolve(request.result);
       });
       request.addEventListener('error', () => {
+        // 数据库的版本比这里要的大：新版本的代码改过数据库的结构。
+        if (request.error?.name === 'VersionError') {
+          this.sealed = true;
+          reject(newerError());
+          return;
+        }
         reject(
           new SaveOpenError(toError(request.error, '打不开存档的数据库').message, {
             cause: request.error,
