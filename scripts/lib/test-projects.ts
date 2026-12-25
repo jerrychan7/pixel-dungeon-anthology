@@ -56,7 +56,7 @@ async function uiProjects(): Promise<TestProjectInlineConfiguration[]> {
   });
   return [
     // 从入口打开整个应用的测试，图片、字体都由应用自己载入。
-    project('app', ['src/**/*.browser.test.tsx'], [], [{ name: 'app' }]),
+    project('app', ['src/**/*.browser.test.tsx'], [BROWSER_SETUP], [{ name: 'app' }]),
     project('ui', ['src/**/*.ui.test.tsx'], [BROWSER_SETUP], [{ name: 'ui' }]),
     // 扫全部页面和窗口。每种屏幕一个页面，它们同时跑，共用一个开发服务器。
     project(
