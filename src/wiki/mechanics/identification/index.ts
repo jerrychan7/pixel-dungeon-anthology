@@ -1,7 +1,7 @@
 import { defineCategory } from '../../core/category';
 import { collect } from './collect';
 import { draft } from './draft';
-import { render } from './render';
+import { IdentificationPage } from './render';
 import { sites } from './sites';
 
 export const identification = defineCategory({
@@ -11,5 +11,5 @@ export const identification = defineCategory({
   draft,
   sites,
   collect,
-  render: (_page, data, ctx) => render(data, ctx),
+  render: (_page, data) => IdentificationPage({ data }),
 });
