@@ -108,7 +108,7 @@ export const en = {
   weaponSelf:
     'The enchantment on your own weapon does not hurt you directly. A target set on fire on something flammable can still start a fire that burns you.',
   instabilityScene:
-    'Calculated for the {sword} with just enough strength, a target without armor, and you below full health: what {sword} hits can do decides how often some picks work, and at full health the leech pick never does.',
+    'Calculated for the {sword} with just enough strength, a target without armor, and you below full health. The damage of the {sword} decides how often some of the picked enchantments work; at full health the vampiric one never does.',
   luckStrength: 'The tables assume just enough strength for the weapon.',
   luckBare: '{sword} against a target without armor:',
   luckArmored: '{sword} against a target armored like a {foe} (blocks up to {n}):',
@@ -117,7 +117,7 @@ export const en = {
   transmutation:
     'The Well of Transmutation turns an enchanted melee weapon (not the {sword}) into another one with a new random enchantment.',
   classLevel:
-    'Class armor keeps neither the level of the armor it was made from nor can it be upgraded, so its glyph always works as in the {level} column.',
+    'Class armor does not keep the level of the armor it was made from and cannot be upgraded, so its glyph always works as in the {level} column.',
   glyphShare: 'Picked at random, every glyph has the same share: {share}.',
   immuneAttacker: 'No effect on these attackers (it can still affect you):',
   durationTurns: 'Duration (turns)',

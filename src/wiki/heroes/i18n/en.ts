@@ -11,7 +11,7 @@ export const en = {
   known: 'Known from the start',
   unlock: 'Unlock',
   none: 'nothing',
-  always: 'yes',
+  always: 'from the start',
   unlockShort: 'after {boss}',
   quantity: '{item} × {n}',
   common:
@@ -73,7 +73,7 @@ export const en = {
     'Needs a wand in the weapon slot. A hit that does damage first restores {charge} charge to it, then adds its current charges to the damage: from {empty} with an empty wand up to the wand’s maximum charges ({cap} for the starting wand, at most {most} after upgrades). A full wand gains no charge and, if upgraded, loses a point of durability.',
   battlemageMark: 'A throw that hits also marks the target, as the {sniper} does.',
   assassin:
-    'Melee attacks (bare hands included) and thrown weapons against a monster that has not noticed you add {min} to {max} damage when the hit would deal {damage}. Wand zaps get no bonus, and {exempt} do not take this extra damage. See {surprise}.',
+    'Melee attacks (bare hands included) and thrown weapons do extra damage to a monster that has not noticed you, and a harder hit can add more: a hit that would deal {damage}, for example, gets {min} to {max} more. Wand zaps get no bonus, and {exempt} do not take this extra damage. See {surprise}.',
   freerunnerSpeed:
     'While you are not starving and your strength covers your armor, you move at {speed} times normal speed.',
   freerunnerEvasion:

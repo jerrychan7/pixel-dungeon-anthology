@@ -1,0 +1,38 @@
+import type { WikiTranslation } from '../../core/translations';
+import type { en } from './en';
+
+export default {
+  allPages: 'Tüm sayfalar',
+  skip: 'İçeriğe geç',
+  top: 'Başa dön',
+  search: 'Ada göre ara',
+  noResults: 'Hiçbir şey bulunamadı.',
+  results: 'Sonuç: {n}',
+  firstResults: 'Sonuç: {n}. İlk {shown} tanesi gösteriliyor.',
+  loading: 'Yükleniyor…',
+  searchFailed: 'Arama yüklenemedi. Yeniden dene.',
+  look: 'Görünüm',
+  lookDungeon: 'Zindana iniş',
+  lookDungeonNote: 'Sahneler ve bilgi kartları',
+  lookNight: 'Gece okuması',
+  lookNightNote: 'Koyu ve sade',
+  lookParchment: 'Parşömen',
+  lookParchmentNote: 'Açık renk, gündüz için',
+  intro: 'Adlar ve sayılar bu oyunun kodundan alınır.',
+  groupInterface: 'Ekran ve kontroller',
+  version:
+    'Bu Wiki, {game} oyununun değiştirilmiş sürümlerini değil, orijinal {version} sürümünü anlatır.',
+  spoilerTag: 'Spoiler',
+  spoilerWarning: 'Bu sayfa spoiler içerir.',
+  spoilerShow: 'Sayfayı göster',
+  spoilerBack: 'Geri dön',
+  spoilerHome: 'Wiki ana sayfasına git',
+  spoilerRemember: 'Bu tarayıcı, bu sayfa için seçimini hatırlar.',
+  spoilerAgain: 'Gizle ve bir dahaki sefere uyar',
+  groupItems: 'Eşyalar',
+  groupCreatures: 'Yaratıklar ve etkiler',
+  groupDungeon: 'Zindan',
+  groupRecords: 'Rozetler ve meydan okumalar',
+  groupRules: 'Kurallar',
+  groupTactics: 'Taktikler',
+} satisfies WikiTranslation<typeof en>;

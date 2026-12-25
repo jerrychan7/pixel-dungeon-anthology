@@ -17,7 +17,7 @@ export const en = {
   quota: 'Set aside for each region, counted over a whole run:',
   lost: 'Floor {depth} never places what is set aside for it, so that share is gone.',
   inShop: 'Every shop sells at least {n}.',
-  inRoom: 'A floor with this room also has one of these: {room}',
+  inRoom: 'Any floor with this room also has one of this potion: {room}',
   brew: '{pot}: {n} of these seeds give this potion with chance {chance}: {seed}',
   brewOne:
     '{pot}: one of this seed with {others} other seeds gives this potion with chance {chance}: {seed}',
@@ -114,7 +114,7 @@ export const en = {
   onEnemies: 'monsters in view',
   onYou: 'the reader',
   shopOnFloors: 'Shop price on floors {floors}',
-  immunityBlocks: 'While immune, {gas} does not hurt you, and you do not get: {list}',
+  immunityBlocks: 'While immune, the gas of {gas} does not hurt you, and you do not get: {list}',
   images: 'Your {image} in view is affected too by: {list}',
   deaf: 'These do not come: {list}',
   wipeSkeleton: 'A {skeleton} still bursts when it dies and can hurt you.',

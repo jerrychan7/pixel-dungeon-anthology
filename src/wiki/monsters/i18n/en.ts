@@ -90,8 +90,7 @@ export const en = {
   ifImp: 'only while doing the task of the {imp} for this kind of monster',
   onHit: 'on a hit',
   source: {
-    Electricity:
-      'lightning (from the {wand}, the {shock} weapon, the {potential} armor and the {trap})',
+    Electricity: 'lightning (from the {wand}, the {shock}, the {potential} and the {trap})',
     ToxicGas: 'toxic gas',
     Sleep: 'magical sleep',
   },

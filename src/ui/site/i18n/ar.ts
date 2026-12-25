@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: نسخة الويب',
     pageTitle: 'Pixel Dungeon Anthology: نسخة الويب',
-    description: 'مجموعة ويب غير رسمية تضم Pixel Dungeon ونسخها المعدلة.',
+    description:
+      'العب Pixel Dungeon مجانًا في المتصفح، مع ويكي كامل بعدة لغات. مجموعة ويب غير رسمية تضم Pixel Dungeon ونسخها المعدلة.',
     language: 'اللغة',
     unreviewed: 'لم يراجع بعضها متحدث أصلي',
     close: 'إغلاق',

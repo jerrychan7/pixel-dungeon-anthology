@@ -16,7 +16,7 @@ export const en = {
   melee: 'Melee weapon of tier {tier}',
   meleeGain: 'minimum damage +{min}, maximum +{max}, strength needed {strength}',
   armor: 'Armor of tier {tier}',
-  armorGain: 'damage blocked +{block}, strength needed {strength}',
+  armorGain: 'maximum damage blocked +{block}, strength needed {strength}',
   boomerangGain: 'minimum damage +{min}, maximum +{max}',
   wand: 'Wand',
   wandGain: 'stronger effect; charges +{charges}, up to {most}',

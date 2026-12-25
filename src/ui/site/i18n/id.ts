@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: Edisi Web',
     pageTitle: 'Pixel Dungeon Anthology: Edisi Web',
-    description: 'Koleksi web tidak resmi dari Pixel Dungeon dan variannya.',
+    description:
+      'Mainkan Pixel Dungeon gratis di browser, dengan Wiki lengkap dalam beberapa bahasa. Koleksi web tidak resmi dari Pixel Dungeon dan variannya.',
     language: 'Bahasa',
     unreviewed: 'Sebagian belum diperiksa penutur asli',
     close: 'Tutup',

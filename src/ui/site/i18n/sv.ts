@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: webbutgåvan',
     pageTitle: 'Pixel Dungeon Anthology: webbutgåvan',
-    description: 'En inofficiell webbsamling med Pixel Dungeon och dess varianter.',
+    description:
+      'Spela Pixel Dungeon gratis i webbläsaren, med en komplett Wiki på flera språk. En inofficiell webbsamling med Pixel Dungeon och dess varianter.',
     language: 'Språk',
     unreviewed: 'Delvis inte granskad av någon med språket som modersmål',
     close: 'Stäng',

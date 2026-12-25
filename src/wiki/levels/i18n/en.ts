@@ -18,7 +18,7 @@ export const en = {
   variant: 'A replacement monster turns into its rare variant with chance {chance}.',
   always: 'Always on this floor:',
   maybe: 'Allotted by the generation rules. Random drops and shops are not counted.',
-  food: 'A ration or a pasty is generated here (gold instead in the “On diet” challenge).',
+  food: 'Every ordinary floor is given a ration or a pasty (gold instead in the “On diet” challenge); boss floors are not.',
   people: 'Characters:',
   feeling: {
     CHASM: 'Chasm floor',
@@ -72,7 +72,7 @@ export const en = {
       'Between you and the prize: toxic gas traps ({toxic}), paralytic gas traps ({paralytic}) or a chasm ({chasm}); on the floor before a boss the chasm is replaced by summoning traps. The prize is in a chest with chance {chest}.',
     STORAGE: 'Assorted supplies.',
     MAGIC_WELL: 'A well with one of three magic waters. It works once.',
-    GARDEN: 'Tall grass. {jar} of gardens hold {honeypot}, the rest have plants of {sungrass}.',
+    GARDEN: 'Tall grass. {jar} of gardens hold {honeypot}, the rest are planted with {sungrass}.',
     CRYPT: 'A tomb holding armor. Opening it releases a {wraith} or several.',
     STATUE:
       'A row of statues and an animated statue guarding its weapon. Kill it to get the weapon.',
@@ -86,7 +86,7 @@ export const en = {
   },
   door: {
     LOCKED: 'Locked door.',
-    BARRICADE: 'Barricaded door.',
+    BARRICADE: 'The doorway is blocked by a barricade or a bookshelf.',
     HIDDEN: 'Hidden door; search to find it.',
     PLAIN: 'Ordinary door, possibly hidden.',
     OPEN: 'Ordinary door, never hidden.',
@@ -134,7 +134,7 @@ export const en = {
     '{sword} and thrown weapons do not change. {upgrade} and {enchant} turn into each other; {strength} turns into {might}.',
   altarNeed: 'Experience to offer',
   altarWorth:
-    'Each monster sacrificed counts as {times} times its experience. Once your level is too high for it to give you experience, it counts nothing. The mark lasts {turns} turns and is renewed while you stay in the fire, and while something stands in the fire the other monsters come over. The hero counts too.',
+    'Each monster sacrificed counts as {times} times its experience. Once your level is too high for it to give you experience, it counts nothing. The mark lasts {turns} turns and is renewed while you stay in the fire, and while something stands in the fire the other monsters come over. Your own hero dying with the mark counts too.',
   altarReward: 'Reward: {item}.',
   altarMark:
     'You get the mark by standing in the fire, and a marked hero passes it to whatever they hit with a melee attack (bare hands too) or a thrown weapon, but not by zapping a wand. See {mark}.',

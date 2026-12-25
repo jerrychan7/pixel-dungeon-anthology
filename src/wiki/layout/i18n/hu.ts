@@ -1,0 +1,38 @@
+import type { WikiTranslation } from '../../core/translations';
+import type { en } from './en';
+
+export default {
+  allPages: 'Minden oldal',
+  skip: 'Ugrás a tartalomra',
+  top: 'Vissza az oldal tetejére',
+  search: 'Keresés név szerint',
+  noResults: 'Nincs találat.',
+  results: 'Találatok: {n}',
+  firstResults: 'Találatok: {n}. Az elejéről ennyi látható: {shown}.',
+  loading: 'Betöltés…',
+  searchFailed: 'A keresést nem sikerült betölteni. Próbáld újra.',
+  look: 'Megjelenés',
+  lookDungeon: 'Irány a kazamata',
+  lookDungeonNote: 'Jelenetek és kártyák',
+  lookNight: 'Éjszakai olvasás',
+  lookNightNote: 'Sötét és egyszerű',
+  lookParchment: 'Pergamen',
+  lookParchmentNote: 'Világos, nappalra',
+  intro: 'A nevek és a számok a játék kódjából származnak.',
+  groupInterface: 'Képernyő és irányítás',
+  version:
+    'Ez a wiki az eredeti játékot írja le ({game}, {version} verzió), a játék változatait nem.',
+  spoilerTag: 'Spoilerek',
+  spoilerWarning: 'Ez az oldal spoilereket tartalmaz.',
+  spoilerShow: 'Az oldal megjelenítése',
+  spoilerBack: 'Vissza',
+  spoilerHome: 'Ugrás a wiki kezdőlapjára',
+  spoilerRemember: 'Ez a böngésző megjegyzi a döntésedet ennél az oldalnál.',
+  spoilerAgain: 'Elrejtés, és legközelebb figyelmeztessen',
+  groupItems: 'Tárgyak',
+  groupCreatures: 'Lények és hatások',
+  groupDungeon: 'Kazamata',
+  groupRecords: 'Medálok és kihívások',
+  groupRules: 'Szabályok',
+  groupTactics: 'Taktika',
+} satisfies WikiTranslation<typeof en>;

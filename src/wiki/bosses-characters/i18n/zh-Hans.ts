@@ -85,7 +85,7 @@ export default {
   wmBattle: '战斗法杖，下面之一',
   wmOther: '辅助法杖，下面之一',
   bsKinds: '两种任务之一，各 {chance}。他借给你{pickaxe}，交任务时收回。',
-  bsGold: '带回 {n} 块{item}，用镐子在洞穴各层的矿脉上挖。身上的会全部收走。',
+  bsGold: '带回 {n} 块{item}，用镐子在洞穴各层的矿脉上挖。身上带的{item}会全部收走。',
   bsMine: '挖一处矿脉花 {turns} 回合（含捡起），饥饿值加 {hunger}，已经在挨饿时不加（见{page}）。',
   bsBlood: '或者让镐子沾血：装备着镐子，给{bat}最后一击。',
   bsReward:

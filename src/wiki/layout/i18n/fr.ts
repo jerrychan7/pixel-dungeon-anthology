@@ -1,0 +1,38 @@
+import type { WikiTranslation } from '../../core/translations';
+import type { en } from './en';
+
+export default {
+  allPages: 'Toutes les pages',
+  skip: 'Aller au contenu',
+  top: 'Haut de page',
+  search: 'Rechercher par nom',
+  noResults: 'Aucun résultat.',
+  results: 'Résultats : {n}',
+  firstResults: 'Résultats : {n}. Affichage des {shown} premiers.',
+  loading: 'Chargement…',
+  searchFailed: "La recherche n'a pas pu être chargée. Réessayez.",
+  look: 'Apparence',
+  lookDungeon: 'Dans le donjon',
+  lookDungeonNote: 'Scènes et fiches',
+  lookNight: 'Lecture de nuit',
+  lookNightNote: 'Sombre et sobre',
+  lookParchment: 'Parchemin',
+  lookParchmentNote: 'Clair, pour la journée',
+  intro: 'Les noms et les nombres viennent du code de ce jeu.',
+  groupInterface: 'Écran et commandes',
+  version:
+    'Ce wiki porte sur {game}, le jeu original en version {version}, et non sur ses variantes.',
+  spoilerTag: 'Spoilers',
+  spoilerWarning: 'Cette page contient des spoilers.',
+  spoilerShow: 'Afficher la page',
+  spoilerBack: 'Revenir en arrière',
+  spoilerHome: "Aller à l'accueil du wiki",
+  spoilerRemember: 'Ce navigateur retient votre choix pour cette page.',
+  spoilerAgain: 'Masquer et me prévenir la prochaine fois',
+  groupItems: 'Objets',
+  groupCreatures: 'Créatures et effets',
+  groupDungeon: 'Donjon',
+  groupRecords: 'Badges et défis',
+  groupRules: 'Règles',
+  groupTactics: 'Tactiques',
+} satisfies WikiTranslation<typeof en>;

@@ -1,0 +1,38 @@
+import type { WikiTranslation } from '../../core/translations';
+import type { en } from './en';
+
+export default {
+  allPages: 'Alle Seiten',
+  skip: 'Zum Inhalt springen',
+  top: 'Nach oben',
+  search: 'Nach Namen suchen',
+  noResults: 'Nichts gefunden.',
+  results: 'Ergebnisse: {n}',
+  firstResults: 'Ergebnisse: {n}. Angezeigt werden die ersten {shown}.',
+  loading: 'Wird geladen…',
+  searchFailed: 'Die Suche konnte nicht geladen werden. Versuche es noch einmal.',
+  look: 'Aussehen',
+  lookDungeon: 'In den Dungeon',
+  lookDungeonNote: 'Szenen und Karten',
+  lookNight: 'Nachtlektüre',
+  lookNightNote: 'Dunkel und schlicht',
+  lookParchment: 'Pergament',
+  lookParchmentNote: 'Hell, für den Tag',
+  intro: 'Namen und Zahlen stammen aus dem Code dieses Spiels.',
+  groupInterface: 'Bildschirm und Steuerung',
+  version:
+    'Dieses Wiki beschreibt das Original {game} in Version {version}, nicht seine Varianten.',
+  spoilerTag: 'Spoiler',
+  spoilerWarning: 'Diese Seite enthält Spoiler.',
+  spoilerShow: 'Seite anzeigen',
+  spoilerBack: 'Zurück',
+  spoilerHome: 'Zur Wiki-Startseite',
+  spoilerRemember: 'Dieser Browser merkt sich deine Wahl für diese Seite.',
+  spoilerAgain: 'Ausblenden und nächstes Mal warnen',
+  groupItems: 'Gegenstände',
+  groupCreatures: 'Kreaturen und Effekte',
+  groupDungeon: 'Dungeon',
+  groupRecords: 'Abzeichen und Herausforderungen',
+  groupRules: 'Regeln',
+  groupTactics: 'Taktik',
+} satisfies WikiTranslation<typeof en>;

@@ -97,7 +97,7 @@ export const en = {
   noArmor:
     'You keep the starting {cloth}. The armor reward of {ghost} is always a {cloth} at level {level}; with a full bag it lands on the floor and turns into gold. Class armor can still be made, but its selling price is zero: once it is put on the floor (dropped, thrown, or taken off with a full bag) it is lost.',
   noHealing:
-    '{well} can still turn another potion into this one. Other ways of healing are not affected. {badge} can still be earned: once the other kinds are known, this one is known automatically.',
+    '{well} can still turn another potion into a potion of healing. Other ways of healing are not affected. {badge} can still be earned: once the other kinds are known, the potion of healing is known automatically.',
   noHerbalism:
     'Trampling high grass gives no seeds and no dewdrops. Seeds from other sources remain. The {warden} still gets bark armor from grass.',
   swarm:

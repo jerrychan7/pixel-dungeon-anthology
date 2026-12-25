@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Antologio de Pixel Dungeon: TTT-eldono',
     pageTitle: 'Antologio de Pixel Dungeon: TTT-eldono',
-    description: 'Neoficiala TTT-kolekto de Pixel Dungeon kaj ĝiaj variaĵoj.',
+    description:
+      'Ludu Pixel Dungeon senpage en la retumilo, kun kompleta Wiki en pluraj lingvoj. Neoficiala TTT-kolekto de Pixel Dungeon kaj ĝiaj variaĵoj.',
     language: 'Lingvo',
     unreviewed: 'Parte ne kontrolita de denaska parolanto',
     close: 'Fermi',

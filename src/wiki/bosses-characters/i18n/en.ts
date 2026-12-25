@@ -17,7 +17,7 @@ export const en = {
   quest: 'Quest',
   reward: 'Reward',
   oneOf: 'One of',
-  army: 'Skeletons',
+  army: 'Undead dwarves',
   fistsAlive: 'Fists alive',
   damageTaken: 'Damage it takes',
   lifeDamage: 'Depth where the pot broke',
@@ -53,10 +53,10 @@ export const en = {
     'Stepping on a dormant trap, it repairs a random amount, less than the health it is missing.',
   kingArena: 'He appears when you leave the starting chamber; the door stays locked until he dies.',
   kingSummon:
-    'While he has fewer skeletons than allowed, he walks to a pedestal and summons instead of attacking. He switches between the two pedestals.',
+    'While he has fewer undead dwarves than allowed, he walks to a pedestal and summons instead of attacking. He switches between the two pedestals.',
   kingBlock:
     'He cannot summon while someone else stands on the pedestal he wants. But if he attacks an opponent standing on it, he switches to the other pedestal, and can summon there if it is free.',
-  kingArmy: 'The lower his health, the more skeletons he keeps:',
+  kingArmy: 'The lower his health, the more undead dwarves he keeps:',
   kingAfter: 'His minions remain after he dies.',
   undeadStun: 'Its hits have a {chance} chance to paralyze you for {turns} turn.',
   yogArena:
@@ -102,7 +102,7 @@ export const en = {
   wmOther: 'Utility wand, one of',
   bsKinds: 'One of two jobs, {chance} each. He lends you a {pickaxe} and takes it back afterwards.',
   bsGold:
-    'Bring {n} {item}, mined with the pickaxe from the veins on the cave floors. He takes all you carry.',
+    'Bring {n} {item}, mined with the pickaxe from the veins on the cave floors. He takes all the ore you carry.',
   bsMine:
     'Mining one vein takes {turns} turns (picking up included) and adds {hunger} to hunger unless you are already starving (see {page}).',
   bsBlood: 'Or stain the pickaxe: equip it and deal the killing blow to a {bat}.',

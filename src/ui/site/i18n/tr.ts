@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: Web Sürümü',
     pageTitle: 'Pixel Dungeon Anthology: Web Sürümü',
-    description: 'Pixel Dungeon ve türevlerinin gayriresmî web derlemesi.',
+    description:
+      'Pixel Dungeon’ı tarayıcıda ücretsiz oyna; birkaç dilde eksiksiz bir Wiki de var. Pixel Dungeon ve türevlerinin gayriresmî web derlemesi.',
     language: 'Dil',
     unreviewed: 'Bir kısmını anadili konuşan biri incelemedi',
     close: 'Kapat',

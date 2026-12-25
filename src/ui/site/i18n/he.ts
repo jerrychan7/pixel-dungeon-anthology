@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: מהדורת רשת',
     pageTitle: 'Pixel Dungeon Anthology: מהדורת רשת',
-    description: 'אוסף רשת לא רשמי של Pixel Dungeon והגרסאות שלו.',
+    description:
+      'אפשר לשחק ב־Pixel Dungeon בחינם בדפדפן, ויש גם ויקי מלא בכמה שפות. אוסף רשת לא רשמי של Pixel Dungeon והגרסאות שלו.',
     language: 'שפה',
     unreviewed: 'חלקים לא נבדקו בידי דוברי השפה מלידה',
     close: 'סגירה',

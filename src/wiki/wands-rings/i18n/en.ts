@@ -109,7 +109,7 @@ export const en = {
   zapTime:
     'Zapping takes {turns}, also when there is no charge left (nothing happens then). A bolt flies on past an empty tile until it hits a wall or something that blocks sight, such as a closed door or tall grass. Characters in the way stop it, except for {through}.',
   merge:
-    'Merge: with two wands of the same kind, the one you merge is used up and the one you pick gets the higher of the two levels plus one. Charges left in the used-up wand are lost. It takes {turns}.',
+    'Merge: with two wands of the same kind, the one on which you choose Merge is used up, and the one you pick next gets the higher of the two levels plus one. Charges left in the used-up wand are lost. It takes {turns}.',
   battlemageRule:
     'A {name} hitting with a wand first gains a charge (if the hit does damage and the wand is not full), then adds damage equal to the current charges, so nothing is added if the armor blocks the hit and there are no charges. With a full wand the extra damage still applies and the wand wears a little. The most extra damage equals the charge limit, so it is higher for {wand}.',
   regrowth:
@@ -141,7 +141,7 @@ export const en = {
   higher: 'At +{level}:',
   tableTop: 'Tables list up to +{shown}; higher levels keep following the same rule.',
   onlyFirst:
-    'Two rings of {power}, {elements} or {herbalism} do not add up: only one works, normally the one put on first. If that one is upgraded or breaks, the other takes over.',
+    'Two of the same ring do not add up for {power}, {elements} and {herbalism}: only one works, normally the one put on first. If that one is upgraded or breaks, the other takes over.',
   teleportFails: 'Nothing is teleported on {floors} or the last floor.',
   startsWith: 'The {hero} starts with one.',
   startsOnly: 'The {hero} starts with one; it never appears at random.',

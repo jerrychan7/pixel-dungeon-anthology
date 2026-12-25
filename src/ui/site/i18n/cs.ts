@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: webové vydání',
     pageTitle: 'Pixel Dungeon Anthology: webové vydání',
-    description: 'Neoficiální webová sbírka hry Pixel Dungeon a jejích variant.',
+    description:
+      'Hraj Pixel Dungeon zdarma v prohlížeči, s úplnou wiki v několika jazycích. Neoficiální webová sbírka hry Pixel Dungeon a jejích variant.',
     language: 'Jazyk',
     unreviewed: 'Zčásti nezkontrolováno rodilým mluvčím',
     close: 'Zavřít',

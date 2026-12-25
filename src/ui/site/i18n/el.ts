@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: έκδοση ιστού',
     pageTitle: 'Pixel Dungeon Anthology: έκδοση ιστού',
-    description: 'Μια ανεπίσημη συλλογή του Pixel Dungeon και των παραλλαγών του για τον ιστό.',
+    description:
+      'Παίξε δωρεάν το Pixel Dungeon στο πρόγραμμα περιήγησης, με πλήρες Wiki σε αρκετές γλώσσες. Μια ανεπίσημη συλλογή του Pixel Dungeon και των παραλλαγών του για τον ιστό.',
     language: 'Γλώσσα',
     unreviewed: 'Εν μέρει χωρίς έλεγχο από φυσικό ομιλητή',
     close: 'Κλείσιμο',

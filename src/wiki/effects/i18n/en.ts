@@ -23,7 +23,7 @@ export const en = {
     Poison: 'You lose health every turn; the more time is left, the more it hurts.',
     Rage: 'A monster rushes toward the noise and will cross tiles it normally avoids, such as traps.',
     Roots: 'You cannot move, but can still attack.',
-    Shadows: 'Monsters cannot see you, and you barely see them.',
+    Shadows: 'Monsters cannot see you, and you see only the tiles next to you.',
     Terror: 'A monster flees from whoever frightened it.',
     Vertigo: 'Each step goes in a random direction; if that way is blocked you stay put.',
     Slow: 'Everything you do takes longer.',
@@ -40,7 +40,7 @@ export const en = {
     bleeding:
       'Each turn the intensity drops to a random value between half and just under the current one, and you lose that much health.',
     burning:
-      'It can destroy an unequipped scroll, or cook mystery meat, and sets flammable ground on fire. The more health you have lost, the more likely it goes out early; at full health it never does.',
+      'It can destroy a scroll in your backpack, or cook mystery meat, and sets flammable ground on fire. The more health you have lost, the more likely it goes out early; at full health it never does.',
     charm:
       'A charmed monster usually cannot attack the one who charmed it, but some still do. They are listed under {glyph}.',
     combo: 'The chain ends if the next hit comes too late. The table is on this page: {page}',

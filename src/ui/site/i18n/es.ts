@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: Edición web',
     pageTitle: 'Pixel Dungeon Anthology: Edición web',
-    description: 'Una colección web no oficial de Pixel Dungeon y sus variantes.',
+    description:
+      'Juega gratis a Pixel Dungeon en el navegador, con una Wiki completa en varios idiomas. Una colección web no oficial de Pixel Dungeon y sus variantes.',
     language: 'Idioma',
     unreviewed: 'Parte sin revisar por un hablante nativo',
     close: 'Cerrar',

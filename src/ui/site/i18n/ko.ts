@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: 웹 에디션',
     pageTitle: 'Pixel Dungeon Anthology: 웹 에디션',
-    description: '픽셀 던전과 그 변형 게임을 모은 비공식 웹 모음집입니다.',
+    description:
+      '브라우저에서 픽셀 던전을 무료로 플레이하고, 여러 언어로 된 완전한 위키도 이용해 보세요. 픽셀 던전과 그 변형 게임을 모은 비공식 웹 모음집입니다.',
     language: '언어',
     unreviewed: '일부 번역 원어민 미검수',
     close: '닫기',

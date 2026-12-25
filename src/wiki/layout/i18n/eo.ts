@@ -1,0 +1,38 @@
+import type { WikiTranslation } from '../../core/translations';
+import type { en } from './en';
+
+export default {
+  allPages: 'Ĉiuj paĝoj',
+  skip: 'Salti al la enhavo',
+  top: 'Reen al la supro',
+  search: 'Serĉi laŭ nomo',
+  noResults: 'Nenio troviĝis.',
+  results: 'Rezultoj: {n}',
+  firstResults: 'Rezultoj: {n}. Montriĝas la unuaj {shown}.',
+  loading: 'Ŝargado…',
+  searchFailed: 'Ne eblis ŝargi la serĉilon. Provu denove.',
+  look: 'Aspekto',
+  lookDungeon: 'En la labirinton',
+  lookDungeonNote: 'Scenoj kaj kartoj',
+  lookNight: 'Nokta legado',
+  lookNightNote: 'Malhela kaj simpla',
+  lookParchment: 'Pergameno',
+  lookParchmentNote: 'Hela, por la tago',
+  intro: 'La nomoj kaj nombroj venas el la kodo de ĉi tiu ludo.',
+  groupInterface: 'Ekrano kaj regado',
+  version:
+    'Ĉi tiu Vikio priskribas la originalan ludon {game}, version {version}, ne ĝiajn variaĵojn.',
+  spoilerTag: 'Spojleroj',
+  spoilerWarning: 'Ĉi tiu paĝo enhavas spojlerojn.',
+  spoilerShow: 'Montri la paĝon',
+  spoilerBack: 'Reiri',
+  spoilerHome: 'Iri al la ĉefpaĝo de la Vikio',
+  spoilerRemember: 'Ĉi tiu retumilo memoras vian elekton por ĉi tiu paĝo.',
+  spoilerAgain: 'Kaŝi kaj averti min venontfoje',
+  groupItems: 'Aĵoj',
+  groupCreatures: 'Kreaĵoj kaj efikoj',
+  groupDungeon: 'Labirinto',
+  groupRecords: 'Ordenoj kaj defioj',
+  groupRules: 'Reguloj',
+  groupTactics: 'Taktiko',
+} satisfies WikiTranslation<typeof en>;

@@ -20,7 +20,7 @@ export const en = {
   restores: 'Hunger removed',
   points: '{points}',
   warriorMage:
-    'Eating any food listed here also heals a {warrior} {heal} health and gives a {mage}’s wands one charge.',
+    'Eating any food listed here also heals a {warrior} {heal} health and gives each of a {mage}’s wands one charge.',
   perFloor:
     'Each ordinary floor places one food, and the chance that this one food is of this kind is {chance}. The chance of finding it above is counted from many generated runs, so it can differ slightly. In the “{noFood}” challenge the food is turned into gold.',
   alchemy: 'Three of this seed in an {pot} give {potion} with a chance of {chance}.',
@@ -86,7 +86,7 @@ export const en = {
   },
   Icecap: {
     Seed: {
-      '1': 'Freezes its tile and the open tiles around it ({cells} at most): creatures there are {frost} for {frostTurns} turns, or until damaged. It also puts out fire and turns {meat} on the ground into {carpaccio}.',
+      '1': 'Freezes its tile and the tiles around it that do not block sight ({cells} at most): creatures there are {frost} for {frostTurns} turns, or until damaged. It also puts out fire and turns {meat} on the ground into {carpaccio}.',
     },
   },
   Sorrowmoss: {
@@ -106,7 +106,7 @@ export const en = {
   },
   Earthroot: {
     Seed: {
-      '1': 'The creature that steps on it gets {herbalArmor} that lasts while it does not move. For the hero it soaks attack damage, up to {blockPercent} of max health; it does not stop poison or fire, and does nothing for monsters.',
+      '1': 'The creature that steps on it gets {herbalArmor} that lasts while it does not move. For the hero it soaks attack damage, up to {blockPercent} of max health in total; it does not stop poison or fire, and does nothing for monsters.',
     },
   },
   Fadeleaf: {

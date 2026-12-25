@@ -91,9 +91,9 @@ export const en = {
     '{enchant} also repairs, but replaces the enchantment or glyph with a different one.',
   repairStone:
     '{stone} repairs a weapon too, but you must pick a balance it does not already have.',
-  repairTempering: '{tempering} restore one use on each hit.',
+  repairTempering: '{tempering} restores one use on each hit.',
   repairAuto:
-    '{autoRepair} restore one use each time you are hit, for {gold} gold, the heavier the armor the more. Without enough gold nothing is repaired.',
+    '{autoRepair} restores one use each time you are hit, for {gold} gold, the heavier the armor the more. Without enough gold nothing is repaired.',
   beyondHits: 'Above {top}, each level takes away {step} more, down to {floor} from level {level}.',
   reforge:
     '{sword} of level one or higher can be reforged: it is used up and another melee weapon gains a level, keeping its enchantment.',

@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: Web Edition',
     pageTitle: 'Pixel Dungeon Anthology: Web Edition',
-    description: 'A Pixel Dungeon és változatai nem hivatalos webes gyűjteménye.',
+    description:
+      'Játszd a Pixel Dungeont ingyen a böngészőben, több nyelven elérhető, teljes Wikivel. A Pixel Dungeon és változatai nem hivatalos webes gyűjteménye.',
     language: 'Nyelv',
     unreviewed: 'Részben anyanyelvi lektorálás nélkül',
     close: 'Bezárás',

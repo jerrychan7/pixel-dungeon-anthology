@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: Bản web',
     pageTitle: 'Pixel Dungeon Anthology: Bản web',
-    description: 'Bộ sưu tập web không chính thức gồm Pixel Dungeon và các biến thể.',
+    description:
+      'Chơi Pixel Dungeon miễn phí trên trình duyệt, kèm Wiki đầy đủ bằng nhiều ngôn ngữ. Bộ sưu tập web không chính thức gồm Pixel Dungeon và các biến thể.',
     language: 'Ngôn ngữ',
     unreviewed: 'Một phần chưa được người bản ngữ rà soát',
     close: 'Đóng',

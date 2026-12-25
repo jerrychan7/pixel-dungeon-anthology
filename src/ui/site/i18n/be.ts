@@ -5,7 +5,8 @@ export default {
   Hub: {
     title: 'Анталогія Pixel Dungeon: вэб-выданне',
     pageTitle: 'Анталогія Pixel Dungeon: вэб-выданне',
-    description: 'Неафіцыйны вэб-зборнік гульні Pixel Dungeon і яе варыянтаў.',
+    description:
+      'Гуляйце ў Pixel Dungeon бясплатна ў браўзеры, з поўнай Вікі на некалькіх мовах. Неафіцыйны вэб-зборнік гульні Pixel Dungeon і яе варыянтаў.',
     language: 'Мова',
     unreviewed: 'Часткова не правераны носьбітам мовы',
     close: 'Зачыніць',
