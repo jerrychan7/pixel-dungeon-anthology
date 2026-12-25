@@ -4,7 +4,7 @@ import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent, span, Turns } from '../components/numbers';
-import { Facts, Table } from '../components/Table';
+import { Table } from '../components/Table';
 import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import { ByLevel, Chances, type Data, levelLabel } from './parts';
@@ -15,6 +15,37 @@ type GlyphKey = keyof Data['glyphs'];
 function capLevel(rows: readonly { level: number; chance: number }[]): number {
   const top = Math.max(...rows.map(({ chance }) => chance));
   return rows.find(({ chance }) => chance === top)?.level ?? 0;
+}
+
+type Fact = readonly [name: JSX.Element, value: JSX.Element];
+
+/** 有自己数值的刻印 → 条目开头数值表里它多出的几项。要在 <Entry> 里面调用。 */
+export function glyphFacts(data: Data): Partial<Record<GlyphKey, readonly Fact[]>> {
+  const ctx = usePage();
+  const affection = data.glyphs['items.armor.glyphs.Affection'];
+  const antiEntropy = data.glyphs['items.armor.glyphs.AntiEntropy'];
+  return {
+    'items.armor.glyphs.Affection': [
+      [
+        ctx.text('attackerCharmed', { charm: <EntryLink id="actors.buffs.Charm" /> }),
+        <Turns n={affection.charm.attacker} />,
+      ],
+      [
+        ctx.text('youCharmed', { charm: <EntryLink id="actors.buffs.Charm" /> }),
+        <Turns n={affection.charm.wearer} />,
+      ],
+    ],
+    'items.armor.glyphs.AntiEntropy': [
+      [
+        ctx.text('attackerFrozen', { freeze: <EntryLink id="actors.buffs.Frost" /> }),
+        <Turns n={antiEntropy.freeze} />,
+      ],
+      [
+        ctx.text('youBurn', { burn: <EntryLink id="actors.buffs.Burning" /> }),
+        <Turns n={antiEntropy.burnTurns} />,
+      ],
+    ],
+  };
 }
 
 /** 刻印的编号 → 怎样写它的正文。要在 <Entry> 里面调用。 */
@@ -44,18 +75,6 @@ export function glyphBodies(data: Data): Record<GlyphKey, () => JSX.Element> {
         </p>
         <p>{ctx.text('pumped', { goo: <EntryLink id="actors.mobs.Goo" /> })}</p>
         <Chances rows={affection.levels} />
-        <Facts
-          rows={[
-            [
-              ctx.text('attackerCharmed', { charm: <EntryLink id="actors.buffs.Charm" /> }),
-              <Turns n={affection.charm.attacker} />,
-            ],
-            [
-              ctx.text('youCharmed', { charm: <EntryLink id="actors.buffs.Charm" /> }),
-              <Turns n={affection.charm.wearer} />,
-            ],
-          ]}
-        />
       </>
     ),
     'items.armor.glyphs.AntiEntropy': () => (
@@ -73,18 +92,6 @@ export function glyphBodies(data: Data): Record<GlyphKey, () => JSX.Element> {
           })}
         </p>
         <Chances rows={antiEntropy.levels} />
-        <Facts
-          rows={[
-            [
-              ctx.text('attackerFrozen', { freeze: <EntryLink id="actors.buffs.Frost" /> }),
-              <Turns n={antiEntropy.freeze} />,
-            ],
-            [
-              ctx.text('youBurn', { burn: <EntryLink id="actors.buffs.Burning" /> }),
-              <Turns n={antiEntropy.burnTurns} />,
-            ],
-          ]}
-        />
       </>
     ),
     'items.armor.glyphs.AutoRepair': () => (

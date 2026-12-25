@@ -5,12 +5,12 @@ import { EntryLink, PageLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { ltr, percent } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 import { must } from '../core/must';
 import type { CommonKey } from '../core/draft';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { BuffSource, EntryId } from '../core/types';
-import { glyphBodies } from './ArmorGlyphs';
+import { glyphBodies, glyphFacts } from './ArmorGlyphs';
 import type { draft } from './draft';
 import { type Data, levelLabel } from './parts';
 import type { Glow } from './shared';
@@ -122,6 +122,27 @@ function Statuses(props: { sources: readonly BuffSource[]; id: EntryId }) {
   );
 }
 
+/** 条目开头的几项数值。随机时抽中的比例只有附魔给：刻印的比例都一样，写在总表上面。 */
+function EntryFacts(props: {
+  glow: Glow;
+  share?: number;
+  more?: readonly (readonly [name: JSX.Element, value: JSX.Element])[] | undefined;
+}) {
+  const ctx = usePage();
+  const { share } = props;
+  return (
+    <Facts
+      rows={[
+        ...(share === undefined || share === 0
+          ? []
+          : [[ctx.text('share'), percent(share)] as const]),
+        [ctx.text('glow'), glow(ctx, props.glow)],
+        ...(props.more ?? []),
+      ]}
+    />
+  );
+}
+
 /** 页首的两张总表。 */
 function Summary(props: { data: Data }) {
   const ctx = usePage();
@@ -199,12 +220,15 @@ export function Enchantments(props: { data: Data }) {
   const { data } = props;
   const weapons = enchantmentBodies(data);
   const armors = glyphBodies(data);
+  const more = glyphFacts(data);
   const section = (
     id: EnchantmentKey | GlyphKey,
     entry: Omit<Head, 'harm'>,
     body: () => JSX.Element,
+    facts: () => JSX.Element,
   ): JSX.Element => (
     <Entry id={id}>
+      {facts()}
       {body()}
       <Statuses sources={data.buffSources} id={id} />
       <Immunity id={id} entry={entry} />
@@ -215,8 +239,18 @@ export function Enchantments(props: { data: Data }) {
       <p>{ctx.text('intro')}</p>
       <CommonRules data={data} />
       <Summary data={data} />
-      {keys(data.enchantments).map((id) => section(id, data.enchantments[id], weapons[id]))}
-      {keys(data.glyphs).map((id) => section(id, data.glyphs[id], armors[id]))}
+      {keys(data.enchantments).map((id) => {
+        const entry = data.enchantments[id];
+        return section(id, entry, weapons[id], () => (
+          <EntryFacts glow={entry.glow} share={entry.share} />
+        ));
+      })}
+      {keys(data.glyphs).map((id) => {
+        const entry = data.glyphs[id];
+        return section(id, entry, armors[id], () => (
+          <EntryFacts glow={entry.glow} more={more[id]} />
+        ));
+      })}
     </>
   );
 }
