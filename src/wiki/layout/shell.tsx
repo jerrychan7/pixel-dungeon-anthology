@@ -6,9 +6,9 @@ import type { JSX } from '@solidjs/web';
 import { Sprite } from '../components/Sprite';
 import { common, type CommonKey } from '../core/draft';
 import { draftText } from '../core/draft-format';
-import { markupOf, TAG } from '../core/markup';
+import { markupOf, scriptData, TAG } from '../core/markup';
 import { markupIn, type PageInfo, usePage } from '../core/page-context';
-import type { ShellInput } from '../core/shell';
+import type { PageSeo, ShellInput } from '../core/shell';
 import { draft } from './draft';
 import { Crumbs, Header, LanguageLinks, PageList } from './Header';
 import { DEFAULT_LOOK, LookHead } from './looks';
@@ -48,28 +48,47 @@ function Document(props: {
 // 组件里写不出 <!doctype html>。
 const withDoctype = (html: string): string => `<!doctype html>\n${html}\n`;
 
-/** 写进 <head> 的每一项都从这里的数据来。给搜索引擎看的标签加在这里。 */
+/**
+ * 写进 <head> 的每一项都从这里的数据来。给搜索引擎看的标签只在这里写，分类和页面碰不到。分享用的标题、
+ * 描述和网址就是本页的标题、描述和规范网址。
+ */
 function Head(props: {
-  title: string;
-  /** 本页的完整网址。 */
-  canonical: string;
-  alternates: ShellInput['alternates'];
+  seo: PageSeo;
   siteHomeUrl: string;
   stylesheet: string;
   children?: JSX.Element;
 }) {
+  const { listing, image } = props.seo;
   return (
     <>
-      <title>{props.title}</title>
-      <link rel="canonical" href={props.canonical} />
-      {props.alternates.map((one) => (
-        <link rel="alternate" hreflang={one.language} href={one.url} />
-      ))}
-      {props.alternates
-        .filter((one) => one.language === 'en')
-        .map((one) => (
-          <link rel="alternate" hreflang="x-default" href={one.url} />
-        ))}
+      <title>{props.seo.title}</title>
+      <meta name="description" content={props.seo.description} />
+      <link rel="canonical" href={props.seo.canonical} />
+      {listing.indexed ? (
+        <>
+          {listing.alternates.map((one) => (
+            <link rel="alternate" hreflang={one.language} href={one.url} />
+          ))}
+          {listing.alternates
+            .filter((one) => one.language === 'en')
+            .map((one) => (
+              <link rel="alternate" hreflang="x-default" href={one.url} />
+            ))}
+          <script type="application/ld+json" innerHTML={scriptData(listing.breadcrumb)} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={props.seo.siteName} />
+      <meta property="og:title" content={props.seo.title} />
+      <meta property="og:description" content={props.seo.description} />
+      <meta property="og:url" content={props.seo.canonical} />
+      <meta property="og:image" content={image.url} />
+      <meta property="og:image:width" content={String(image.width)} />
+      <meta property="og:image:height" content={String(image.height)} />
+      <meta property="og:image:alt" content={image.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
       {/* 不写图标的话浏览器去取域名根下的 favicon.ico。图标是网站的，不归 wiki。 */}
       <link
         rel="icon"
@@ -227,15 +246,9 @@ export function renderPage(input: ShellInput, info: PageInfo): string {
       page={info.page === '' ? 'home' : info.page}
       region={regionOf(info.page)}
       head={
-        <Head
-          title={input.title === siteName ? siteName : `${input.title} · ${siteName}`}
-          canonical={input.canonical}
-          alternates={input.alternates}
-          siteHomeUrl={input.siteHomeUrl}
-          stylesheet={input.stylesheet}
-        >
+        <Head seo={input.seo} siteHomeUrl={input.siteHomeUrl} stylesheet={input.stylesheet}>
           <script type="module" src={input.script} />
-          {input.spoiler !== undefined && <SpoilerHead kind={input.spoiler.kind} />}
+          {input.spoiler !== undefined && <SpoilerHead />}
         </Head>
       }
     >
@@ -247,20 +260,13 @@ export function renderPage(input: ShellInput, info: PageInfo): string {
 
 export interface DirectoryInput {
   readonly language: LanguageCode;
+  /** 页首的标题。 */
   readonly title: string;
-  readonly canonical: string;
+  readonly seo: PageSeo;
   readonly stylesheet: string;
   readonly siteHomeUrl: string;
   readonly wikis: readonly { readonly url: string; readonly title: string }[];
   readonly languages: ShellInput['languages'];
-}
-
-// 目录页各语言的完整网址：从本页的网址去掉 wiki/[语言/] 得到站点根。
-function directoryAlternates(input: DirectoryInput): ShellInput['alternates'] {
-  const path = (language: LanguageCode): string =>
-    language === 'en' ? 'wiki/' : `wiki/${language}/`;
-  const root = input.canonical.slice(0, -path(input.language).length);
-  return input.languages.map(({ language }) => ({ language, url: root + path(language) }));
 }
 
 /** /wiki/ 下列出各个 wiki 的小页面。它跟着读者选的外观，但没有选外观的按钮。 */
@@ -271,15 +277,7 @@ export function renderDirectory(input: DirectoryInput): string {
       language={language}
       page="directory"
       region={0}
-      head={
-        <Head
-          title={input.title}
-          canonical={input.canonical}
-          alternates={directoryAlternates(input)}
-          siteHomeUrl={input.siteHomeUrl}
-          stylesheet={input.stylesheet}
-        />
-      }
+      head={<Head seo={input.seo} siteHomeUrl={input.siteHomeUrl} stylesheet={input.stylesheet} />}
     >
       <main class="directory">
         <a href={input.siteHomeUrl}>{draftText(common.home, language)}</a>

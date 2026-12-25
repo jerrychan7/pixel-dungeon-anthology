@@ -1,4 +1,4 @@
-// vite 插件：首页 index.html 不靠脚本也要写着移植自哪一版和本项目的版本号，打包和开发服务器处理它时
+// vite 插件：首页和游戏页的 HTML 不靠脚本也要写着移植自哪一版（首页还有本项目的版本号），打包和开发服务器处理它们时
 // 从 upstream.lock.json 和 package.json 填进去。新写的。
 
 import { readFileSync } from 'node:fs';
@@ -36,7 +36,7 @@ export function hubPage(directory: string): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler: (html, context) =>
-        context.filename === join(root, PAGES.hub)
+        Object.values(PAGES).some((file) => context.filename === join(root, file))
           ? insertVersions(html, readVersions(root))
           : html,
     },

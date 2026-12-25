@@ -7,6 +7,18 @@
  */
 export const SITE_URL = 'https://jerrychan7.github.io/pixel-dungeon-anthology/';
 
+declare const PAGE_URL: unique symbol;
+
+/** 网站上一个页面或文件的完整网址。只能由 pageUrl 造出来，直接写字符串编译不过。 */
+export type PageUrl = string & { readonly [PAGE_URL]: true };
+
+/** path 从站点根算，不以 / 开头，页面以 / 结尾。site 只在测试和预览里另给。 */
+export function pageUrl(path: string, site: string = SITE_URL): PageUrl {
+  // 这是唯一造出 PageUrl 的地方。
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  return `${site}${path}` as PageUrl;
+}
+
 export const SOURCE_URL = 'https://github.com/jerrychan7/pixel-dungeon-anthology';
 
 /**

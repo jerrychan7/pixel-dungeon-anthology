@@ -6,6 +6,9 @@ import type { CategoryName } from './types';
 /** 游戏在地址里的编号。 */
 export const GAME = 'original';
 
+/** 现在有的各个 wiki。只有一个时 wiki/ 下的目录页不让搜索引擎收录。 */
+export const WIKIS: readonly string[] = [GAME];
+
 /** 页面名，也是地址里 wiki/original/[语言/] 后面的部分；首页是空串。 */
 export const PAGES = {
   '': 'layout',

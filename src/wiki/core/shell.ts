@@ -1,17 +1,45 @@
 // 页面外壳收到的数据。外壳本身在 src/wiki/layout/，这里只定它的输入，改版面不用改公共部分。
 
 import type { LanguageCode } from '@shared/languages';
+import type { PageUrl } from '@shared/project-url';
+import type { BreadcrumbList, WithContext } from 'schema-dts';
 import type { ContentsItem } from './body';
 import type { PageId } from './pages';
 
+/** 写进 <head> 给搜索引擎和链接预览看的数据。每一项都要给。 */
+export interface PageSeo {
+  /** 浏览器标题栏里的整个标题，带网站名。分享用的标题就是它。 */
+  readonly title: string;
+  readonly description: string;
+  /** 本页的完整网址。 */
+  readonly canonical: PageUrl;
+  readonly siteName: string;
+  /** 分享链接时显示的图。 */
+  readonly image: {
+    readonly url: PageUrl;
+    readonly width: number;
+    readonly height: number;
+    readonly alt: string;
+  };
+  /** 收录的页面有语言列表和面包屑；不收录的页面只写 noindex。 */
+  readonly listing:
+    | {
+        readonly indexed: true;
+        /** 本页各个收录的语言版本，包括自己。 */
+        readonly alternates: readonly {
+          readonly language: LanguageCode;
+          readonly url: PageUrl;
+        }[];
+        readonly breadcrumb: WithContext<BreadcrumbList>;
+      }
+    | { readonly indexed: false };
+}
+
 export interface ShellInput {
   readonly language: LanguageCode;
-  /** 浏览器标题栏和页首的标题。 */
+  /** 页首的标题，也是本页的 <h1>。 */
   readonly title: string;
-  /** 本页的完整网址。 */
-  readonly canonical: string;
-  /** 本页各语言版本的完整网址。 */
-  readonly alternates: readonly { readonly language: LanguageCode; readonly url: string }[];
+  readonly seo: PageSeo;
   /** 样式表的相对地址。 */
   readonly stylesheet: string;
   /** 浏览器脚本（layout/client.ts 打成的）的相对地址。 */

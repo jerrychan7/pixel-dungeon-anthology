@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { LANGUAGE_CODES, type LanguageCode } from '../../src/shared/languages.ts';
-import { SITE_URL } from '../../src/shared/project-url.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { type Route, routes } from '../../src/wiki/core/pages.ts';
 import { LIMITS, wikiProblems } from './built.ts';
@@ -38,16 +37,8 @@ function write(site: string, path: string, content: string): void {
 
 function pageOf(route: Route): string {
   const up = '../'.repeat(route.path.split('/').length - 1);
-  const alternates = ALL.filter((one) => one.page === route.page).flatMap(({ language, path }) => [
-    `<link rel="alternate" hreflang="${language}" href="${SITE_URL}${path}" />`,
-    ...(language === 'en'
-      ? [`<link rel="alternate" hreflang="x-default" href="${SITE_URL}${path}" />`]
-      : []),
-  ]);
   return [
     `<html lang="${route.language}"><head>`,
-    `<link rel="canonical" href="${SITE_URL}${route.path}" />`,
-    ...alternates,
     // 页面里的标签可能分几行写。
     `<link\n  rel="icon"\n  type="image/png"\n  href="${up}${ICON}"\n/>`,
     `<link rel="stylesheet" href="${up}${STYLE}" />`,
@@ -147,35 +138,7 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
     'wiki 不应当带原版图片的副本',
   ],
   ['删搜索文件', drop(search('ja')), '指到的文件不存在'],
-  [
-    '删掉一页的全部 hreflang',
-    edit(JA, /<link rel="alternate"[^>]*>\n/g, ''),
-    'hreflang 列的语言和网址不对',
-  ],
-  [
-    'hreflang 指到别的语言',
-    edit(
-      JA,
-      `hreflang="de" href="${SITE_URL}wiki/original/de/`,
-      `hreflang="de" href="${SITE_URL}wiki/original/ko/`,
-    ),
-    'hreflang 列的语言和网址不对',
-  ],
-  [
-    'x-default 指到别的语言',
-    edit(
-      JA,
-      `hreflang="x-default" href="${SITE_URL}wiki/original/`,
-      `hreflang="x-default" href="${SITE_URL}wiki/original/ko/`,
-    ),
-    'hreflang 列的语言和网址不对',
-  ],
   ['换成另一种语言的页面', edit(JA, 'lang="ja"', 'lang="ko"'), '页面的语言是 ko'],
-  [
-    'canonical 错',
-    edit(JA, `canonical" href="${SITE_URL}`, 'canonical" href="https://else.test/'),
-    'canonical 是',
-  ],
   ['搜索数据是空的', put(search('ja'), '[]'), '只有 0 项'],
   ['搜索数据只剩几项', put(search('ja'), '[["a","a","./"]]'), '只有 1 项'],
   ['一页没有样式表链接', edit(JA, /<link rel="stylesheet"[^>]*>/, ''), '样式表有 0 个'],

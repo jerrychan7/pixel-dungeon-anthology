@@ -9,9 +9,23 @@
     <title>Pixel Dungeon - Pixel Dungeon Anthology: Web Edition</title>
     <meta
       name="description"
-      content="Play Pixel Dungeon in the browser. Part of Pixel Dungeon Anthology, an unofficial web collection."
+      content="Play the original Pixel Dungeon __PORTED_VERSION__ in the browser, free, on a phone or a computer. No install; saves stay on your device."
     />
     <link rel="canonical" href="__SITE_URL__original/" />
+    <!-- 分享链接时显示的标题、描述和图。标题和描述和上面的一样，改一处要改两处，打包时的检查会核对。 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pixel Dungeon Anthology: Web Edition" />
+    <meta property="og:title" content="Pixel Dungeon - Pixel Dungeon Anthology: Web Edition" />
+    <meta
+      property="og:description"
+      content="Play the original Pixel Dungeon __PORTED_VERSION__ in the browser, free, on a phone or a computer. No install; saves stay on your device."
+    />
+    <meta property="og:url" content="__SITE_URL__original/" />
+    <meta property="og:image" content="__SITE_URL__preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Heroes, monsters and items from Pixel Dungeon" />
+    <meta name="twitter:card" content="summary_large_image" />
     <!--
       图标由打包和开发服务器从原版素材生成，见 scripts/lib/generated-assets/icons.ts。
       图标的网址写成相对本页面的：打包时不会改写它们，部署根在上一级目录。

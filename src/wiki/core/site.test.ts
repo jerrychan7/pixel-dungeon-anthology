@@ -24,10 +24,23 @@ describe('generateSite', () => {
   });
 
   it('正式网址用在 canonical 和 hreflang 上，标题单独列出，产物名以 wiki- 开头', () => {
-    const html = page('wiki/original/ja/potions/index.html')?.html ?? '';
-    expect(html).toContain(`<link rel="canonical" href="${siteUrl}wiki/original/ja/potions/"`);
+    const html = page('wiki/original/potions/index.html')?.html ?? '';
+    expect(html).toContain(`<link rel="canonical" href="${siteUrl}wiki/original/potions/"`);
     expect(html).toContain(`hreflang="x-default" href="${siteUrl}wiki/original/potions/"`);
     expect([...site.files.keys()].filter((file) => !file.startsWith('assets/wiki-'))).toEqual([]);
+  });
+
+  it('文字没译全的语言不收录：写 noindex，不写语言列表和面包屑，收录的页面也不列它', () => {
+    const japanese = page('wiki/original/ja/potions/index.html');
+    expect(japanese?.indexed).toBe(false);
+    expect(japanese?.html).toContain('<meta name="robots" content="noindex"');
+    expect(japanese?.html).not.toContain('rel="alternate"');
+    expect(japanese?.html).not.toContain('application/ld+json');
+    expect(page('wiki/original/potions/index.html')?.html).not.toContain(
+      'rel="alternate" hreflang="ja"',
+    );
+    // 只有一个 wiki 时目录页不收录。
+    expect(page('wiki/index.html')?.indexed).toBe(false);
   });
 
   it('示例分类能单独生成，跨分类链接和图片都在', () => {

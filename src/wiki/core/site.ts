@@ -3,10 +3,14 @@
 import { LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { type Messages, setLanguage } from '@shared/i18n';
 import { pixelLanguage } from '@shared/pixel-font';
-import { SOURCE_URL } from '@shared/project-url';
+import { pageUrl, type PageUrl, SOURCE_URL } from '@shared/project-url';
+import { PREVIEW_IMAGE } from '@shared/preview-image';
 import { renderDirectory, renderPage } from '../layout/shell';
 import { stylesheet } from '../layout/style';
 import { headingFont } from '../layout/fonts';
+import { breadcrumbList } from '../layout/breadcrumb';
+import { type SeoPage, seoText } from '../layout/page-seo';
+import { isIndexed, translatedLanguages } from './indexing';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
 import { type ContentsItem, contentsOf, emphasize, headingTexts, listedOf } from './body';
@@ -16,6 +20,7 @@ import { type Draft, draftText } from './draft-format';
 import { checkLinks } from './links';
 import { sharedProblems } from './shared-check';
 import { searchData } from './search-data';
+import type { PageSeo } from './shell';
 import {
   directoryPath,
   GAME,
@@ -33,6 +38,7 @@ import type { SpriteAtlas } from './sprite-atlas';
 import type { CategoryName, SharedData } from './types';
 
 export { digestOf } from './draft-format';
+export { isIndexed, translatedLanguages } from './indexing';
 export { picturePath } from './pages';
 export type { SpriteAtlas } from './sprite-atlas';
 export { headingFont, stylesheet };
@@ -60,6 +66,10 @@ export interface PageOutput {
   readonly path: string;
   readonly language: LanguageCode;
   readonly html: string;
+  /** 让不让搜索引擎收录。 */
+  readonly indexed: boolean;
+  /** 本页的完整网址。 */
+  readonly url: PageUrl;
   /** 本页 h1–h6 的文字，用来切字体子集和查缺字。 */
   readonly headings: readonly string[];
 }
@@ -95,6 +105,8 @@ interface Build {
   readonly shared: SharedData;
   readonly drafts: ReadonlyMap<CategoryName, Draft>;
   readonly pictures: Set<string>;
+  /** wiki 的文字一条不缺的语言。 */
+  readonly translated: readonly LanguageCode[];
   /** 各页各语言能搜到的小标题和列表项，键是“语言 页面”。 */
   readonly findable: Map<string, readonly ContentsItem[]>;
 }
@@ -165,6 +177,54 @@ function searchOf(build: Build, code: LanguageCode): string {
   });
 }
 
+/** 除标题和描述以外每一页都一样的几项。 */
+function sharedSeo(siteUrl: string, language: LanguageCode) {
+  return {
+    image: {
+      url: pageUrl(PREVIEW_IMAGE.file, siteUrl),
+      width: PREVIEW_IMAGE.width,
+      height: PREVIEW_IMAGE.height,
+      alt: seoText('image.alt', language),
+    },
+  };
+}
+
+/** 一个分类页或 wiki 首页的 <head> 数据。own 是有这一页的语言。 */
+function pageSeoOf(
+  build: Build,
+  page: PageId,
+  language: LanguageCode,
+  own: readonly LanguageCode[],
+): PageSeo {
+  const { siteUrl } = build.options;
+  const { translated } = build;
+  const name: SeoPage = page === '' ? 'home' : page;
+  const wikiName = pageTitle('', language);
+  const heading = seoText(`${name}.title`, language);
+  const canonical = pageUrl(pagePath(page, language), siteUrl);
+  const crumbs = [
+    { name: seoText('anthology.full', language), url: pageUrl('', siteUrl) },
+    { name: wikiName, url: pageUrl(pagePath('', language), siteUrl) },
+    ...(page === '' ? [] : [{ name: pageTitle(page, language), url: canonical }]),
+  ];
+  return {
+    ...sharedSeo(siteUrl, language),
+    title: page === '' ? heading : `${heading} · ${wikiName}`,
+    description: seoText(`${name}.description`, language),
+    canonical,
+    siteName: wikiName,
+    listing: isIndexed(page, language, translated)
+      ? {
+          indexed: true,
+          alternates: own
+            .filter((code) => isIndexed(page, code, translated))
+            .map((code) => ({ language: code, url: pageUrl(pagePath(page, code), siteUrl) })),
+          breadcrumb: breadcrumbList(crumbs),
+        }
+      : { indexed: false },
+  };
+}
+
 function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
   const { options, selected } = build;
   const { body, contents, info } = renderBody(build, category, page, language);
@@ -183,14 +243,11 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       current: one === page,
       spoiler: SPOILER_PAGES.has(one),
     }));
+  const seo = pageSeoOf(build, page, language, own);
   const shell = {
     language,
     title,
-    canonical: options.siteUrl + path,
-    alternates: own.map((code) => ({
-      language: code,
-      url: options.siteUrl + pagePath(page, code),
-    })),
+    seo,
     stylesheet: relativeUrl(path, STYLESHEET),
     script: relativeUrl(path, CLIENT_SCRIPT),
     siteHomeUrl: relativeUrl(path, ''),
@@ -208,17 +265,53 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
     body: language === 'en' ? englishGrammar(emphasize(body)) : emphasize(body),
   };
   const html = renderPage(shell, info);
-  return { path: `${path}index.html`, language, html, headings: headingTexts(html) };
+  return {
+    path: `${path}index.html`,
+    language,
+    html,
+    indexed: seo.listing.indexed,
+    url: seo.canonical,
+    headings: headingTexts(html),
+  };
+}
+
+/** wiki/ 和 wiki/<语言>/ 下列出各个游戏的 wiki 的小页面的 <head> 数据。 */
+function directorySeo(build: Build, language: LanguageCode): PageSeo {
+  const { siteUrl, languages } = build.options;
+  const { translated } = build;
+  const siteName = seoText('anthology.short', language);
+  const title = `${seoText('directory.title', language)} · ${siteName}`;
+  const canonical = pageUrl(directoryPath(language), siteUrl);
+  return {
+    ...sharedSeo(siteUrl, language),
+    title,
+    description: seoText('directory.description', language),
+    canonical,
+    siteName,
+    listing: isIndexed(null, language, translated)
+      ? {
+          indexed: true,
+          alternates: languages
+            .filter(({ code }) => isIndexed(null, code, translated))
+            .map(({ code }) => ({ language: code, url: pageUrl(directoryPath(code), siteUrl) })),
+          breadcrumb: breadcrumbList([
+            { name: seoText('anthology.full', language), url: pageUrl('', siteUrl) },
+            { name: draftText(common.wiki, language), url: canonical },
+          ]),
+        }
+      : { indexed: false },
+  };
 }
 
 // wiki/ 和 wiki/<语言>/ 下列出各个游戏的 wiki 的小页面。
-function directoryPage(options: SiteOptions, code: LanguageCode): PageOutput {
+function directoryPage(build: Build, code: LanguageCode): PageOutput {
+  const { options } = build;
   const path = directoryPath(code);
-  const title = draftText(common.wiki, code);
+  const seo = directorySeo(build, code);
   const html = renderDirectory({
     language: code,
-    title,
-    canonical: options.siteUrl + path,
+    title: draftText(common.wiki, code),
+    seo,
     stylesheet: relativeUrl(path, STYLESHEET),
     siteHomeUrl: relativeUrl(path, ''),
     wikis: [
@@ -233,7 +326,14 @@ function directoryPage(options: SiteOptions, code: LanguageCode): PageOutput {
       current: one.code === code,
     })),
   });
-  return { path: `${path}index.html`, language: code, html, headings: headingTexts(html) };
+  return {
+    path: `${path}index.html`,
+    language: code,
+    html,
+    indexed: seo.listing.indexed,
+    url: seo.canonical,
+    headings: headingTexts(html),
+  };
 }
 
 function linkProblems(
@@ -320,6 +420,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
     drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
     pictures: new Set(),
     findable: new Map(),
+    translated: translatedLanguages(),
   };
 
   return {
@@ -329,7 +430,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
         ? null
         : buildPage(build, category, page, language);
     },
-    directory: (language) => directoryPage(options, language),
+    directory: (language) => directoryPage(build, language),
     search: (language) => searchOf(build, language),
     pictures: build.pictures,
     generate: () => generateAll(build),
@@ -354,7 +455,7 @@ function generateAll(build: Build): Site {
     }
     files.set(searchPath(code), searchOf(build, code));
   }
-  pages.push(...options.languages.map(({ code }) => directoryPage(options, code)));
+  pages.push(...options.languages.map(({ code }) => directoryPage(build, code)));
 
   const problems = linkProblems(build, pages, files);
   return {

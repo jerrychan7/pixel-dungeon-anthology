@@ -111,9 +111,9 @@ describe('生成出的整站', () => {
 
     it('从右往左的语言在根元素上写方向，目录页列出各语言版本', () => {
       expect(page('wiki/original/he/potions/index.html')).toContain('<html lang="he" dir="rtl" ');
-      expect(page('wiki/ar/index.html')).toContain(
-        'hreflang="x-default" href="https://example.test/sub/wiki/"',
-      );
+      for (const code of ['en', 'zh-Hans', 'he']) {
+        expect(page('wiki/ar/index.html')).toContain(`hreflang="${code}" data-language`);
+      }
     });
 
     it('数和后面的单位之间不换行', () => {
@@ -178,7 +178,7 @@ describe('生成出的整站', () => {
       expect(order).not.toContain(-1);
       expect(order).toEqual(order.toSorted((a, b) => a - b));
       expect(html).toContain('.spoiler-content { display: none; }');
-      expect(html).toContain('<meta name="description" content="这一页写明了');
+      expect(html).toMatch(/<meta name="description" content="[^"]*本页含剧透/);
     });
 
     it('声明了不属于本分类的页面时抛错', () => {

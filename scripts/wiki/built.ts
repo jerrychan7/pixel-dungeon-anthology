@@ -7,7 +7,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { type AtlasManifest, parseAtlasManifest } from '../../src/shared/atlas.ts';
 import { LANGUAGE_CODES } from '../../src/shared/languages.ts';
-import { SITE_URL } from '../../src/shared/project-url.ts';
 import { ASSET_PATH } from '../../src/ui/asset-path.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { type Route, routes } from '../../src/wiki/core/pages.ts';
@@ -213,17 +212,6 @@ function imageProblems(site: Site): string[] {
     .map((path) => `wiki 不应当带原版图片的副本 ${path}`);
 }
 
-// 一页应当列出的各语言网址：有这一页的每种语言，加上指英文页的 x-default。每项是「语言 网址」。
-function alternatesOf(route: Route): string[] {
-  const same = routes(LANGUAGE_CODES).filter((one) => one.page === route.page);
-  return same
-    .flatMap(({ language, path }) => [
-      `${language} ${SITE_URL}${path}`,
-      ...(language === 'en' ? [`x-default ${SITE_URL}${path}`] : []),
-    ])
-    .toSorted();
-}
-
 function countOf(html: string, pattern: RegExp): number {
   return [...html.matchAll(pattern)].length;
 }
@@ -233,18 +221,6 @@ function headProblems(route: Route, html: string): string[] {
   const language = /<html lang="([^"]*)"/.exec(html)?.[1];
   if (language !== route.language) {
     problems.push(`页面的语言是 ${language ?? '（没有）'}，地址里是 ${route.language}`);
-  }
-  const canonical = /<link\s+rel="canonical"\s+href="([^"]*)"/.exec(html)?.[1];
-  if (canonical !== SITE_URL + route.path) {
-    problems.push(`canonical 是 ${canonical ?? '（没有）'}`);
-  }
-  const listed = [
-    ...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]*)"/g),
-  ]
-    .map(([, code, url]) => `${code} ${url}`)
-    .toSorted();
-  if (listed.join('\n') !== alternatesOf(route).join('\n')) {
-    problems.push('hreflang 列的语言和网址不对');
   }
   const counted = [
     ['样式表', /<link\s+rel="stylesheet"/g, 1],

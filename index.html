@@ -7,10 +7,24 @@
     <title>Pixel Dungeon Anthology: Web Edition</title>
     <meta
       name="description"
-      content="An unofficial web collection of Pixel Dungeon and its variants."
+      content="Play Pixel Dungeon free in the browser, with a full wiki in several languages. An unofficial web collection of Pixel Dungeon and its variants."
     />
     <!-- 打包和开发服务器把 __SITE_URL__ 换成 src/shared/project-url.ts 的 SITE_URL。 -->
     <link rel="canonical" href="__SITE_URL__" />
+    <!-- 分享链接时显示的标题、描述和图。标题和描述和上面的一样，改一处要改两处，打包时的检查会核对。 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pixel Dungeon Anthology: Web Edition" />
+    <meta property="og:title" content="Pixel Dungeon Anthology: Web Edition" />
+    <meta
+      property="og:description"
+      content="Play Pixel Dungeon free in the browser, with a full wiki in several languages. An unofficial web collection of Pixel Dungeon and its variants."
+    />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:image" content="__SITE_URL__preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Heroes, monsters and items from Pixel Dungeon" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />

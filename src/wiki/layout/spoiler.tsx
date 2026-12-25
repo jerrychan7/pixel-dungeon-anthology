@@ -36,14 +36,9 @@ const STYLE = `
 }
 `;
 
-/** 放进 <head>。搜索结果和链接预览用提示的那句话，不从内容里摘。 */
-export function SpoilerHead(props: { kind: string }) {
-  return (
-    <>
-      <meta name="description" content={props.kind} />
-      <style innerHTML={STYLE} />
-    </>
-  );
+/** 放进 <head>。 */
+export function SpoilerHead() {
+  return <style innerHTML={STYLE} />;
 }
 
 /** 提示、选择和被挡住的内容。内容里的东西照常写在这个标签里面。 */
