@@ -365,17 +365,17 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/widgets/widgets.css'],
-    digest: '81bcd77aa848',
+    digest: 'c8452dc0ab61',
     keys: ['slot.equipped'],
   },
   {
     files: ['ui/widgets/widgets.css', 'logic/queries/item-view.ts'],
-    digest: '9823e8348793',
+    digest: '26c7225553f4',
     keys: ['slot.unidentified', 'slot.cursed'],
   },
   {
     files: ['ui/widgets/widgets.css', 'ui/windows/WndBag.tsx'],
-    digest: '7678da725044',
+    digest: '0922d7ab90c4',
     keys: ['slot.faded'],
   },
   {
@@ -410,7 +410,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/widgets/IconTitle.tsx', 'ui/widgets/WikiLink.tsx', 'logic/queries/subject.ts'],
-    digest: '86cb3426e41a',
+    digest: 'e41c7d9fe9b6',
     keys: ['wikiLink.text'],
   },
   {
@@ -425,7 +425,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/windows/WndGame.tsx', 'ui/widgets/WikiLink.tsx'],
-    digest: '7d608ec1ad91',
+    digest: 'b014dca6b98a',
     keys: ['menu.wiki'],
   },
   {
@@ -435,7 +435,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/pages/TitleScene.tsx', 'ui/pages/TitleExit.tsx'],
-    digest: 'fe836f5ad3eb',
+    digest: '2434df6af37c',
     keys: ['title.text'],
   },
   {
@@ -455,7 +455,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/pages/ExitButton.tsx', 'ui/pages/page-frame.ts', 'ui/pages/TitleScene.tsx'],
-    digest: 'ba0f6d9d5787',
+    digest: '6bad5e3cb333',
     keys: ['pages.back'],
   },
 ];
