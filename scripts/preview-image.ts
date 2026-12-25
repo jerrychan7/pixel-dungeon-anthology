@@ -34,6 +34,7 @@ function sizeOf(name: string): { width: number; height: number } {
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
 
+// 怪物和物品只放头几层见得到的：含剧透的页面分享时也用这张图。
 // 每项是图片和第一帧的位置、大小。四个职业的图一行是一种护甲，取最后一行的职业护甲。
 const CREATURES = [
   ['warrior.png', [0, 90, 12, 15]],
@@ -44,7 +45,7 @@ const CREATURES = [
   ['gnoll.png', [0, 0, 12, 15]],
   ['crab.png', [0, 0, 16, 16]],
   ['skeleton.png', [0, 0, 12, 15]],
-  ['goo.png', [0, 0, 20, 14]],
+  ['swarm.png', [0, 0, 16, 16]],
 ] as const;
 
 /** items.png 一行 8 个，每个 16×16。 */
@@ -63,7 +64,7 @@ const ITEMS = [
   ItemSpriteSheet.RING_DIAMOND,
   ItemSpriteSheet.RATION,
   ItemSpriteSheet.SKELETON_KEY,
-  ItemSpriteSheet.AMULET,
+  ItemSpriteSheet.GOLD,
 ];
 
 /** 图上标题横幅下面那一行字在间隔点两边的部分，和整行放大几倍。 */
