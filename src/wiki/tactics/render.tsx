@@ -2,12 +2,16 @@
 
 import { readFileSync } from 'node:fs';
 import { capitalizeShown } from '@shared/i18n';
+import type { LanguageCode } from '@shared/languages';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
-import type { RenderContext } from '../core/category';
+import { EntryLink, PageLink } from '../components/links';
+import { Markdown } from '../components/Markdown';
+import { Names } from '../components/List';
+import { range, span } from '../components/numbers';
+import { Table } from '../components/Table';
 import { draftText } from '../core/draft-format';
-import { html, type Html, type HtmlValue, range, table } from '../core/html';
-import { renderMarkdown, type Values } from '../core/context';
+import { type TextValues, usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
 import { draft as levels } from '../levels/draft';
 import type { Tactics } from './collect';
@@ -31,25 +35,31 @@ export function source(page: PageId, language: string): string {
   return readFileSync(new URL(`./${name}.${language}.md`, import.meta.url), 'utf8');
 }
 
-function works(data: Tactics, ctx: RenderContext): Html {
-  const names = (ids: readonly string[]): HtmlValue =>
-    ids.length === 0
-      ? '—'
-      : ids.map((id, i) => [
-          i > 0 && (ctx.language === 'zh-Hans' ? '、' : ', '),
-          ctx.text(`effect.${id.slice(id.lastIndexOf('.') + 1)}`),
-        ]);
-  return table(
-    [ctx.text('boss'), ctx.text('immune'), ctx.text('resists')],
-    data.works.map(({ id, immune, resists }) => [ctx.link(id), names(immune), names(resists)]),
+// 首领对状态和气体的免疫、抵抗表。
+function BossDefences(props: { data: Tactics }) {
+  const ctx = usePage();
+  const names = (ids: readonly string[]) =>
+    ids.length === 0 ? (
+      '—'
+    ) : (
+      <Names items={ids.map((id) => ctx.text(`effect.${id.slice(id.lastIndexOf('.') + 1)}`))} />
+    );
+  return (
+    <Table
+      head={[ctx.text('boss'), ctx.text('immune'), ctx.text('resists')]}
+      rows={props.data.works.map(({ id, immune, resists }) => [
+        <EntryLink id={id} />,
+        names(immune),
+        names(resists),
+      ])}
+    />
   );
 }
 
-function values(text: string, data: Tactics, ctx: RenderContext): Values {
-  const floors = ({ min, max }: { min: number; max: number }) => range(min, max);
+function values(text: string, data: Tactics, language: LanguageCode): TextValues {
   return {
     ...Object.fromEntries(
-      [...text.matchAll(ENTRY)].map(([, id = '']) => [id, ctx.link(id)] as const),
+      [...text.matchAll(ENTRY)].map(([, id = '']) => [id, <EntryLink id={id} />] as const),
     ),
     ...Object.fromEntries(
       CLASSES.map((one) => [`class.${one}`, capitalizeShown(HeroClass.title(one))]),
@@ -60,7 +70,7 @@ function values(text: string, data: Tactics, ctx: RenderContext): Values {
     ...Object.fromEntries(
       ([5, 10, 15, 20, 26] as const).map((end) => [
         `region.${end}`,
-        draftText(levels[`region.${end}`], ctx.language),
+        draftText(levels[`region.${end}`], language),
       ]),
     ),
     regen: data.regen,
@@ -80,31 +90,40 @@ function values(text: string, data: Tactics, ctx: RenderContext): Values {
     'goo.reach': data.goo.reach,
     'goo.away': data.goo.away,
     'tengu.attacks': data.tenguAttacks,
-    'ghost.floors': floors(data.ghost.floors),
+    'ghost.floors': span(data.ghost.floors),
     'ghost.kills': data.ghost.kills,
-    'wandmaker.floors': floors(data.wandmaker.floors),
-    'blacksmith.floors': floors(data.blacksmith.floors),
+    'wandmaker.floors': span(data.wandmaker.floors),
+    'blacksmith.floors': span(data.blacksmith.floors),
     'blacksmith.gold': data.blacksmith.gold,
-    'imp.floors': floors(data.imp.floors),
+    'imp.floors': span(data.imp.floors),
     'imp.golem': data.imp.golem,
     'imp.monk': data.imp.monk,
   };
 }
 
-export function render(page: PageId, data: Tactics, ctx: RenderContext): Html {
-  const text = source(page, ctx.language);
-  const filled = values(text, data, ctx);
+export function TacticsPage(props: { page: PageId; data: Tactics }) {
+  const ctx = usePage();
+  const text = source(props.page, ctx.language);
+  const filled = values(text, props.data, ctx.language);
   // 单独占一行的 {table.works} 换成首领对状态和气体的免疫、抵抗表。
   const parts = text.split(/^\{table\.works\}$/m);
-  const newcomer =
-    page === 'tactics/start' &&
-    html`<p>
-      ${ctx.text('newcomer', {
-        screen: ctx.pageLink('interface/screen'),
-        controls: ctx.pageLink('interface/controls'),
-      })}
-    </p>`;
-  return html`<p>${ctx.text('intro')}</p>
-    ${newcomer}
-    ${parts.map((part, i) => [i > 0 && works(data, ctx), renderMarkdown(part, filled, ctx)])}`;
+  return (
+    <>
+      <p>{ctx.text('intro')}</p>
+      {props.page === 'tactics/start' && (
+        <p>
+          {ctx.text('newcomer', {
+            screen: <PageLink page="interface/screen" />,
+            controls: <PageLink page="interface/controls" />,
+          })}
+        </p>
+      )}
+      {parts.map((part, i) => (
+        <>
+          {i > 0 && <BossDefences data={props.data} />}
+          <Markdown source={part} values={filled} />
+        </>
+      ))}
+    </>
+  );
 }
