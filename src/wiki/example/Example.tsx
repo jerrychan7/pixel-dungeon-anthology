@@ -1,13 +1,12 @@
-import { Mob } from '@logic/actors/mobs/Mob';
+import { Intro } from '../components/Intro';
 import { EntryLink, PageLink } from '../components/links';
 import { List } from '../components/List';
 import { percent, span } from '../components/numbers';
 import { Entry } from '../components/sections';
-import { Sprite } from '../components/Sprite';
+import { ItemSprite, mobOf, MobSprite } from '../components/Sprite';
 import { Table } from '../components/Table';
-import { itemOf, objectOf } from '../core/game';
+import { itemOf } from '../core/game';
 import { usePage } from '../core/page-context';
-import { itemSprite, mobSprite } from '../core/png';
 import type { collect } from './collect';
 
 type Data = ReturnType<typeof collect>;
@@ -18,8 +17,7 @@ function Wand(props: { rows: Data['wand'] }) {
   const wand = itemOf(id);
   return (
     <Entry id={id}>
-      <Sprite of={itemSprite(wand.image())} name={wand.name()} />
-      <p>{wand.info()}</p>
+      <Intro picture={<ItemSprite id={id} name={wand.name()} />}>{wand.info()}</Intro>
       <p>{ctx.text('lightning')}</p>
       <Table
         head={[ctx.common('level'), ctx.common('damage')]}
@@ -32,14 +30,10 @@ function Wand(props: { rows: Data['wand'] }) {
 function Statue(props: { rows: Data['statue'] }) {
   const ctx = usePage();
   const id = 'actors.mobs.Statue';
-  const statue = objectOf(id);
-  if (!(statue instanceof Mob) || statue.spriteId === null) {
-    throw new TypeError('雕像没有图。');
-  }
   const drops = ctx.shared.drops.filter((drop) => drop.source === id);
   return (
     <Entry id={id}>
-      <Sprite of={mobSprite(statue.spriteId)} name={statue.name} />
+      <MobSprite id={id} name={mobOf(id).name} />
       <p>{ctx.text('statue')}</p>
       <Table
         head={[ctx.common('depth'), ctx.common('health'), ctx.common('armor')]}

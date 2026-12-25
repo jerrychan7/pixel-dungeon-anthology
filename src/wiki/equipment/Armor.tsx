@@ -2,15 +2,17 @@
 
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { capitalizeShown } from '@shared/i18n';
-import { EntryLink, PageLink } from '../components/links';
+import { ItemIntro } from '../components/Intro';
+import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { List } from '../components/List';
 import { percent, range, signed, span } from '../components/numbers';
 import { Entry, Heading } from '../components/sections';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
+import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 import { ARMOR_IDS, CLASS_ARMORS } from './collect';
-import { type Data, Durability, ItemIntro, LevelChances, must, StatusLink, upToTop } from './parts';
+import { type Data, Durability, FoundRules, upToTop } from './parts';
 import { PageTop, Sources } from './Sources';
 
 function StrengthAndWearRules(props: { rule: Data['rules']['armor'] }) {
@@ -56,40 +58,13 @@ function StrengthAndWearRules(props: { rule: Data['rules']['armor'] }) {
   );
 }
 
-function FoundRules(props: { data: Data }) {
-  const ctx = usePage();
-  const { rules } = props.data;
-  const rule = rules.armor;
-  return (
-    <>
-      <Heading>{ctx.text('foundTitle')}</Heading>
-      <List
-        items={[
-          ctx.text('foundArmor', { special: percent(rule.found.special) }),
-          ctx.text('ratKing', {
-            king: <EntryLink id="actors.mobs.npcs.RatKing" />,
-            lowest: signed(rules.ratKingLowest),
-          }),
-          ctx.text('equipTime', { one: rule.equipTime, swap: rule.swapTime }),
-          ctx.text('equipSpeed'),
-          ctx.text('identifyArmor', { hits: rule.hitsToIdentify }),
-          ctx.text('cursed'),
-          ctx.text('shopRule'),
-          ctx.text('enchantedPrice', { factor: percent(rules.weapon.enchantedPrice) }),
-        ]}
-      />
-      <LevelChances levels={rule.found.levels} />
-    </>
-  );
-}
-
 function ArmorEntry(props: { data: Data; id: EntryId }) {
   const ctx = usePage();
   const armor = must(props.data.armors[props.id]);
   return (
     <Entry id={props.id}>
       <ItemIntro id={props.id} />
-      <Table rows={[[ctx.text('strengthNeed'), armor.strength]]} />
+      <Facts rows={[[ctx.text('strengthNeed'), armor.strength]]} />
       <Table
         head={[
           ctx.common('level'),
@@ -171,12 +146,20 @@ function ClassArmor(props: { data: Data; id: EntryId }) {
 }
 
 export function Armor(props: { data: Data }) {
+  const ctx = usePage();
   const { data } = props;
+  const rule = data.rules.armor;
   return (
     <>
       <PageTop data={data} ids={ARMOR_IDS}>
-        <StrengthAndWearRules rule={data.rules.armor} />
-        <FoundRules data={data} />
+        <StrengthAndWearRules rule={rule} />
+        <FoundRules
+          data={data}
+          rule={rule}
+          special={ctx.text('foundArmor', { special: percent(rule.found.special) })}
+          own={ctx.text('equipSpeed')}
+          identify={ctx.text('identifyArmor', { hits: rule.hitsToIdentify })}
+        />
       </PageTop>
       {ARMOR_IDS.map((id) => (
         <ArmorEntry data={data} id={id} />

@@ -4,7 +4,7 @@
 
 import { type JSX, ssr } from '@solidjs/web';
 import * as numbers from '../components/numbers';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 
 /** 已经是 HTML 的一段。只能由本文件造出来。 */
 class Markup {
@@ -76,6 +76,11 @@ export const range = (min: number, max: number): Html => toHtml(numbers.range(mi
 
 export const percent = (p: number): Html => toHtml(numbers.percent(p));
 
+/** head 是空数组时没有表头，见 Facts；不是空的时候见 Table。 */
 export function table(head: readonly HtmlValue[], rows: readonly (readonly HtmlValue[])[]): Html {
-  return toHtml(Table({ head: head.length > 0 ? head : undefined, rows }));
+  if (head.length > 0) {
+    return toHtml(Table({ head, rows }));
+  }
+  // 没有表头的都是两列。
+  return toHtml(Facts({ rows: rows.map(([name, value]) => [name, value] as const) }));
 }

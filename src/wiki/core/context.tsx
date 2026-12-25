@@ -6,9 +6,8 @@ import { getOwner } from 'solid-js';
 import { EntryLink, PageLink } from '../components/links';
 import { Markdown } from '../components/Markdown';
 import { Overview, type OverviewTable } from '../components/Overview';
-import { Heading, Rules } from '../components/sections';
+import { Entry, Heading, Rules } from '../components/sections';
 import { Sprite } from '../components/Sprite';
-import { anchorOf } from './anchors';
 import type { CommonKey } from './draft';
 import { type Html, type HtmlValue, toHtml, trustedHtml } from './html';
 import { markupIn, type PageInfo } from './page-context';
@@ -70,18 +69,11 @@ export function createContext(options: PageOptions): RenderContext {
         </PageLink>
       )),
     entry(id, body) {
-      const { anchor } = anchorOf(id);
       const written = toHtml(body);
       if (written.source.trim() === '') {
         throw new Error(`${id} 的正文是空的。`);
       }
-      info.claim(anchor);
-      return toHtml(
-        <section id={anchor}>
-          <h2>{info.title(id)}</h2>
-          {demoted(written)}
-        </section>,
-      );
+      return within(info, () => <Entry id={id}>{demoted(written)}</Entry>);
     },
     heading: (text, anchor, depth) =>
       within(info, () => (
@@ -94,7 +86,7 @@ export function createContext(options: PageOptions): RenderContext {
       if (written.source.trim() === '') {
         throw new Error(`${info.page} 页的通用规则是空的。`);
       }
-      return toHtml(Rules({ title, children: written }));
+      return within(info, () => <Rules title={title}>{written}</Rules>);
     },
     sprite: (ref, alt, scale) => within(info, () => <Sprite of={ref} name={alt} scale={scale} />),
   };

@@ -1,7 +1,8 @@
 // 数值的写法。从右往左的页面里数值也从左往右排，所以都套一层 <bdi dir="ltr">。
-// 它们是函数，不是组件：常常直接填进草稿的占位符，写成 { n: range(1, 3) }。
+// 除了 Turns 都是函数，不是组件：常常直接填进草稿的占位符，写成 { n: range(1, 3) }。
 
 import type { JSX } from '@solidjs/web';
+import { usePage } from '../core/page-context';
 import type { Range } from '../core/types';
 
 /** 从右往左的页面里也从左往右排：数值、+1、12/20。 */
@@ -24,9 +25,20 @@ export function span({ min, max }: Range): JSX.Element {
   return range(min, max);
 }
 
-/** 强化等级这类带正负号的数：+3、0、-1。 */
-export function signed(value: number): JSX.Element {
-  return ltr(value > 0 ? `+${value}` : value);
+/**
+ * 强化等级这类带正负号的数：+3、0、-1。minus 是负号的写法：升级页和鉴定页用比连字符长的 −（U+2212）。
+ */
+export function signed(value: number, minus: '-' | '\u2212' = '-'): JSX.Element {
+  return ltr(value > 0 ? `+${value}` : String(value).replace('-', minus));
+}
+
+const isRange = (value: unknown): value is Range =>
+  typeof value === 'object' && value !== null && 'min' in value && 'max' in value;
+
+/** “3 回合”。n 是一个数时不套从左往右的标记，要套时给 ltr(3)；是范围时自动套。恰好一回合时英文用单数。 */
+export function Turns(props: { n: JSX.Element | Range }) {
+  const { n } = props;
+  return usePage().common('turns', { n: isRange(n) ? span(n) : n });
 }
 
 /** 0 到 1 之间的概率写成百分数。不是零但舍入成零的写 <0.1%。 */

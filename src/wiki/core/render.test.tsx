@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { EntryLink, PageLink } from '../components/links';
+import { Intro, ItemIntro, MobIntro } from '../components/Intro';
+import { EntryLink, PageLink, StatusLink } from '../components/links';
+import { EntryLinks, Names } from '../components/List';
 import { Markdown } from '../components/Markdown';
-import { percent, range } from '../components/numbers';
+import { ltr, percent, range, signed, Turns } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Sprite } from '../components/Sprite';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 import { checkBody, contentsOf, emphasize } from './body';
 import { createContext } from './context';
 import { common } from './draft';
@@ -21,7 +23,7 @@ import { sharedProblems } from './shared-check';
 import { openScene } from './scene';
 import { TEST_ATLAS } from './testing';
 
-const options = (language: 'en' | 'ar' | 'zh-Hant' | 'ja'): PageOptions => {
+const options = (language: 'en' | 'ar' | 'zh-Hans' | 'zh-Hant' | 'ja'): PageOptions => {
   openScene();
   return {
     language,
@@ -82,11 +84,56 @@ describe('组件变成 HTML', () => {
     expect(markupOf(() => percent(0.0001))).toBe('<bdi dir="ltr">&lt;0.1%</bdi>');
   });
 
-  it('表格没有表头时不写 thead', () => {
+  it('有表头的表格和没有表头的几项数值', () => {
     expect(markupOf(() => <Table head={['a']} rows={[['b']]} />)).toBe(
       '<div class="scroll"><table><thead><tr><th>a</th></tr></thead><tbody><tr><td>b</td></tr></tbody></table></div>',
     );
-    expect(markupOf(() => <Table rows={[['b']]} />)).not.toContain('<thead>');
+    expect(markupOf(() => <Facts rows={[['a', 1]]} />)).toBe(
+      '<div class="scroll"><table><tbody><tr><td>a</td><td>1</td></tr></tbody></table></div>',
+    );
+  });
+});
+
+describe('几个分类都用的写法', () => {
+  const shown = (language: Parameters<typeof options>[0], view: Parameters<typeof markupIn>[1]) =>
+    markupIn(createPageInfo(options(language)), view);
+
+  it('名字连成一行：平常只有简体中文用顿号，给了 traditional 时繁体也用', () => {
+    const items = ['a', <b>b</b>, 'c'];
+    expect(shown('zh-Hans', () => <Names items={items} />)).toBe('a、<b>b</b>、c');
+    expect(shown('zh-Hant', () => <Names items={items} />)).toBe('a, <b>b</b>, c');
+    expect(shown('zh-Hant', () => <Names items={items} traditional />)).toBe('a、<b>b</b>、c');
+    expect(shown('ja', () => <Names items={items} traditional />)).toBe('a, <b>b</b>, c');
+    const ids = ['items.potions.PotionOfMight', 'items.potions.PotionOfFrost'];
+    expect(english(() => <EntryLinks ids={ids} />)).toBe(
+      '<a href="#potion-of-might">Potion of Might</a>, <a href="#potion-of-frost">Potion of Frost</a>',
+    );
+    expect(english(() => <StatusLink name="Burning" />)).toMatch(
+      /^<a href="..\/effects\/#burning">[^<]+<\/a>$/,
+    );
+  });
+
+  it('回合数：数原样写，范围和 ltr 套上标记，一回合用单数', () => {
+    expect(english(() => <Turns n={1} />)).toBe('1 turn');
+    expect(english(() => <Turns n={ltr(2)} />)).toBe('<bdi dir="ltr">2</bdi> turns');
+    expect(english(() => <Turns n={{ min: 1, max: 3 }} />)).toBe('<bdi dir="ltr">1–3</bdi> turns');
+  });
+
+  it('负号平常是连字符，也可以用 U+2212', () => {
+    expect(plainText([signed(2), ' ', signed(-1), ' ', signed(-1, '\u2212')])).toBe(
+      '+2 -1 \u22121',
+    );
+  });
+
+  it('条目开头：图在前，说明在后，说明可以换', () => {
+    const potion = english(() => <ItemIntro id="items.potions.PotionOfMight" />);
+    expect(potion).toMatch(
+      /^<span class="sprite"[^>]*aria-label="Potion of Might"[^>]*><\/span><p>/,
+    );
+    const rat = english(() => <MobIntro id="actors.mobs.Rat">x</MobIntro>);
+    expect(rat).toMatch(/data-sheet="rat.png".*<\/span><p>x<\/p>$/);
+    expect(english(() => <Intro>x</Intro>)).toBe('<p>x</p>');
+    expect(() => english(() => <MobIntro id="items.potions.PotionOfMight" />)).toThrow('不是怪物');
   });
 });
 

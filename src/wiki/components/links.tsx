@@ -36,6 +36,11 @@ export function EntryLink(props: { id: EntryId; children?: JSX.Element }) {
   );
 }
 
+/** 指到一种状态的链接，name 是状态的类名，例如 Burning。 */
+export function StatusLink(props: { name: string }) {
+  return <EntryLink id={`actors.buffs.${props.name}`} />;
+}
+
 /**
  * 指到一页的链接，不写内容时用那一页的名字。那一页没有当前语言时指到退回的语言并注明。给了 anchor 时
  * 指到那一页的那一节（条目或带锚点的小标题）；那一页没有这个锚点时生成整站失败。

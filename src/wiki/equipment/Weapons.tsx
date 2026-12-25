@@ -1,17 +1,19 @@
 // 武器页的正文。
 
 import type { JSX } from '@solidjs/web';
-import { EntryLink, PageLink } from '../components/links';
+import { ItemIntro } from '../components/Intro';
+import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { joined, List } from '../components/List';
 import { ltr, percent, signed, span } from '../components/numbers';
 import { Overview, type OverviewRow } from '../components/Overview';
 import { Entry, Heading } from '../components/sections';
 import { ItemSprite } from '../components/Sprite';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
+import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 import { MELEE_IDS, MISSILE_IDS } from './collect';
-import { type Data, Durability, ItemIntro, LevelChances, must, StatusLink, upToTop } from './parts';
+import { type Data, Durability, FoundRules, upToTop } from './parts';
 import { PageTop, Sources } from './Sources';
 
 type WeaponRow = Data['melee'][string]['levels'][number];
@@ -50,7 +52,7 @@ function Melee(props: { data: Data; id: EntryId }) {
   return (
     <Entry id={props.id}>
       <ItemIntro id={props.id} />
-      <Table
+      <Facts
         rows={[
           [ctx.text('strengthNeed'), weapon.strength],
           [ctx.text('accuracy'), percent(weapon.accuracy)],
@@ -81,7 +83,7 @@ function Thrown(props: { data: Data; id: EntryId }) {
     const status = <StatusLink name={name} />;
     return turns === null ? ctx.text('bleeds', { status }) : ctx.text('lasts', { status, turns });
   });
-  const rows: JSX.Element[][] = [
+  const rows: [JSX.Element, JSX.Element][] = [
     [ctx.text('strengthNeed'), weapon.strength],
     [ctx.common('damage'), span(weapon.damage)],
     [ctx.text('throwTime'), ltr(weapon.attackTime)],
@@ -102,7 +104,7 @@ function Thrown(props: { data: Data; id: EntryId }) {
   return (
     <Entry id={props.id}>
       <ItemIntro id={props.id} />
-      <Table rows={rows} />
+      <Facts rows={rows} />
       {weapon.levels !== null && <LevelTable rows={weapon.levels} wears />}
       <Sources data={props.data} id={props.id} />
     </Entry>
@@ -192,32 +194,6 @@ function UpgradeRules(props: { rule: Data['rules']['weapon'] }) {
   );
 }
 
-function FoundRules(props: { data: Data }) {
-  const ctx = usePage();
-  const rule = props.data.rules.weapon;
-  return (
-    <>
-      <Heading>{ctx.text('foundTitle')}</Heading>
-      <List
-        items={[
-          ctx.text('foundWeapon', { special: percent(Math.round(rule.found.special * 100) / 100) }),
-          ctx.text('ratKing', {
-            king: <EntryLink id="actors.mobs.npcs.RatKing" />,
-            lowest: signed(props.data.rules.ratKingLowest),
-          }),
-          ctx.text('equipTime', { one: rule.equipTime, swap: rule.swapTime }),
-          ctx.text('statueWeapon', { statue: <EntryLink id="actors.mobs.Statue" /> }),
-          ctx.text('identifyWeapon', { hits: rule.hitsToIdentify }),
-          ctx.text('cursed'),
-          ctx.text('shopRule'),
-          ctx.text('enchantedPrice', { factor: percent(rule.enchantedPrice) }),
-        ]}
-      />
-      <LevelChances levels={rule.found.levels} />
-    </>
-  );
-}
-
 // 总表第一列：图和名字，链到条目。
 function NameCell(props: { id: EntryId }) {
   return (
@@ -297,16 +273,26 @@ function byStrength(
 }
 
 export function Weapons(props: { data: Data }) {
+  const ctx = usePage();
   const { data } = props;
+  const rule = data.rules.weapon;
   const melee = byStrength(MELEE_IDS, data.melee);
   const thrown = byStrength(MISSILE_IDS, data.missiles);
   return (
     <>
       <WeaponOverview data={data} melee={melee} thrown={thrown} />
       <PageTop data={data} ids={[...MELEE_IDS, ...MISSILE_IDS]}>
-        <StrengthRules rule={data.rules.weapon} />
-        <UpgradeRules rule={data.rules.weapon} />
-        <FoundRules data={data} />
+        <StrengthRules rule={rule} />
+        <UpgradeRules rule={rule} />
+        <FoundRules
+          data={data}
+          rule={rule}
+          special={ctx.text('foundWeapon', {
+            special: percent(Math.round(rule.found.special * 100) / 100),
+          })}
+          own={ctx.text('statueWeapon', { statue: <EntryLink id="actors.mobs.Statue" /> })}
+          identify={ctx.text('identifyWeapon', { hits: rule.hitsToIdentify })}
+        />
       </PageTop>
       {melee.map((id) => (
         <Melee data={data} id={id} />

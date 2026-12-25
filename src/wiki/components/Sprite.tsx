@@ -1,6 +1,7 @@
-import { itemOf } from '../core/game';
+import { Mob } from '@logic/actors/mobs/Mob';
+import { itemOf, objectOf } from '../core/game';
 import { usePage } from '../core/page-context';
-import { itemSprite } from '../core/png';
+import { itemSprite, mobSprite } from '../core/png';
 import { spriteCorner } from '../core/sprite-atlas';
 import type { EntryId, SpriteRef } from '../core/types';
 
@@ -31,13 +32,25 @@ export function Sprite(props: { of: SpriteRef; name?: string; scale?: number }) 
   );
 }
 
-/** 一件物品的图。named 为真时读屏器念出它的名字；旁边已经写着名字时不用。 */
-export function ItemSprite(props: { id: EntryId; named?: boolean }) {
-  const page = usePage();
-  return (
-    <Sprite
-      of={itemSprite(itemOf(props.id).image())}
-      name={props.named === true ? page.title(props.id) : undefined}
-    />
-  );
+/** 一件物品的图。给了 name 时读屏器念出来；旁边已经写着名字时不给。 */
+export function ItemSprite(props: { id: EntryId; name?: string }) {
+  return <Sprite of={itemSprite(itemOf(props.id).image())} name={props.name} />;
+}
+
+/** 编号对应的怪物或角色。不是时抛错。 */
+export function mobOf(id: EntryId): Mob {
+  const made = objectOf(id);
+  if (!(made instanceof Mob)) {
+    throw new TypeError(`${id} 不是怪物。`);
+  }
+  return made;
+}
+
+/** 一种怪物或角色的图，name 的用法和 ItemSprite 一样。 */
+export function MobSprite(props: { id: EntryId; name?: string }) {
+  const { spriteId } = mobOf(props.id);
+  if (spriteId === null) {
+    throw new TypeError(`${props.id} 没有图。`);
+  }
+  return <Sprite of={mobSprite(spriteId)} name={props.name} />;
 }
