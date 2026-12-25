@@ -71,6 +71,7 @@
 | [licenses.md](licenses.md) | 发布物里别人的代码、素材、译文、字体和依赖各用什么许可，发布时要一起给出什么 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
 | [research/version-1-9-2a.md](research/version-1-9-2a.md) | 原版从 1.9.1 到 1.9.2a 改了什么、对应哪些代码、怎样分工，依据是官方安装包的字节码 |
+| [research/existing-wikis.md](research/existing-wikis.md) | 现有的像素地牢 wiki 和四个同类游戏的 wiki 是什么样的，和我们逐类页面对照，建议、说法不同的地方和各站许可 |
 | [research/variants.md](research/variants.md) | 原版以外各变体移植前的调研：来历、和原版的差距、移植阻碍、许可、工作量和建议的次序 |
 | [drafts/sharing-code.md](drafts/sharing-code.md) | 草稿，没有定：几个游戏怎样共用代码，讨论过的各种做法和问题、判断的标准、目录和步骤的倾向 |
 | [drafts/original-vs-espd.md](drafts/original-vs-espd.md) | 草稿，没有定：按功能对照原版和 espd，哪些一样、哪些不同、难点在哪里 |
