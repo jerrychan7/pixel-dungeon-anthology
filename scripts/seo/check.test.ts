@@ -18,7 +18,8 @@ import { sitemapXml } from './sitemap.ts';
 import { validateHtml } from './validate.ts';
 
 const root = join(import.meta.dirname, '../..');
-const LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans', 'ja'];
+// 繁体中文没译时页面显示英文，标题长度等规则不能按中文查它。
+const LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
 // 指定收录哪两种，日语译完以后这里也还有一种不收录的语言。
 const TRANSLATED: readonly LanguageCode[] = ['en', 'zh-Hans'];
 

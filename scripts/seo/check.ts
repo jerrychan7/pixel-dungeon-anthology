@@ -124,7 +124,9 @@ function checkTitle(page: Page, report: Report): void {
     report('title-single', page.file, `<title> 有 ${titles.length} 个`);
     return;
   }
-  const limit = page.language.startsWith('zh') ? WIDTH.titleChinese : WIDTH.title;
+  // 还没译的繁体中文页显示英文，按英文的长度查。
+  const chinese = page.language.startsWith('zh') && /\p{Script=Han}/u.test(title);
+  const limit = chinese ? WIDTH.titleChinese : WIDTH.title;
   if (textWidth(title) > limit) {
     report('title-width', page.file, `标题宽 ${textWidth(title)}，最多 ${limit}：${title}`);
   }
