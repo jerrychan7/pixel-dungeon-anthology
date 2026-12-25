@@ -1,122 +1,27 @@
 // 一个条目的一节：图和说明、几句话、表格，和怎样得到它。
 
-import { Challenges } from '@content/Challenges';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
-import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
-import { t as levelText } from '@logic/levels/i18n';
-import { capitalizeShown } from '@shared/i18n';
 import type { JSX } from '@solidjs/web';
 import { ItemIntro } from '../components/Intro';
 import { EntryLink } from '../components/links';
 import { EntryLinks, marksOf } from '../components/List';
 import { percent, range } from '../components/numbers';
-import { Entry as Section } from '../components/sections';
+import { Entry as EntrySection } from '../components/sections';
 import { Table } from '../components/Table';
 import { itemOf } from '../core/game';
-import { markupOf } from '../core/markup';
+import { plainText } from '../core/markup';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { collect, Entry } from './collect';
 import { EntryTables, Holds } from './EntryTables';
+import { draft } from './draft';
 import { PickupLine } from './found';
+import { isSeed, names, params } from './words';
 
 export type Data = ReturnType<typeof collect>;
-
-export const isSeed = (id: string): boolean => id.startsWith('plants.');
 
 /** 条目正文里草稿的句子，键是「条目编号末段」。 */
 function keyOf(id: string): string {
   return id.replace(/^(items|plants)\./, '').replace(/^(food|bags|keys|quest)\./, '');
-}
-
-// 草稿里带链接的句子用的占位符。
-const LINKS: Readonly<Record<string, string>> = {
-  ghost: 'actors.mobs.npcs.Ghost',
-  wandmaker: 'actors.mobs.npcs.Wandmaker',
-  blacksmith: 'actors.mobs.npcs.Blacksmith',
-  imp: 'actors.mobs.npcs.Imp',
-  bee: 'actors.mobs.npcs.Bee',
-  fetidRat: 'actors.mobs.FetidRat',
-  bat: 'actors.mobs.Bat',
-  golem: 'actors.mobs.Golem',
-  monk: 'actors.mobs.Monk',
-  tengu: 'actors.mobs.Tengu',
-  king: 'actors.mobs.King',
-  vault: 'rooms.VAULT',
-  library: 'rooms.LIBRARY',
-  laboratory: 'rooms.LABORATORY',
-  crypt: 'rooms.CRYPT',
-  treasury: 'rooms.TREASURY',
-  statue: 'rooms.STATUE',
-  armory: 'rooms.ARMORY',
-  pit: 'rooms.PIT',
-  garden: 'rooms.GARDEN',
-  lastFloor: 'floors.26',
-  pickaxe: 'items.quest.Pickaxe',
-  meat: 'items.food.MysteryMeat',
-  grilled: 'items.food.ChargrilledMeat',
-  carpaccio: 'items.food.FrozenCarpaccio',
-  vial: 'items.DewVial',
-  dewdrop: 'items.Dewdrop',
-  burning: 'actors.buffs.Burning',
-  frost: 'actors.buffs.Frost',
-  poisoned: 'actors.buffs.Poison',
-  vertigo: 'actors.buffs.Vertigo',
-  roots: 'actors.buffs.Roots',
-  barkskin: 'actors.buffs.Barkskin',
-  invisibility: 'actors.buffs.Invisibility',
-  herbal: 'plants.Sungrass.Health',
-  herbalArmor: 'plants.Earthroot.Armor',
-  light: 'actors.buffs.Light',
-  paralysis: 'actors.buffs.Paralysis',
-  rat: 'actors.mobs.Rat',
-  gnoll: 'actors.mobs.Gnoll',
-  crab: 'actors.mobs.Crab',
-  wraith: 'actors.mobs.Wraith',
-  shopkeeper: 'actors.mobs.npcs.Shopkeeper',
-  keyring: 'items.bags.Keyring',
-  ankh: 'items.Ankh',
-  rotberry: 'plants.Rotberry.Seed',
-  ring: 'items.rings.RingOfHerbalism',
-  firstFloor: 'floors.1',
-  vialFloor: 'floors.3',
-  floor5: 'floors.5',
-  floor10: 'floors.10',
-  floor15: 'floors.15',
-  floor20: 'floors.20',
-  floor21: 'floors.21',
-  floor25: 'floors.25',
-};
-
-// 从游戏词条取的名字，跟着当前语言变。
-export function names(): Record<string, string> {
-  const challenge = (mask: number): string => {
-    const name = Challenges.NAMES[Challenges.MASKS.indexOf(mask)];
-    if (name === undefined) {
-      throw new Error(`没有挑战 ${mask}。`);
-    }
-    return name;
-  };
-  return {
-    warrior: capitalizeShown(HeroClass.title('WARRIOR')),
-    mage: capitalizeShown(HeroClass.title('MAGE')),
-    rogue: capitalizeShown(HeroClass.title('ROGUE')),
-    warden: capitalizeShown(HeroSubClass.title('WARDEN')),
-    berserker: capitalizeShown(HeroSubClass.title('BERSERKER')),
-    noFood: challenge(Challenges.NO_FOOD),
-    noHerbalism: challenge(Challenges.NO_HERBALISM),
-    noScrolls: challenge(Challenges.NO_SCROLLS),
-    pot: levelText('Level.alchemyName'),
-    grass: levelText('Level.highGrassName'),
-  };
-}
-
-export function params(): Record<string, JSX.Element> {
-  return {
-    ...names(),
-    ...Object.fromEntries(
-      Object.entries(LINKS).map(([name, target]) => [name, <EntryLink id={target} />]),
-    ),
-  };
 }
 
 // 阳春草和地缚根的两个百分数。
@@ -173,10 +78,10 @@ function numbers(entry: Entry): Record<string, JSX.Element> {
 }
 
 /** 说明这一条的几句话。键是条目名，后面接 .1、.2。 */
-function Sentences(props: { id: string; entry: Entry; keys: readonly string[] }) {
+function Sentences(props: { id: string; entry: Entry }) {
   const ctx = usePage();
   const values = { ...params(), ...numbers(props.entry) };
-  return props.keys
+  return Object.keys(draft)
     .filter((key) => key.startsWith(`${keyOf(props.id)}.`))
     .map((key) => <p>{ctx.text(key, values)}</p>);
 }
@@ -200,9 +105,10 @@ function DropLine(props: { id: string }) {
   const [open, close] = marksOf(ctx.language, true).brackets;
   for (const drop of ctx.shared.drops.filter((one) => one.item === props.id)) {
     const condition = drop.condition === null ? null : ctx.textFrom(drop.condition);
+    const chance = percent(drop.chance);
     const tail = (
       <>
-        {percent(drop.chance)}
+        {chance}
         {condition !== null && (
           <>
             {open}
@@ -212,8 +118,7 @@ function DropLine(props: { id: string }) {
         )}
       </>
     );
-    // 显示出来一样的才算同一组。
-    const key = markupOf(() => tail);
+    const key = JSON.stringify([plainText(chance), drop.condition]);
     const group = groups.get(key) ?? { sources: [], tail };
     if (!group.sources.includes(drop.source)) {
       group.sources.push(drop.source);
@@ -278,7 +183,7 @@ function Sourcing(props: { id: string; entry: Entry; data: Data }) {
   );
 }
 
-export function ItemEntry(props: { id: string; data: Data; keys: readonly string[] }) {
+export function ItemEntry(props: { id: string; data: Data }) {
   const ctx = usePage();
   const { id, data } = props;
   const entry = data.entries[id];
@@ -291,13 +196,13 @@ export function ItemEntry(props: { id: string; data: Data; keys: readonly string
     item.setQuantity(0);
   }
   return (
-    <Section id={id}>
+    <EntrySection id={id}>
       <ItemIntro id={id}>{item.info()}</ItemIntro>
       {entry.restores !== undefined && <p>{ctx.text('restores', { n: entry.restores })}</p>}
-      <Sentences id={id} entry={entry} keys={props.keys} />
+      <Sentences id={id} entry={entry} />
       <Holds entry={entry} />
       <EntryTables entry={entry} />
       <Sourcing id={id} entry={entry} data={data} />
-    </Section>
+    </EntrySection>
   );
 }

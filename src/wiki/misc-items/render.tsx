@@ -12,7 +12,8 @@ import { usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
 import { IDS } from './collect';
 import { pickupFloors } from './found';
-import { type Data, isSeed, ItemEntry, names, params } from './ItemEntry';
+import { type Data, ItemEntry } from './ItemEntry';
+import { isSeed, names, params } from './words';
 
 const LAST_SHOP = 21;
 
@@ -105,11 +106,11 @@ function FoodRules(props: { data: Data }) {
   );
 }
 
-export function ItemsPage(props: { page: PageId; data: Data; keys: readonly string[] }) {
+export function ItemsPage(props: { page: PageId; data: Data }) {
   const ctx = usePage();
-  const { page, data, keys } = props;
+  const { page, data } = props;
   const onPage = IDS.filter((id) => anchorOf(id).page === page);
-  const section = (id: string) => <ItemEntry id={id} data={data} keys={keys} />;
+  const section = (id: string) => <ItemEntry id={id} data={data} />;
   if (page !== 'food') {
     return (
       <>

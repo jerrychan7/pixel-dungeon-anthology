@@ -12,5 +12,5 @@ export const miscItems = defineCategory({
   sites,
   collect,
   shared: ({ buffSources }) => ({ buffSources }),
-  render: (page, data) => ItemsPage({ page, data, keys: Object.keys(draft) }),
+  render: (page, data) => ItemsPage({ page, data }),
 });
