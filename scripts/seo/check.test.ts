@@ -74,7 +74,8 @@ beforeAll(async () => {
   put('licenses/README.txt', 'licences');
   put('licenses/GPL-3.0.txt', 'licence');
   expected = expectedPages(module, LANGUAGES, TRANSLATED);
-});
+  // 要载入生成器、生成四种语言的全部页面；和别的测试文件同时跑时超过默认的 30 秒。
+}, 180_000);
 
 test('生成器生成的小网站没有问题', async () => {
   expect(await problemsOf(good)).toEqual([]);

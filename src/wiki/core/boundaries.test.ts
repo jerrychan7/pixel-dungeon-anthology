@@ -21,7 +21,8 @@ function sources(dir: string): { file: string; imports: string[] }[] {
 describe('哪些部分能互相 import', () => {
   it('src/wiki/ 以外的代码不 import 它', () => {
     const bad = [...sources('src'), ...sources('scripts')]
-      .filter(({ file }) => !file.startsWith('src/wiki/') && !file.startsWith('scripts/wiki'))
+      // scripts/seo/ 在打包时查生成出的 wiki 页面，页面清单要从生成器取。
+      .filter(({ file }) => !/^(src\/wiki\/|scripts\/wiki|scripts\/seo\/)/.test(file))
       // 相对路径按引用它的文件换算，scripts/wiki/ 是生成 wiki 的脚本，别的检查脚本可以引用。
       .filter(({ file, imports }) =>
         imports.some((from) =>
