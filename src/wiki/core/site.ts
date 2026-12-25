@@ -5,6 +5,7 @@ import { type Messages, setLanguage } from '@shared/i18n';
 import { pixelLanguage } from '@shared/pixel-font';
 import { SOURCE_URL } from '@shared/project-url';
 import { renderDirectory, renderPage, stylesheet } from '../layout/shell';
+import { headingFont } from '../layout/fonts';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
 import { type ContentsItem, contentsOf, emphasize, headingTexts, listedOf } from './body';
@@ -12,7 +13,6 @@ import { englishGrammar } from './english';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { checkLinks } from './links';
-import { headingFont } from '../layout/fonts';
 import { sharedProblems } from './shared-check';
 import { searchData } from './search-data';
 import {

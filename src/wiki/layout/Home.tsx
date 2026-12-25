@@ -3,6 +3,8 @@
 import { GAME_INFO } from '@content/game-info';
 import { Icons } from '@content/Icons';
 import { TOOLBAR_SPRITES } from '@content/interface-values';
+import { Badge } from '@content/Badge';
+import { Char } from '@logic/actors/Char';
 import { PageLink } from '../components/links';
 import { Section } from '../components/sections';
 import { Sprite } from '../components/Sprite';
@@ -12,8 +14,6 @@ import { usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
 import { badgeSprite, heroSprite, itemSprite, mobSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
-import { Badge } from '@content/Badge';
-import { Char } from '@logic/actors/Char';
 import type { draft } from './draft';
 
 const GROUPS: readonly (readonly [keyof typeof draft, readonly PageId[]])[] = [

@@ -1,7 +1,7 @@
 // 房间页的正文。
 
-import { floorSpans } from '../core/floor-spans';
 import type { JSX } from '@solidjs/web';
+import { floorSpans } from '../core/floor-spans';
 import { EntryLink, PageLink } from '../components/links';
 import { EntryLinks, marksOf, Names } from '../components/List';
 import { ltr, percent, percentRange, span } from '../components/numbers';

@@ -17,11 +17,13 @@ import {
   type Data,
   LAB_FLOORS,
   Looks,
-  P,
+  POTION_PREFIX,
   PriceLine,
-  Sources,
+  Protection,
+  sum,
   transmutationWell,
-} from './Sources';
+} from './parts';
+import { Sources } from './Sources';
 
 type PotionData = Data['potions'][string];
 
@@ -53,20 +55,6 @@ const gas = (ctx: PageInfo, cloud: { turns: number; tiles: number }): JSX.Elemen
 // 在脚下摔碎和扔出去一样的几种，这一条和店主的反应在通用规则里。
 const broken = (body: JSX.Element): Effects => ({ drink: false, thrown: body });
 
-/** 免疫和伤害打折的名单，空的不写。 */
-function Protection(props: {
-  cloud: { readonly immune?: readonly EntryId[]; readonly resists?: readonly EntryId[] };
-}) {
-  const ctx = usePage();
-  const { immune = [], resists = [] } = props.cloud;
-  return (
-    <>
-      {immune.length > 0 && <p>{ctx.text('unaffected', { list: <EntryLinks ids={immune} /> })}</p>}
-      {resists.length > 0 && <p>{ctx.text('resisted', { list: <EntryLinks ids={resists} /> })}</p>}
-    </>
-  );
-}
-
 function toxic(writer: PotionWriter): Effects {
   const { data, ctx } = writer;
   const cloud = data.effects.toxic;
@@ -81,7 +69,7 @@ function toxic(writer: PotionWriter): Effects {
         ...rows.map((row) => range(row.damage.min, row.damage.max)),
       ])}
     />,
-    <Protection cloud={cloud} />,
+    <Protection of={cloud} />,
   ]);
 }
 
@@ -94,7 +82,7 @@ function paralytic(writer: PotionWriter): Effects {
       {ctx.text('paralyses', { effect: <StatusLink name="Paralysis" />, turns: cloud.paralysis })}
     </p>,
     <p>{ctx.common('elementsShorten')}</p>,
-    <Protection cloud={cloud} />,
+    <Protection of={cloud} />,
   ]);
 }
 
@@ -110,7 +98,7 @@ function flame(writer: PotionWriter): Effects {
         turns: turns ?? 0,
       })}
     </p>,
-    <Protection cloud={data.effects.flame} />,
+    <Protection of={data.effects.flame} />,
   ]);
 }
 
@@ -126,7 +114,7 @@ function frost(writer: PotionWriter): Effects {
       })}
     </p>,
     <p>{ctx.common('elementsShorten')}</p>,
-    <Protection cloud={data.effects.frost} />,
+    <Protection of={data.effects.frost} />,
     <p>
       {ctx.text('frozenElemental', {
         elemental: <EntryLink id="actors.mobs.Elemental" />,
@@ -173,7 +161,7 @@ const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
       <p>
         {writer.ctx.text('immunityBlocks', {
           list: <EntryLinks ids={['actors.buffs.Paralysis', 'actors.buffs.Vertigo']} />,
-          gas: <EntryLink id={`${P}ToxicGas`} />,
+          gas: <EntryLink id={`${POTION_PREFIX}ToxicGas`} />,
         })}
       </p>,
       <p>{writer.ctx.common('timerRestarts')}</p>,
@@ -182,8 +170,8 @@ const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
       <p>
         {writer.ctx.text('purityClears', {
           reach: writer.data.effects.purity.reach,
-          toxic: <EntryLink id={`${P}ToxicGas`} />,
-          paralytic: <EntryLink id={`${P}ParalyticGas`} />,
+          toxic: <EntryLink id={`${POTION_PREFIX}ToxicGas`} />,
+          paralytic: <EntryLink id={`${POTION_PREFIX}ParalyticGas`} />,
         })}
       </p>
     ),
@@ -194,7 +182,7 @@ const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
 function DrinkAndThrow(props: { data: Data; id: EntryId; potion: PotionData }) {
   const ctx = usePage();
   const { data, id, potion } = props;
-  const write = POTIONS[id.slice(P.length)];
+  const write = POTIONS[id.slice(POTION_PREFIX.length)];
   if (write === undefined) {
     throw new Error(`不知道怎样写 ${id}。`);
   }
@@ -229,7 +217,7 @@ function PotionEntry(props: { data: Data; id: EntryId }) {
       <Description>{itemOf(id).desc()}</Description>
       <DrinkAndThrow data={data} id={id} potion={potion} />
       <Sources data={data} id={id} />
-      {id === `${P}Healing` && (
+      {id === `${POTION_PREFIX}Healing` && (
         <p>{ctx.text('noHealing', { challenge: contentText('Challenges.noHealing') })}</p>
       )}
       <PriceLine price={potion} />
@@ -249,8 +237,6 @@ function potionsThat(data: Data, pick: (one: PotionData) => boolean): JSX.Elemen
   );
 }
 
-const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
-
 /** 喝下没认出的药剂有害处的几种和各占多少。 */
 function PotionRisk(props: { data: Data }) {
   const ctx = usePage();
@@ -262,7 +248,7 @@ function PotionRisk(props: { data: Data }) {
       ['riskFlame', 'LiquidFlame'],
       ['riskFrost', 'Frost'],
     ] as const
-  ).map(([key, name]) => [key, `${P}${name}`] as const);
+  ).map(([key, name]) => [key, `${POTION_PREFIX}${name}`] as const);
   const rows = harmful.map(([key, id]) => [
     ctx.text(key, { potion: <EntryLink id={id} /> }),
     percent(share(id)),
@@ -274,7 +260,9 @@ function PotionRisk(props: { data: Data }) {
         head={[ctx.text('riskWhat'), ctx.text('riskShare')]}
         rows={[...rows, [ctx.text('riskSafe'), percent(safe)]]}
       />
-      <p>{ctx.text('potionRiskNote', { strength: <EntryLink id={`${P}Strength`} /> })}</p>
+      <p>
+        {ctx.text('potionRiskNote', { strength: <EntryLink id={`${POTION_PREFIX}Strength`} /> })}
+      </p>
     </>
   );
 }
@@ -286,7 +274,9 @@ function PotionRules(props: { data: Data }) {
   const breaks = potionsThat(data, (one) => one.affects);
   const quiet = (
     <EntryLinks
-      ids={POTION_IDS.filter((id) => data.potions[id]?.affects === false && id !== `${P}Purity`)}
+      ids={POTION_IDS.filter(
+        (id) => data.potions[id]?.affects === false && id !== `${POTION_PREFIX}Purity`,
+      )}
     />
   );
   return (
@@ -317,8 +307,8 @@ function PotionRules(props: { data: Data }) {
       </p>
       <p>
         {ctx.text('gasesCancel', {
-          toxic: <EntryLink id={`${P}ToxicGas`} />,
-          paralytic: <EntryLink id={`${P}ParalyticGas`} />,
+          toxic: <EntryLink id={`${POTION_PREFIX}ToxicGas`} />,
+          paralytic: <EntryLink id={`${POTION_PREFIX}ParalyticGas`} />,
         })}
       </p>
       <p>
@@ -330,8 +320,8 @@ function PotionRules(props: { data: Data }) {
       <p>
         {ctx.text('potionWell', {
           well: transmutationWell(),
-          strength: <EntryLink id={`${P}Strength`} />,
-          might: <EntryLink id={`${P}Might`} />,
+          strength: <EntryLink id={`${POTION_PREFIX}Strength`} />,
+          might: <EntryLink id={`${POTION_PREFIX}Might`} />,
         })}
       </p>
       <p>{ctx.text('brewMore', { n: data.alchemy.seeds, pot: alchemyPot() })}</p>

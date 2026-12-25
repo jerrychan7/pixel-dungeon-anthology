@@ -1,7 +1,7 @@
 // 条目里“每层捡到的概率”那一行：把各层的数归成一两句话。
 
-import { floorSpans } from '../core/floor-spans';
 import type { JSX } from '@solidjs/web';
+import { floorSpans } from '../core/floor-spans';
 import { joined, marksOf } from '../components/List';
 import { wholePercent } from '../components/numbers';
 import { pickupChance } from '../core/found';

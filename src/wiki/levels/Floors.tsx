@@ -1,7 +1,7 @@
 // 楼层页的正文。
 
-import { floorSpans } from '../core/floor-spans';
 import type { JSX } from '@solidjs/web';
+import { floorSpans } from '../core/floor-spans';
 import { EntryLink } from '../components/links';
 import { EntryLinks, marksOf, Names } from '../components/List';
 import { ltr, percent, percentRange, range, span } from '../components/numbers';

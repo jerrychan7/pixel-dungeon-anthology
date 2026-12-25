@@ -1,4 +1,4 @@
-// 药水和卷轴两页。取数在 collect.ts，页面在 PotionsPage.tsx 和 ScrollsPage.tsx，两页共用的几块在 Sources.tsx。
+// 药水和卷轴两页。取数在 collect.ts，页面在 PotionsPage.tsx 和 ScrollsPage.tsx，从哪里来在 Sources.tsx，两页共用的别的几块在 parts.tsx。
 
 import { defineCategory } from '../core/category';
 import { collect } from './collect';

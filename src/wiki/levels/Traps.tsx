@@ -1,9 +1,9 @@
 // 楼层页讲陷阱、深渊和高草的一节。
 
-import { floorSpans } from '../core/floor-spans';
 import { SewerLevel } from '@logic/levels/SewerLevel';
 import { Terrain } from '@logic/levels/Terrain';
 import type { JSX } from '@solidjs/web';
+import { floorSpans } from '../core/floor-spans';
 import { EntryLink } from '../components/links';
 import { marksOf, Names } from '../components/List';
 import { percent, percentRange, span, wholePercent } from '../components/numbers';

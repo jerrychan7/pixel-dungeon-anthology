@@ -1,7 +1,7 @@
 // 法杖页和戒指页都用的几块。
 
-import { DroppedBy } from '../components/DroppedBy';
 import type { JSX } from '@solidjs/web';
+import { DroppedBy } from '../components/DroppedBy';
 import { joined, marksOf } from '../components/List';
 import { signed, span } from '../components/numbers';
 import { Sprite } from '../components/Sprite';

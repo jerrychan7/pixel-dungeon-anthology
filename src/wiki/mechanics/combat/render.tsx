@@ -1,11 +1,11 @@
 // 把取数结果填进两份 .md 的占位符。
 
-import { readMarkdown } from '../../core/markdown';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { at } from '@shared/at';
-import { hitChance } from '../../core/hit-chance';
 import type { JSX } from '@solidjs/web';
+import { readMarkdown } from '../../core/markdown';
+import { hitChance } from '../../core/hit-chance';
 import { EntryLink } from '../../components/links';
 import { Markdown } from '../../components/Markdown';
 import { type TextValues, usePage } from '../../core/page-context';

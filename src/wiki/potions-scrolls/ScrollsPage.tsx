@@ -2,7 +2,7 @@
 
 import { t as contentText } from '@content/i18n';
 import type { JSX } from '@solidjs/web';
-import { Description, Intro } from '../components/Intro';
+import { Intro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent, range, span } from '../components/numbers';
@@ -15,7 +15,16 @@ import { type PageInfo, usePage } from '../core/page-context';
 import { itemSprite } from '../core/png';
 import type { EntryId } from '../core/types';
 import { type ScrollData, SCROLL_IDS, WIPE_OUT } from './scrolls';
-import { type Data, Looks, P, PriceLine, S, Sources } from './Sources';
+import {
+  type Data,
+  Looks,
+  POTION_PREFIX,
+  PriceLine,
+  Protection,
+  SCROLL_PREFIX,
+  sum,
+} from './parts';
+import { Sources } from './Sources';
 
 const WIPE = 'items.scrolls.ScrollOfWipeOut';
 const HOLDER = 'items.bags.ScrollHolder';
@@ -79,7 +88,7 @@ const SCROLLS: Readonly<Record<string, ScrollWriter>> = {
     <p>
       {ctx.text('mirrorImage', {
         health,
-        toxic: <EntryLink id={`${P}ToxicGas`} />,
+        toxic: <EntryLink id={`${POTION_PREFIX}ToxicGas`} />,
         burning: <StatusLink name="Burning" />,
       })}
     </p>,
@@ -112,24 +121,20 @@ function ScrollEntry(props: { data: Data; id: EntryId }) {
     throw new Error(`没有 ${id} 的数据。`);
   }
   const item = itemOf(id);
-  const write = SCROLLS[id.slice(S.length)];
+  const write = SCROLLS[id.slice(SCROLL_PREFIX.length)];
   if (write === undefined) {
     throw new Error(`不知道怎样写 ${id}。`);
   }
-  const { immune = [], resists = [] } = scroll;
   return (
     <Entry id={id}>
-      {id === WIPE_OUT ? (
-        <Intro picture={<Sprite of={itemSprite(item.image())} name={item.name()} />}>
-          {item.desc()}
-        </Intro>
-      ) : (
-        <Description>{item.desc()}</Description>
-      )}
+      <Intro
+        picture={id === WIPE_OUT && <Sprite of={itemSprite(item.image())} name={item.name()} />}
+      >
+        {item.desc()}
+      </Intro>
       <Heading>{ctx.text('reading')}</Heading>
       {write(ctx, scroll, data)}
-      {immune.length > 0 && <p>{ctx.text('unaffected', { list: <EntryLinks ids={immune} /> })}</p>}
-      {resists.length > 0 && <p>{ctx.text('resisted', { list: <EntryLinks ids={resists} /> })}</p>}
+      <Protection of={scroll} />
       <Sources data={data} id={id} />
       <PriceLine price={scroll} />
     </Entry>
@@ -147,8 +152,6 @@ function scrollsThat(data: Data, pick: (one: ScrollData) => boolean): JSX.Elemen
     />
   );
 }
-
-const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
 
 /** 读没认出的卷轴会出事的几种情况和各占多少。 */
 function ScrollRisk(props: { data: Data }) {
@@ -173,14 +176,14 @@ function ScrollRisk(props: { data: Data }) {
       <Table
         head={[ctx.text('riskWhat'), ctx.text('riskShare')]}
         rows={[
-          row('riskChallenge', (id) => id === `${S}Challenge`),
-          row('riskBlind', (id) => id === `${S}PsionicBlast`),
-          row('riskTeleport', (id) => id === `${S}Teleportation`),
+          row('riskChallenge', (id) => id === `${SCROLL_PREFIX}Challenge`),
+          row('riskBlind', (id) => id === `${SCROLL_PREFIX}PsionicBlast`),
+          row('riskTeleport', (id) => id === `${SCROLL_PREFIX}Teleportation`),
           row('riskPick', (_, one) => one.picksItem),
           row('riskShop', (_, one) => one.shopkeeperLeaves),
         ]}
       />
-      <p>{ctx.text('scrollRiskNote', { upgrade: <EntryLink id={`${S}Upgrade`} /> })}</p>
+      <p>{ctx.text('scrollRiskNote', { upgrade: <EntryLink id={`${SCROLL_PREFIX}Upgrade`} /> })}</p>
     </>
   );
 }
@@ -197,7 +200,7 @@ function ScrollRules(props: { data: Data }) {
       <Looks page="scrolls" />
       <p>
         {ctx.text('scrollRule', {
-          mirror: <EntryLink id={`${S}MirrorImage`} />,
+          mirror: <EntryLink id={`${SCROLL_PREFIX}MirrorImage`} />,
           image: <EntryLink id={IMAGE} />,
         })}
       </p>
@@ -225,7 +228,7 @@ function ScrollRules(props: { data: Data }) {
       <p>
         {ctx.text('scrollChallenge', {
           challenge: contentText('Challenges.noScrolls'),
-          upgrade: <EntryLink id={`${S}Upgrade`} />,
+          upgrade: <EntryLink id={`${SCROLL_PREFIX}Upgrade`} />,
           wipe,
         })}
       </p>

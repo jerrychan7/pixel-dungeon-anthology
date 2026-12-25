@@ -1,10 +1,10 @@
 // 每页的正文是 <页名最后一段>.<语言>.md，占位符在这里填。
 
-import { readMarkdown } from '../core/markdown';
 import { capitalizeShown } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
+import { readMarkdown } from '../core/markdown';
 import { EntryLink, PageLink } from '../components/links';
 import { Markdown } from '../components/Markdown';
 import { Names } from '../components/List';

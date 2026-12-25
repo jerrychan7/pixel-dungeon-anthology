@@ -1,6 +1,6 @@
-import { readMarkdown } from '../../core/markdown';
 import { JournalFeature } from '@logic/Journal';
 import type { JSX } from '@solidjs/web';
+import { readMarkdown } from '../../core/markdown';
 import { EntryLink } from '../../components/links';
 import { Markdown } from '../../components/Markdown';
 import { must } from '../../core/must';

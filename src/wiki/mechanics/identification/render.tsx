@@ -1,8 +1,8 @@
-import { readMarkdown } from '../../core/markdown';
 import { capitalizeShown } from '@shared/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { JournalFeature } from '@logic/Journal';
 import type { JSX } from '@solidjs/web';
+import { readMarkdown } from '../../core/markdown';
 import { EntryLink } from '../../components/links';
 import { Markdown } from '../../components/Markdown';
 import { type PageInfo, type TextValues, usePage } from '../../core/page-context';

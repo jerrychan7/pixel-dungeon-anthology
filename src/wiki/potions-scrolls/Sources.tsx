@@ -1,81 +1,27 @@
-// 药水页和卷轴页都用的几块：页首的外观列表、价钱、从哪里来。
+// 一种药剂或卷轴从哪里来。药水页和卷轴页都用。
 
-import { DroppedBy } from '../components/DroppedBy';
-import { potionLooks, scrollLooks } from '@content/item-looks';
-import { t as gameText } from '@logic/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
-import { t as potionText } from '@logic/items/potions/i18n';
-import { t as scrollText } from '@logic/items/scrolls/i18n';
+import { DroppedBy } from '../components/DroppedBy';
 import { EntryLink } from '../components/links';
-import { List, Names } from '../components/List';
+import { Names } from '../components/List';
 import { percent, percentRange, range } from '../components/numbers';
 import { Heading } from '../components/sections';
-import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
 import { pickupChance } from '../core/found';
 import { usePage } from '../core/page-context';
-import { itemSprite } from '../core/png';
 import { placedRows } from '../core/quota-table';
 import type { EntryId } from '../core/types';
-import type { collect } from './collect';
+import {
+  alchemyPot,
+  type Data,
+  hasLaboratory,
+  POTION_PREFIX,
+  SCROLL_PREFIX,
+  transmutationWell,
+} from './parts';
 import { SHOP_DEPTHS } from './potions';
-import { type ScrollData, WIPE_OUT } from './scrolls';
+import { WIPE_OUT } from './scrolls';
 import { type Quota, REGIONS } from './supply';
-
-export type Data = ReturnType<typeof collect>;
-
-export const P = 'items.potions.PotionOf';
-export const S = 'items.scrolls.ScrollOf';
-
-// 井和炼金釜没有条目，名字取冒险笔记里的词条。
-export const transmutationWell = () => gameText('Journal.wellOfTransmutation');
-export const alchemyPot = () => gameText('Journal.alchemy');
-
-/** 这一局里会随机分到的全部外观。 */
-export function Looks(props: { page: 'potions' | 'scrolls' }) {
-  const ctx = usePage();
-  const entries =
-    props.page === 'potions'
-      ? potionLooks.map(({ label, image }) => ({
-          image,
-          name: potionText('Potion.unknownName', { color: potionText(`Potion.colors.${label}`) }),
-        }))
-      : scrollLooks.map(({ label, image }) => ({
-          image,
-          name: scrollText('Scroll.unknownName', { rune: label }),
-        }));
-  return (
-    <>
-      <Heading>{ctx.text(props.page === 'potions' ? 'potionLooks' : 'scrollLooks')}</Heading>
-      <List
-        items={entries.map(({ image, name }) => (
-          <>
-            <Sprite of={itemSprite(image)} name={name} /> {name}
-          </>
-        ))}
-      />
-    </>
-  );
-}
-
-export function PriceLine(props: {
-  price: { readonly sell: number; readonly shop: ScrollData['shop'] };
-}) {
-  const ctx = usePage();
-  const { price } = props;
-  if (price.shop.length === 0) {
-    return <p>{ctx.text('pricesUnsold', { sell: price.sell })}</p>;
-  }
-  return (
-    <p>
-      {ctx.text('prices', {
-        sell: price.sell,
-        floors: price.shop.map(({ depth }) => depth).join(' / '),
-        prices: price.shop.map((one) => one.price).join(' / '),
-      })}
-    </p>
-  );
-}
 
 /** 区域里真正会放下专门安排物品的层。 */
 function placedFloors(data: Data, from: number, to: number): [number, number] {
@@ -152,12 +98,6 @@ function QuotaFloors(props: { data: Data; id: EntryId; kind: Quota }) {
   );
 }
 
-/** 常有实验室的层：原版 RegularLevel 在层数除以 5 余 2 时优先放实验室。 */
-const hasLaboratory = (depth: number) => depth % 5 === 2;
-export const LAB_FLOORS = REGIONS.flatMap(([from, to]) =>
-  Array.from({ length: to - from + 1 }, (_, i) => from + i).filter(hasLaboratory),
-);
-
 /** 普通楼层（不算首领层和有商店的层）捡到的概率，取整数百分比。 */
 function Found(props: { data: Data; id: EntryId }) {
   const ctx = usePage();
@@ -197,21 +137,21 @@ function Found(props: { data: Data; id: EntryId }) {
 }
 
 const ROOMS: Readonly<Record<string, EntryId>> = {
-  [`${P}LiquidFlame`]: 'rooms.STORAGE',
-  [`${P}Invisibility`]: 'rooms.POOL',
-  [`${P}Levitation`]: 'rooms.TRAPS',
+  [`${POTION_PREFIX}LiquidFlame`]: 'rooms.STORAGE',
+  [`${POTION_PREFIX}Invisibility`]: 'rooms.POOL',
+  [`${POTION_PREFIX}Levitation`]: 'rooms.TRAPS',
 };
 
 const QUOTAS: Readonly<Record<string, Quota>> = {
-  [`${P}Strength`]: 'strength',
-  [`${S}Upgrade`]: 'upgrade',
-  [`${S}Enchantment`]: 'enchantment',
+  [`${POTION_PREFIX}Strength`]: 'strength',
+  [`${SCROLL_PREFIX}Upgrade`]: 'upgrade',
+  [`${SCROLL_PREFIX}Enchantment`]: 'enchantment',
 };
 
 const FROM_WELL: Readonly<Record<string, EntryId>> = {
-  [`${P}Might`]: `${P}Strength`,
-  [`${S}Upgrade`]: `${S}Enchantment`,
-  [`${S}Enchantment`]: `${S}Upgrade`,
+  [`${POTION_PREFIX}Might`]: `${POTION_PREFIX}Strength`,
+  [`${SCROLL_PREFIX}Upgrade`]: `${SCROLL_PREFIX}Enchantment`,
+  [`${SCROLL_PREFIX}Enchantment`]: `${SCROLL_PREFIX}Upgrade`,
 };
 
 /** 条目里“从哪里来”的一节。 */
@@ -248,7 +188,7 @@ export function Sources(props: { data: Data; id: EntryId }) {
             })}
           </p>
         ))}
-      {id === `${P}Strength` && (
+      {id === `${POTION_PREFIX}Strength` && (
         <p>
           {ctx.text('brewOne', {
             pot: alchemyPot(),
@@ -258,7 +198,7 @@ export function Sources(props: { data: Data; id: EntryId }) {
           })}
         </p>
       )}
-      {id === `${P}Strength` && (
+      {id === `${POTION_PREFIX}Strength` && (
         <p>
           {ctx.text('brewQuest', {
             seed: <EntryLink id={data.alchemy.single.seed} />,
