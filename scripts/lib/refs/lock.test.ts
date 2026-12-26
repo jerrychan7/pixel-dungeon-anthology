@@ -3,8 +3,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, dirname, join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { dirname, join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   contentHash,
   gitBlobs,
@@ -227,17 +227,9 @@ describe('取不到 HEAD 时不抛错', () => {
 describe('git 调用的参数', () => {
   it('读钉住提交、看仓库状态的调用都带 --no-optional-locks，位置在 -C 前面：只读的调用不去写仓库的 index.lock', () => {
     const repo = gitRepo([['src/A.java', 'class A {}\n']]);
-    const bin = mkdtempSync(join(tmpdir(), 'refs-lock-bin-'));
-    const log = join(bin, 'args.log');
-    const realGit = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
-    // 假的 git：把每次收到的参数一行一个记下来，再交给真的 git。
-    writeFileSync(
-      join(bin, 'git'),
-      `#!/bin/sh\nprintf '%s\\n' "$@" >> '${log}'\nprintf '\\n' >> '${log}'\nexec '${realGit}' "$@"\n`,
-      { mode: 0o755 },
-    );
-    const savedPath = process.env.PATH;
-    process.env.PATH = `${bin}${delimiter}${savedPath}`;
+    // 让 git 自己记录每次启动时收到的参数，不依赖 shell 或 PATH 里的假 git。
+    const log = join(repo.dir, '.git', 'trace.jsonl');
+    vi.stubEnv('GIT_TRACE2_EVENT', log);
     try {
       repoRootOf(repo.dir);
       headOf(repo.dir);
@@ -247,31 +239,35 @@ describe('git 调用的参数', () => {
       gitShow(repo.dir, repo.commit, 'src/A.java');
       gitBlobs(repo.dir, repo.commit, ['src/A.java']);
       gitObjects(repo.dir, repo.commit, ['src/A.java']);
-    } finally {
-      process.env.PATH = savedPath;
-      rmSync(repo.dir, { recursive: true, force: true });
-    }
-    try {
+
       const calls = readFileSync(log, 'utf8')
         .trimEnd()
-        .split('\n\n')
-        .map((call) => call.split('\n'));
+        .split('\n')
+        .flatMap((line) => {
+          const entry: unknown = JSON.parse(line);
+          if (typeof entry !== 'object' || entry === null || !('event' in entry))
+            throw new Error(`git 事件格式不对：${line}`);
+          if (entry.event !== 'start') return [];
+          if (!('argv' in entry) || !Array.isArray(entry.argv))
+            throw new Error(`git 启动时没有记录参数：${line}`);
+          return [entry.argv.slice(1)];
+        });
       // 八个函数，pinnedState 调两次（rev-parse 和 status），一共九次。
-      expect(calls.length).toBe(9);
-      for (const args of calls) expect(args[0]).toBe('--no-optional-locks');
-      expect(calls[1]).toEqual(['--no-optional-locks', '-C', repo.dir, 'rev-parse', 'HEAD']);
-      expect(calls[2]).toEqual(['--no-optional-locks', '-C', repo.dir, 'rev-parse', 'HEAD']);
-      expect(calls[3]).toEqual([
-        '--no-optional-locks',
-        '-C',
-        repo.dir,
-        'status',
-        '--porcelain',
-        '--untracked-files=no',
+      const prefix = ['--no-optional-locks', '-C', repo.dir];
+      expect(calls).toEqual([
+        [...prefix, 'rev-parse', '--show-toplevel'],
+        [...prefix, 'rev-parse', 'HEAD'],
+        [...prefix, 'rev-parse', 'HEAD'],
+        [...prefix, 'status', '--porcelain', '--untracked-files=no'],
+        [...prefix, 'cat-file', '-t', `${repo.commit}:src/A.java`],
+        [...prefix, 'ls-tree', '-r', '--name-only', repo.commit],
+        [...prefix, 'show', `${repo.commit}:src/A.java`],
+        [...prefix, 'cat-file', '--batch'],
+        [...prefix, 'cat-file', '--batch'],
       ]);
     } finally {
-      // 记参数的日志在这个目录里，断言做完才能删。
-      rmSync(bin, { recursive: true, force: true });
+      vi.unstubAllEnvs();
+      rmSync(repo.dir, { recursive: true, force: true });
     }
   });
 });

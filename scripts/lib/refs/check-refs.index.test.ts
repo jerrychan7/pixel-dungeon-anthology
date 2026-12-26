@@ -12,7 +12,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 const repoRoot = join(import.meta.dirname, '..', '..', '..');
 const script = join(repoRoot, 'scripts', 'check-refs.ts');
-const codegraph = join(repoRoot, 'node_modules', '.bin', 'codegraph');
+// Windows 不能直接执行 .bin 里的脚本，用 Node 启动 CodeGraph 的命令行入口。
+const codegraph = join(repoRoot, 'node_modules/@colbymchenry/codegraph/npm-shim.js');
 /** 仓库键。原版仓库放在 pd.ignore/original/ 下，两个仓库共用这个目录的索引，文件在索引里的路径前面多出仓库目录名。 */
 const REPO = 'original/game';
 const ORIGINAL = 'pd.ignore/original';
@@ -134,7 +135,10 @@ function buildIndex(indexRoot: string): void {
 
 /** 跑 codegraph 的命令；失败时带着它的输出让测试失败。 */
 function runCodegraph(indexRoot: string, args: readonly string[]): void {
-  const result = spawnSync(codegraph, args, { cwd: indexRoot, encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [codegraph, ...args], {
+    cwd: indexRoot,
+    encoding: 'utf8',
+  });
   const why =
     result.error === undefined
       ? `退出码 ${result.status}\n${result.stdout}\n${result.stderr}`.trim()

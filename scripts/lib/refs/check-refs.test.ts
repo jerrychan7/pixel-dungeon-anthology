@@ -1,35 +1,18 @@
-// check-refs.ts 的命令行入口：用子进程跑真实的脚本。仓库是临时目录，没有真实仓库的 upstream.lock.json。
-// 多数测试不是 git 仓库，用假的 git 回答仓库根；钉住的上游仓库那条用真实的 git。
+// check-refs.ts 的命令行入口：在临时 git 仓库里用子进程跑真实的脚本，各条测试自己准备 upstream.lock.json。
 import { type SpawnSyncReturns, execFileSync, spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, dirname, join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { gitEnv } from './lock.ts';
 
 const script = join(import.meta.dirname, '..', '..', 'check-refs.ts');
 
 let root: string;
-let env: NodeJS.ProcessEnv;
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'refs-check-refs-'));
-  // 脚本用 `git --no-optional-locks -C <目录> rev-parse --show-toplevel` 找仓库根。测试目录不是 git 仓库，
-  // 所以在 PATH 前面放一个假的 git：只回答这一条命令，仓库根就是 -C 收到的目录，别的命令一律失败。
-  mkdirSync(join(root, 'bin'));
-  writeFileSync(
-    join(root, 'bin', 'git'),
-    [
-      '#!/bin/sh',
-      'case "$*" in',
-      '  *" rev-parse --show-toplevel") echo "$3"; exit 0 ;;',
-      'esac',
-      'echo "测试用的假 git 不支持这条命令：git $*" >&2',
-      'exit 1',
-      '',
-    ].join('\n'),
-  );
-  chmodSync(join(root, 'bin', 'git'), 0o755);
-  env = { ...process.env, PATH: `${join(root, 'bin')}${delimiter}${process.env.PATH ?? ''}` };
+  git('.', ['init', '-q']);
 });
 
 afterEach(() => {
@@ -38,12 +21,7 @@ afterEach(() => {
 
 /** 在临时仓库的根目录跑脚本。要启动一个 Node 进程并加载 TypeScript 的解析器，大约一秒。 */
 function run(...args: string[]): SpawnSyncReturns<string> {
-  return spawnSync(process.execPath, [script, ...args], { cwd: root, env, encoding: 'utf8' });
-}
-
-/** 用真实的 git 跑脚本：PATH 前面没有假的 git，仓库根由 git 自己找。 */
-function runWithRealGit(): SpawnSyncReturns<string> {
-  return spawnSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });
+  return spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: 'utf8' });
 }
 
 function write(rel: string, text: string): void {
@@ -52,7 +30,7 @@ function write(rel: string, text: string): void {
   writeFileSync(abs, text);
 }
 
-/** 在仓库的 dir 下跑真实的 git，返回输出。提交人的名字和邮箱现给，不签名，不读全局配置。 */
+/** 在临时仓库的 dir 下跑 git，不沿用外层仓库的索引和工作区。提交人的名字和邮箱现给，不签名。 */
 function git(dir: string, args: readonly string[]): string {
   return execFileSync(
     'git',
@@ -67,7 +45,7 @@ function git(dir: string, args: readonly string[]): string {
       'commit.gpgsign=false',
       ...args,
     ],
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
+    { encoding: 'utf8', env: gitEnv(), stdio: ['ignore', 'pipe', 'ignore'] },
   ).trim();
 }
 
@@ -120,7 +98,6 @@ describe('Java 引用要不要索引', () => {
   });
 
   it('pd.ignore/ 下的 Java 钉在真实 git 仓库的提交上：只写行号段不报错，带符号项时报没有索引', () => {
-    git('.', ['init', '-q']);
     write('pd.ignore/r/X.java', 'class X {\n  void f() {}\n}\n');
     git('pd.ignore/r', ['init', '-q']);
     git('pd.ignore/r', ['add', 'X.java']);
@@ -129,13 +106,13 @@ describe('Java 引用要不要索引', () => {
     write('upstream.lock.json', `${JSON.stringify({ r: { commit } })}\n`);
     write('docs/n.md', '# n\n见 [X](/pd.ignore/r/X.java#L1-L2) 与 [Y](/pd.ignore/r/X.java#L1)。\n');
 
-    const lineOnly = runWithRealGit();
+    const lineOnly = run();
     expect(lineOnly.status).toBe(0);
     expect(lineOnly.stdout).toContain('0 个错误');
     expect(lineOnly.stdout).not.toContain('索引');
 
     write('docs/n.md', '# n\n见 [X](/pd.ignore/r/X.java#f)。\n');
-    const symbol = runWithRealGit();
+    const symbol = run();
     expect(symbol.status).toBe(1);
     expect(symbol.stdout).toContain('没有 .codegraph 索引');
   }, 60_000);

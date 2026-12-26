@@ -74,14 +74,20 @@ describe('resolveExistingPath', () => {
 
   it('弯引号文件名与直引号引用互相能找到', () => {
     write('docs/“弯引号”文件.md');
-    write('docs/"直引号"文件.md');
     expect(resolveExistingPath(root, 'docs/"弯引号"文件.md')).toEqual({
       repoRel: 'docs/“弯引号”文件.md',
       variant: true,
       note: '文件名里的引号或空格写法与引用不一致',
     });
-    expect(resolveExistingPath(root, 'docs/“直引号”文件.md')).toEqual({
-      repoRel: 'docs/"直引号"文件.md',
+
+    // Windows 的文件名不能带直双引号，反过来找时用单引号。
+    const { file, ref } =
+      process.platform === 'win32'
+        ? { file: "docs/'直引号'文件.md", ref: 'docs/‘直引号’文件.md' }
+        : { file: 'docs/"直引号"文件.md', ref: 'docs/“直引号”文件.md' };
+    write(file);
+    expect(resolveExistingPath(root, ref)).toEqual({
+      repoRel: file,
       variant: true,
       note: '文件名里的引号或空格写法与引用不一致',
     });

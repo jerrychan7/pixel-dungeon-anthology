@@ -1,11 +1,12 @@
 // 载入 wiki 的组件时，花括号里放了显示不出来的对象要抛错。Solid 自己什么都不写也不报。
 
-import { fileURLToPath } from 'node:url';
-import type { Plugin } from 'vite';
+import { resolve } from 'node:path';
+import { normalizePath, type Plugin } from 'vite';
 import { expect, test } from 'vitest';
 import { importWiki } from './load.ts';
 
-const root = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
+const root = resolve(import.meta.dirname, '../..');
+const sampleId = normalizePath(resolve(root, 'src/wiki/sample.tsx'));
 
 const SAMPLE = `
 import { markupOf } from './core/markup';
@@ -26,8 +27,8 @@ export const render = (name) => markupOf(views[name]);
 const sample: Plugin = {
   name: 'sample',
   enforce: 'pre',
-  resolveId: (id) => (id.endsWith('/src/wiki/sample.tsx') ? id : null),
-  load: (id) => (id.endsWith('/src/wiki/sample.tsx') ? SAMPLE : null),
+  resolveId: (id) => (normalizePath(id) === sampleId ? sampleId : null),
+  load: (id) => (id === sampleId ? SAMPLE : null),
 };
 
 test('显示不出来的对象抛错，文字、数和组件照常', async () => {

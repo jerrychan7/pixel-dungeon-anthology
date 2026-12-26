@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, posix } from 'node:path';
+import { join, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import { LICENSE_GROUPS, PROJECT_LICENSE } from '../src/shared/license-list.ts';
@@ -26,12 +26,13 @@ test('列出的每个许可文件都读得到', () => {
 
 /** 产物里全部的许可文件：打包插件写出的，和 public/licenses/ 下原样复制的。 */
 function publishedFiles(): string[] {
-  const copied = readdirSync(join(root, 'public/licenses'), {
+  const directory = join(root, 'public');
+  const copied = readdirSync(join(directory, 'licenses'), {
     recursive: true,
     withFileTypes: true,
   })
     .filter((entry) => entry.isFile() && entry.name !== '.DS_Store')
-    .map((entry) => posix.relative(join(root, 'public'), join(entry.parentPath, entry.name)));
+    .map((entry) => relative(directory, join(entry.parentPath, entry.name)).split(sep).join('/'));
   return [...licenseFiles(root).keys(), ...copied];
 }
 
