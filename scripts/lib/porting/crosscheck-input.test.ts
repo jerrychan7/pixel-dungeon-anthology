@@ -14,7 +14,7 @@ import {
 } from '../refs/index-reader.ts';
 import { rebuildIndexRemedy, recreateIndexRemedy } from '../refs/index-problems.ts';
 import { contentHash, gitBlobs, headOf } from '../refs/lock.ts';
-import { pointedIdsOf } from '../refs/coverage.ts';
+import { pointedIdsOf, researchIndex } from '../refs/coverage.ts';
 import {
   REMEDIES,
   openMemberSource,
@@ -22,7 +22,6 @@ import {
   type MemberSource,
   type UnavailableReason,
 } from '../refs/repo-members.ts';
-import { buildIndex } from '../refs/query.ts';
 import { runStatus, type Write } from './cli.ts';
 import { filesToCheck } from './crosscheck-input.ts';
 import { javaFileOf } from './ledger.ts';
@@ -41,17 +40,17 @@ vi.mock('../refs/repo-members.ts', async (loadOriginal) => {
   const actual = await loadOriginal<typeof import('../refs/repo-members.ts')>();
   return { ...actual, openMemberSource: vi.fn(actual.openMemberSource) };
 });
-vi.mock('../refs/query.ts', async (loadOriginal) => {
-  const actual = await loadOriginal<typeof import('../refs/query.ts')>();
-  return { ...actual, buildIndex: vi.fn(actual.buildIndex) };
-});
 vi.mock('../refs/coverage.ts', async (loadOriginal) => {
   const actual = await loadOriginal<typeof import('../refs/coverage.ts')>();
-  return { ...actual, pointedIdsOf: vi.fn(actual.pointedIdsOf) };
+  return {
+    ...actual,
+    researchIndex: vi.fn(actual.researchIndex),
+    pointedIdsOf: vi.fn(actual.pointedIdsOf),
+  };
 });
 
 const COMMIT = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555';
-const REPO = 'original/game';
+const REPO = 'original/pixel-dungeon';
 /** 索引不存在时建索引的做法一句（lib/refs/index-problems.ts），索引目录是 pd.ignore/original。 */
 const REBUILD = rebuildIndexRemedy('pd.ignore/original');
 /** 索引与钉住提交的内容不一致时同步索引的做法一句。已经建好的索引 codegraph init 不动，所以是 sync。 */
@@ -63,18 +62,18 @@ const STALE_REMEDY = `索引不是按钉住的提交建的，${SYNC}`;
 /** 没有被换成假的那份 repo-members.ts：要让别的仓库照原样算的用例从这里拿真的 openMemberSource。 */
 const actualMembers =
   await vi.importActual<typeof import('../refs/repo-members.ts')>('../refs/repo-members.ts');
-/** 和 original/game 共用 pd.ignore/original 索引的另一个仓库。 */
-const ENGINE = 'original/engine';
+/** 和 original/pixel-dungeon 共用 pd.ignore/original 索引的另一个仓库。 */
+const ENGINE = 'original/PD-classes';
 const HERO = 'src/com/example/Hero.java';
 const MOB = 'src/com/example/Mob.java';
 const ITEM = 'src/com/example/Item.java';
 const LINK = `/pd.ignore/${REPO}/${HERO}`;
 const MOB_LINK = `/pd.ignore/${REPO}/${MOB}`;
 const ENGINE_LINK = `/pd.ignore/${ENGINE}/${MOB}`;
-const REPO_DIR = 'pd.ignore/original/game';
+const REPO_DIR = 'pd.ignore/original/pixel-dungeon';
 const INDEX_DIR = 'pd.ignore/original/.codegraph';
 /** 原版两个仓库共用 pd.ignore/original 的索引，文件在索引里的路径前面多出仓库目录名。 */
-const indexed = (file: string, dir = 'game'): string => `${dir}/${file}`;
+const indexed = (file: string, dir = 'pixel-dungeon'): string => `${dir}/${file}`;
 /** 「清单和索引对不上」后面接的做法。 */
 const REGENERATE = '清单比索引旧，或者不是用这个索引生成的，先跑 pnpm run porting generate。';
 
@@ -171,7 +170,7 @@ const ACT_INTERACT = `${P}actInteract@18`;
 const heroFile = javaFileOf(`${REPO}:${HERO}`, HERO, HERO_NODES, HERO_TEXT).record;
 const mobFile = javaFileOf(`${REPO}:${MOB}`, MOB, MOB_NODES, MOB_TEXT).record;
 const itemFile = javaFileOf(`${REPO}:${ITEM}`, ITEM, ITEM_NODES, ITEM_TEXT).record;
-/** original/engine 里的 Mob.java：和 original/game 的 Mob.java 同名同内容，但是另一个仓库的条目。 */
+/** original/PD-classes 里的 Mob.java：和 original/pixel-dungeon 的 Mob.java 同名同内容，但是另一个仓库的条目。 */
 const engineMobFile = javaFileOf(`${ENGINE}:${MOB}`, MOB, MOB_NODES, MOB_TEXT).record;
 
 function repoOf(java: readonly LedgerJavaFile[], repo = REPO): LedgerRepo {
@@ -309,17 +308,17 @@ const normal = (): Upstream =>
   );
 
 interface Fixture {
-  /** 清单里 original/game 的 Java 文件；默认是 Hero、Mob、Item 三个。 */
+  /** 清单里 original/pixel-dungeon 的 Java 文件；默认是 Hero、Mob、Item 三个。 */
   readonly java?: readonly LedgerJavaFile[];
-  /** 清单里排在 original/game 后面的别的仓库；会在 pd.ignore/ 下建它们的目录。 */
+  /** 清单里排在 original/pixel-dungeon 后面的别的仓库；会在 pd.ignore/ 下建它们的目录。 */
   readonly repos?: readonly LedgerRepo[];
-  /** docs/research/ 下的文档：文件名 → 内容。 */
+  /** docs/research/original/ 下的文档：文件名 → 内容。 */
   readonly research?: Record<string, string>;
   /** src/ 下的源文件与测试文件：路径 → 内容。 */
   readonly sources?: Record<string, string>;
   /** docs/porting/exclude.json 的内容；默认是空数组。 */
   readonly exclude?: string;
-  /** pd.ignore/original/game 目录在不在；默认在。 */
+  /** pd.ignore/original/pixel-dungeon 目录在不在；默认在。 */
   readonly repoDir?: boolean;
   /** pd.ignore/original/.codegraph 目录在不在；默认在。 */
   readonly indexDir?: boolean;
@@ -356,7 +355,7 @@ function fixture(options: Fixture = {}): string {
   );
   write(root, 'docs/porting/exclude.json', options.exclude ?? '[]');
   for (const [name, text] of Object.entries(options.research ?? {}))
-    write(root, `docs/research/${name}`, text);
+    write(root, `docs/research/original/${name}`, text);
   for (const [path, text] of Object.entries(options.sources ?? {}))
     write(root, `src/${path}`, text);
   if (options.repoDir !== false) mkdirSync(join(root, REPO_DIR), { recursive: true });
@@ -374,7 +373,11 @@ afterEach(() => {
   vi.mocked(gitBlobs).mockReset();
   vi.mocked(headOf).mockReset();
   // 这三个是 vi.fn(原来的实现)，mockReset 回到原来的实现，也清掉没用的 mockImplementationOnce。
-  for (const mock of [vi.mocked(openMemberSource), vi.mocked(buildIndex), vi.mocked(pointedIdsOf)])
+  for (const mock of [
+    vi.mocked(openMemberSource),
+    vi.mocked(researchIndex),
+    vi.mocked(pointedIdsOf),
+  ])
     mock.mockReset();
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
@@ -419,6 +422,88 @@ const heroResearchWithClass = (fragment: string): string =>
 const ROW = `  ${REPO}  ${HERO}  `;
 
 describe('status 的互查：能算的时候', () => {
+  it('原版只算 original 下的调研，技术、共享、根目录及其它变体的文档都不计', async () => {
+    normal();
+    const root = fixture({ sources: { 'Hero.ts': READY_SOURCE } });
+    for (const dir of ['', 'technical/', 'shared/', 'espd/'])
+      write(root, `docs/research/${dir}hero.md`, heroResearchWithClass('ready:10-11'));
+    expect((await status(root)).code).toBe(1);
+    write(root, 'docs/research/original/hero.md', heroResearchWithClass('ready:10-11'));
+    expect((await status(root)).code).toBe(0);
+  });
+
+  it('先按整份清单解析声明，再按范围统计进度；不查其它文件、不覆盖整份进度', async () => {
+    normal();
+    const root = fixture({
+      sources: { 'Hero.ts': `${READY_SOURCE}`, 'Mob.ts': `// 对应 [Mob](${MOB_LINK}#act)。` },
+      exclude: JSON.stringify([{ repo: REPO, file: ITEM, reason: '不移植' }]),
+      research: { 'hero.md': heroResearchWithClass('ready:10-11') },
+    });
+    const full = await status(root);
+    expect(full.code).toBe(1);
+    const path = join(root, 'porting.ignore/coverage.json');
+    const before = readFileSync(path, 'utf8');
+    const part = await runStatus(root, () => {}, 'original', 'Hero.java');
+    expect(part.code).toBe(0);
+    expect(part.coverage?.items).toEqual(
+      full.coverage?.items.filter((item) => item.id.startsWith(`${REPO}:${HERO}#`)),
+    );
+    expect(part.coverage?.excluded).toEqual([]);
+    expect((await runStatus(root, () => {}, 'original', 'NoFile.java')).code).toBe(1);
+    expect(readFileSync(path, 'utf8')).toBe(before);
+    expect(readFileSync(join(root, 'porting.ignore/coverage.md'), 'utf8')).toBe(full.md);
+  });
+
+  it('同名 Java 只有明确指向 espd 的声明才计入 espd，互查和排除也只读自己的目录', async () => {
+    const target = `/pd.ignore/espd/${HERO}`;
+    const root = fixture({
+      sources: {
+        'Hero.ts': `// 对应 Hero.java、[原版](${LINK})、[参考](/pd.ignore/pixel-dungeon-gdx/${HERO})。`,
+      },
+      research: { 'hero.md': heroResearchWithClass('ready:10-11').replaceAll(LINK, target) },
+      exclude: JSON.stringify([{ repo: REPO, file: HERO, reason: '只排除原版' }]),
+    });
+    write(
+      root,
+      'upstream.lock.json',
+      JSON.stringify({ espd: { commit: COMMIT }, [REPO]: { commit: COMMIT } }),
+    );
+    const file = javaFileOf(`espd:${HERO}`, HERO, HERO_NODES, HERO_TEXT).record;
+    write(
+      root,
+      'porting.ignore/espd/ledger.json',
+      JSON.stringify({ repos: [repoOf([file], 'espd')] }),
+    );
+    write(root, 'docs/porting/espd/exclude.json', '[]');
+    write(root, 'pd.ignore/espd/.codegraph/codegraph.db', '');
+    upstream({ [HERO]: HERO_NODES }, { [HERO]: HERO_TEXT });
+    const check = () => runStatus(root, () => {}, 'espd');
+    const first = await check();
+    expect(first.code).toBe(0);
+    expect(first.coverage?.summary).toMatchObject({
+      untouched: file.items.length,
+      verified: 0,
+      excluded: 0,
+    });
+    write(root, 'src/mixed.ts', `// 对应 [原版](${LINK})、[简单发芽](${target}#ready:10-11)。`);
+    write(root, 'src/mixed.test.ts', `// 覆盖：[简单发芽](${target}#ready:10-11)。`);
+    expect((await check()).code).toBe(1);
+    write(
+      root,
+      'docs/research/espd/hero.md',
+      heroResearchWithClass('ready:10-11').replaceAll(LINK, target),
+    );
+    const result = await check();
+    expect(result.code).toBe(0);
+    expect(result.coverage?.summary).toMatchObject({ tested: 1, verified: 1, started: 0 });
+    write(
+      root,
+      'docs/porting/espd/exclude.json',
+      JSON.stringify([{ repo: REPO, file: HERO, reason: '跨变体' }]),
+    );
+    expect((await check()).coverage?.errors.join(' ')).toContain('不属于 espd');
+  });
+
   it('已移植或已验证的条目都被调研文档指到时互查通过，退出 0；终端和 coverage.md 末尾各有一段', async () => {
     normal();
     const root = fixture({
@@ -576,7 +661,7 @@ describe('status 的互查：算不了的时候退出 1，错误里写明哪个�
     const run = await status(root);
     expect(run.code).toBe(1);
     expect(run.text).toContain(
-      `  算不了互查：${REPO} 的仓库目录 pd.ignore/${REPO} 不存在。按 README「目录」一节准备它。`,
+      `  算不了互查：${REPO} 的仓库目录 pd.ignore/${REPO} 不存在。按 DEV.md「目录」一节准备它。`,
     );
     expect(run.lines.at(-1)).toBe(FAILING);
     // 目录都没有，不去开索引。
@@ -743,7 +828,7 @@ describe('status 的互查：算不了的时候退出 1，错误里写明哪个�
 
   it('打开索引、读钉住提交时出了错：这个仓库报算不了互查，别的仓库照算，退出 1', async () => {
     upstream(
-      { [indexed(HERO)]: HERO_NODES, [indexed(MOB, 'engine')]: MOB_NODES },
+      { [indexed(HERO)]: HERO_NODES, [indexed(MOB, 'PD-classes')]: MOB_NODES },
       { [HERO]: HERO_TEXT, [MOB]: MOB_TEXT },
     );
     const real = await actualMembers.openMemberSource();
@@ -773,7 +858,7 @@ describe('status 的互查：算不了的时候退出 1，错误里写明哪个�
     // 兜底的错误也带着做法：这不是准备仓库或索引能解决的，要原样反馈。
     const error = `算不了互查：${REPO}：读索引或钉住提交时出错：读不了 codegraph.db。这不是准备仓库或索引能解决的问题：把这条错误原样记下来，反馈给维护这套脚本的人。`;
     expect(run.coverage?.errors).toEqual([error]);
-    // original/engine 照算：它的 act 已移植、没有调研文档指到，类 Mob 的成员有已移植的、类声明也没被指到，
+    // original/PD-classes 照算：它的 act 已移植、没有调研文档指到，类 Mob 的成员有已移植的、类声明也没被指到，
     // 都数在标题的个数里（结果丢了的话是 0 个）。有问题时这一段只有标题和最后一句，不列条目。
     const verdict =
       '共 2 个条目没有被调研文档指到；清单和索引对不上，或者算不了互查，见上面的错误，互查不通过。';
@@ -868,7 +953,7 @@ describe('status 的互查：不是读索引、读钉住提交时出的错原样
   it('建不起本仓库文档的索引（读不了文档，或者工具自己的缺陷）时不记成算不了互查', async () => {
     normal();
     const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE } });
-    vi.mocked(buildIndex).mockImplementationOnce(() => {
+    vi.mocked(researchIndex).mockImplementationOnce(() => {
       throw new TypeError('工具自己的缺陷');
     });
     await expect(runStatus(root, () => {})).rejects.toThrow('工具自己的缺陷');

@@ -8,7 +8,8 @@ import { readJson } from './json.ts';
 import { shortCommit } from './report.ts';
 import { isCoverageFile, isLedger, coverageShapeErrors, ledgerShapeErrors } from './shape.ts';
 import type { CoverageFile, Ledger } from './types.ts';
-import { originalRepos, type RepoPin } from './upstream.ts';
+import { gameRepos, type RepoPin } from './upstream.ts';
+import { variantFlag, type Game } from './selection.ts';
 
 /** 生成物所在的目录，在仓库根，不进版本库。 */
 export const OUTPUT_DIR = 'porting.ignore';
@@ -19,35 +20,53 @@ export const COVERAGE_MD = 'coverage.md';
 /** 文件形状不对时，在终端最多列这么多条，其余只报个数。 */
 const MAX_REPORTED = 20;
 
+export function outputDir(game: Game): string {
+  return game === 'original' ? OUTPUT_DIR : `${OUTPUT_DIR}/${game}`;
+}
+
 /** 读清单并核对它与 upstream.lock.json 钉住的提交一致；有问题时把原因记进 errors，返回 null。 */
-export function loadLedger(repoRoot: string, errors: string[]): Ledger | null {
-  const raw = readGenerated(repoRoot, LEDGER_JSON, errors);
+export function loadLedger(
+  repoRoot: string,
+  errors: string[],
+  game: Game = 'original',
+): Ledger | null {
+  const raw = readGenerated(repoRoot, LEDGER_JSON, errors, game);
   if (raw === undefined) return null;
   // 交回去的就是读进来的那个对象，不另外重建一个只留已知字段的：show --json 输出的是文件里原有的内容。
-  if (isLedger(raw)) return checkCommits(raw, originalRepos(loadLock(repoRoot), repoRoot), errors);
+  if (isLedger(raw))
+    return checkCommits(raw, gameRepos(loadLock(repoRoot), repoRoot, game), errors, game);
   errors.push(
-    ...shapeErrors(LEDGER_JSON, ledgerShapeErrors(raw), '先重新跑 pnpm run porting generate'),
+    ...shapeErrors(LEDGER_JSON, ledgerShapeErrors(raw), '先重新跑 pnpm run porting generate', game),
   );
   return null;
 }
 
 /** 读覆盖率文件。只核对形状；它和现在这份清单对不对得上，由用它的命令自己核对。 */
-export function loadCoverage(repoRoot: string, errors: string[]): CoverageFile | null {
-  const raw = readGenerated(repoRoot, COVERAGE_JSON, errors);
+export function loadCoverage(
+  repoRoot: string,
+  errors: string[],
+  game: Game = 'original',
+): CoverageFile | null {
+  const raw = readGenerated(repoRoot, COVERAGE_JSON, errors, game);
   if (raw === undefined) return null;
   if (isCoverageFile(raw)) return raw;
   errors.push(
-    ...shapeErrors(COVERAGE_JSON, coverageShapeErrors(raw), '先重新跑 pnpm run porting status'),
+    ...shapeErrors(
+      COVERAGE_JSON,
+      coverageShapeErrors(raw),
+      '先重新跑 pnpm run porting status',
+      game,
+    ),
   );
   return null;
 }
 
 /** 读 porting.ignore/ 下的一个 JSON 文件；文件缺了或不是 JSON 时记一条错误，返回 undefined。 */
-function readGenerated(repoRoot: string, file: string, errors: string[]): unknown {
-  const path = join(repoRoot, OUTPUT_DIR, file);
+function readGenerated(repoRoot: string, file: string, errors: string[], game: Game): unknown {
+  const path = join(repoRoot, outputDir(game), file);
   if (!existsSync(path)) {
     errors.push(
-      `没有 ${OUTPUT_DIR}/${file}，先跑 pnpm run porting ${file === LEDGER_JSON ? 'generate' : 'status'}。`,
+      `没有 ${outputDir(game)}/${file}，先跑 pnpm run porting ${file === LEDGER_JSON ? 'generate' : 'status'}${variantFlag(game)}。`,
     );
     return undefined;
   }
@@ -60,17 +79,29 @@ function readGenerated(repoRoot: string, file: string, errors: string[]): unknow
 }
 
 /** 形状不对时记的错误：逐条列出，最后一句说该怎么做。 */
-function shapeErrors(file: string, problems: readonly string[], redo: string): string[] {
+function shapeErrors(
+  file: string,
+  problems: readonly string[],
+  redo: string,
+  game: Game,
+): string[] {
   const lines = problems.slice(0, MAX_REPORTED).map((problem) => `${file} 的形状不对：${problem}`);
   if (problems.length > MAX_REPORTED) lines.push(`……共 ${problems.length} 条。`);
-  lines.push(`${OUTPUT_DIR}/${file} 的形状不对，${redo}。`);
+  lines.push(`${outputDir(game)}/${file} 的形状不对，${redo}${variantFlag(game)}。`);
   return lines;
 }
 
 /** 清单里的提交要和 upstream.lock.json 钉住的一致；不一致时清单过期了，不能用。 */
-function checkCommits(ledger: Ledger, pins: readonly RepoPin[], report: string[]): Ledger | null {
+function checkCommits(
+  ledger: Ledger,
+  pins: readonly RepoPin[],
+  report: string[],
+  game: Game,
+): Ledger | null {
   const listed = new Map(ledger.repos.map((repo) => [repo.repo, repo.commit]));
-  const regenerate = '清单过期了，重新跑 pnpm run porting generate。';
+  const regenerate = `清单过期了，重新跑 pnpm run porting generate${variantFlag(game)}。`;
+  if (ledger.repos.length === 0 || listed.size !== ledger.repos.length)
+    report.push(`${game} 的清单为空或仓库重复，${regenerate}`);
   for (const pin of pins) {
     const commit = listed.get(pin.repo);
     if (commit === undefined) report.push(`清单里没有 ${pin.repo}，${regenerate}`);

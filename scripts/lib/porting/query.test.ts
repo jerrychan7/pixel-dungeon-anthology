@@ -1,9 +1,9 @@
 // query.ts 的三条子命令：在临时目录里放一份小的清单、覆盖率和 upstream.lock.json，读文件时真的核对形状。
 // 前面几组直接调 runQuery；最后一组用子进程跑 scripts/porting.ts，确认入口把子命令分派过来、用法里列着它们。
-import { type SpawnSyncReturns, spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, type SpawnSyncReturns, spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, dirname, join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { excludeIds } from './exclude.ts';
 import { isTypeKind } from '../refs/kinds.ts';
@@ -14,8 +14,8 @@ import type { ClaimSource, CoverageFile, ExcludeEntry, Ledger } from './types.ts
 
 const script = join(import.meta.dirname, '..', '..', 'porting.ts');
 
-const GAME = 'original/game';
-const MOD = 'original/mod';
+const GAME = 'original/pixel-dungeon';
+const MOD = 'original/PD-classes';
 const GAME_COMMIT = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555';
 const MOD_COMMIT = 'bbbb2222cccc3333dddd4444eeee5555ffff6666';
 const OTHER_COMMIT = 'cccc3333dddd4444eeee5555ffff666677778888';
@@ -183,7 +183,7 @@ const HERO_ITEMS: readonly Entry[] = [
   }),
 ];
 
-/** 两个仓库：original/game 有 Hero.java 与 Shared.java，original/mod 有同路径的 Shared.java 和一个解析不出条目的文件。 */
+/** 两个仓库：original/pixel-dungeon 有 Hero.java 与 Shared.java，original/PD-classes 有同路径的 Shared.java 和一个解析不出条目的文件。 */
 const LEDGER: Entry = {
   repos: [
     {
@@ -211,7 +211,7 @@ const LEDGER: Entry = {
   ],
 };
 
-/** ready 有一条「对应」声明；枚举 Kind 和它的 label 有「覆盖」声明；original/game 的 Shared 被排除。 */
+/** ready 有一条「对应」声明；枚举 Kind 和它的 label 有「覆盖」声明；original/pixel-dungeon 的 Shared 被排除。 */
 const PORTED: ClaimSource = { file: 'src/hero/Hero.ts', line: 3, col: 7, marker: '对应' };
 const TESTED: ClaimSource = { file: 'src/hero/Kind.test.ts', line: 1, col: 5, marker: '覆盖' };
 const HITS: readonly Hit[] = [
@@ -247,7 +247,7 @@ function coverageJson(value: unknown = LEDGER, hits: readonly Hit[] = HITS): str
 const COVERAGE: unknown = JSON.parse(coverageJson());
 
 const HERO_HEAD = [
-  'original/game（提交 aaaa111）',
+  'original/pixel-dungeon（提交 aaaa111）',
   'src/com/example/Hero.java：行数 40；类型 2、方法 3、属性 5；字段 2、常量 1、枚举常量 2；匿名类 0、匿名方法 0。',
 ];
 const HERO_BODY = [
@@ -263,7 +263,7 @@ const HERO_BODY = [
   '    `label` L33–34 `public String label()`',
 ];
 const MOD_SHARED_LINES = [
-  'original/mod（提交 bbbb222）',
+  'original/PD-classes（提交 bbbb222）',
   'src/com/example/Shared.java：行数 9；类型 1、方法 0、属性 0；字段 0、常量 0、枚举常量 0；匿名类 0、匿名方法 0。',
   '类 `Shared` L1–9',
 ];
@@ -279,31 +279,13 @@ const PENDING_DEFAULT = [
   `${GAME}  ${HERO}  枚举常量 \`ICE\` L32  未开始`,
   `${MOD}  ${SHARED}  类 \`Shared\` L1–9  未开始`,
 ];
-/** 其中 original/game 的 Hero.java 占前七条，original/mod 的 Shared.java 是最后一条。 */
+/** 其中 original/pixel-dungeon 的 Hero.java 占前七条，original/PD-classes 的 Shared.java 是最后一条。 */
 const HERO_PENDING = 7;
 
 let root: string;
-let env: NodeJS.ProcessEnv;
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'porting-query-'));
-  // 脚本用 `git --no-optional-locks -C <目录> rev-parse --show-toplevel` 找仓库根。测试目录不是 git 仓库，
-  // 所以在 PATH 前面放一个假的 git：只回答这一条命令，别的命令一律失败。
-  mkdirSync(join(root, 'bin'));
-  writeFileSync(
-    join(root, 'bin', 'git'),
-    [
-      '#!/bin/sh',
-      'case "$*" in',
-      '  *" rev-parse --show-toplevel") echo "$3"; exit 0 ;;',
-      'esac',
-      'echo "测试用的假 git 不支持这条命令：git $*" >&2',
-      'exit 1',
-      '',
-    ].join('\n'),
-  );
-  chmodSync(join(root, 'bin', 'git'), 0o755);
-  env = { ...process.env, PATH: `${join(root, 'bin')}${delimiter}${process.env.PATH ?? ''}` };
   write(
     'upstream.lock.json',
     JSON.stringify({
@@ -331,7 +313,8 @@ function remove(rel: string): void {
 
 /** 在临时仓库的根目录用子进程跑真实的脚本。要启动一个 Node 进程并加载 TypeScript 的解析器，大约一秒。 */
 function run(...args: string[]): SpawnSyncReturns<string> {
-  return spawnSync(process.execPath, [script, ...args], { cwd: root, env, encoding: 'utf8' });
+  execFileSync('git', ['init', '--quiet', root]);
+  return spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: 'utf8' });
 }
 
 /** 在进程里直接调 runQuery：stdout 与 stderr 各收进一个数组。at 是当仓库根用的目录。 */
@@ -549,7 +532,7 @@ describe('show', () => {
     const result = query('show', [HERO]);
     expect(result.code).toBe(1);
     expect(result.err).toEqual([
-      '错误：清单里 original/game 的提交（aaaa111）和 upstream.lock.json 钉住的（cccc333）不一样，清单过期了，重新跑 pnpm run porting generate。',
+      '错误：清单里 original/pixel-dungeon 的提交（aaaa111）和 upstream.lock.json 钉住的（cccc333）不一样，清单过期了，重新跑 pnpm run porting generate。',
     ]);
   });
 });
@@ -690,7 +673,7 @@ describe('pending', () => {
     );
     expect(query('pending', ['--repo', MOD]).out).toEqual(PENDING_DEFAULT.slice(HERO_PENDING));
     expect(query('pending', ['--repo', GAME]).out).toEqual(PENDING_DEFAULT.slice(0, HERO_PENDING));
-    // 路径在范围内、但没有未开始的条目：original/game 的 Shared 已经排除。
+    // 路径在范围内、但没有未开始的条目：original/pixel-dungeon 的 Shared 已经排除。
     expect(query('pending', ['--repo', GAME, '--pkg', SHARED]).out).toEqual(['没有符合条件的条目']);
   });
 
@@ -734,7 +717,7 @@ describe('pending', () => {
     expect(repo.code).toBe(1);
     expect(repo.out).toEqual([]);
     expect(repo.err).toEqual([
-      '没有这个仓库：original/nope。清单里有：original/game、original/mod。',
+      '没有这个仓库：original/nope。清单里有：original/pixel-dungeon、original/PD-classes。',
     ]);
     const pkg = query('pending', ['--pkg', 'src/nope']);
     expect(pkg.code).toBe(1);
@@ -790,7 +773,7 @@ describe('pending', () => {
     expect(result.code).toBe(1);
     expect(result.out).toEqual([]);
     expect(result.err).toEqual([
-      'coverage.json 里 original/game 的提交和清单不一样。coverage.json 不是按现在这份清单算的，重新跑 pnpm run porting status。',
+      'coverage.json 里 original/pixel-dungeon 的提交和清单不一样。coverage.json 不是按现在这份清单算的，重新跑 pnpm run porting status。',
     ]);
   });
 
@@ -830,8 +813,46 @@ describe('pending', () => {
     const result = query('pending');
     expect(result.code).toBe(1);
     expect(result.err).toEqual([
-      '错误：清单里 original/game 的提交（aaaa111）和 upstream.lock.json 钉住的（cccc333）不一样，清单过期了，重新跑 pnpm run porting generate。',
+      '错误：清单里 original/pixel-dungeon 的提交（aaaa111）和 upstream.lock.json 钉住的（cccc333）不一样，清单过期了，重新跑 pnpm run porting generate。',
     ]);
+  });
+});
+
+describe('查询变体与范围', () => {
+  it('抽出变体选项之前检查缺值，不让后面的参数补位', () => {
+    expect(query('find', ['--limit', '--variant', 'espd', '1', 'Hero']).code).toBe(2);
+    expect(query('pending', ['--variant', 'espd', '--pkg', '--json']).code).toBe(2);
+    expect(query('pending', ['--all', '--variant', 'espd']).code).toBe(2);
+    expect(query('pending', ['--variant', 'gdx']).code).toBe(2);
+  });
+
+  it('show、find、pending 都只查范围内的条目，pending 仍按全量清单验证进度', () => {
+    expect(query('show', [HERO, '--scope', 'Shared.java']).code).toBe(1);
+    expect(query('show', [HERO, '--scope', 'com.example']).out).toEqual(query('show', [HERO]).out);
+    expect(query('find', ['Shared', '--scope', 'Hero.java']).code).toBe(1);
+    expect(query('pending', ['--scope=Hero.java']).out).toEqual(
+      PENDING_DEFAULT.slice(0, HERO_PENDING),
+    );
+    expect(query('pending', ['--scope', 'NoSuch.java']).code).toBe(1);
+    expect(query('pending', ['--variant', 'espd']).err.join(' ')).toContain(
+      'generate --variant espd',
+    );
+  });
+
+  it('同名文件按变体查，不能拿原版的清单或状态代替', () => {
+    const repo = ledgerOf(LEDGER).repos[0];
+    const espd = JSON.parse(JSON.stringify({ repos: [repo] }).replaceAll(GAME, 'espd')) as unknown;
+    write('upstream.lock.json', JSON.stringify({ espd: { commit: GAME_COMMIT } }));
+    write('porting.ignore/espd/ledger.json', JSON.stringify(espd));
+    write('porting.ignore/espd/coverage.json', coverageJson(espd, []));
+    const flags = ['--variant', 'espd', '--scope', 'Hero.java'];
+    expect(query('show', [...flags, HERO]).out[0]).toContain('espd');
+    expect(query('find', ['ready', ...flags]).out[0]).toContain('espd');
+    expect(query('pending', flags).out).toHaveLength(HERO_ITEMS.length);
+    write('porting.ignore/espd/coverage.json', coverageJson());
+    expect(query('pending', flags).err[0]).toContain('status --variant espd');
+    write('porting.ignore/espd/ledger.json', JSON.stringify(LEDGER));
+    expect(query('find', ['ready', ...flags]).err[0]).toContain('generate --variant espd');
   });
 });
 

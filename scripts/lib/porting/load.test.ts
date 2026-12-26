@@ -7,7 +7,7 @@ import { COVERAGE_JSON, LEDGER_JSON, loadCoverage, loadLedger, OUTPUT_DIR } from
 
 const COMMIT = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555';
 const OTHER = 'ffff0000ffff0000ffff0000ffff0000ffff0000';
-const REPO = 'original/game';
+const REPO = 'original/pixel-dungeon';
 const FILE = 'src/com/example/Hero.java';
 const PREFIX = `${REPO}:${FILE}`;
 /** 一份最小的清单：一个仓库，一个文件，一个类。 */
@@ -211,10 +211,10 @@ describe('loadLedger', () => {
   });
 
   it('锁里钉住的仓库清单里没有、清单里的仓库锁里没有：都算过期', () => {
-    lock({ [REPO]: { commit: COMMIT }, 'original/other': { commit: OTHER } });
+    lock({ [REPO]: { commit: COMMIT }, 'original/PD-classes': { commit: OTHER } });
     put(LEDGER);
     expect(loadLedger(root, errors)).toBeNull();
-    expect(errors).toEqual([`清单里没有 original/other，${STALE}`]);
+    expect(errors).toEqual([`清单里没有 original/PD-classes，${STALE}`]);
 
     errors = [];
     lock({ [REPO]: { commit: COMMIT } });

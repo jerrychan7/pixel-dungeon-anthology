@@ -1,18 +1,10 @@
 // scripts/porting.ts 的命令行入口：用子进程跑真实的脚本。仓库是临时目录，清单是手写的小样本，不依赖真实的上游仓库。
 // 例外是 status 里有已移植或已验证条目的几条：status 从此还要互查调研文档，要开 pd.ignore/ 下的索引、读钉住提交里的文件内容，
 // 子进程里造不出这些，所以在进程内跑 runStatus，索引和 git 换成假的（见 statusInProcess）。
-import { type SpawnSyncReturns, spawnSync } from 'node:child_process';
-import {
-  chmodSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { execFileSync, type SpawnSyncReturns, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, dirname, join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   type IndexFileRecord,
@@ -22,6 +14,8 @@ import {
 } from '../refs/index-reader.ts';
 import { contentHash, gitBlobs, gitTree, pinnedState } from '../refs/lock.ts';
 import { recreateIndexRemedy } from '../refs/index-problems.ts';
+import { reposOf } from '../variants.ts';
+import { GAMES } from './selection.ts';
 import { runGenerate, runStatus, type Write } from './cli.ts';
 import { summaryJsonOf } from './coverage-report.ts';
 
@@ -40,7 +34,7 @@ vi.mock('../refs/lock.ts', async (loadOriginal) => {
 const script = join(import.meta.dirname, '..', '..', 'porting.ts');
 
 const COMMIT = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555';
-const REPO = 'original/game';
+const REPO = 'original/pixel-dungeon';
 const FILE = 'src/com/example/Hero.java';
 const LINK = `/pd.ignore/${REPO}/${FILE}`;
 const PREFIX = `${REPO}:${FILE}`;
@@ -120,27 +114,11 @@ const LEDGER = {
 };
 
 let root: string;
-let env: NodeJS.ProcessEnv;
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'porting-cli-'));
-  // 脚本用 `git --no-optional-locks -C <目录> rev-parse --show-toplevel` 找仓库根。测试目录不是 git 仓库，
-  // 所以在 PATH 前面放一个假的 git：只回答这一条命令，别的命令一律失败。
-  mkdirSync(join(root, 'bin'));
-  writeFileSync(
-    join(root, 'bin', 'git'),
-    [
-      '#!/bin/sh',
-      'case "$*" in',
-      '  *" rev-parse --show-toplevel") echo "$3"; exit 0 ;;',
-      'esac',
-      'echo "测试用的假 git 不支持这条命令：git $*" >&2',
-      'exit 1',
-      '',
-    ].join('\n'),
-  );
-  chmodSync(join(root, 'bin', 'git'), 0o755);
-  env = { ...process.env, PATH: `${join(root, 'bin')}${delimiter}${process.env.PATH ?? ''}` };
+  // 入口用 git rev-parse 找根目录。Windows 不能把 PATH 里的 shell 脚本当 git 执行。
+  execFileSync('git', ['init', '--quiet', root]);
   write('upstream.lock.json', JSON.stringify({ [REPO]: { commit: COMMIT } }));
   write('porting.ignore/ledger.json', JSON.stringify(LEDGER));
   write('docs/porting/exclude.json', '[]');
@@ -156,7 +134,7 @@ afterEach(() => {
 
 /** 在临时仓库的根目录跑脚本。要启动一个 Node 进程并加载 TypeScript 的解析器，大约一秒。 */
 function run(...args: string[]): SpawnSyncReturns<string> {
-  return spawnSync(process.execPath, [script, ...args], { cwd: root, env, encoding: 'utf8' });
+  return spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: 'utf8' });
 }
 
 function write(rel: string, text: string): void {
@@ -237,21 +215,21 @@ const HERO_JAVA = [
 
 /**
  * 在进程内跑 status，输出按 scripts/porting.ts 的 status 拼：--json 时 stdout 只有汇总的 JSON，文字汇总在 stderr。
- * 先把互查要的东西备好：pd.ignore/original/game 和索引的目录、一篇指到声明过的条目的调研文档、假的索引和 git。
+ * 先把互查要的东西备好：pd.ignore/original/pixel-dungeon 和索引的目录、一篇指到声明过的条目的调研文档、假的索引和 git。
  */
 async function statusInProcess(
   json = false,
 ): Promise<{ status: number; stdout: string; stderr: string }> {
-  mkdirSync(join(root, 'pd.ignore/original/game'), { recursive: true });
+  mkdirSync(join(root, 'pd.ignore/original/pixel-dungeon'), { recursive: true });
   mkdirSync(join(root, 'pd.ignore/original/.codegraph'), { recursive: true });
   // 打开索引之前先看 .codegraph/codegraph.db 在不在；索引是假的，库文件放一个空的就行。
   writeFileSync(join(root, 'pd.ignore/original/.codegraph/codegraph.db'), '');
   // 类的成员有已移植的，类声明自己也要被指到（docs/porting/README.md「统计覆盖率」）。
   write(
-    'docs/research/hero.md',
+    'docs/research/original/hero.md',
     `# Hero\n\n见 [Hero.java](${LINK}#Hero)、[方法](${LINK}#ready:10-11,actInteract)。\n`,
   );
-  const indexed = `game/${FILE}`;
+  const indexed = `pixel-dungeon/${FILE}`;
   vi.mocked(openIndex).mockResolvedValue({
     files: () => [{ path: indexed, contentHash: null }],
     file: (path) => (path === indexed ? { path, contentHash: null } : null),
@@ -304,7 +282,7 @@ describe('用法', () => {
     ])
       expect(lines).toContain(line);
     expect(lines[0]).toBe(
-      '移植清单：从钉住的原版 Java 源码列出全部可搬运项，再从我方源码与测试的文件头统计进度。',
+      '移植清单：从钉住的 Java 源码列出全部可搬运项，再从我方源码与测试的文件头统计进度。',
     );
     for (const heading of ['选项：', '退出码：', '示例：']) expect(lines).toContain(heading);
     expect(result.stdout).toContain('--limit <n>');
@@ -316,7 +294,7 @@ describe('用法', () => {
     const lines = run('help').stdout.trimEnd().split('\n');
     // 两条说明各占一行，没有折成两行。
     expect(lines).toContain(
-      '          读清单与 src/ 下源文件、测试文件开头的声明，写 porting.ignore/coverage.json 与 coverage.md，在终端打印汇总，并互查已移植或已验证的条目有没有被 docs/research/ 下的调研文档指到。',
+      '          读清单与 src/ 下源文件、测试文件开头的声明，写覆盖率并打印汇总，互查已移植或已验证的条目有没有被 docs/research/<变体>/ 下的调研文档指到。',
     );
     expect(lines).toContain(
       '  1  有错误：找不到文件或条目；读不了数据（清单、覆盖率文件缺失或形状不对）；status 的汇总里有错误（清单过期、接不上的声明等），或者互查不通过（有已移植或已验证的条目没被调研文档指到、清单和索引对不上、算不了互查）。',
@@ -387,7 +365,7 @@ describe('generate', () => {
   async function generateInProcess(): Promise<{ status: number; lines: string[] }> {
     write('upstream.lock.json', JSON.stringify({ [REPO]: entry(COMMIT) }));
     const lines: string[] = [];
-    const status = await runGenerate(root, (line) => lines.push(line));
+    const { code: status } = await runGenerate(root, (line) => lines.push(line));
     return { status, lines };
   }
 
@@ -404,12 +382,29 @@ describe('generate', () => {
     return {
       files: () => records,
       file: (path) => records.find((record) => record.path === path) ?? null,
-      nodesIn: (path) => (path === `game/${FILE}` ? HERO_NODES : []),
+      nodesIn: (path) => (path === `pixel-dungeon/${FILE}` ? HERO_NODES : []),
       nodesInFiles: (paths) =>
-        new Map(paths.map((path) => [path, path === `game/${FILE}` ? HERO_NODES : []])),
+        new Map(paths.map((path) => [path, path === `pixel-dungeon/${FILE}` ? HERO_NODES : []])),
       close: () => {},
     };
   }
+
+  it('局部 generate 只预览选中的文件，不写清单；范围外的缺失节点不阻塞预览', async () => {
+    write('upstream.lock.json', JSON.stringify({ [REPO]: entry(COMMIT) }));
+    pinnedClean();
+    vi.mocked(gitTree).mockReturnValue([FILE, OTHER]);
+    vi.mocked(openIndex).mockResolvedValue(
+      standInIndex([{ path: `pixel-dungeon/${FILE}`, contentHash: contentHash(HERO_JAVA) }]),
+    );
+    const preview = (scope: string) => runGenerate(root, () => {}, 'original', scope);
+    expect(await preview('Hero.java')).toEqual({ code: 0 });
+    expect(await preview('NoSuch.java')).toEqual({ code: 1, empty: true });
+    expect(await preview('Other.java')).toEqual({ code: 1 });
+    expect(readFileSync(join(root, 'porting.ignore/ledger.json'), 'utf8')).toBe(
+      JSON.stringify(LEDGER),
+    );
+    expect(ledgerWritten()).toEqual([true, false]);
+  });
 
   it('upstream.lock.json 的 commit 不是 40 位小写十六进制时退出 1，报错里带着条目的键，不写清单', () => {
     forgetLedger();
@@ -431,7 +426,7 @@ describe('generate', () => {
     const result = run('generate');
     expect(result.status).toBe(1);
     expect(result.stdout).toContain(
-      'upstream.lock.json 里没有 original/ 开头的仓库，没有东西可以盘点。',
+      'upstream.lock.json 里没有 original 的仓库，没有东西可以盘点。',
     );
     expect(ledgerWritten()).toEqual([false, false]);
   });
@@ -461,7 +456,10 @@ describe('generate', () => {
     vi.mocked(gitTree).mockReturnValue([FILE, OTHER]);
     vi.mocked(openIndex).mockResolvedValue(
       standInIndex([
-        { path: `game/${FILE}`, contentHash: contentHash(`${HERO_JAVA}\n// 多出来的一行\n`) },
+        {
+          path: `pixel-dungeon/${FILE}`,
+          contentHash: contentHash(`${HERO_JAVA}\n// 多出来的一行\n`),
+        },
       ]),
     );
     const { status, lines } = await generateInProcess();
@@ -492,7 +490,7 @@ describe('generate', () => {
     write('porting.ignore/ledger.md', oldMd);
     pinnedClean();
     vi.mocked(openIndex).mockResolvedValue(
-      standInIndex([{ path: `game/${FILE}`, contentHash: null }]),
+      standInIndex([{ path: `pixel-dungeon/${FILE}`, contentHash: null }]),
     );
     const { status, lines } = await generateInProcess();
     expect(status).toBe(1);
@@ -515,7 +513,7 @@ describe('generate', () => {
     forgetLedger();
     pinnedClean();
     vi.mocked(openIndex).mockResolvedValue(
-      standInIndex([{ path: `game/${FILE}`, contentHash: contentHash(HERO_JAVA) }]),
+      standInIndex([{ path: `pixel-dungeon/${FILE}`, contentHash: contentHash(HERO_JAVA) }]),
     );
     const { status, lines } = await generateInProcess();
     expect(status).toBe(0);
@@ -531,6 +529,40 @@ describe('generate', () => {
 });
 
 describe('status', () => {
+  it('--all 不把缺清单的变体报成已完成，也不把参考仓库当移植目标', () => {
+    const result = run('status', '--all', '--json');
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('generate --variant espd');
+    expect(JSON.parse(result.stdout)).toMatchObject({
+      variants: GAMES.map((variant) =>
+        variant === 'original'
+          ? { variant, code: 0, summary: { untouched: 5 } }
+          : { variant, code: 1, summary: null },
+      ),
+    });
+    expect(result.stdout).not.toContain('gdx');
+  });
+
+  it('--all --scope 部分变体为空时只统计命中的变体，全部为空才报错', () => {
+    const lock: Record<string, { commit: string }> = { [REPO]: { commit: COMMIT } };
+    for (const game of GAMES) {
+      if (game === 'original') continue;
+      const repo = reposOf(game)[0];
+      if (repo === undefined) throw new Error(game);
+      lock[repo] = { commit: COMMIT };
+      write(`porting.ignore/${game}/ledger.json`, JSON.stringify(LEDGER).replaceAll(REPO, repo));
+      write(`docs/porting/${game}/exclude.json`, '[]');
+    }
+    write('upstream.lock.json', JSON.stringify(lock));
+    const result = run('status', '--all', '--scope', '/pd.ignore/espd/src', '--json');
+    expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout)).toMatchObject({
+      variants: [{ variant: 'espd', code: 0, summary: { untouched: 5 } }],
+    });
+    expect(run('status', '--all', '--scope', 'NoSuch.java').status).toBe(1);
+    expect(existsSync(join(root, 'porting.ignore/espd/coverage.json'))).toBe(false);
+  });
+
   it('没有清单时退出 1，并说先跑 generate', () => {
     rmSync(join(root, 'porting.ignore'), { recursive: true });
     const result = run('status');
@@ -574,7 +606,7 @@ describe('status', () => {
     const result = run('status');
     expect(result.status).toBe(1);
     expect(result.stdout).toContain(
-      '第 1 条没有命中任何条目：original/game/src/com/example/Hero.java 的 nope',
+      '第 1 条没有命中任何条目：original/pixel-dungeon/src/com/example/Hero.java 的 nope',
     );
     expect(result.stdout).toContain('第 2 条的 reason 应该是非空的字符串，现在是缺的');
   });
@@ -671,7 +703,7 @@ describe('status', () => {
     expect(result.stdout).toContain('src/hero/Hero.ts:1:7');
     expect(result.stdout).toContain('里找不到条目：nope');
     expect(result.stdout).toContain(
-      '清单里没有这个文件：/pd.ignore/original/game/src/com/example/Mob.java',
+      '清单里没有这个文件：/pd.ignore/original/pixel-dungeon/src/com/example/Mob.java',
     );
   });
 

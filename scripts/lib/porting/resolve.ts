@@ -4,7 +4,9 @@
 // 怎么挑在 scripts/lib/refs/select.ts 里。这里留着的只有两样：「含 a()、b()」这种写法的解析（见 headers.ts），
 // 以及把挑的时候记下的问题拼成报错的句子。
 import { resolveLinkTarget } from '../refs/links.ts';
-import { UPSTREAM_DIR } from '../refs/lock.ts';
+import { splitUpstreamPath, UPSTREAM_DIR } from '../refs/lock.ts';
+import { matchesScope, variantOf } from '../variants.ts';
+import type { Game } from './selection.ts';
 import { selectItems, selectLineRange, selectName } from '../refs/select.ts';
 import type { FragmentSelection, SelectionProblem } from '../refs/select.ts';
 import type { ParsedRef } from './headers.ts';
@@ -33,6 +35,31 @@ export interface Lookup {
   locate(ref: ParsedRef, sourceRel: string): Place;
   /** 从一个清单文件的条目里挑出引用指到的那些。 */
   select(file: LedgerJavaFile, ref: ParsedRef): Selection;
+}
+
+/** 没写仓库键的旧声明只属于原版。先在全量清单找裸路径，不能让范围碰巧把重名文件筛成唯一一个。 */
+export function includesRef(
+  ref: ParsedRef,
+  source: string,
+  lookup: Lookup,
+  game: Game,
+  scope?: string,
+): boolean {
+  const path =
+    ref.form === 'link'
+      ? resolveLinkTarget(source, ref.path).repoRel
+      : `${UPSTREAM_DIR}/${ref.path.replace(/^\//, '').replace(/^pd\.ignore\//, '')}`;
+  const target = path === undefined ? null : splitUpstreamPath(path);
+  if (target && variantOf(target.repoKey) !== undefined)
+    return (
+      variantOf(target.repoKey) === game && matchesScope(target.repoKey, target.filePath, scope)
+    );
+  if (game !== 'original') return false;
+  if (scope === undefined) return true;
+  const place = lookup.locate(ref, source);
+  return place.kind === 'found'
+    ? matchesScope(place.located.repo, place.located.file.file, scope)
+    : matchesScope('', ref.path, scope);
 }
 
 export function createLookup(ledger: Ledger): Lookup {

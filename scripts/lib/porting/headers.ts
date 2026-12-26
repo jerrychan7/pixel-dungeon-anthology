@@ -41,6 +41,7 @@ export interface ClaimLine extends HeaderLine {
 /** 没有采信的一行；reason 说明为什么没有采信。 */
 export interface SkippedLine extends HeaderLine {
   readonly reason: string;
+  readonly refs: readonly RefAt[];
 }
 
 export interface Header {
@@ -164,12 +165,14 @@ function classify(
   }
   if (marker !== null)
     skipped.push({
+      refs: parseRefs(body, col).refs,
       line: line.line,
       col,
       reason: test ? '测试文件只认「覆盖：」开头的行' : '源文件只认「对应」开头的行',
     });
   else if (rawRefs(body).length > 0)
     skipped.push({
+      refs: parseRefs(body, col).refs,
       line: line.line,
       col,
       reason: test ? '有 Java 引用，但不是以「覆盖：」开头' : '有 Java 引用，但不是以「对应」开头',
@@ -181,6 +184,7 @@ function outsideHeader(line: CommentLine, skipped: SkippedLine[]): void {
   const { body, col } = undecorated(line);
   if (markerOf(body) !== null && rawRefs(body).length > 0)
     skipped.push({
+      refs: parseRefs(body, col).refs,
       line: line.line,
       col,
       reason: '声明不在文件头（文件开头连续的注释才算文件头）',

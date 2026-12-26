@@ -1,14 +1,13 @@
-// 互查要读的东西：docs/research/ 下指向各仓库 Java 文件的链接，和这些文件从索引现算的成员表（每个文件里有哪些成员，见 crosscheck.ts）。
+// 互查要读的东西：docs/research/<变体>/ 下指向本变体 Java 文件的链接，和这些文件从索引现算的成员表（每个文件里有哪些成员，见 crosscheck.ts）。
 // 读文档、开索引、读钉住提交里的文件内容都在这里；拿它们算结果在 crosscheck.ts。
 // 一条链接指到了哪些成员用 scripts/lib/refs/coverage.ts 的 pointedIdsOf，和 pnpm run refs -- coverage 是同一份代码。
 // 只对需要的文件算成员表：有已移植或已验证条目的文件，和被调研链接指到的文件；没有这种文件的仓库不开索引、不读 git。
 import { existsSync } from 'node:fs';
-import { pointedIdsOf, researchLinks, type JavaTree } from '../refs/coverage.ts';
+import { pointedIdsOf, researchIndex, researchLinks, type JavaTree } from '../refs/coverage.ts';
 import { errorText } from '../refs/errors.ts';
 import { indexStateOf, noIndexSentence, rebuildIndexRemedy } from '../refs/index-problems.ts';
 import { locateRepo, type RepoLocation } from '../refs/lock.ts';
 import { openMemberSource, type MemberSource, type RepoMembers } from '../refs/repo-members.ts';
-import { buildIndex } from '../refs/query.ts';
 import {
   crossCheck,
   isDeclared,
@@ -59,7 +58,7 @@ export async function crossCheckOf(
 
 /**
  * 每个仓库备好的成员表和被指到的成员（CrossCheckRepoInput），按清单里的顺序。
- * 读调研文档（buildIndex）读的是本仓库自己的文档和源码，和哪个上游仓库都没关系，读不了就原样抛出，不记成某一个仓库算不了互查。
+ * 读不了本仓库的调研文档时原样抛出，不记成某一个上游仓库算不了互查。
  */
 export async function collectCrossCheckInput(
   repoRoot: string,
@@ -70,7 +69,7 @@ export async function collectCrossCheckInput(
     repoKey: repo.repo,
     files: repo.java.map((file) => file.file),
   }));
-  const links = researchLinks(buildIndex(repoRoot), trees);
+  const links = researchLinks(researchIndex(repoRoot, trees), trees);
   const needed = filesToCheck(ledger, items, links);
   const source = await openMemberSource();
   try {
@@ -108,7 +107,7 @@ async function inputOfRepo(
   if (!existsSync(location.repoPath))
     return {
       ...empty,
-      unavailable: `算不了互查：${repo.repo} 的仓库目录 pd.ignore/${repo.repo} 不存在。按 README「目录」一节准备它。`,
+      unavailable: `算不了互查：${repo.repo} 的仓库目录 pd.ignore/${repo.repo} 不存在。按 DEV.md「目录」一节准备它。`,
     };
   const state = indexStateOf(location.indexRoot);
   if (state === 'missing')

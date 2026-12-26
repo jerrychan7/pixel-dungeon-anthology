@@ -1,9 +1,10 @@
-// 互查的纯逻辑：清单里状态是「已移植」或「已验证」的每个条目，都要被 docs/research/ 下至少一条链接按调研规则指到。
+// 互查的纯逻辑：清单里状态是「已移植」或「已验证」的每个条目，都要被 docs/research/<变体>/ 下至少一条链接按调研规则指到。
 // 怎样才算指到见 docs/conventions/references.md 的「调研文档怎样才算指到一个成员」，判断本身在 scripts/lib/refs（select.ts 的 research 规则）。
 // 类型条目自己的状态是未开始、它的成员里却已经有已移植或已验证的条目时，这个类型条目也要查（docs/porting/README.md「统计覆盖率」）。
 // 这里不读文件、不开索引：每个文件从索引现算的成员表（docs/porting/README.md「统计覆盖率」里定义）、每个成员有没有被指到
 // 由 crosscheck-input.ts 备好（CrossCheckRepoInput），这里只拿它们和清单逐个字段比，再把结果拼成终端与 coverage.md 里那一段的文字。
 import { isTypeItem } from '../refs/kinds.ts';
+import { variantOf } from '../variants.ts';
 import type { FileMembers } from '../refs/repo-members.ts';
 import { itemLabel, itemTitle, lineRange } from './label.ts';
 import type {
@@ -68,7 +69,10 @@ export interface CrossCheckResult {
  * 「清单和索引对不上」后面接的做法。对不上只有这一种原因：索引和钉住提交是不是同一份内容，crosscheck-input.ts
  * 算成员表时已经核对过，对不上就报「算不了互查」，走不到这里；所以剩下的只能是清单和现在的索引不是同一次算出来的。
  */
-const REGENERATE = '清单比索引旧，或者不是用这个索引生成的，先跑 pnpm run porting generate。';
+function generateCommand(repo: string): string {
+  const variant = variantOf(repo);
+  return `pnpm run porting generate${variant !== undefined && variant !== 'original' ? ` --variant ${variant}` : ''}`;
+}
 
 /** 状态是已移植或已验证：这样的条目要被调研文档指到。 */
 export function isDeclared(status: ItemStatus): status is DeclaredStatus {
@@ -180,17 +184,18 @@ function problemOf(
   ledgerItems: readonly LedgerItem[],
   members: FileMembers | null,
 ): string | null {
+  const regenerate = `清单比索引旧，或者不是用这个索引生成的，先跑 ${generateCommand(repo)}。`;
   if (members === null)
-    return `清单和索引对不上：${repo} 的 ${file} 在清单里有 ${ledgerItems.length} 个条目，索引里没有这个文件。${REGENERATE}`;
+    return `清单和索引对不上：${repo} 的 ${file} 在清单里有 ${ledgerItems.length} 个条目，索引里没有这个文件。${regenerate}`;
   if (members.items.length !== ledgerItems.length)
-    return `清单和索引对不上：${repo} 的 ${file} 在清单里有 ${ledgerItems.length} 个条目，索引里有 ${members.items.length} 个。${REGENERATE}`;
+    return `清单和索引对不上：${repo} 的 ${file} 在清单里有 ${ledgerItems.length} 个条目，索引里有 ${members.items.length} 个。${regenerate}`;
   for (const [index, item] of ledgerItems.entries()) {
     const member = members.items[index];
     // 个数上面比过，这里一定有。
     if (member === undefined) continue;
     const difference = differenceOf(item, member);
     if (difference !== null)
-      return `清单和索引对不上：${repo} 的 ${file} 第 ${index + 1} 个条目（${itemLabel(item)}）${difference}。${REGENERATE}`;
+      return `清单和索引对不上：${repo} 的 ${file} 第 ${index + 1} 个条目（${itemLabel(item)}）${difference}。${regenerate}`;
   }
   return unreadableDeclEnd(repo, file, ledgerItems, members.items);
 }
@@ -214,9 +219,9 @@ function unreadableDeclEnd(
     if (member.declEndLine === null) {
       const ledgerSide =
         item.declEndLine === null ? '，清单里也没有' : `，清单里是第 ${item.declEndLine} 行`;
-      return `算不了互查：${repo} 的 ${file} 里类型 ${item.name} 读不到类声明结束的那一行，索引里没有${ledgerSide}，判断不了调研链接有没有指到它的类声明。pd.ignore/${repo} 要在 upstream.lock.json 记的提交上，再按 README「目录」一节重建索引。`;
+      return `算不了互查：${repo} 的 ${file} 里类型 ${item.name} 读不到类声明结束的那一行，索引里没有${ledgerSide}，判断不了调研链接有没有指到它的类声明。pd.ignore/${repo} 要在 upstream.lock.json 记的提交上，再按 DEV.md「目录」一节重建索引。`;
     }
-    return `算不了互查：${repo} 的 ${file} 里类型 ${item.name} 的类声明结束的那一行清单里没有记（索引里是第 ${member.declEndLine} 行），没法核对清单和索引是不是同一次算出来的。先跑 pnpm run porting generate。`;
+    return `算不了互查：${repo} 的 ${file} 里类型 ${item.name} 的类声明结束的那一行清单里没有记（索引里是第 ${member.declEndLine} 行），没法核对清单和索引是不是同一次算出来的。先跑 ${generateCommand(repo)}。`;
   }
   return null;
 }

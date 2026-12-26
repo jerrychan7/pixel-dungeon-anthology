@@ -2,36 +2,46 @@
 // 写出去的对象就是 types.ts 里的 Ledger 与 CoverageFile：构造它们的代码都按这两个类型标注了类型，
 // 实现里改了字段而类型没跟着改，pnpm run typecheck 会在构造的地方报出来，所以写文件之前不再另外校验。
 // 参数解析在 scripts/porting.ts。打印都经过传进来的函数，--json 时才好把汇总挪到 stderr。
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { loadLock } from '../refs/lock.ts';
+import { loadLock, locateRepo } from '../refs/lock.ts';
 import { repoRelOf } from '../refs/paths.ts';
 import { listSource } from '../refs/scan.ts';
 import { buildLedger } from './build.ts';
 import { crossCheckOf } from './crosscheck-input.ts';
 import { crossCheckLines } from './crosscheck.ts';
 import { renderCoverageMd, statusLines } from './coverage-report.ts';
-import { EXCLUDE_FILE, excludeIds } from './exclude.ts';
-import { headerOf, type ClaimLine } from './headers.ts';
-import { parseExclude, readJson } from './json.ts';
+import { excludeIds, loadExcludes } from './exclude.ts';
+import { headerOf, type ClaimLine, type Header } from './headers.ts';
 import {
   COVERAGE_JSON,
   COVERAGE_MD,
   LEDGER_JSON,
   LEDGER_MD,
   loadLedger,
-  OUTPUT_DIR,
+  outputDir,
 } from './load.ts';
 import { ledgerSummaryLines, renderLedgerMd } from './report.ts';
-import { originalIndexRoot } from '../refs/lock.ts';
-import { createLookup, type Lookup } from './resolve.ts';
+import { createLookup, includesRef, type Lookup } from './resolve.ts';
+import { noFiles, scopedLedger, type Game } from './selection.ts';
 import { computeCoverage, type Hit } from './status.ts';
-import type { CoverageFile, ExcludeEntry, Issue, Ledger, RepoCommit } from './types.ts';
-import { lockProblems, originalRepos } from './upstream.ts';
+import type { CoverageFile, Issue, Ledger, RepoCommit } from './types.ts';
+import { lockProblems, gameRepos } from './upstream.ts';
 
 export type Write = (line: string) => void;
 
-export async function runGenerate(repoRoot: string, log: Write): Promise<number> {
+/** empty 表示范围没有命中。--all 时，只有全部变体都没命中才因此退出 1。 */
+interface ReportResult {
+  readonly code: number;
+  readonly empty?: boolean;
+}
+
+export async function runGenerate(
+  repoRoot: string,
+  log: Write,
+  game: Game = 'original',
+  scope?: string,
+): Promise<ReportResult> {
   const lock = loadLock(repoRoot);
   // upstream.lock.json 是手写的外部数据：只在这条命令的开始核对一次，别的命令不重复核对。
   // 排在 loadLock 后面：文件读不了时还是 loadLock 那句报错。有问题就不往下走，也不写清单。
@@ -39,34 +49,46 @@ export async function runGenerate(repoRoot: string, log: Write): Promise<number>
   if (lockErrors.length > 0) {
     for (const problem of lockErrors) log(`错误：${problem}`);
     log('upstream.lock.json 有上面这些问题，没有生成清单。');
-    return 1;
+    return { code: 1 };
   }
-  const pins = originalRepos(lock, repoRoot);
-  if (pins.length === 0) {
-    log('upstream.lock.json 里没有 original/ 开头的仓库，没有东西可以盘点。');
-    return 1;
+  const pins = gameRepos(lock, repoRoot, game);
+  const first = pins[0];
+  if (!first) {
+    log(`upstream.lock.json 里没有 ${game} 的仓库，没有东西可以盘点。`);
+    return { code: 1 };
   }
-  const build = await buildLedger(pins, originalIndexRoot(repoRoot), repoRoot).catch(
-    (error: unknown) => {
-      log(`建不了清单：${errorText(error)}`);
-      return null;
-    },
-  );
-  if (build === null) return 1;
+  const build = await buildLedger(
+    pins,
+    locateRepo(repoRoot, first.repo).indexRoot,
+    repoRoot,
+    scope,
+  ).catch((error: unknown) => {
+    log(`建不了清单：${errorText(error)}`);
+    return null;
+  });
+  if (build === null) return { code: 1 };
   // 这里交出去写盘的清单是 Ledger 类型：buildLedger 的返回类型、repoOf 与 javaFileOf 里构造它的地方都标了类型（见 build.ts、ledger.ts）。
   const ledger: Ledger = build.ledger;
   // 汇总与问题照样逐条打印；有问题时不写清单，上一次生成的两个文件原样留着，退出码是 1。
   for (const line of ledgerSummaryLines(ledger, build.problems)) log(line);
   if (build.problems.length > 0) {
     log('清单有上面这些问题，没有生成清单。');
-    return 1;
+    return { code: 1 };
   }
-  const out = join(repoRoot, OUTPUT_DIR);
+  if (!ledger.repos.some((repo) => repo.java.length > 0)) {
+    log(noFiles(scope));
+    return { code: 1, empty: scope !== undefined };
+  }
+  if (scope !== undefined) {
+    log(`只预览 --scope ${scope}，没有写入清单。`);
+    return { code: 0 };
+  }
+  const out = join(repoRoot, outputDir(game));
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, LEDGER_JSON), `${JSON.stringify(ledger, null, 2)}\n`);
   writeFileSync(join(out, LEDGER_MD), renderLedgerMd(ledger));
-  log(`已写入 ${OUTPUT_DIR}/${LEDGER_JSON} 与 ${OUTPUT_DIR}/${LEDGER_MD}。`);
-  return 0;
+  log(`已写入 ${outputDir(game)}/${LEDGER_JSON} 与 ${outputDir(game)}/${LEDGER_MD}。`);
+  return { code: 0 };
 }
 
 /** 写覆盖率文件并在终端打印汇总；返回退出码和写下去的内容，调用方决定要不要把汇总另打成 JSON。 */
@@ -75,16 +97,24 @@ export async function runGenerate(repoRoot: string, log: Write): Promise<number>
 export async function runStatus(
   repoRoot: string,
   log: Write,
-): Promise<{ readonly code: number; readonly coverage: CoverageFile | null }> {
+  game: Game = 'original',
+  scope?: string,
+  headers = new Map<string, Header>(),
+): Promise<ReportResult & { readonly coverage: CoverageFile | null }> {
   const errors: string[] = [];
-  const ledger = loadLedger(repoRoot, errors);
-  if (ledger === null) {
+  const full = loadLedger(repoRoot, errors, game);
+  if (full === null) {
     for (const error of errors) log(`错误：${error}`);
     return { code: 1, coverage: null };
   }
-  const exclusion = excludeIds(ledger, loadExcludes(repoRoot, errors));
+  const ledger = scopedLedger(full, scope);
+  if (!ledger.repos.some((repo) => repo.java.length > 0)) {
+    log(noFiles(scope));
+    return { code: 1, coverage: null, empty: scope !== undefined };
+  }
+  const exclusion = excludeIds(ledger, loadExcludes(repoRoot, game, errors), game, scope);
   errors.push(...exclusion.errors);
-  const collected = collectClaims(repoRoot, ledger);
+  const collected = collectClaims(repoRoot, full, game, scope, headers);
   errors.push(...collected.errors);
   // 互查只看状态是已移植或已验证的条目，所以先算出每个条目的状态。
   const computed = computeCoverage(ledger, collected.hits, exclusion.ids);
@@ -99,12 +129,14 @@ export async function runStatus(
     errors,
     repos: ledger.repos.map((repo): RepoCommit => ({ repo: repo.repo, commit: repo.commit })),
   };
-  const out = join(repoRoot, OUTPUT_DIR);
-  mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, COVERAGE_JSON), `${JSON.stringify(coverage, null, 2)}\n`);
-  writeFileSync(join(out, COVERAGE_MD), renderCoverageMd(coverage, ledger, check));
   for (const line of statusLines(coverage)) log(line);
-  log(`已写入 ${OUTPUT_DIR}/${COVERAGE_JSON} 与 ${OUTPUT_DIR}/${COVERAGE_MD}。`);
+  if (scope === undefined) {
+    const out = join(repoRoot, outputDir(game));
+    mkdirSync(out, { recursive: true });
+    writeFileSync(join(out, COVERAGE_JSON), `${JSON.stringify(coverage, null, 2)}\n`);
+    writeFileSync(join(out, COVERAGE_MD), renderCoverageMd(coverage, ledger, check));
+    log(`已写入 ${outputDir(game)}/${COVERAGE_JSON} 与 ${outputDir(game)}/${COVERAGE_MD}。`);
+  } else log(`只统计 --scope ${scope}，没有写入进度。`);
   for (const line of crossCheckLines(check)) log(line);
   // 互查发现的问题已经推进了 errors；没有被调研文档指到的条目在这里算。
   const bad =
@@ -116,28 +148,6 @@ export async function runStatus(
   return { code: bad === 0 ? 0 : 1, coverage };
 }
 
-/**
- * 读 docs/porting/exclude.json；文件缺了或不是 JSON 记一条错误，当成没有排除项。
- * 它是手写的，所以字段在读取的地方核对（parseExclude）：不认识的字段、空白的字段都记一条错误，指出是第几条的哪个字段。
- */
-function loadExcludes(repoRoot: string, errors: string[]): readonly ExcludeEntry[] {
-  const file = join(repoRoot, EXCLUDE_FILE);
-  if (!existsSync(file)) {
-    errors.push(`没有 ${EXCLUDE_FILE}。`);
-    return [];
-  }
-  let raw: unknown;
-  try {
-    raw = readJson(file);
-  } catch (error) {
-    errors.push(errorText(error));
-    return [];
-  }
-  const parsed = parseExclude(raw);
-  for (const error of parsed.errors) errors.push(`${EXCLUDE_FILE} 形状不对：${error}`);
-  return parsed.value;
-}
-
 interface Collected {
   readonly hits: Hit[];
   readonly unresolved: Issue[];
@@ -147,7 +157,13 @@ interface Collected {
 }
 
 /** 我方 src 下每个源文件与测试文件的文件头声明，接到清单条目上。 */
-function collectClaims(repoRoot: string, ledger: Ledger): Collected {
+function collectClaims(
+  repoRoot: string,
+  ledger: Ledger,
+  game: Game,
+  scope: string | undefined,
+  headers: Map<string, Header>,
+): Collected {
   const lookup = createLookup(ledger);
   const collected: Collected = {
     hits: [],
@@ -158,28 +174,39 @@ function collectClaims(repoRoot: string, ledger: Ledger): Collected {
   };
   for (const fileAbs of listSource(repoRoot)) {
     const sourceRel = repoRelOf(repoRoot, fileAbs);
-    let text: string;
+    let header = headers.get(fileAbs);
     try {
-      text = readFileSync(fileAbs, 'utf8');
+      if (!header) {
+        header = headerOf(basename(fileAbs), readFileSync(fileAbs, 'utf8'));
+        headers.set(fileAbs, header);
+      }
     } catch (error) {
       collected.errors.push(`读不了 ${sourceRel}：${errorText(error)}`);
       continue;
     }
-    const header = headerOf(basename(fileAbs), text);
     if (header.diagnostics > 0) {
       collected.errors.push(
         `解析失败，文件头的声明不采信：${sourceRel}（${header.diagnostics} 个诊断）`,
       );
       continue;
     }
-    for (const claim of header.claims) claimHits(claim, sourceRel, lookup, collected);
-    for (const skipped of header.skipped)
+    const included = (ref: ClaimLine['refs'][number]) =>
+      includesRef(ref, sourceRel, lookup, game, scope);
+    const legacy = game === 'original' && scope === undefined;
+    for (const claim of header.claims) {
+      const refs = claim.refs.filter(included);
+      if (refs.length > 0 || (legacy && claim.refs.length === 0))
+        claimHits({ ...claim, refs }, sourceRel, lookup, collected);
+    }
+    for (const skipped of header.skipped) {
+      if (!(skipped.refs.length === 0 ? legacy : skipped.refs.some(included))) continue;
       collected.ignored.push({
         file: sourceRel,
         line: skipped.line,
         col: skipped.col,
         message: `${skipped.reason}，没有采信`,
       });
+    }
   }
   // 两份声明对不对得上要看全部文件：某个条目有没有源文件的「对应」，要把源文件都读完才知道。
   collected.testOnly.push(...testOnlyIssues(collected.hits));

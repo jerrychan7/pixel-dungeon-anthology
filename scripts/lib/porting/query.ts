@@ -1,6 +1,7 @@
 // 查询子命令：show、find、pending。读 ledger.json 与 coverage.json 时在 load.ts 里核对形状。
 // 参数解析在这里，分派在 scripts/porting.ts。打印都经过 io 传进来的函数：--json 时 stdout 上只有 JSON，其余的文字都到 stderr。
 import { loadCoverage, loadLedger } from './load.ts';
+import { noFiles, portingSelection, scopedLedger, variantFlag, type Game } from './selection.ts';
 import { ATTRIBUTE_NAMES, isAttributeItem } from '../refs/kinds.ts';
 import {
   itemDepth,
@@ -28,6 +29,8 @@ export interface QueryIo {
 
 /** 解析好的选项。limit 是最多列几条；repo 与 pkg 没给就是 undefined。 */
 interface QueryOptions {
+  readonly games: readonly Game[];
+  readonly scope?: string;
   readonly json: boolean;
   readonly limit: number;
   readonly repo: string | undefined;
@@ -49,10 +52,29 @@ const VALUE_OPTIONS: Readonly<Record<string, readonly string[]>> = {
   pending: ['limit', 'repo', 'pkg', 'status'],
 };
 
+function querySelection(command: string, args: readonly string[]) {
+  // 先按原顺序检查值。否则抽出 --variant espd 后，--limit 可能误吞后面的位置参数。
+  for (const [index, arg] of args.entries()) {
+    if (
+      arg.startsWith('--') &&
+      VALUE_OPTIONS[command]?.includes(arg.slice(2)) === true &&
+      args[index + 1]?.startsWith('--') === true
+    )
+      throw new Error(`${arg} 后面要跟一个值。`);
+  }
+  return portingSelection(args);
+}
+
 export function runQuery(command: string, args: readonly string[], io: QueryIo): number {
-  const tokens = tokenize(args);
+  let selection;
+  try {
+    selection = querySelection(command, args);
+  } catch (error) {
+    return usageError(error instanceof Error ? error.message : String(error), io);
+  }
+  const tokens = tokenize(selection.rest);
   if (typeof tokens === 'string') return usageError(tokens, io);
-  const options = optionsOf(command, tokens);
+  const options = optionsOf(command, tokens, selection);
   if (typeof options === 'string') return usageError(options, io);
   const target = tokens.positional[0];
   const one = tokens.positional.length === 1 && target !== undefined;
@@ -107,7 +129,11 @@ function tokenize(args: readonly string[]): Tokens | string {
   return { positional, json, values };
 }
 
-function optionsOf(command: string, tokens: Tokens): QueryOptions | string {
+function optionsOf(
+  command: string,
+  tokens: Tokens,
+  selection: Pick<QueryOptions, 'games' | 'scope'>,
+): QueryOptions | string {
   const allowed = VALUE_OPTIONS[command] ?? [];
   for (const [name, value] of tokens.values) {
     if (!allowed.includes(name)) return `${command} 不支持 --${name}。`;
@@ -121,6 +147,8 @@ function optionsOf(command: string, tokens: Tokens): QueryOptions | string {
     return `--status 只接受「未开始」或「已移植」，现在是「${raw}」。已验证和排除的条目不算待办。`;
   const status: PendingStatus = raw !== undefined && isPendingStatus(raw) ? raw : '未开始';
   return {
+    games: selection.games,
+    scope: selection.scope,
     json: tokens.json,
     limit: limit === undefined ? DEFAULT_LIMIT : Number(limit),
     repo: tokens.values.get('repo'),
@@ -145,6 +173,41 @@ function dataErrors(errors: readonly string[], io: QueryIo): number {
   return 1;
 }
 
+/** 每个变体先核对自己的整份清单和进度，再合并所选范围。不能让别的变体或范围外的条目冒充过期数据。 */
+function queryData(io: QueryIo, options: QueryOptions, pending = false) {
+  const root = io.repoRoot();
+  const errors: string[] = [];
+  const repos: LedgerRepo[] = [];
+  const items: CoverageFile['items'][number][] = [];
+  for (const game of options.games) {
+    const issues: string[] = [];
+    const coverage = pending ? loadCoverage(root, issues, game) : null;
+    const full = loadLedger(root, issues, game);
+    errors.push(...issues);
+    if (full === null) continue;
+    if (coverage !== null) {
+      const stale = staleReason(coverage, full);
+      if (stale !== null) {
+        io.err(
+          `${stale}coverage.json 不是按现在这份清单算的，重新跑 pnpm run porting status${variantFlag(game)}。`,
+        );
+        return null;
+      }
+      items.push(...coverage.items);
+    }
+    repos.push(...scopedLedger(full, options.scope).repos);
+  }
+  if (errors.length > 0) {
+    dataErrors(errors, io);
+    return null;
+  }
+  if (repos.length === 0) {
+    io.err(noFiles(options.scope));
+    return null;
+  }
+  return { ledger: { repos }, items };
+}
+
 /** 列不全的时候在 stderr 上说一声，不打乱 stdout。 */
 function noteTruncated(total: number, shown: number, io: QueryIo): void {
   if (total > shown) io.err(`还有 ${total - shown} 条没有列出，要列更多用 --limit。`);
@@ -158,10 +221,9 @@ type Located =
   | { readonly kind: 'none' };
 
 function runShow(io: QueryIo, options: QueryOptions, target: string): number {
-  const errors: string[] = [];
-  const ledger = loadLedger(io.repoRoot(), errors);
-  if (ledger === null) return dataErrors(errors, io);
-  const found = locateFile(ledger, target);
+  const data = queryData(io, options);
+  if (data === null) return 1;
+  const found = locateFile(data.ledger, target);
   if (found.kind === 'none') {
     io.err(
       `清单里没有这个文件：${target}。路径是文件在上游仓库里的路径，如 src/com/watabou/pixeldungeon/actors/hero/Hero.java；不记得写法先用 find 按名字找。`,
@@ -245,9 +307,9 @@ interface Hit {
 }
 
 function runFind(io: QueryIo, options: QueryOptions, name: string): number {
-  const errors: string[] = [];
-  const ledger = loadLedger(io.repoRoot(), errors);
-  if (ledger === null) return dataErrors(errors, io);
+  const data = queryData(io, options);
+  if (data === null) return 1;
+  const { ledger } = data;
   const exact = search(ledger, (item) => item.name === name);
   const hits = exact.length > 0 ? exact : search(ledger, (item) => item.name.includes(name));
   if (hits.length === 0) {
@@ -329,19 +391,12 @@ type Scope =
   | { readonly ok: false; readonly message: string };
 
 function runPending(io: QueryIo, options: QueryOptions): number {
-  const errors: string[] = [];
-  const root = io.repoRoot();
-  const coverage = loadCoverage(root, errors);
-  const ledger = loadLedger(root, errors);
-  if (coverage === null || ledger === null) return dataErrors(errors, io);
+  const data = queryData(io, options, true);
+  if (data === null) return 1;
+  const { ledger } = data;
   const scope = scopeOf(ledger, options.repo);
   if (!scope.ok) {
     io.err(scope.message);
-    return 1;
-  }
-  const stale = staleReason(coverage, ledger);
-  if (stale !== null) {
-    io.err(`${stale}coverage.json 不是按现在这份清单算的，重新跑 pnpm run porting status。`);
     return 1;
   }
   if (options.pkg !== undefined && !hasPrefix(scope.repos, options.pkg)) {
@@ -350,7 +405,7 @@ function runPending(io: QueryIo, options: QueryOptions): number {
     );
     return 1;
   }
-  const rows = pendingRows(coverage, ledger, scope.repos, options);
+  const rows = pendingRows(data.items, scope.repos, options);
   const shown = rows.slice(0, options.limit);
   if (options.json)
     io.out(JSON.stringify({ total: rows.length, items: shown.map(pendingJson) }, null, 2));
@@ -406,17 +461,14 @@ function hasPrefix(repos: readonly LedgerRepo[], pkg: string): boolean {
 
 /** 按状态、仓库、路径前缀挑出来的条目，顺序和 coverage.json 里一样。 */
 function pendingRows(
-  coverage: CoverageFile,
-  ledger: Ledger,
+  items: CoverageFile['items'],
   repos: readonly LedgerRepo[],
   options: QueryOptions,
 ): Row[] {
-  const index = indexOf(ledger.repos);
-  const keys = new Set(repos.map((repo) => repo.repo));
-  return coverage.items.flatMap((entry): Row[] => {
+  const index = indexOf(repos);
+  return items.flatMap((entry): Row[] => {
     const placed = index.get(entry.id);
-    if (entry.status !== options.status || placed === undefined || !keys.has(placed.repo))
-      return [];
+    if (entry.status !== options.status || placed === undefined) return [];
     // 「已移植」列的是还没写测试的，只有可测试的方法要写。
     if (options.status === '已移植' && entry.testable !== true) return [];
     return options.pkg !== undefined && !placed.file.startsWith(options.pkg)

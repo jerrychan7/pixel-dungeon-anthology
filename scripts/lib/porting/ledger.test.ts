@@ -1,7 +1,7 @@
 // 清单里一个 Java 文件的记录怎么从成员拼出来（几种计数、解析不出条目时的问题），盘点汇总怎么数，排除清单怎么对上条目。
 // 成员本身怎么从索引节点里抽出来，见 scripts/lib/refs/java-members.test.ts；这里留下的是要用到清单记录的那些。
 import { describe, expect, it } from 'vitest';
-import { excludeIds } from './exclude.ts';
+import { excludeIds, excludedIdsIn } from './exclude.ts';
 import type { IndexNode } from '../refs/index-reader.ts';
 import { fileItemsOf } from '../refs/java-members.ts';
 import { javaFileOf } from './ledger.ts';
@@ -383,11 +383,17 @@ describe('excludeIds', () => {
   });
 
   it('行号段对不上任何条目，或者名字没有重复却写了行号段，都报错，也不排除', () => {
-    const { ids, errors } = excludeIds(ledger, [
+    const entries = [
       { ...heroFile, name: 'ready', lines: '14-99', reason: 'x' },
       { ...heroFile, name: 'STR', lines: '4-4', reason: 'x' },
       { ...heroFile, name: 'nope', lines: '4-4', reason: 'x' },
-    ]);
+    ];
+    const { ids, errors } = excludeIds(ledger, entries);
+    const items =
+      ledger.repos.flatMap((repo) => repo.java).find((file) => file.file === HERO)?.items ?? [];
+    expect(excludedIdsIn(items, entries).size).toBe(0);
+    const entry = { ...heroFile, name: 'ready', lines: '14-15', reason: '只排除一个重载' };
+    expect(excludedIdsIn(items, [entry])).toEqual(new Set(excludeIds(ledger, [entry]).ids.keys()));
     expect(errors).toHaveLength(3);
     expect(errors[0]).toMatch(
       /第 1 条的 lines 是 14-99，对不上任何条目，同名的条目在 10-\d+、14-\d+：/,

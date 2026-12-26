@@ -457,7 +457,7 @@ describe('crossCheck：类型读不到类声明结束行时报算不了互查', 
   const short = [...TEXT.split('\n').slice(0, 25), '\tpublic class Doom'].join('\n');
   const SHORT_RECORD = javaFileOf(PREFIX, FILE, NODES, short).record;
   const SHORT_TABLE: FileMembers = fileItemsOf(PREFIX, NODES, short);
-  const REBUILD = `pd.ignore/${GAME} 要在 upstream.lock.json 记的提交上，再按 README「目录」一节重建索引。`;
+  const REBUILD = `pd.ignore/${GAME} 要在 upstream.lock.json 记的提交上，再按 DEV.md「目录」一节重建索引。`;
 
   function checkWith(
     hits: readonly Hit[],

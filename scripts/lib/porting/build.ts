@@ -2,7 +2,7 @@
 import { errorText } from '../refs/errors.ts';
 import { recreateIndexRemedy } from '../refs/index-problems.ts';
 import {
-  contentHash,
+  matchesContentHash,
   gitBlobs,
   gitTree,
   indexPrefixOf,
@@ -16,6 +16,7 @@ import {
   type IndexReader,
 } from '../refs/index-reader.ts';
 import { repoRelOf } from '../refs/paths.ts';
+import { matchesScope } from '../variants.ts';
 import { javaFileOf } from './ledger.ts';
 import { groupByExtension, isJava, type RepoPin } from './upstream.ts';
 import type { Ledger, LedgerRepo } from './types.ts';
@@ -30,13 +31,16 @@ export async function buildLedger(
   pins: readonly RepoPin[],
   indexRoot: string,
   repoRoot: string,
+  scope?: string,
 ): Promise<LedgerBuild> {
   const index = await openIndex(indexRoot);
   try {
     const problems: string[] = [];
     // 提示里要写「先同步哪个目录的索引」：清单只从这一次打开的索引里读节点，所以写的就是它的目录，化成相对仓库根的路径。
     const indexDir = repoRelOf(repoRoot, indexRoot);
-    const repos = pins.map((pin) => repoOf(pin, index, indexDir, problems));
+    const repos = pins
+      .map((pin) => repoOf(pin, index, indexDir, problems, scope))
+      .filter((repo) => scope === undefined || repo.java.length > 0);
     return { ledger: { repos }, problems };
   } finally {
     index.close();
@@ -48,14 +52,17 @@ function repoOf(
   index: IndexReader,
   indexDir: string,
   problems: string[],
+  scope?: string,
 ): LedgerRepo {
   const state = pinnedState(pin.repoPath);
   const readable = state.kind === 'ok';
   const tree = readable ? gitTree(pin.repoPath, pin.commit) : null;
-  const files = tree ?? [];
+  const include = (path: string): boolean =>
+    scope === undefined || (isJava(path) && matchesScope(pin.repo, path, scope));
+  const files = (tree ?? []).filter(include);
   const java = files.filter(isJava).sort();
   const prefix = indexPrefixOf(pin.repo);
-  const indexed = indexedUnder(index, prefix);
+  const indexed = indexedUnder(index, prefix, include);
   problems.push(...treeProblems(pin, state, tree));
   if (tree !== null) problems.push(...fileSetProblems(pin.repo, files, indexed));
   // 索引记录的内容哈希要与钉住提交里文件内容的哈希一致，行号才是钉住提交的行号。
@@ -81,10 +88,15 @@ function repoOf(
   };
 }
 
-function indexedUnder(index: IndexReader, prefix: string): Map<string, IndexFileRecord> {
+function indexedUnder(
+  index: IndexReader,
+  prefix: string,
+  include: (path: string) => boolean,
+): Map<string, IndexFileRecord> {
   const indexed = new Map<string, IndexFileRecord>();
   for (const record of index.files())
-    if (record.path.startsWith(prefix)) indexed.set(record.path.slice(prefix.length), record);
+    if (record.path.startsWith(prefix) && include(record.path.slice(prefix.length)))
+      indexed.set(record.path.slice(prefix.length), record);
   return indexed;
 }
 
@@ -150,7 +162,7 @@ function loadContents(
       problems.push(
         `${pin.repo}：索引没有记录内容哈希，没法核对它是不是按钉住的提交建的，${recreateIndexRemedy(indexDir)}：${file}`,
       );
-    else if (contentHash(content) !== recorded)
+    else if (!matchesContentHash(content, recorded))
       problems.push(
         `${pin.repo}：索引与钉住提交的内容不一致，先同步索引：${indexDir} && pnpm exec codegraph sync：${file}`,
       );

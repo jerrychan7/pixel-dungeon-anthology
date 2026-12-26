@@ -1,6 +1,8 @@
 // 上游来源：钉住提交的文件树与文件内容。只读 git 对象和 upstream.lock.json，不碰工作区。
-// 仓库目录和索引在哪由 ../refs/lock.ts 的 locateRepo 定，这里只挑出原版仓库。
-import { isOriginalRepo, locateRepo, type PinnedEntry } from '../refs/lock.ts';
+// 仓库目录和索引在哪由 ../refs/lock.ts 的 locateRepo 定，这里只挑出所选变体的仓库。
+import { locateRepo, type PinnedEntry } from '../refs/lock.ts';
+import { reposOf } from '../variants.ts';
+import type { Game } from './selection.ts';
 import { join } from 'node:path';
 import { readJson } from './json.ts';
 import { describe, fieldProblems, isRecord } from './shape.ts';
@@ -60,10 +62,14 @@ function isDirName(key: string): boolean {
   return key.split('/').every((part) => part !== '' && part !== '.' && part !== '..');
 }
 
-/** 锁里钉住的原版仓库，按键排序。 */
-export function originalRepos(lock: ReadonlyMap<string, PinnedEntry>, repoRoot: string): RepoPin[] {
+/** 锁里钉住的所选仓库，按键排序。 */
+export function gameRepos(
+  lock: ReadonlyMap<string, PinnedEntry>,
+  repoRoot: string,
+  game: Game,
+): RepoPin[] {
   return [...lock.entries()]
-    .filter(([key]) => isOriginalRepo(key))
+    .filter(([key]) => reposOf(game).includes(key))
     .sort(([left], [right]) => (left < right ? -1 : 1))
     .map(([repo, entry]) => ({
       repo,
