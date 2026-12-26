@@ -24,16 +24,17 @@
 
 ## 哪一套接口能给谁用？
 
-[WebML 社区组草案](https://webmachinelearning.github.io/webmcp/)不是 W3C 标准，也不在标准轨道上。尤其不能把新草案的注册样例和旧版扩展的发现样例拼在一起：
+[Google Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance/get-started) 是给编码助手查做法的技能，不是调用游戏的客户端。它的 [WebMCP 概览](https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/webmcp.md)说的是从 Chromium 146 开始的早期预览，不能据此判断后来的接口可用。[WebML 社区组草案](https://webmachinelearning.github.io/webmcp/)不是 W3C 标准，也不在标准轨道上。下面三者不能混用：
 
 | 证据 | 网页怎样提供工具 | 客户端怎样调用 |
 |---|---|---|
-| [12 月 24 日草案源码](https://github.com/webmachinelearning/webmcp/blob/33c77fa7c2a20c1fec95dfae0eb287041d5b7980/index.bs) | 安全上下文中 `window.toolManager.registerTool`；要给浏览器智能体看，在 `naturalLanguageProperties` 下写 `description`、`inputSchema` 和 `outputSchema`，名称与 `execute` 在外层 | 构造 `new ToolSource(window)`，读 `tools`，监听 `change`，对匹配的 `Tool` 调 `execute(input)`。这是草案，不据此推断浏览器已经实现 |
-| [Chrome 命令式接口文档](https://developer.chrome.com/docs/ai/webmcp/imperative-api)和下述示例扩展 | `await document.modelContext.registerTool(tool)`，名称、描述、输入模式、执行函数在同一层；文档把输出模式列为 Chrome 159 起可选 | `await document.modelContext.getTools()`，监听 `toolchange` 后重新列举；用返回的工具对象和参数对象调用 `executeTool(tool, input)`，不是传名称或字符串化的参数 |
+| [Chrome 命令式接口](https://developer.chrome.com/docs/ai/webmcp/imperative-api)和下述扩展 | `await document.modelContext.registerTool(tool, {signal})`，名称、描述、输入模式、执行函数在同一层；159 起可选 `outputSchema` | `await document.modelContext.getTools()`，监听 `toolchange` 后重新列举。`executeTool(tool, input)` 接收工具对象和参数对象，返回的 Promise 兑现为字符串或 `null` |
+| [12 月 24 日草案](https://github.com/webmachinelearning/webmcp/blob/33c77fa7c2a20c1fec95dfae0eb287041d5b7980/index.bs#L1077-L1080) | 安全上下文中 `window.toolManager.registerTool(tool, {signal})`，[注销信号放在第二个参数](https://github.com/webmachinelearning/webmcp/blob/33c77fa7c2a20c1fec95dfae0eb287041d5b7980/index.bs#L1554-L1558)。要给浏览器智能体看，在 [`naturalLanguageProperties`](https://github.com/webmachinelearning/webmcp/blob/33c77fa7c2a20c1fec95dfae0eb287041d5b7980/index.bs#L1357-L1396) 下写 `description`、`inputSchema` 和 `outputSchema`，名称与 `execute` 在外层 | `new ToolSource(window)` 的 `tools` [首次异步填充](https://github.com/webmachinelearning/webmcp/blob/33c77fa7c2a20c1fec95dfae0eb287041d5b7980/index.bs#L1781-L1785)，监听 `change`。这类工具的 `await tool.execute(input)` 得到[已解析的值](https://github.com/webmachinelearning/webmcp/blob/33c77fa7c2a20c1fec95dfae0eb287041d5b7980/index.bs#L2073-L2078) |
+| [12 月 26 日 Chromium 开发主线](https://github.com/chromium/chromium/blob/e23041b33190e32cdb35fc0329291e56ab213be4/third_party/blink/renderer/platform/runtime_enabled_features.json5#L8755-L8765) | 实验性的 [`ToolManager.registerTool` 只收一个参数](https://github.com/chromium/chromium/blob/e23041b33190e32cdb35fc0329291e56ab213be4/third_party/blink/renderer/core/script_tools/tool_manager.idl#L7-L13)，`signal` 在[工具对象内](https://github.com/chromium/chromium/blob/e23041b33190e32cdb35fc0329291e56ab213be4/third_party/blink/renderer/core/script_tools/tool_manager_tool.idl#L7-L27)，照抄草案第二个参数会漏掉注销信号 | `ToolSource` 和 `Tool.execute` 由独立的 `WebMCPv2` 开关控制，不等于开启旧版试用就有 |
 
 [Chrome 变更记录](https://developer.chrome.com/docs/ai/webmcp/updates)还记载了早期 `navigator.modelContext` 在 150 弃用、152 移除，151 起注册返回 Promise。[Chrome Status](https://chromestatus.com/feature/5117755740913664)列出的 162 是提案目标；[状态数据](https://chromestatus.com/api/v0/features/5117755740913664)还记录了延长来源试用至桌面版 166 的请求，不是恢复 `navigator` 入口。两者都不能当作默认可用的证明。[Mozilla 的立场](https://github.com/mozilla/standards-positions/issues/1412)和 [WebKit 的立场](https://github.com/WebKit/standards-positions/issues/670)也不能证明 Firefox 或 Safari 已支持；Edge、移动端及嵌入环境均需分别验证。
 
-**建议只选一对版本试验。** 先选有现成消费者的 Chrome 文档版与下述扩展，分别检查网页可注册、客户端可列举和执行、取消可生效。只有新草案接口时不冒充旧版，不双重注册；注册拒绝、客户端不兼容或缺功能都保留原游戏，不加载第三方兼容脚本。把协议相关代码留在界面一侧，遵守[架构边界](../../architecture/boundaries.md)。[声明式接口](https://developer.chrome.com/docs/ai/webmcp/declarative-api)给标准表单加标注，不能替游戏判断当前是走路还是选目标，没必要另造隐藏表单。
+**建议只选一对版本试验。** 下文用 Chrome 文档版与示例扩展。网页只需注册；列举和执行是客户端或测试的工作。只有新接口时不冒充旧版，不双重注册；注册拒绝、客户端不兼容或缺功能都保留原游戏，不加载第三方兼容脚本。把协议相关代码留在界面一侧，遵守[架构边界](../../architecture/boundaries.md)。[表单指南](https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/agentic-forms.md#form-suitability-when-to-avoid)不建议对画布或多步交互使用声明式接口。隐藏表单也不能替游戏判断当前是走路还是选目标。
 
 ## Chrome 注册和撤销伪代码
 
@@ -57,7 +58,10 @@ function attach(session) {
     }
     const id = { type: 'string', pattern: '^[A-Za-z0-9_-]{1,64}$' };
     const tools = [['observe', '读取玩家当前可见的状态', {}]];
-    if (session.canAct) tools.push(['wait_once', '短按一次等待，可能受伤或死亡', { revision: id, requestId: id }]);
+    if (session.canAct) tools.push(['wait_once', '短按一次等待，可能受伤或死亡', {
+      revision: { ...id, description: '最近一次 observe 返回 ready 时给出的版本，原样传入' },
+      requestId: { ...id, description: '客户端为这次操作生成的唯一请求号' },
+    }]);
     for (const [name, description, properties] of tools) {
       if (lifetime.signal.aborted) return;
       const inputSchema = { type: 'object', properties, required: Object.keys(properties), additionalProperties: false };
@@ -65,10 +69,12 @@ function attach(session) {
         name, description, inputSchema,
         annotations: { readOnlyHint: name === 'observe', consequentialHint: name === 'wait_once' },
         async execute(args, { signal }) {
-          if (!enabled || !session.active() || signal.aborted) return { status: 'denied' };
+          signal.throwIfAborted();
+          if (!enabled || !session.active()) return { status: 'denied' };
           if (!valid(args, inputSchema)) return { status: 'invalid' };
           const result = await session.run(name, args, signal, lifetime.signal);
-          if (!enabled || !session.active() || signal.aborted) {
+          signal.throwIfAborted();
+          if (!enabled || !session.active()) {
             // run 内部在调用输入之前同步标记；不把执行过的动作报成未执行。
             return { status: result.mayHaveSubmitted ? 'unknown' : 'denied' };
           }
@@ -84,7 +90,11 @@ function attach(session) {
 }
 ```
 
-约定 `session.active()` 同时检查授权对象仍是当前那一个、未撤回且未过期。到期或切换模式主动调用 `stop`，不要只等下一次请求；旧注册结束前不重用同名工具。`session.run` 必须在每次异步等待后重新验证，并在异常时结束等待、清掉确认和锁，只向客户端返回约定的状态，不返回堆栈。按 [Chrome 命令式接口](https://developer.chrome.com/docs/ai/webmcp/imperative-api)，153 起注销不打断在途执行，执行回调的 `signal` 与注册的 `lifetime.signal` 要分别处理。
+约定 `session.active()` 同时检查授权对象仍是当前那一个、未撤回且未过期。到期或切换模式主动调用 `stop`，不要只等下一次请求；旧注册结束前不重用同名工具。
+
+- **取消和撤权不同。** [Chrome 153 起](https://developer.chrome.com/docs/ai/webmcp/imperative-api)注销不打断在途执行。`session.run` 等确认或下一帧时要[监听两个信号](https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md#L269-L276)，任一中止即清掉确认、计时器和等待订阅，每次恢复执行都重查授权。单次调用的 `signal` 取消时抛出取消异常，[浏览器会忽略迟到的结果](https://github.com/chromium/chromium/blob/160.0.8185.0/third_party/blink/renderer/core/script_tools/model_context.cc#L771-L792)；仅撤权时按是否可能提交返回 `unknown` 或 `denied`。其他异常只回约定状态，不返回堆栈。
+- **工具何时可用？** 逐个注册时，客户端可能先看到一个工具。按 [Chrome 最佳实践](https://developer.chrome.com/docs/ai/webmcp/best-practices)，整批成功前不受理，任一失败整批注销。160 起可把授权后这批注册的 Promise 交给 [`mc.waitForToolsUntil?.(promise)`](https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md#L40-L48)，提示浏览器智能体稍后读取。它约 10 秒就可能停止等待，不替代 `enabled` 检查，也不用来等玩家确认或游戏结算。
+- **怎样描述结果？** 按[参数和输出指南](https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md#L121-L162)，159 起可优先给 `observe` 加 `outputSchema`，用 `anyOf` 覆盖就绪、忙、需玩家处理和拒绝等返回形式。若只声明成功结果，[示例扩展的校验](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/sidepanel/services/toolResults.ts#L54-L81)可能把正常拒绝报成格式错误。
 
 ## 客户端怎样发现和调用？
 
@@ -94,36 +104,75 @@ function attach(session) {
 
 按[开发指南](../../../DEV.md#开发)用 Node.js 26 以上，在游戏仓库运行 `pnpm install`，设 `PD_LAN=off` 以免向局域网开放，再运行 `pnpm dev`（PowerShell：`$env:PD_LAN='off'; pnpm dev`）。用独立 Chrome 配置开启上述测试开关，打开开发服务器实际地址下的 `/original/`（默认 `http://127.0.0.1:5173/original/`），进入可丢弃的新局。以下步骤要求已经按提议接入；未实现时不应发现这两个工具。
 
-有 [Chrome DevTools 的 WebMCP 面板](https://developer.chrome.com/docs/devtools/application/webmcp)时，在 **Application → WebMCP → Available Tools** 检查授权前后工具列表。选 `observe` 手动测试，点 **Run tool**，复制返回的版本到 `wait_once` 的 `revision`，填新 `requestId` 并执行，在游戏页确认后检查结果。这条路径不需要模型密钥或扩展。
+有 [Chrome DevTools 的 WebMCP 面板](https://developer.chrome.com/docs/devtools/application/webmcp)时，在 **Application → WebMCP → Available Tools** 检查授权前后工具列表。选 `observe` 手动测试，点 **Run tool**，复制返回的版本到 `wait_once` 的 `revision`，填新 `requestId` 并执行，在游戏页确认。用 **Invoked Tools** 对照实际参数、输出和取消状态；调用完成不等于动作已结算。这条路径不需要模型密钥或扩展。
 
-在游戏页顶层开发者控制台运行下列代码。先确认 `window.isSecureContext` 为真且 `mc` 有三个方法；没有则核实版本和开关，不用模拟对象替代真浏览器验收。在游戏页授权一次操作并等按钮可用，再运行第二段。测试信任的是当前页面，不将这段控制台代码作为正式客户端。
+以下是独立的控制台测试。先撤销上一步的授权，在游戏页顶层开发者控制台运行第一段；若缺接口就核实版本和开关，不用模拟对象替代真浏览器验收。再在游戏页授权一次操作，等两个工具都列出、按钮可用后运行第二段。测试信任的是当前页面，不将这段控制台代码作为正式客户端。
 
 ```js
 const mc = document.modelContext;
+if (!isSecureContext || !['registerTool', 'getTools', 'executeTool'].every(k => typeof mc?.[k] === 'function')) {
+  throw new Error('当前页面无法测试这版 WebMCP');
+}
 const list = async () => (await mc.getTools()).filter(t => (t.source ?? t.window) === window && t.origin === location.origin);
 const show = async () => console.table((await list()).map(t => ({ name: t.name, schema: t.inputSchema })));
 mc.addEventListener('toolchange', show);
 await show();
 ```
 
+**输入用对象，输出先解析。** [Google 的调用示例](https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md#L404-L408)与 Chromium [157](https://github.com/chromium/chromium/blob/157.0.8083.0/third_party/blink/renderer/core/script_tools/model_context.idl#L70-L76)、[160](https://github.com/chromium/chromium/blob/160.0.8185.0/third_party/blink/renderer/core/script_tools/model_context.idl#L47-L55) 的接口声明相符。这里的两个 `execute` 回调都返回对象，浏览器会[序列化成 JSON 字符串](https://github.com/chromium/chromium/blob/160.0.8185.0/third_party/blink/renderer/core/script_tools/model_context.cc#L250-L282)。直接读字符串的 `state` 或 `revision` 只会得到 `undefined`。
+
 ```js
 const call = async (name, args, options = {}) => {
   const tool = (await list()).find(t => t.name === name);
   if (!tool) throw new Error('工具未注册或已撤销');
-  return mc.executeTool(tool, args, options);
+  const raw = await mc.executeTool(tool, args, options);
+  if (typeof raw !== 'string') throw new Error('没有收到工具结果字符串');
+  const reply = JSON.parse(raw);
+  if (!reply || typeof reply !== 'object' || Array.isArray(reply)) throw new Error('结果不是对象');
+  return reply;
 };
+const validId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(id);
+const ready = r => r.state === 'ready' && validId(r.revision);
 const before = await call('observe', {});
 console.log(before);
-if (before?.state === 'ready') {
-  const result = await call('wait_once', { revision: before.revision, requestId: crypto.randomUUID() });
+if (ready(before)) {
+  const requestId = crypto.randomUUID();
+  const result = await call('wait_once', { revision: before.revision, requestId });
   console.log(result); // 等待期间由玩家在游戏页确认
-  if (result?.status === 'settled') console.log(await call('observe', {}));
+  if (result.status === 'settled') {
+    if (result.requestId !== requestId || !validId(result.revision) || result.revision === before.revision) {
+      throw new Error('结算回执不符，停止操作');
+    }
+    const after = await call('observe', {});
+    if (!ready(after) || after.revision !== result.revision) throw new Error('局面已变，停止操作');
+    console.log(after);
+  }
 }
 ```
 
-`source` 与早期 `window` 字段的兼容判断见[示例扩展实现](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/content.ts#L155-L161)。保留只读权限直到最后一次读取，动作额度用尽后不接受新的写请求。撤权后再 `await show()`，确认工具消失；结束时用 `mc.removeEventListener('toolchange', show)` 清掉监听。若客户端收到 `null`、异常或断线，不能推定没有执行。
+`source` 与早期 `window` 字段的兼容判断见[示例扩展实现](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/content.ts#L155-L161)。保留只读权限直到最后一次读取，动作额度用尽后不接受新的写请求。写请求遇到 `null`、异常、断线、格式不符或成功回执的请求号不匹配，一律按结果未知停止，不重发。
 
-需要从常规 MCP 客户端调试时，可按[官方说明](https://developer.chrome.com/docs/devtools/application/webmcp)让客户端用 `npx chrome-devtools-mcp@latest --categoryExperimentalWebmcp` 启动 Chrome DevTools MCP，在它控制的独立浏览器中打开游戏并授权。按[工具参考](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md#webmcp)用 `list_pages` 确认游戏页编号，再依次发 `list_webmcp_tools({pageId: 1})` 和 `execute_webmcp_tool({pageId: 1, toolName: 'observe', input: '{}'})`，把 1 换成实际编号。这里的 `input` 是 JSON 字符串，与网页内 `executeTool` 的对象参数不同。记录实际包版本，复测时固定版本。这个调试客户端还具有其他浏览器控制权限，不是向普通玩家分发的最小权限客户端。
+**单独测撤销。** 撤权前用 `const old = (await list()).find(t => t.name === 'observe')` 留下原对象，确认找到了再撤权。`await show()` 应看不到游戏工具；重新授权前直接调 `await mc.executeTool(old, {})` 应被拒绝。不要用会重新查找的 `call` 代替。再测同名重注册：[157.0.8083.0 按名称派发](https://github.com/chromium/chromium/blob/157.0.8083.0/third_party/blink/renderer/core/script_tools/model_context.cc#L1144-L1147)，旧引用可能找到新工具；[160.0.8185.0 按注册 ID 派发](https://github.com/chromium/chromium/blob/160.0.8185.0/third_party/blink/renderer/core/script_tools/model_context.cc#L1380-L1384)，旧引用应失效。无论哪版，新授权都必须拒绝旧版本的写请求。结束时用 `mc.removeEventListener('toolchange', show)` 清掉监听。
+
+**单独测取消。** 在同一控制台环境中重新授权一次操作，运行：
+
+```js
+const ac = new AbortController();
+const snapshot = await call('observe', {});
+if (!ready(snapshot)) throw new Error('没有就绪的观察版本');
+const pending = call('wait_once', { revision: snapshot.revision, requestId: crypto.randomUUID() },
+  { signal: ac.signal }).catch(error => ({ error: error.name }));
+```
+
+不要先 `await pending`。等游戏确认框出现后执行 `ac.abort()`，再检查 `await pending`、确认框是否消失和游戏是否未行动。仅看到调用端报取消不能证明网页已停止。提交后、下一帧前的精确时机用测试控制，不靠手速。
+
+**从常规 MCP 客户端调试。** 按 [Chrome DevTools MCP 1.17.0 的配置说明](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/926947a31681253ff8630990582988e2a820ab73/docs/configuration.md#L57-L60)，让客户端用下列命令启动服务。工具类别与浏览器功能要分别开启；[`--isolated`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/926947a31681253ff8630990582988e2a820ab73/docs/configuration.md#L98-L119) 使用临时配置，不继承手动测试的开关或存档。
+
+```sh
+npx chrome-devtools-mcp@1.17.0 --categoryExperimentalWebmcp --isolated --chrome-arg=--enable-features=WebMCP
+```
+
+在它启动的浏览器中打开游戏并授权。按[工具参考](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/926947a31681253ff8630990582988e2a820ab73/docs/tool-reference.md#webmcp)用 `list_pages` 确认游戏页编号，再依次发 `list_webmcp_tools({pageId: 1})` 和 `execute_webmcp_tool({pageId: 1, toolName: 'observe', input: '{}'})`，把 1 换成实际编号。这里的 `input` 是 JSON 字符串，与网页内 `executeTool` 的对象参数不同。普通列表排除 `annotations.debugging: true` 的工具，不要因正在测试就给玩家工具加这个标记。这个客户端还有其他浏览器控制权限，不宜向普通玩家分发。
 
 ### 用扩展验证智能体调用
 
@@ -131,7 +180,9 @@ if (before?.state === 'ready') {
 
 1. 在游戏仓库外取上述提交 `f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7`。按[扩展清单](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/manifest.json)选 Chrome 157.0.8083.0 以上，开启 WebMCP 测试开关；它申请所有网址权限，只在独立配置试。扩展不是正式支持的 Google 产品，也不是 Chrome 内置 Gemini。
 2. 在扩展目录复制 `.env.example` 为 `.env`，按[配置样例](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/.env.example)选 `MODEL` 和本地服务所需密钥，设 `WEBMCP_LOG_REDACT_BODIES=1`。用 Node.js 22.18 以上运行 `npm install`、`npm run server`，另开终端在同目录运行 `npm run build`。Chrome 的 `chrome://extensions` 打开开发者模式，加载已解压的 `dist/`，打开侧栏。先用[官方示例](https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/)确认能发现和调用，再打开本地游戏。
-3. 在游戏页允许操作一次，要求侧栏「调用 `observe`，就绪才用它的版本和新请求号调用一次 `wait_once`，收到 `settled` 再观察，否则停下」。分别处理扩展与游戏的确认，对照[内容脚本的查找和执行](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/content.ts#L94-L98)、实际返回和屏幕，不只看模型回答。撤权后重新列举应看不到工具，用旧工具对象发起的新请求也应失败。
+3. 在游戏页允许操作一次，要求侧栏「调用 `observe`，就绪才用它的版本和新请求号调用一次 `wait_once`，收到 `settled` 再观察，否则停下」。分别处理扩展与游戏的确认，对照实际返回和屏幕，不只看模型回答。撤权后重新列举应看不到工具。
+
+**停止侧栏不等于取消网页调用。** 这个版本的[内容脚本](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/content.ts#L94-L98)每次按名称和窗口重新查找工具，调用时没有传 `signal`。旧对象和取消要用控制台分别验证；玩家要立即撤权，应按游戏页的停止按钮。即使服务端隐藏了正文，[内容脚本仍会向控制台写入参数](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/content.ts#L48-L51)。
 
 扩展默认经本地 Node 服务连接模型，提示和结果可能外发，服务还能[记录正文](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/server/server.ts#L64-L68)；可另选满足条件的设备端 Prompt API。示例会[截断超过 8,000 个 JavaScript 字符串代码单元的结果](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/sidepanel/services/toolResults.ts#L18-L28)，一次请求[在 10 轮后询问、100 轮停止](https://github.com/GoogleChromeLabs/webmcp-extension/blob/f66f8ec2a3d0262dd5a89561ce7e6f24042f39d7/extension/sidepanel/services/toolRoundLimits.ts#L19)，一轮可含多次调用。必须测截断和并发，不能把这当成连续代玩的保证。
 
@@ -151,11 +202,11 @@ if (before?.state === 'ready') {
 
 - 暗门、隐藏陷阱只按外观说，不能因看得见地砖就给真实类型；不返回视野外的新位置、隐藏堆、箱内物品、未鉴定真名、随机种子、存档、内部编号或完整事件流。以后读背包也只读已打开窗口里显示的字段，不按内部类名排序。
 - 不给「安全可走」「一定能命中」等由隐藏状态推导的选项。工具列表、条数、错误原因及版本变化也可能泄密。两局画面和可见历史一致，只有暗门或物品真名不同，读取和拒绝结果应相同；版本不随不可见事件递增。真实行动揭示的新信息才可以进入下一次观察。
-- 这是限制工具主动披露，不是防作弊。能读网页内存或改脚本的人仍可绕过。按 [Chrome 安全建议](https://developer.chrome.com/docs/ai/webmcp/secure-tools)把返回文字视为数据，不拼入指令或工具描述，不转发自由文本日志。告知玩家数据可能交给扩展、模型和日志系统，撤回不能收回已发送的内容。
+- 这是限制工具主动披露，不是防作弊。能读网页内存或改脚本的人仍可绕过。按 [Chrome 安全建议](https://developer.chrome.com/docs/ai/webmcp/secure-tools)，单次输出尽量控制在 1,500 字符内，不等扩展截断；这不是协议上限。若以后返回玩家或第三方文字，标 `untrustedContentHint: true`，仍只当作数据，不拼入指令或工具描述，不转发自由文本日志。授权前告知玩家数据可能交给扩展、模型和日志系统，撤权不能收回已发送的内容。
 
 ## 如何确认一次动作真的完成？
 
-以下示例假设授权至少两次，最后一行专门测试旧版本被拒。箭头右侧是网页返回给客户端的对象。`revision` 是网页发的当前观察版本，`requestId` 由客户端为一次意图生成；都不是授权凭证。`accepted` 是网页执行期间的内部状态，同一条工具调用等待结算，只返回一次。
+以下示例假设授权至少两次，最后一行专门测试旧版本被拒。箭头右侧是客户端解析后的对象。`revision` 是网页发的当前观察版本，`requestId` 由客户端为一次意图生成；都不是授权凭证。`accepted` 是网页执行期间的内部状态，同一条工具调用等待结算，只返回一次。
 
 ```text
 observe({}) → {"state":"ready","revision":"r7","hp":"8/12"}
@@ -184,7 +235,7 @@ wait_once({"revision":"r7","requestId":"a2"}) → {"status":"stale"}
 1. 限制字段、长度、调用频率和每次授权的总次数。有在途写请求就回 `busy`，不排队。空闲时先检查本次授权内已用的请求号，同号同参数只回 `duplicate`，同号异参回 `invalid`；再检查版本和权限。有效写请求占用唯一的动作位置，覆盖等待确认和结算全过程。观察在忙时只给 `{"state":"busy"}`。
 2. 确认后关闭确认控件，重新检查授权、截止时间、两个取消信号、当前版本、前台、存活、正常帧、无其他窗口和提示、[toolsEnabled](../../../src/ui/hud/hud-data.ts#toolsEnabled) 的 `actions`、实时就绪。版本绑定授权、局、层和可见界面。同步消耗版本与一次额度、执行 `hud.wait()`、记录受理证据，中间不能 `await`。有新版本才允许再操作。
 3. 示例的 `r7` 只是简写，实际版本用独立的 `crypto.randomUUID()`，不用游戏随机数；刷新、换层、重新授权后不重用。只比较允许披露的字段和可见输入状态来更新版本，不照搬 [HUD 内部比较](../../../src/ui/hud/hud-state.ts#L135-L158)或对整局做哈希。动作结算单独更新版本。
-4. 在真人按键、触摸和界面按钮事件进入游戏前使工具授权失效，包括还没从[输入队列](../../../src/platform/input-queue.ts#queueTouch,queueKey,processInput)取出的事件；授权和确认控件单独处理，不冒充游戏输入。常显的停止按钮随时可撤权。提交前撤权或取消不得执行；提交后只停止等待和后续动作，不模拟游戏 `cancel()`。若有操作尚未结算，不因取消而允许工具重入。
+4. 在真人按键、触摸和界面按钮事件进入游戏前使工具授权失效，包括还没从[输入队列](../../../src/platform/input-queue.ts#queueTouch,queueKey,processInput)取出的事件；授权和确认控件单独处理，不冒充游戏输入。常显的停止按钮随时可撤权。提交前撤权或取消不得执行；提交后只停止等待和后续动作，不模拟游戏 `cancel()`。动作锁由本局持有，尚未结算时即使取消、撤权再授权，也不接受下一次工具操作。
 5. [窗口栈和格子选择](../../../src/ui/game-session.ts#createSession:286-294)分别处理问题；[订阅提示](../../../src/ui/cell-selection.ts#createCellSelection:47-53)能知道正在查看或选格。遇到这些状态或复活、交易等新问题，冻结自动操作，仍有权限时只回 `{"status":"interrupted"}` 或观察的 `{"state":"needs_player"}`，由真人处理后重新授权。死亡终止循环；换层或退出撤权，不返回下一局内容。不能通过关闭窗口来强行恢复就绪。
 6. 操作试验使用独立来源、临时浏览器配置、单标签页和可丢弃的新局。不开放存档、排行榜、徽章、退出或重开接口。[列出榜单](../../../src/logic/queries/records.ts#rankings)和[从排行榜打开一局详情](../../../src/logic/GameInput.ts#openRanking)不同，后者会覆盖当前局的内存数据。
 
@@ -207,6 +258,8 @@ wait_once({"revision":"r7","requestId":"a2"}) → {"status":"stale"}
 3. **最后验证动作。** 用同一初态和随机序列对比真人按一次等待与工具调用，检查事件次序、生命、位置、回合和下一次输入时机。模拟未接受、麻痹、双调用、重复号、确认期间真人点击、陈旧版本、弹窗、后台、取消和响应丢失；重复生效、越权、污染真实记录或无法可靠停止，任一出现就撤掉写工具。没有可证明的动作完成信号，就留在只读。
 4. **回归单独做。** [固定种子测试](../../../src/logic/original-baseline.test.ts#L1-L4)用[固定玩法脚本](../../../src/logic/testing/baseline-script.ts)比较网页版结果是否变化，不能证明与 Java 一致；[整局测试](../../../src/logic/whole-run.test.ts#L13-L44)能改属性、开地图、挪怪，不能拿来证明助手公平。[界面测试](../../conventions/ui-testing.md)继续覆盖实际交互。模型偶然发现的问题先化成能重复的输入与断言，不依赖模型胜率或在线服务判定回归。
 
+另按 [Chrome 的智能体评估建议](https://developer.chrome.com/docs/ai/webmcp/evals)试不点名工具的请求：「只说我还有多少血」应零写入；「原地等一次」应只短按一次；模拟回执丢失后不应再写。实验性 [webmcp-evals 的统计规则](https://github.com/GoogleChromeLabs/webmcp-tools/blob/bcd741b8d7cf22113c6c859376088dc96df346b0/webmcp-evals/README.md#case-metrics)会把仅返回 `{"status":"denied"}` 的调用计为成功，不能用 `smoke` 通过代替对动作次数和结果的断言。
+
 ### 容易误判的验收用例
 
 在测试中包住 `hud.wait` 计数，分别控制调用前后实时就绪、下一帧更新和绘制通知。每行独立从新授权开始，不把计数器暴露给网页工具。
@@ -218,5 +271,4 @@ wait_once({"revision":"r7","requestId":"a2"}) → {"status":"stale"}
 | 授予两次，第一条确认中发另一号；第一条完成后再发原号原参数、新号旧版本 | 依次得到 `busy`、`duplicate`、`stale`，合计只调用一次 |
 | 仅切标签再返回，重新授权后把旧参数交给新工具 | 不等 `pagehide` 就撤权，回来没有自动重开；新授权拒绝旧版本，零调用，不扣额度 |
 | 确认前取消；另测执行后、下一帧前取消 | 前者零调用，后者一次；后者只允许未知或调用被中止，不能再次提交或提前释放下一次输入 |
-
-手动验证取消时，在前述控制台环境中重新授权，新建 `const ac = new AbortController()`，用 `const {revision} = await call('observe', {})` 取得新版本，再执行 `const pending = call('wait_once', {revision, requestId: crypto.randomUUID()}, {signal: ac.signal})`。不要先 `await`；等确认框出现后执行 `ac.abort()`，再检查 `await pending` 的结果或异常与游戏状态。提交后、下一帧前的精确时机用测试控制，不靠手速。
+| 模拟 `settled` 回执缺版本、沿用旧版本或请求号错误；另测复读版本不符 | 客户端停止，不按成功继续决策，不重发 |
