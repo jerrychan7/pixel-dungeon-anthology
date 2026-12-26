@@ -519,6 +519,16 @@ const DAMAGES: { readonly [R in RuleName]: Readonly<Record<Condition<R>, Damage>
 /** 审核时发现查不出的写法，和上面的表没有写到的样子。第二项是应当报出的规则和情形。 */
 const MUTATIONS: readonly (readonly [string, string, Damage])[] = [
   [
+    '数据里混进 </script>',
+    'script-balance:count',
+    edit(POTIONS, '"name":"Potions"', '"name":"</script>"'),
+  ],
+  [
+    '共用文件里有开发用的地址',
+    'dev-address:localhost',
+    edit('assets/wiki-shell-en.js', 'installShell(DATA);', 'installShell(DATA); // localhost'),
+  ],
+  [
     '页首画面里的剧透图没有挡住摘录',
     'nosnippet:content',
     edit(BOSSES, 'class="cast-spoiler" data-nosnippet', 'class="cast-spoiler"'),

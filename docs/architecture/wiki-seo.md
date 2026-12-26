@@ -169,7 +169,7 @@ wiki 页面的 `<head>` 由外壳里的 `Head` 组件写出，分类和页面都
 
 ### html-validate
 
-每次打包对全部 HTML 文件跑它的 `standard` 规则，有一条不过就失败。页面文件查一次，[页首和页面列表插进去以后](wiki.md#页首和页面列表写在每种语言一个的脚本里)再查一次；链接、链接名字和引用的文件两条规则查插进去以后的页面。调研时 536 页用了约 12 秒。关掉两条：`input-attributes` 和 `valid-autocomplete`。它们不许勾选框写 `autocomplete`，而含剧透的页面有意这样写。以后再要关哪一条，在配置里写明原因。
+每次打包对全部 HTML 文件跑它的 `standard` 规则，有一条不过就失败。页面文件查一次，[页首和页面列表插进去以后](wiki.md#页首和页面列表写在每种语言一个的脚本里)再查一次；链接、链接名字和引用的文件两条规则查插进去以后的页面。别的规则读页面以前先把打包时省掉的结束标签和属性引号补回去（[normalize.ts](../../scripts/wiki/normalize.ts)）；查 `<script>` 是否成对、charset 的位置、开发用的地址和跑 html-validate 时读磁盘上的原文。调研时 536 页用了约 12 秒。关掉两条：`input-attributes` 和 `valid-autocomplete`。它们不许勾选框写 `autocomplete`，而含剧透的页面有意这样写。以后再要关哪一条，在配置里写明原因。
 
 ### 例外
 

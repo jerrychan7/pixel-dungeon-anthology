@@ -24,6 +24,7 @@ import {
   SHELL_FILE,
   shellOfPage,
 } from '../../src/wiki/layout/shell-file.ts';
+import { normalize } from './normalize.ts';
 
 /**
  * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 33 MB，最大的一页约 108 KB，页面外壳最大约
@@ -102,6 +103,7 @@ interface Site {
   readonly directory: string;
   /** 从部署根起的全部文件。 */
   readonly files: ReadonlySet<string>;
+  /** 文件内容；页面里省掉的结束标签和引号已经补齐。 */
   readonly read: (path: string) => string;
   /** 页面在脚本插入页首和页面列表以后的样子，语言列表写全。 */
   readonly shown: (path: string) => string;
@@ -112,6 +114,11 @@ interface Site {
 // 产物里的坐标表，文件名带哈希。
 const MANIFEST = new RegExp(`^${ASSET_PATH}atlas\\.[0-9a-f]{10}\\.json$`);
 
+function readText(directory: string, path: string): string {
+  const text = readFileSync(join(directory, path), 'utf8');
+  return path.endsWith('.html') ? normalize(text) : text;
+}
+
 function openSite(directory: string): Site {
   const files = new Set(
     readdirSync(directory, { recursive: true, withFileTypes: true })
@@ -120,7 +127,7 @@ function openSite(directory: string): Site {
   );
   const cache = new Map<string, string>();
   const read = (path: string): string => {
-    const known = cache.get(path) ?? readFileSync(join(directory, path), 'utf8');
+    const known = cache.get(path) ?? readText(directory, path);
     cache.set(path, known);
     return known;
   };
@@ -616,8 +623,9 @@ function sizeProblems(site: Site): string[] {
       problems.push(`${path} 有 ${size} 字节，上限是 ${limit}`);
     }
     if (path.startsWith('wiki/') && path.endsWith('.html')) {
-      const shell =
-        size - Buffer.byteLength(/<main[\s>][\s\S]*<\/main>/.exec(site.read(path))?.[0] ?? '');
+      // 大小按磁盘上的原文算。
+      const written = readFileSync(join(site.directory, path), 'utf8');
+      const shell = size - Buffer.byteLength(/<main[\s>][\s\S]*<\/main>/.exec(written)?.[0] ?? '');
       if (shell > LIMITS.shell) {
         problems.push(`${path} 的 <main> 以外有 ${shell} 字节，上限是 ${LIMITS.shell}`);
       }

@@ -54,7 +54,9 @@ export interface Problem {
 }
 
 export interface Page extends ExpectedPage {
-  /** 文件里写的页面。 */
+  /** 磁盘上的原文。查 <script> 是否成对、charset 的位置和开发用地址时读它：补全以后这些问题可能看不出来。 */
+  readonly source: string;
+  /** 文件里写的页面，省掉的结束标签和引号补齐以后读出的。 */
   readonly document: Document;
   /** 脚本把页首和页面列表插进去以后的页面，读者看到的是它。没有用共用文件的页面两者相同。 */
   readonly shown: Document;
