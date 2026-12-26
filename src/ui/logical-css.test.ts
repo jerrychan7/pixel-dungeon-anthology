@@ -35,6 +35,7 @@ test('各样式文件里写死左右的处数和记录一致', () => {
   const found = Object.fromEntries(
     readdirSync(root, { recursive: true, encoding: 'utf8' })
       .filter((file) => file.endsWith('.css'))
+      .map((file) => file.replaceAll('\\', '/'))
       .map((file): [string, number] => [file, count(readFileSync(new URL(file, root), 'utf8'))])
       .filter(([, n]) => n > 0),
   );
