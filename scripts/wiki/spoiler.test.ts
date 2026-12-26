@@ -38,7 +38,9 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
         if (html === undefined || hold === null) {
           return false;
         }
-        const cut = html.indexOf('</h2>', html.indexOf('id="goo"'));
+        const goo = /id="?goo\b/.exec(html);
+        if (goo === null) throw new Error('页面里没有 goo 这个条目。');
+        const cut = html.indexOf('</h2>', goo.index);
         response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         response.write(html.slice(0, cut));
         hold(() => response.end(html.slice(cut)));

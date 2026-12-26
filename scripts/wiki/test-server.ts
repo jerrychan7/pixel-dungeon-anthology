@@ -9,6 +9,7 @@ import type { LanguageCode } from '../../src/shared/languages.ts';
 import { generateSite, type Site } from '../../src/wiki/core/site.ts';
 import { storedCollect, TEST_ATLAS } from '../../src/wiki/core/testing.ts';
 import { wikiLanguages } from './load.ts';
+import { minify } from './minify.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -59,7 +60,8 @@ export async function serveWiki(options: ServerOptions): Promise<WikiServer> {
     categories: options.categories,
     collect: storedCollect,
   });
-  const pages = new Map(site.pages.map(({ path, html }) => [path, html]));
+  // 和打包一样省掉可省的结束标签和引号，浏览器测试查的是发布的样子。
+  const pages = new Map(site.pages.map(({ path, html }) => [path, minify(html)]));
   const server = createServer((request, response) => {
     const path = decodeURIComponent(new URL(request.url ?? '/', 'http://x').pathname).slice(1);
     const html = pages.get(`${path}index.html`);

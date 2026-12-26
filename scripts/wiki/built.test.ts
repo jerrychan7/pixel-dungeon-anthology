@@ -17,6 +17,7 @@ import {
 import { SPOILER_CALL } from '../../src/wiki/layout/head-script.ts';
 import { SHELL_TAG, shellDataLine } from '../../src/wiki/layout/shell-file.ts';
 import { LIMITS, wikiProblems } from './built.ts';
+import { minify } from './minify.ts';
 
 const work = mkdtempSync(join(tmpdir(), 'pd-wiki-built-'));
 const good = join(work, 'good');
@@ -290,6 +291,19 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
   ],
   ['进了离线清单', edit('sw.js', '"index.html"', '"wiki/index.html"'), 'sw.js 的清单里有'],
 ];
+
+test('省掉结束标签和引号的页面照样查得出', () => {
+  const site = mkdtempSync(join(work, 'short-'));
+  cpSync(good, site, { recursive: true });
+  for (const { path } of ALL) {
+    const file = join(site, `${path}index.html`);
+    writeFileSync(file, minify(readFileSync(file, 'utf8')));
+  }
+  expect(readFileSync(join(site, JA), 'utf8')).toContain('<html lang=ja data-page=potions>');
+  expect(wikiProblems(site)).toEqual([]);
+  edit(JA, 'item-short-sword', 'item-dagger')(site);
+  expect(wikiProblems(site).join('\n')).toContain('样式表里没有图块 item-dagger 的规则');
+});
 
 test('正文再大也不算进外壳', () => {
   const site = mkdtempSync(join(work, 'main-'));

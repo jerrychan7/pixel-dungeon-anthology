@@ -1,5 +1,5 @@
 // 打包时 wiki 的全部文件：页面、样式表、搜索数据、标题字体和整个网站的站点地图。除页面和站点地图外文件名都带内容哈希，
-// 页面和样式表里的地址跟着改。浏览器脚本由打包工具生成，这里只要它最后的路径。页面里的图用游戏的大图，
+// 页面和样式表里的地址跟着改。页面写出前省掉可省的结束标签和引号。浏览器脚本由打包工具生成，这里只要它最后的路径。页面里的图用游戏的大图，
 // 这里不写图片。新写的。
 
 import { createHash } from 'node:crypto';
@@ -12,6 +12,8 @@ import { SITEMAP_FILE, sitemapXml } from '../seo/sitemap.ts';
 import { checkGameLinks } from '../wiki-links.plugin.ts';
 import { buildHeadingFont } from './fonts.ts';
 import type { SiteModule, WikiLanguage } from './load.ts';
+import { minify } from './minify.ts';
+import { normalize } from './normalize.ts';
 
 export interface WikiOutput {
   /** 从站点根算的路径 → 内容。 */
@@ -58,6 +60,15 @@ export interface OutputOptions {
   readonly script: string;
   readonly atlas: SiteOptions['atlas'];
   readonly collect?: SiteOptions['collect'];
+}
+
+// 打包检查靠 normalize 读省过的页面，补不回原样时那些检查查的就不是发布的页面。
+function shortened(path: string, html: string): string {
+  const short = minify(html);
+  if (normalize(short) !== html) {
+    throw new Error(`${path} 省掉结束标签和引号以后补不回原样。`);
+  }
+  return short;
 }
 
 export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
@@ -110,7 +121,7 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
   // 样式表里指到的文件都有了最后的名字，才能改它、算它的哈希。
   put(module.STYLESHEET, renameStyle(site.files.get(module.STYLESHEET) ?? '', names));
   for (const { path, html } of site.pages) {
-    files.set(path, renameAssets(html, names));
+    files.set(path, shortened(path, renameAssets(html, names)));
   }
   // 整个网站的站点地图，首页和游戏页也在里面。页面清单只有生成器知道，所以在这里写。
   files.set(SITEMAP_FILE, sitemapXml(site.pages));

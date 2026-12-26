@@ -1,11 +1,14 @@
 // 在子目录下用浏览器打开打包产物里的 wiki：直接打开一页能用、只取 wiki 的文件、不注册 service worker、
 // 搜索和换语言和回首页能用。check-subpath.ts 调用。缓存里没有 wiki 的文件由 check-offline.ts 查。新写的。
 
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Browser, Page } from 'playwright';
 import { ATLAS_IMAGE } from '../../src/shared/atlas.ts';
 import { ASSET_PATH } from '../../src/ui/asset-path.ts';
 import { check, TIMEOUT } from '../lib/subpath-server.ts';
 import { WIKI_FILE } from './built.ts';
+import { normalize } from './normalize.ts';
 
 interface Watch {
   readonly requested: string[];
@@ -157,8 +160,40 @@ async function withoutShell(browser: Browser, base: string): Promise<void> {
   await context.close();
 }
 
-/** base 是部署根的网址。没有问题时返回，否则抛错。 */
-export async function checkWiki(browser: Browser, base: string): Promise<void> {
+/**
+ * 每一页发布的文件和补齐结束标签、引号以后的文字，浏览器解析出的树相同。打包时已经断言补齐的结果和省掉
+ * 以前一字不差，所以这里比的就是省掉前后。normalize 用的解析器和浏览器不完全一致，所以要让浏览器来比。
+ */
+async function sameTrees(browser: Browser, dist: string): Promise<void> {
+  const page = await browser.newPage();
+  const root = join(dist, 'wiki');
+  const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((name) =>
+    name.endsWith('.html'),
+  );
+  check(files.length > 0, '产物里没有 wiki 页面。');
+  const different: string[] = [];
+  for (const name of files) {
+    const written = readFileSync(join(root, name), 'utf8');
+    const same = await page.evaluate(
+      ([one, other]) => {
+        const parse = (text: string) =>
+          new DOMParser().parseFromString(text, 'text/html').documentElement;
+        return parse(one).isEqualNode(parse(other));
+      },
+      [written, normalize(written)] as const,
+    );
+    if (!same) different.push(name);
+  }
+  check(
+    different.length === 0,
+    `${different.length} 页省掉结束标签和引号以后浏览器读出的树变了，第一页是 wiki/${different[0]}`,
+  );
+  await page.close();
+}
+
+/** base 是部署根的网址，dist 是打包产物的目录。没有问题时返回，否则抛错。 */
+export async function checkWiki(browser: Browser, base: string, dist: string): Promise<void> {
+  await sameTrees(browser, dist);
   await directPage(browser, base);
   await shellLinks(browser, base);
   await withoutShell(browser, base);

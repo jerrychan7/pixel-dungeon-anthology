@@ -353,7 +353,7 @@ async function main(): Promise<void> {
       await hub(browser, base);
       await translatedHub(browser, base);
       await missingPage(browser, base);
-      await checkWiki(browser, base);
+      await checkWiki(browser, base, dist);
       await walk(page, base, requested);
       await staleEntry(browser, base, deployment);
       await checkOffline(browser, base, deployment);
