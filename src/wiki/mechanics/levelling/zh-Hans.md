@@ -37,7 +37,7 @@
 读{tomeItem}获得专精，由第 {tome.depth} 层的{tengu}掉落。怎样得到书、八个专精各自的效果，见[英雄](page:heroes#subclasses)。
 
 ## 物品升级 {#upgrading}
-<!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/items/weapon/missiles/Boomerang.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/WandOfMagicMissile.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts | digest: 3f28d1779bb9 -->
+<!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/items/weapon/missiles/Boomerang.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/WandOfMagicMissile.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts | digest: 1c4da6d823aa -->
 
 {upgradeScroll}可以用在武器、护甲、法杖和戒指上。不能升级的有：{notUpgradable}，以及回旋镖以外的投掷武器。升级同时解除诅咒、修好耐久，并让你知道它没有诅咒；没鉴定的物品不会因此显示等级。用在损坏的物品上只修复和解除诅咒，不加等级。
 
@@ -51,7 +51,7 @@
 - 升级过的{magicMissile}可以分解：它消失，另选的一根法杖升一级。花 {disenchant.turns} 回合。
 
 ## 丢失附魔 {#enchantment-loss}
-<!-- rules: logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/weapon/melee/ShortSword.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/bag-mode.ts | digest: 6f5a24e844f5 -->
+<!-- rules: logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/weapon/melee/ShortSword.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/bag-mode.ts | digest: 233bd5ead95a -->
 
 升级带附魔的武器或带刻印的护甲，可能把附魔或刻印弄丢。升级前是 L 级时，概率是 （L − {loss.one}）/ L；{loss.one} 级和以下不会丢。表里没列的更高等级照同样的算法。用{shortSword}重铸一定保留附魔；{blacksmith}重铸和普通升级一样可能丢。{enchantScroll}只能用在近战武器、{boomerang}和护甲上：给一个新的附魔或刻印，不改变等级。
 

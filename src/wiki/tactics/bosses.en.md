@@ -1,6 +1,6 @@
 ## What works on bosses {#what-works}
 
-<!-- rules: logic/actors/mobs/Goo.ts logic/actors/mobs/Tengu.ts logic/actors/mobs/DM300.ts logic/actors/mobs/King.ts logic/actors/mobs/Yog.ts | digest: 0de9f4d283ab -->
+<!-- rules: logic/actors/mobs/Goo.ts logic/actors/mobs/Tengu.ts logic/actors/mobs/DM300.ts logic/actors/mobs/King.ts logic/actors/mobs/Yog.ts | digest: d74c44723ed3 -->
 
 The table compares only paralysis, terror, lullaby, poison, fire and toxic gas; what a row does not name works.
 
@@ -87,7 +87,7 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 ## {actors.mobs.Yog} {#yog}
 
-<!-- rules: logic/actors/mobs/Yog.ts logic/levels/HallsBossLevel.ts logic/actors/Char.ts logic/actors/buffs/Burning.ts logic/actors/blobs/Fire.ts | digest: 9cbfaa607ab1 -->
+<!-- rules: logic/actors/mobs/Yog.ts logic/levels/HallsBossLevel.ts logic/actors/Char.ts logic/actors/buffs/Burning.ts logic/actors/blobs/Fire.ts | digest: 9629d15a5500 -->
 
 {table.yog}
 

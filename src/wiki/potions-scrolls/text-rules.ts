@@ -269,7 +269,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/actors/mobs/Statue.ts', 'logic/actors/mobs/Yog.ts'],
-    digest: 'f0b944b327cb',
+    digest: '98fca369aa9f',
     keys: ['deaf'],
   },
   {

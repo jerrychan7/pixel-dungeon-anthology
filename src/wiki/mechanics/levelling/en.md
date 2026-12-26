@@ -37,7 +37,7 @@ No experience: {none}.
 Reading the {tomeItem} gives a subclass; {tengu} on floor {tome.depth} drops it. How to get the book and what each of the eight subclasses does: see [heroes](page:heroes#subclasses).
 
 ## Upgrading items {#upgrading}
-<!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/items/weapon/missiles/Boomerang.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/WandOfMagicMissile.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts | digest: 3f28d1779bb9 -->
+<!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/items/weapon/missiles/Boomerang.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/WandOfMagicMissile.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts | digest: 1c4da6d823aa -->
 
 {upgradeScroll} works on weapons, armor, wands and rings. These cannot be upgraded: {notUpgradable}, and thrown weapons other than the boomerang. An upgrade also removes a curse, restores durability and shows that the item is not cursed. It does not reveal the level of an unidentified item. On a broken item the scroll only repairs it and removes the curse, without adding a level.
 
@@ -51,7 +51,7 @@ Other ways to add a level:
 - An upgraded {magicMissile} can be disenchanted: it disappears and another wand you pick gets an upgrade. This takes {disenchant.turns} turns.
 
 ## Losing an enchantment {#enchantment-loss}
-<!-- rules: logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/weapon/melee/ShortSword.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/bag-mode.ts | digest: 6f5a24e844f5 -->
+<!-- rules: logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/weapon/melee/ShortSword.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/bag-mode.ts | digest: 233bd5ead95a -->
 
 Upgrading an enchanted weapon or inscribed armor can remove the enchantment or glyph. For level L before the upgrade, the chance is (L − {loss.one}) / L. It never happens at level {loss.one} or below. Levels above the table follow the same rule. Reforging with a {shortSword} always keeps the enchantment; the {blacksmith}'s reforge can lose it like any other upgrade. {enchantScroll} works only on melee weapons, the {boomerang} and armor: it gives a new enchantment or glyph without changing the level.
 

@@ -66,7 +66,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/DungeonSetup.ts',
       'logic/LevelChange.ts',
     ],
-    digest: '630c2ceb63fb',
+    digest: 'dd313b5ffba4',
     keys: ['night'],
   },
   {
@@ -77,7 +77,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/LevelChange.ts',
       'logic/Statistics.ts',
     ],
-    digest: 'e2036b8ddb62',
+    digest: 'f84d2362c07d',
     keys: ['noKill'],
   },
   {
@@ -97,7 +97,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/Badges.ts', 'logic/items/Gold.ts', 'logic/items/trade.ts'],
-    digest: 'a492bcb6879f',
+    digest: 'ce1e9d0afea9',
     keys: ['gold'],
   },
   {
@@ -127,12 +127,12 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/Badges.ts', 'logic/items/rings/RingOfHaggler.ts', 'logic/Bones.ts'],
-    digest: '0589c1cea3b3',
+    digest: 'a6f3344e2748',
     keys: ['haggler'],
   },
   {
     files: ['logic/Badges.ts', 'logic/items/rings/RingOfThorns.ts', 'logic/Bones.ts'],
-    digest: '6fae899839a7',
+    digest: '63723f740835',
     keys: ['thorns'],
   },
   {
@@ -183,22 +183,22 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/GameInput.ts', 'logic/actors/hero/HeroActions.ts'],
-    digest: '349101e00ce7',
+    digest: 'cb931006496f',
     keys: ['happyEnd'],
   },
   {
     files: ['logic/Dungeon.ts', 'logic/actors/hero/HeroActions.ts', 'logic/LevelChange.ts'],
-    digest: '3e2a2400b998',
+    digest: '3549307c9981',
     keys: ['champion'],
   },
   {
     files: ['logic/Badges.ts', 'logic/Rankings.ts'],
-    digest: '03431d559caa',
+    digest: 'e4962165c579',
     keys: ['games'],
   },
   {
     files: ['ui/pages/StartScene.tsx', 'ui/windows/WndChallenges.tsx', 'logic/DungeonSetup.ts'],
-    digest: 'efd0d44d604a',
+    digest: '0431638bb579',
     keys: ['challengesIntro'],
   },
   {
@@ -209,12 +209,12 @@ export const textRules: readonly RuleGroup[] = [
       'logic/levels/Level.ts',
       'logic/items/Gold.ts',
     ],
-    digest: 'a10c12cbc453',
+    digest: 'd98f5a64d5c3',
     keys: ['effectsOnRecords'],
   },
   {
     files: ['logic/levels/Level.ts', 'logic/actors/hero/HeroActions.ts', 'logic/items/trade.ts'],
-    digest: '20601c3b3575',
+    digest: 'e1c19803b734',
     keys: ['goldRule'],
   },
   {
@@ -256,7 +256,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/actors/mobs/Statue.ts',
       'logic/actors/mobs/Yog.ts',
     ],
-    digest: '32aeb71c01f5',
+    digest: '485343b9ad90',
     keys: ['swarm'],
   },
   {
@@ -284,12 +284,12 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/Rankings.ts', 'logic/items/Gold.ts', 'logic/items/trade.ts'],
-    digest: 'ec026ffb4ca0',
+    digest: 'b9e848d19068',
     keys: ['scoreRule'],
   },
   {
     files: ['logic/Rankings.ts'],
-    digest: 'a20e03b660fe',
+    digest: 'bd9a90f732be',
     keys: ['rankingKept'],
   },
   {

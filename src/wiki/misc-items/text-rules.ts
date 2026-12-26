@@ -204,7 +204,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/actors/mobs/King.ts',
       'logic/actors/mobs/Yog.ts',
     ],
-    digest: '64b0de793aae',
+    digest: '4588e1455821',
     keys: ['SkeletonKey.1'],
   },
   {
@@ -303,7 +303,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/LevelChange.ts', 'logic/levels/Level.ts', 'logic/actors/hero/Belongings.ts'],
-    digest: '7bfc9dc92cb1',
+    digest: '83e98d720e12',
     keys: ['Ankh.2'],
   },
   {

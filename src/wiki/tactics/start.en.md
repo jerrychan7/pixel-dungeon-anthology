@@ -121,7 +121,7 @@
 
 ## Where to spend upgrade scrolls {#upgrading}
 
-<!-- rules: logic/Dungeon.ts logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/scrolls/ScrollOfUpgrade.ts | digest: b25f54d176d2 -->
+<!-- rules: logic/Dungeon.ts logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/scrolls/ScrollOfUpgrade.ts | digest: ea382e8cdd91 -->
 
 {rules}
 

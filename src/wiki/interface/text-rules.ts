@@ -93,7 +93,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/hud/QuickSlot.tsx', 'logic/items/bag-mode.ts', 'logic/GameInput.ts'],
-    digest: '225660d5a294',
+    digest: 'ac9375f0dee4',
     keys: ['part.quickslot'],
   },
   {
@@ -193,12 +193,12 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/GameInput.ts'],
-    digest: '0d6dc1f5c6cb',
+    digest: '1031fd9c0b08',
     keys: ['tap.busy', 'how.tapAnywhere', 'how.clickAnywhere'],
   },
   {
     files: ['render/scenes/CellSelector.ts'],
-    digest: 'c18b1a6f4196',
+    digest: '47ec7910dce4',
     keys: ['how.tapCell', 'how.clickCell', 'how.dragFinger', 'how.dragMouse', 'how.pinch'],
   },
   {
@@ -260,7 +260,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['platform/browser-input.ts', 'ui/back-gesture.ts'],
-    digest: 'f9fafd27f134',
+    digest: '6571d2fa4317',
     keys: ['android'],
   },
   {
@@ -280,7 +280,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/GameInput.ts', 'logic/QuickSlot.ts'],
-    digest: 'a9760a45bc9a',
+    digest: '961471ad225d',
     keys: ['aiming.second'],
   },
   {
@@ -295,7 +295,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/actors/hero/Hero.ts', 'logic/GameInput.ts'],
-    digest: '2331417fc6d6',
+    digest: '1c0a51130fdc',
     keys: ['stopping.text'],
   },
   {
@@ -310,7 +310,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['render/scenes/CellSelector.ts', 'ui/windows/WndSettings.tsx'],
-    digest: '12d1f8c448f7',
+    digest: '71295de0791d',
     keys: ['camera.text'],
   },
   {
@@ -445,7 +445,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['ui/pages/RankingsScene.tsx', 'ui/windows/WndRanking.tsx', 'logic/Rankings.ts'],
-    digest: 'be92f9febf13',
+    digest: 'e26b4d556993',
     keys: ['rankings.text'],
   },
   {

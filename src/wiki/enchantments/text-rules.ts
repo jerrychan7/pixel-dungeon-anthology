@@ -18,7 +18,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/items/scrolls/ScrollOfEnchantment.ts',
       'logic/items/bag-mode.ts',
     ],
-    digest: '5b5fda518017',
+    digest: 'ced6421444ed',
     keys: ['sources'],
   },
   {
@@ -27,7 +27,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/items/weapon/melee/MeleeWeapon.ts',
       'logic/items/armor/ClassArmor.ts',
     ],
-    digest: 'ab91aacc6ea7',
+    digest: 'a8d9ab87d4ab',
     keys: ['price'],
   },
   {

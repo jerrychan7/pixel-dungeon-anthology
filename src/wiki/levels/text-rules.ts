@@ -35,7 +35,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/levels/painters/ShopPainter.ts', 'logic/items/trade.ts'],
-    digest: '667c7f350050',
+    digest: '2d147062d863',
     keys: ['saleRandom'],
   },
   {
@@ -312,7 +312,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/levels/Level.ts',
       'logic/actors/mobs/Mob.ts',
     ],
-    digest: '5085af6d41a1',
+    digest: 'd8c0891775d7',
     keys: ['night'],
   },
   {
@@ -348,12 +348,12 @@ export const textRules: readonly RuleGroup[] = [
       'logic/actors/mobs/King.ts',
       'logic/actors/mobs/Yog.ts',
     ],
-    digest: '0de9f4d283ab',
+    digest: 'd74c44723ed3',
     keys: ['bossExit'],
   },
   {
     files: ['logic/items/trade.ts'],
-    digest: '6adb75c3d0f2',
+    digest: '42ff7e9b8660',
     keys: ['priceHead'],
   },
   {

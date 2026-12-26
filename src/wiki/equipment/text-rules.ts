@@ -24,7 +24,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/items/weapon/melee/MeleeWeapon.ts'],
-    digest: 'b1460957b7f9',
+    digest: '810f90bf30c2',
     keys: ['upgradeWeapon'],
   },
   {
@@ -49,12 +49,12 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/items/weapon/melee/MeleeWeapon.ts', 'logic/items/armor/Armor.ts'],
-    digest: 'cc4781b8e8c8',
+    digest: '8922a3ce85b3',
     keys: ['enchantedPrice'],
   },
   {
     files: ['logic/items/trade.ts'],
-    digest: '6adb75c3d0f2',
+    digest: '42ff7e9b8660',
     keys: ['shopRule'],
   },
   {
@@ -87,7 +87,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/items/weapon/melee/MeleeWeapon.ts',
       'logic/items/Generator.ts',
     ],
-    digest: 'eb93c789cf2e',
+    digest: '345c1ac0b7d0',
     keys: ['foundWeapon'],
   },
   {
@@ -226,7 +226,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/items/armor/Armor.ts',
       'logic/items/Item.ts',
     ],
-    digest: 'd352565b2845',
+    digest: 'dd0091d0d0e5',
     keys: ['beyondTable'],
   },
   {

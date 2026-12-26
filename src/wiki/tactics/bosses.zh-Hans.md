@@ -1,6 +1,6 @@
 ## 什么对首领有效 {#what-works}
 
-<!-- rules: logic/actors/mobs/Goo.ts logic/actors/mobs/Tengu.ts logic/actors/mobs/DM300.ts logic/actors/mobs/King.ts logic/actors/mobs/Yog.ts | digest: 0de9f4d283ab -->
+<!-- rules: logic/actors/mobs/Goo.ts logic/actors/mobs/Tengu.ts logic/actors/mobs/DM300.ts logic/actors/mobs/King.ts logic/actors/mobs/Yog.ts | digest: d74c44723ed3 -->
 
 下表只比较麻痹、恐惧、催眠、中毒、燃烧和毒气这几种，没标出的照常生效。
 
@@ -87,7 +87,7 @@
 
 ## {actors.mobs.Yog} {#yog}
 
-<!-- rules: logic/actors/mobs/Yog.ts logic/levels/HallsBossLevel.ts logic/actors/Char.ts logic/actors/buffs/Burning.ts logic/actors/blobs/Fire.ts | digest: 9cbfaa607ab1 -->
+<!-- rules: logic/actors/mobs/Yog.ts logic/levels/HallsBossLevel.ts logic/actors/Char.ts logic/actors/buffs/Burning.ts logic/actors/blobs/Fire.ts | digest: 9629d15a5500 -->
 
 {table.yog}
 

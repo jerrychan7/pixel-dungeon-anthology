@@ -13,7 +13,7 @@ Melee and thrown attacks both go like this:
 Wands do not roll to hit, and armor does not reduce them.
 
 ## Whether you hit {#hit-chance}
-<!-- rules: logic/actors/Char.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Shaman.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Yog.ts | digest: a3bb5e534337 -->
+<!-- rules: logic/actors/Char.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Shaman.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Yog.ts | digest: 0700912c6040 -->
 
 Each side picks a random number between zero and its own accuracy (or evasion). The attack hits if the attacker's number is not lower than the defender's.
 
@@ -35,7 +35,7 @@ Magic attacks of monsters have the attacker's number {magicFactor}: the gaze of 
 The chances to hit and be hit for each monster are on the [monster page](page:monsters).
 
 ## Surprise attacks {#surprise}
-<!-- rules: logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts logic/actors/buffs/Paralysis.ts logic/actors/buffs/Frost.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Yog.ts logic/actors/mobs/Swarm.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts | digest: 8fa376bac8e5 -->
+<!-- rules: logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts logic/actors/buffs/Paralysis.ts logic/actors/buffs/Frost.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Yog.ts logic/actors/mobs/Swarm.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts | digest: 775e36fd86e8 -->
 
 If a monster had not noticed you on its last turn, its evasion counts as zero and you always hit. This covers sleeping monsters, monsters that could not see you behind a door or a corner, and attacks made while you are {invisibility}. Being hit does not make it notice you at once: it has to get its turn first. A monster that is {paralysis} or {frost} also has zero evasion. The {mimic} and the {wraith} notice you as soon as they appear.
 
@@ -76,7 +76,7 @@ Armor does not block damage that is not a hit: gases, burning, poison, hunger an
 - The blast of a dying {skeleton}: damage is reduced by a number from zero to half the armor value.
 
 ## Your damage {#damage}
-<!-- rules: logic/actors/hero/Hero.ts logic/items/KindOfWeapon.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/wands/Wand.ts logic/actors/buffs/Fury.ts logic/actors/buffs/Combo.ts | digest: 82513d7a4173 -->
+<!-- rules: logic/actors/hero/Hero.ts logic/items/KindOfWeapon.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/wands/Wand.ts logic/actors/buffs/Fury.ts logic/actors/buffs/Combo.ts | digest: 144b114e1d94 -->
 
 - Unarmed: always {unarmed.weak} while strength is at most {unarmed.threshold}; at {unarmed.strength} strength it is {unarmed.strong}.
 - With a weapon: between the weapon's minimum and maximum, middle values more often than the ends. See the [weapon page](page:weapons).

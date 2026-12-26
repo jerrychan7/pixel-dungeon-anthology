@@ -58,14 +58,14 @@ The count belongs to the item and is kept when you take it off.
 - Already identified: weapons and armor sold in shops, the quest rewards of the {ghost}, the {wandmaker} and the {imp}, and the weapon a {statue} drops.
 
 ## Levels of found items {#found-levels}
-<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts logic/actors/mobs/DM300.ts content/item-chances.ts logic/Bones.ts | digest: f7175b012727 -->
+<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts logic/actors/mobs/DM300.ts content/item-chances.ts logic/Bones.ts | digest: 56d4a3490b05 -->
 
 An item generated at random can be above or below the normal level. For weapons, armor and rings, a level below zero from this roll comes with a curse. Wands are never below zero. Weapons and armor lying in the {ratKing}'s room can be below zero without a curse. Randomly dropped weapons and armor are made in pairs and the one whose strength requirement fits better is kept; the table gives the chances for a single item. The {haggler} and the {thorns} are never generated at random: the {thief}, the {bandit} and {dm300} drop them, and the remains of a previous hero can also hold one that hero wore, which is cursed. They are always +{ring.fixed} and fully identified when picked up.
 
 {table.found}
 
 ## Cursed items: how to take them off {#cursed}
-<!-- rules: logic/items/Item.ts logic/items/rings/Ring.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts logic/actors/mobs/npcs/Blacksmith.ts logic/actors/mobs/npcs/Imp.ts logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Belongings.ts logic/Bones.ts logic/items/Heap.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/npcs/Shopkeeper.ts | digest: 31de8125e175 -->
+<!-- rules: logic/items/Item.ts logic/items/rings/Ring.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts logic/actors/mobs/npcs/Blacksmith.ts logic/actors/mobs/npcs/Imp.ts logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Belongings.ts logic/Bones.ts logic/items/Heap.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/npcs/Shopkeeper.ts | digest: 870afd0bc10d -->
 
 A cursed weapon, armor or ring cannot be taken off. To get free of it:
 
@@ -82,7 +82,7 @@ About cursed items:
 - The {imp} gives a ring that is upgraded and cursed at the same time.
 
 ## Negative level {#negative-level}
-<!-- rules: logic/items/Item.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/rings/RingOfAccuracy.ts | digest: 8d48673fea10 -->
+<!-- rules: logic/items/Item.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/rings/RingOfAccuracy.ts | digest: 68da3051f2d4 -->
 
 A curse and a negative level are separate things: an item can have either without the other. Each level below zero undoes one upgrade.
 

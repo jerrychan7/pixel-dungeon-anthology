@@ -95,7 +95,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/items/trade.ts', 'logic/items/rings/RingOfHaggler.ts'],
-    digest: 'fd61db2325a9',
+    digest: '8daeb7bb04df',
     keys: ['haggler'],
   },
   {
@@ -252,7 +252,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/actors/mobs/Eye.ts',
       'logic/actors/mobs/Yog.ts',
     ],
-    digest: 'fc9f0de87533',
+    digest: '1872e222dca4',
     keys: ['thorns'],
   },
   {

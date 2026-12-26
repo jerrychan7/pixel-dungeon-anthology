@@ -81,12 +81,12 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/levels/HallsBossLevel.ts', 'logic/actors/mobs/Yog.ts'],
-    digest: 'd4760c35fc05',
+    digest: 'fb178fb2ba34',
     keys: ['yogArena'],
   },
   {
     files: ['logic/actors/mobs/Yog.ts'],
-    digest: '0ea9a3f1bbbf',
+    digest: 'a285f248f0bd',
     keys: [
       'yogStill',
       'yogShare',
@@ -101,7 +101,7 @@ export const textRules: readonly RuleGroup[] = [
   },
   {
     files: ['logic/actors/mobs/Yog.ts', 'logic/actors/mobs/Mob.ts'],
-    digest: 'd8dd172f5248',
+    digest: '0bb6abe31943',
     keys: ['yogAssassin'],
   },
   {
@@ -126,7 +126,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/items/weapon/Weapon.ts',
       'logic/items/armor/Armor.ts',
     ],
-    digest: 'aee69ec80c19',
+    digest: 'fc471d6cc615',
     keys: ['ghostEnchant'],
   },
   {
@@ -190,7 +190,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/Dungeon.ts',
       'logic/levels/LastShopLevel.ts',
     ],
-    digest: '12b304d6d94b',
+    digest: '86b3b7dbd29e',
     keys: ['shopFloors'],
   },
   {
@@ -199,7 +199,7 @@ export const textRules: readonly RuleGroup[] = [
       'logic/levels/painters/ShopPainter.ts',
       'logic/items/trade.ts',
     ],
-    digest: '348ed746f261',
+    digest: '1670738d8011',
     keys: ['shopBuy', 'shopSell'],
   },
   {

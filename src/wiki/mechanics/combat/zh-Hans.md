@@ -13,7 +13,7 @@
 法杖不掷命中，也不被护甲减伤。
 
 ## 能不能打中 {#hit-chance}
-<!-- rules: logic/actors/Char.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Shaman.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Yog.ts | digest: a3bb5e534337 -->
+<!-- rules: logic/actors/Char.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Shaman.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Yog.ts | digest: 0700912c6040 -->
 
 双方各在零到自己的命中值（或闪避值）之间随机取一个数，攻击方取到的不小于防守方就算打中。
 
@@ -35,7 +35,7 @@
 各种怪物打中你和被你打中的概率写在[怪物页](page:monsters)。
 
 ## 偷袭 {#surprise}
-<!-- rules: logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts logic/actors/buffs/Paralysis.ts logic/actors/buffs/Frost.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Yog.ts logic/actors/mobs/Swarm.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts | digest: 8fa376bac8e5 -->
+<!-- rules: logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts logic/actors/buffs/Paralysis.ts logic/actors/buffs/Frost.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Yog.ts logic/actors/mobs/Swarm.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts | digest: 775e36fd86e8 -->
 
 怪物上一次行动时没有发现你，它的闪避值按零算，你必定打中。睡着的、隔着门或拐角看不到你的、你{invisibility}时都是如此。挨打本身不会让它立刻发现你：要等轮到它行动。{paralysis}或{frost}的怪物闪避值也按零算。{mimic}和{wraith}一出现就已经发现了你。
 
@@ -76,7 +76,7 @@
 - {skeleton}死时的爆炸：伤害减去零到护甲值一半之间的一个数。
 
 ## 你的伤害 {#damage}
-<!-- rules: logic/actors/hero/Hero.ts logic/items/KindOfWeapon.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/wands/Wand.ts logic/actors/buffs/Fury.ts logic/actors/buffs/Combo.ts | digest: 82513d7a4173 -->
+<!-- rules: logic/actors/hero/Hero.ts logic/items/KindOfWeapon.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/wands/Wand.ts logic/actors/buffs/Fury.ts logic/actors/buffs/Combo.ts | digest: 144b114e1d94 -->
 
 - 空手：力量不超过 {unarmed.threshold} 时固定是 {unarmed.weak}；力量 {unarmed.strength} 时是 {unarmed.strong}。
 - 拿武器：在武器的最小和最大伤害之间取值，中间的数出现得多，两端少。数值见[武器页](page:weapons)。
