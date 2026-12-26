@@ -73,7 +73,7 @@ if (wikiAt >= 0) {
 const files = ['content', 'logic', 'platform', 'render', 'shared', 'ui']
   .flatMap((part) =>
     readdirSync(join(root, 'src', part), { recursive: true, encoding: 'utf8' }).map(
-      (file) => `src/${part}/${file}`,
+      (file) => `src/${part}/${file.replaceAll('\\', '/')}`,
     ),
   )
   .filter((file) => /\.tsx?$/.test(file) && !/\.test\.|\/testing\/|\/i18n\//.test(file));

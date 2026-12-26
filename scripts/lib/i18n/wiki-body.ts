@@ -52,6 +52,7 @@ export function withDigest(translation: string, english: string): string {
 /** 有英文正文的文件，从仓库根算。 */
 export function englishBodies(root: string): string[] {
   return readdirSync(join(root, 'src/wiki'), { recursive: true, encoding: 'utf8' })
+    .map((file) => file.replaceAll('\\', '/'))
     .filter((file) => /(^|[/.])en\.md$/.test(file))
     .map((file) => `src/wiki/${file}`)
     .toSorted((a, b) => a.localeCompare(b, 'en'));
