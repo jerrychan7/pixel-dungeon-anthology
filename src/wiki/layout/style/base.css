@@ -731,6 +731,12 @@ footer {
   font-size: 0.8125rem;
   padding: 1rem;
 }
+/*
+ * wiki 首页页脚的语言链接只在页首没插上时显示（没有脚本，或共用文件取不到）。
+ */
+.layout:has(> header) > footer > nav {
+  display: none;
+}
 footer a {
   display: inline-block;
   padding-block: 0.5rem;
@@ -1194,6 +1200,13 @@ h2:has(+ .vista)::before {
     padding: 0;
     background: none;
   }
+  /* 页首没插上时，两个链接自己带底色，占满一行。 */
+  .layout:not(:has(> header)) > .crumbs {
+    justify-self: stretch;
+    margin: 0;
+    padding-inline: var(--side-space);
+    background: var(--bar);
+  }
   header {
     grid-row: 1;
     display: flex;
@@ -1344,6 +1357,7 @@ h2:has(+ .vista)::before {
   .top,
   .skip,
   .door,
+  footer > nav,
   main .contents {
     display: none;
   }

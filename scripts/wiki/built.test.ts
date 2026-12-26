@@ -6,8 +6,16 @@ import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { LANGUAGE_CODES, type LanguageCode } from '../../src/shared/languages.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
-import { type Route, routes } from '../../src/wiki/core/pages.ts';
+import {
+  isPage,
+  PAGES,
+  pageLanguage,
+  pagePath,
+  type Route,
+  routes,
+} from '../../src/wiki/core/pages.ts';
 import { SPOILER_CALL } from '../../src/wiki/layout/head-script.ts';
+import { SHELL_TAG, shellDataLine } from '../../src/wiki/layout/shell-file.ts';
 import { LIMITS, wikiProblems } from './built.ts';
 
 const work = mkdtempSync(join(tmpdir(), 'pd-wiki-built-'));
@@ -41,6 +49,23 @@ const SPRITE_STYLE = [
 const ICON = 'icons/favicon-32.png';
 const SHAPES = 'assets/wiki-icons.0000000000.svg';
 const search = (code: LanguageCode): string => `assets/wiki-search-${code}.0000000000.json`;
+const shell = (code: LanguageCode): string => `assets/wiki-shell-${code}.0000000000.js`;
+
+/** 一种语言的共用文件：页首里有图标和搜索数据的地址，页面列表里每个分类页一个链接和一个图块。 */
+function shellOf(code: LanguageCode): string {
+  const links = Object.keys(PAGES)
+    .filter(isPage)
+    .filter((page) => page !== '' && page !== 'example')
+    .map((page) => `<a href="~/${pagePath(page, pageLanguage(page, code))}">${sprite}${page}</a>`);
+  return `(() => {\n${shellDataLine({
+    lang: code,
+    game: 'wiki/original/',
+    header: `<header><svg width="18" height="18"><use href="~/${SHAPES}#menu"></use></svg><search data-url="~/${search(code)}"></search><ul class="languages" data-from-head></ul><a href="~/wiki/original/" data-without-list>x</a></header>`,
+    side: `<nav class="side">${links.join('')}</nav>`,
+    languages: LANGUAGE_CODES.map((one) => [one, one]),
+    own: {},
+  })}\n})();\n`;
+}
 
 function write(site: string, path: string, content: string): void {
   mkdirSync(dirname(join(site, path)), { recursive: true });
@@ -49,18 +74,26 @@ function write(site: string, path: string, content: string): void {
 
 function pageOf(route: Route): string {
   const up = '../'.repeat(route.path.split('/').length - 1);
+  const page = route.page === '' ? 'home' : route.page;
+  // wiki 首页页脚的语言链接。
+  const footer =
+    route.page === ''
+      ? `<footer>${LANGUAGE_CODES.map((one) => `<a href="${up}${pagePath('', one)}" data-language>${one}</a>`).join('')}</footer>`
+      : '';
   return [
-    `<html lang="${route.language}"><head>`,
+    `<html lang="${route.language}" data-page="${page ?? 'directory'}"><head>`,
     // 页面里的标签可能分几行写。
     `<link\n  rel="icon"\n  type="image/png"\n  href="${up}${ICON}"\n/>`,
     `<script src="${up}${HEAD}" data-key="k"></script>`,
     `<link rel="stylesheet" href="${up}${STYLE}" />`,
     route.page === null ? '' : `<script type="module" src="${up}${SCRIPT}"></script>`,
+    route.page === null ? '' : `<script src="${up}${shell(route.language)}"></script>`,
     `</head><body><a href="${up}">home</a>`,
     sprite,
     `<script>${SPOILER_CALL}</script>`,
     `<svg width="18" height="18"><use href="${up}${SHAPES}#menu"></use></svg>`,
-    route.page === null ? '' : `<search data-url="${up}${search(route.language)}"></search>`,
+    route.page === null ? '' : SHELL_TAG,
+    footer,
     '</body></html>',
   ].join('\n');
 }
@@ -82,6 +115,7 @@ beforeAll(() => {
   const entries = JSON.stringify(Object.keys(ANCHORS).map((id) => [id, id, './']));
   for (const code of LANGUAGE_CODES) {
     write(good, search(code), entries);
+    write(good, shell(code), shellOf(code));
   }
   write(good, 'sw.js', 'serviceWorker(self, {"files":[{"path":"index.html"}]});');
 });
@@ -117,6 +151,9 @@ const drop =
   (site) => {
     rmSync(join(site, path));
   };
+
+const JA_SHELL = shell('ja');
+const JA_HOME = 'wiki/original/ja/index.html';
 
 const DAMAGES: readonly (readonly [string, Damage, string])[] = [
   ['删一页', drop(JA), `缺 ${JA}`],
@@ -176,7 +213,7 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
   ],
   ['别的规则改了换算用的变量', edit(STYLE, /$/, '\n.body .x {\n--x: 3;\n}'), '会让图块错位'],
   ['图块另写了 style', edit(JA, 'role="img"', 'style="width:1px"'), '另写了 style 或 class'],
-  ['图块写法认不出', edit(JA, ' x1"', ' y1"'), '认得出的只有 0 个'],
+  ['图块写法认不出', edit(JA, ' x1"', ' y1"'), '认得出的只有 29 个'],
   ['带了原版图片', put('assets/wiki-items.0000000000.png', 'png'), 'wiki 不应当带原版图片的副本'],
   [
     '带了转了格式的原版图片',
@@ -188,7 +225,7 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
   ['搜索数据是空的', put(search('ja'), '[]'), '只有 0 项'],
   ['搜索数据只剩几项', put(search('ja'), '[["a","a","./"]]'), '只有 1 项'],
   ['一页没有样式表链接', edit(JA, /<link rel="stylesheet"[^>]*>/, ''), '样式表有 0 个'],
-  ['一页没有脚本', edit(JA, /<script type="module"[^>]*><\/script>/, ''), '脚本有 1 个'],
+  ['一页没有脚本', edit(JA, /<script type="module"[^>]*><\/script>/, ''), '脚本有 2 个'],
   ['删页首脚本', drop(HEAD), '指到的文件不存在'],
   ['多出内联脚本', edit(JA, '</head>', '<script>go()</script></head>'), '有别的内联脚本'],
   ['那一行调用改了', edit(JA, SPOILER_CALL, `${SPOILER_CALL};x()`), '有别的内联脚本'],
@@ -227,6 +264,30 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
     `${JA} 的 <main> 以外有`,
   ],
   ['字体太大', put(FONT, 'x'.repeat(LIMITS.font + 1)), `${FONT} 有`],
+  ['删共用文件', drop(JA_SHELL), '指到的文件不存在'],
+  ['引用了别的语言的共用文件', edit(JA, JA_SHELL, shell('ko')), '不是本语言的'],
+  [
+    '共用文件里有死链接',
+    edit(
+      JA_SHELL,
+      /<nav class=\\"side\\">/,
+      '<nav class=\\"side\\"><a href=\\"~/wiki/none/\\">x</a>',
+    ),
+    '指到的文件不存在',
+  ],
+  [
+    '页面列表少一页',
+    edit(JA_SHELL, 'href=\\"~/wiki/original/ja/potions/\\"', 'href=\\"~/wiki/original/ja/\\"'),
+    '页面列表里缺 wiki/original/ja/potions/index.html',
+  ],
+  ['缺插入页首的调用', edit(JA, SHELL_TAG, ''), '没有插入页首的那一行调用'],
+  ['插入页首的调用写了两次', edit(JA, SHELL_TAG, SHELL_TAG + SHELL_TAG), '同一行内联调用写了两次'],
+  ['首页缺语言列表', edit(JA_HOME, /<footer>.*<\/footer>/, ''), '页脚的语言列表有 0 个链接'],
+  [
+    '共用文件太大',
+    edit(JA_SHELL, /\n\}\)\(\);/, `\n//${'x'.repeat(LIMITS.shellFile)}\n})();`),
+    `${JA_SHELL} 有`,
+  ],
   ['进了离线清单', edit('sw.js', '"index.html"', '"wiki/index.html"'), 'sw.js 的清单里有'],
 ];
 

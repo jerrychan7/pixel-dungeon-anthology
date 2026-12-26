@@ -5,7 +5,7 @@ import { type Browser, type BrowserContext, chromium, type Page } from 'playwrig
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { LOOKS } from '../../src/wiki/layout/looks.tsx';
 import { browserUnavailable, wantsBundled } from '../lib/test-browser.ts';
-import { openPage, type PageOptions, serveWiki, type WikiServer } from './test-server.ts';
+import { openPage, type PageOptions, send, serveWiki, type WikiServer } from './test-server.ts';
 
 const KEY = 'pixel-dungeon-anthology:wiki-look';
 const WEAPONS = 'wiki/original/zh-Hans/weapons/';
@@ -24,6 +24,10 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
   let missing = false;
   /** 为 true 时 wiki-client.js 取不到。 */
   let noClient = false;
+  /** 为 true 时页首和页面列表的共用文件取不到。 */
+  let noShell = false;
+  /** 共用文件晚这么多毫秒才给。 */
+  let lateShell = 0;
 
   beforeAll(async () => {
     server = await serveWiki({
@@ -32,9 +36,17 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
       special(path, html, response) {
         if (
           (missing && path === 'assets/wiki-head.js') ||
+          (noShell && path.startsWith('assets/wiki-shell-')) ||
           (noClient && path === 'assets/wiki-client.js')
         ) {
           response.writeHead(404).end();
+          return true;
+        }
+        if (lateShell > 0 && path.startsWith('assets/wiki-shell-')) {
+          const script = server?.site.files.get(path) ?? '';
+          setTimeout(() => {
+            send(response, 'text/javascript', script);
+          }, lateShell);
           return true;
         }
         if (html === undefined || hold === null) {
@@ -55,6 +67,8 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     hold = null;
     missing = false;
     noClient = false;
+    noShell = false;
+    lateShell = 0;
     await Promise.all(contexts.splice(0).map((context) => context.close()));
   });
 
@@ -197,22 +211,69 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     await expectLook(page, 'dungeon');
   });
 
-  it('没有脚本时是默认的外观，没有选外观的按钮，页面列表和语言照样打得开', async () => {
+  /** 页首没插上时：只有两个链接；wiki 首页上有全部页面和语言链接。 */
+  async function expectBare(page: Page): Promise<void> {
+    await page.goto(`${base}${WEAPONS}`);
+    expect(await page.locator('header, .side').count()).toBe(0);
+    expect(await page.locator('.crumbs a').count()).toBe(2);
+    expect(await page.locator('#longsword').count()).toBe(1);
+    await page.locator('.crumbs .brand').click();
+    await page.waitForURL(`${base}wiki/original/zh-Hans/`);
+    expect(await page.locator('main a[href="bosses/"]').isVisible()).toBe(true);
+    expect(await page.locator('footer a[data-language][lang="ar"]').isVisible()).toBe(true);
+  }
+
+  it('没有脚本时是默认的外观，页首没有按钮和页面列表，两个链接走得到全部页面和语言', async () => {
     const page = await open({ javaScript: false });
     await page.goto(`${base}${WEAPONS}`);
     expect(await page.locator('html').getAttribute('data-look')).toBe('dungeon');
-    expect(await button(page).isVisible()).toBe(false);
-    const list = page.locator('.side a[href="../bosses/"]');
-    expect(await list.isVisible()).toBe(false);
-    await page.getByRole('button', { name: '全部页面' }).click();
-    expect(await list.isVisible()).toBe(true);
-    await page.keyboard.press('Escape');
-    expect(await list.isVisible()).toBe(false);
-    await page.getByRole('button', { name: '语言' }).click();
-    // 分类页的语言列表要脚本生成。没有脚本时这一栏里是到本语言 wiki 首页的链接，首页上有完整的列表。
-    await page.locator('#language-list a').click();
-    await page.getByRole('button', { name: '语言' }).click();
-    expect(await page.locator('a[data-language][lang="ar"]').isVisible()).toBe(true);
+    await expectBare(page);
+  });
+
+  it('共用文件取不到时和没有脚本一样，别的脚本照常运行，页面不抛错', async () => {
+    noShell = true;
+    const page = await open();
+    await expectBare(page);
+    // wiki-head.js 照常运行。
+    expect(await page.locator('html[data-switchable]').count()).toBe(1);
+  });
+
+  it('宽屏时页首没插上，两个链接占满一行、带底色', async () => {
+    noShell = true;
+    const page = await open({ width: 1280 });
+    await page.goto(`${base}${WEAPONS}`);
+    const seen = await page.locator('.crumbs').evaluate((one) => ({
+      width: one.getBoundingClientRect().width,
+      background: getComputedStyle(one).backgroundColor,
+    }));
+    expect(seen.width).toBe(1280);
+    expect(seen.background).not.toBe('rgba(0, 0, 0, 0)');
+  });
+
+  it('页首插上时 wiki 首页页脚的语言列表不显示', async () => {
+    const page = await open();
+    await page.goto(`${base}wiki/original/zh-Hans/`);
+    expect(await page.locator('footer nav').isVisible()).toBe(false);
+  });
+
+  it('共用文件晚到时，第一次画面里就有页首', async () => {
+    lateShell = 700;
+    const page = await open();
+    await page.context().addInitScript(() => {
+      new MutationObserver((_, observer) => {
+        if (document.querySelector('header') !== null) {
+          document.documentElement.dataset['headerAt'] = String(performance.now());
+          observer.disconnect();
+        }
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto(`${base}${WEAPONS}`, { waitUntil: 'networkidle' });
+    const seen = await page.evaluate(() => ({
+      header: Number(document.documentElement.dataset['headerAt']),
+      paint: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0,
+    }));
+    expect(seen.header).toBeGreaterThan(600);
+    expect(seen.paint).toBeGreaterThan(seen.header);
   });
 
   it('换外观的脚本取不到时是默认的外观，没有选外观的按钮', async () => {
@@ -230,7 +291,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     await page.getByRole('button', { name: '语言' }).click();
     await page.locator('#language-list a').click();
     await page.getByRole('button', { name: '语言' }).click();
-    expect(await page.locator('a[data-language][lang="ar"]').isVisible()).toBe(true);
+    expect(await page.locator('#language-list a[data-language][lang="ar"]').isVisible()).toBe(true);
   });
 
   it('分类页的语言列表打开时生成，键盘按 Tab 走到第一项', async () => {
@@ -325,7 +386,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
       await page.evaluate((look) => {
         document.documentElement.dataset['look'] = look;
       }, name);
-      expect(await page.locator('.side a[href="../bosses/"]').isVisible(), name).toBe(true);
+      expect(await page.locator('.side a[href$="/zh-Hans/bosses/"]').isVisible(), name).toBe(true);
       expect(await page.getByRole('button', { name: '全部页面' }).isVisible(), name).toBe(false);
       const list = await page.locator('.side').boundingBox();
       const title = await page.locator('.overview').boundingBox();
@@ -485,7 +546,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
 
   /** 假装浏览器不认识一样东西：把页面和样式表里写到它的地方换掉。 */
   async function pretend(page: Page, change: (text: string) => string): Promise<void> {
-    await page.route(/\/$|\.css$/, async (route) => {
+    await page.route(/\/$|\.css$|wiki-shell-[\w-]+\.js$/, async (route) => {
       const response = await route.fetch();
       await route.fulfill({ response, body: change(await response.text()) });
     });
@@ -507,7 +568,8 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
       const page = await open({ width });
       await pretend(page, (text) =>
         text
-          .replaceAll(' popover="auto"', '')
+          // 共用文件里的引号写在 JSON 里，前面有反斜杠。
+          .replaceAll(/ popover=\\?"auto\\?"/g, '')
           .replaceAll('not selector(:popover-open)', 'selector(:hover)')
           .replaceAll(':popover-open', ':unknown-state'),
       );
@@ -532,7 +594,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
         expect(seen.extra, where).toBeLessThanOrEqual(0);
         expect(seen.stuck, where).toBeLessThan(0);
       }
-      expect(await page.locator('.side a[href="../bosses/"]').isVisible()).toBe(true);
+      expect(await page.locator('.side a[href$="/zh-Hans/bosses/"]').isVisible()).toBe(true);
     }
   });
 

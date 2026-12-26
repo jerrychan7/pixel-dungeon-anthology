@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, test } from 'vitest';
 import type { LanguageCode } from '../../src/shared/languages.ts';
 import { SITE_URL } from '../../src/shared/project-url.ts';
+import { assembledPage } from '../../src/wiki/layout/shell-file.ts';
 import { insertVersions, readVersions } from '../hub-page.plugin.ts';
 import { fillSite } from '../lib/site-address.ts';
 import { importWiki, loadSite, wikiLanguages } from '../wiki/load.ts';
@@ -94,6 +95,10 @@ async function makeSite(
     good.set(name, Buffer.from(content));
   };
   for (const { path, html } of site.pages) put(path, html);
+  // 样式表另放占位的，见 putResources。共用文件引用的图标和搜索数据也在这些文件里。
+  for (const [path, text] of site.files) {
+    if (!path.endsWith('.css')) put(path, text);
+  }
   // 手写的页面里指向源码的地址，打包时会换成产物里的文件；这里换成占位的文件。
   const versions = readVersions(root);
   const read = (file: string): string => readFileSync(join(root, file), 'utf8');
@@ -586,8 +591,8 @@ describe('弄坏一处', () => {
   });
 });
 
-// 上面那个小网站有不收录的语言，分类页的 hreflang 和语言列表不相同，列表全是静态写出的。这里另生成一个
-// 两种语言都收录的，分类页的列表留给浏览器生成，只有 wiki 首页写着链接。
+// 上面那个小网站有不收录的语言，分类页的 hreflang 和语言列表不相同，列表在插入页首时写全。这里另生成
+// 一个两种语言都收录的，分类页的列表留给浏览器脚本按 hreflang 生成，页面文件里只有 wiki 首页写着链接。
 describe('各语言都收录时，分类页的语言列表是空的', () => {
   const both = new Map<string, Buffer>();
   let against: Expected;
@@ -597,9 +602,12 @@ describe('各语言都收录时，分类页的语言列表是空的', () => {
   }, 180_000);
 
   test('没有问题，分类页里确实是空列表，wiki 首页是静态列表', async () => {
-    expect(textIn(both, POTIONS)).toContain('<ul class="languages" data-from-head></ul>');
-    expect(textIn(both, ZH)).toContain('<ul class="languages" data-from-head></ul>');
-    expect(textIn(both, HOME)).not.toContain('data-from-head');
+    const shown = (file: string): string =>
+      assembledPage(file, textIn(both, file), (name) => textIn(both, name));
+    expect(shown(POTIONS)).toContain('<ul class="languages" data-from-head></ul>');
+    expect(shown(ZH)).toContain('<ul class="languages" data-from-head></ul>');
+    expect(textIn(both, POTIONS)).not.toContain('data-language');
+    expect(shown(HOME)).not.toContain('data-from-head');
     expect(textIn(both, HOME)).toContain('data-language');
     expect(await problemsOf(both, against)).toEqual([]);
   });

@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_URL } from '../../src/shared/project-url.ts';
 import type { SiteOptions } from '../../src/wiki/core/site.ts';
+import { SHELL_FILE } from '../../src/wiki/layout/shell-file.ts';
 import { SITEMAP_FILE, sitemapXml } from '../seo/sitemap.ts';
 import { checkGameLinks } from '../wiki-links.plugin.ts';
 import { buildHeadingFont } from './fonts.ts';
@@ -79,10 +80,17 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
   for (const picture of site.pictures) {
     put(module.picturePath(picture), readFileSync(join(root, 'src/wiki/interface', picture)));
   }
+  const shells: [string, string][] = [];
   for (const [path, text] of site.files) {
-    if (path !== module.STYLESHEET) {
+    if (SHELL_FILE.test(path)) {
+      shells.push([path, text]);
+    } else if (path !== module.STYLESHEET) {
       put(path, text);
     }
+  }
+  // 共用文件里写着搜索数据和图标文件的地址，它们有了最后的名字，才能改它、算它的哈希。
+  for (const [path, text] of shells) {
+    put(path, renameAssets(text, names));
   }
   const fonts = await Promise.all(
     languages.map(async ({ code }) => {

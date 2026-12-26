@@ -92,7 +92,7 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
 
     await page.goto(`${base}wiki/original/zh-Hans/potions/`);
     await page.getByRole('button', { name: '全部页面' }).click();
-    await page.locator('.side a[href="../bosses/"]').click();
+    await page.locator('.side a[href$="/zh-Hans/bosses/"]').click();
     await page.waitForURL(`${base}${BOSSES}`);
     await expectNotice(page);
 

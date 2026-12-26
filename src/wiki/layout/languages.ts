@@ -1,5 +1,6 @@
-// 分类页的语言列表：页面里只写一个空的 <ul data-from-head>，打开那一栏以前由这里按 <head> 里的
-// hreflang 生成。哪些页面这样写见 core/site.ts 的 languagesFromHead。由 client.ts 引入。新写的。
+// 语言列表：页首里只写一个空的 <ul data-from-head>，打开那一栏以前由这里按 <head> 里的 hreflang 生成。
+// <head> 里的语言不齐全的页面和首页，页首插入时就写全了列表，这里什么也不做，见 shell-script.ts。
+// 由 client.ts 引入。新写的。
 
 import { LANGUAGE_NAMES } from './language-names';
 

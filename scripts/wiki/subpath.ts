@@ -119,7 +119,47 @@ async function directPage(browser: Browser, base: string): Promise<void> {
   await context.close();
 }
 
+/** 页面列表和语言列表里写的每个地址都取得到。 */
+async function shellLinks(browser: Browser, base: string): Promise<void> {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  page.setDefaultTimeout(TIMEOUT);
+  const { problems } = watch(page, base);
+  await page.goto(`${base}wiki/original/zh-Hans/potions/`);
+  await page.locator('button[popovertarget="language-list"]').click();
+  const addresses = await page.$$eval('.side a, #language-list a', (links) =>
+    links.map((link) => (link instanceof HTMLAnchorElement ? link.href : '')),
+  );
+  check(addresses.length > 40, `页面列表和语言列表一共只有 ${addresses.length} 个链接`);
+  for (const address of addresses) {
+    const response = await page.request.get(address);
+    check(response.ok(), `${address} 取不到：${response.status()}`);
+  }
+  check(problems.length === 0, `wiki 页面有问题：\n${problems.join('\n')}`);
+  await context.close();
+}
+
+/** 共用文件取不到时正文仍在，有回 wiki 首页的链接，页面不抛错。 */
+async function withoutShell(browser: Browser, base: string): Promise<void> {
+  const context = await browser.newContext();
+  await context.route(/\/assets\/wiki-shell-/, (route) => route.abort());
+  const page = await context.newPage();
+  page.setDefaultTimeout(TIMEOUT);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(`${base}wiki/original/zh-Hans/potions/`);
+  await page.locator('#potion-of-healing').waitFor();
+  check((await page.locator('header').count()) === 0, '拦掉共用文件以后页首还在。');
+  await page.locator('.crumbs .brand').click();
+  await page.waitForURL(`${base}wiki/original/zh-Hans/`);
+  check(await page.locator('footer a[lang="ar"]').isVisible(), 'wiki 首页页脚没有语言链接。');
+  check(errors.length === 0, `页面抛错：${errors.join('\n')}`);
+  await context.close();
+}
+
 /** base 是部署根的网址。没有问题时返回，否则抛错。 */
 export async function checkWiki(browser: Browser, base: string): Promise<void> {
   await directPage(browser, base);
+  await shellLinks(browser, base);
+  await withoutShell(browser, base);
 }

@@ -42,3 +42,23 @@ export function composeShell(data: ShellData, { page, root, headLanguages }: Whe
   // 占位写法只出现在属性值开头。
   return (header + side).replaceAll('="~/', () => `="${escapeHtml(root)}`);
 }
+
+/** data 是这种语言的页首、页面列表和语言名字。共用文件最后一行调用它。 */
+export function installShell(data: ShellData): void {
+  // 部署根从本文件的地址得出，子路径、开发服务器和预览都成立。
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  const script = document.currentScript as HTMLScriptElement;
+  const root = new URL('../', script.src).href;
+  (window as Window & { wikiShell?: () => void }).wikiShell = () => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    const call = document.currentScript as HTMLScriptElement;
+    const { page = '' } = document.documentElement.dataset;
+    const headLanguages = document.querySelectorAll(
+      'link[rel="alternate"][hreflang]:not([hreflang="x-default"])',
+    ).length;
+    const box = document.createElement('template');
+    box.innerHTML = composeShell(data, { page, root, headLanguages });
+    call.before(box.content);
+    call.remove();
+  };
+}

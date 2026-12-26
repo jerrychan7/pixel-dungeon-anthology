@@ -15,6 +15,7 @@ import { headingFont } from './fonts';
 import { LOOKS } from './looks';
 import { fold, type SearchEntry, searcher } from './search';
 import { frameLooseText, keepUnits } from './shell';
+import { assembledPage } from './shell-file';
 
 testCategory(layout);
 
@@ -82,6 +83,14 @@ describe('生成出的整站', () => {
     return built;
   };
 
+  /** 读者看到的页面：页首和页面列表从共用文件插进来。 */
+  const shown = (path: string): string => {
+    const found = site().pages.find((one) => one.path === path);
+    return found === undefined
+      ? ''
+      : assembledPage(path, found.html, (file) => site().files.get(file));
+  };
+
   // 放在这一组里：layout 的 data.txt 要等上面的快照检查第一次写出来。中文的名字要有打包出的词条
   // 才是中文。
   beforeAll(async () => {
@@ -99,8 +108,7 @@ describe('生成出的整站', () => {
   }, 300_000);
 
   describe('页面外壳', () => {
-    const page = (path: string): string =>
-      site().pages.find((one) => one.path === path)?.html ?? '';
+    const page = (path: string): string => shown(path);
 
     it('每一页都有回网站首页的链接，搜索框没有脚本时不显示', () => {
       for (const { path, html } of site().pages) {
@@ -167,8 +175,7 @@ describe('生成出的整站', () => {
 
   // 在浏览器里能不能看到内容由 scripts/wiki/spoiler.test.ts 查，这里只查生成出的 HTML。
   describe('含剧透的页面', () => {
-    const page = (path: string): string =>
-      site().pages.find((one) => one.path === `wiki/original/${path}index.html`)?.html ?? '';
+    const page = (path: string): string => shown(`wiki/original/${path}index.html`);
 
     it('提示、脚本、内容按这个次序写，目录和正文都在内容里，标题在外面', () => {
       const html = page('zh-Hans/bosses/');
@@ -213,7 +220,11 @@ describe('生成出的整站', () => {
       const marked = (path: string) =>
         elementsOf(page(path), 'a').filter(({ inside }) => inside.includes('class="spoiler-tag">'));
       const bosses = (path: string) =>
-        marked(path).filter(({ tag }) => /href="(\.\.?\/)*bosses\/"/.test(tag));
+        marked(path).filter(({ tag }) => {
+          const href = /href="([^"]*)"/.exec(tag)?.[1] ?? '';
+          const target = new URL(href, `http://x/wiki/original/${path}`).pathname;
+          return target === '/wiki/original/zh-Hans/bosses/';
+        });
       // 首页有页面列表和格子，别的页只有页面列表。
       expect(bosses('zh-Hans/')).toHaveLength(2);
       expect(bosses('zh-Hans/potions/')).toHaveLength(1);
@@ -257,8 +268,7 @@ describe('生成出的整站', () => {
 
   // 在浏览器里换外观由 scripts/wiki/looks.test.ts 查，颜色由 style/style.test.ts 查。
   describe('三种外观', () => {
-    const page = (path: string): string =>
-      site().pages.find((one) => one.path === `${path}index.html`)?.html ?? '';
+    const page = (path: string): string => shown(`${path}index.html`);
 
     it('每一页都写着默认的外观，换外观的脚本在样式表前面', () => {
       for (const { path, html } of site().pages) {

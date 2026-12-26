@@ -107,6 +107,10 @@ async function respond(
   if (search !== undefined) {
     return { type: 'application/json', body: builder.search(search) };
   }
+  const shell = LANGUAGE_CODES.find((code) => module.shellPath(code) === path);
+  if (shell !== undefined) {
+    return { type: 'text/javascript; charset=utf-8', body: builder.shell(shell) };
+  }
   if (path.startsWith('assets/wiki-')) {
     const picture = ownPicture(root, path.slice('assets/wiki-'.length));
     return picture === null ? null : { type: 'image/webp', body: picture };

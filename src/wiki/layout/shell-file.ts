@@ -1,5 +1,7 @@
 // 共用文件的格式：怎样写出、怎样读回数据，和在 Node 里拼出读者看到的页面。打包检查用。新写的。
 
+import { readFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import { composeShell } from './shell-script.ts';
 
 /** 一种语言的共用文件里的数据。地址写成 ~/ 开头，~ 是部署根。 */
@@ -28,6 +30,23 @@ const DATA = /^const DATA = (.*);$/m;
 
 export function shellDataLine(data: ShellData): string {
   return `const DATA = ${JSON.stringify(data)};`;
+}
+
+// shell-script.ts 去掉类型、注释、import、export 和缩进以后就是浏览器能直接运行的脚本。
+function runtime(): string {
+  return stripTypeScriptTypes(readFileSync(new URL('./shell-script.ts', import.meta.url), 'utf8'))
+    .replaceAll(/^ *\/\*\*[\s\S]*?\*\/ *\n/gm, '')
+    .replaceAll(/^ *\/\/.*\n/gm, '')
+    .replaceAll(/^import .*\n/gm, '')
+    .replaceAll(/^export /gm, '')
+    .replaceAll(/^ +/gm, '')
+    .replaceAll(/\n\s*\n/g, '\n')
+    .trim();
+}
+
+/** 一种语言的共用文件。 */
+export function shellScript(data: ShellData): string {
+  return `(() => {\n${runtime()}\n${shellDataLine(data)}\ninstallShell(DATA);\n})();\n`;
 }
 
 export function readShellData(script: string): ShellData {

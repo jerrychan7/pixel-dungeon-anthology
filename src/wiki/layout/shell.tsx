@@ -1,4 +1,4 @@
-// 页面外壳。除了搜索和换外观，页面上的东西没有脚本也能用。
+// 页面外壳。页首那一行按钮和页面列表由脚本插入，见 shell-file.ts；别的东西除了换外观都不靠脚本。
 
 import { LANGUAGES, type LanguageCode } from '@shared/languages';
 import { SOURCE_URL } from '@shared/project-url';
@@ -8,11 +8,12 @@ import { common, type CommonKey } from '../core/draft';
 import { draftText } from '../core/draft-format';
 import { markupOf, scriptData, TAG } from '../core/markup';
 import { markupIn, type PageInfo, usePage } from '../core/page-context';
-import type { PageSeo, ShellInput } from '../core/shell';
+import type { HeaderInput, PageSeo, ShellInput } from '../core/shell';
 import { draft } from './draft';
 import { Crumbs, Header, LanguageLinks, PageList } from './Header';
 import { DEFAULT_LOOK, LookHead } from './looks';
 import { regionOf, Scene } from './Scene';
+import { SHELL_CALL } from './shell-file';
 import { Spoiler, SpoilerHead } from './spoiler';
 
 /**
@@ -58,6 +59,8 @@ function Head(props: {
   seo: PageSeo;
   siteHomeUrl: string;
   stylesheet: string;
+  /** 本语言的共用文件；null 是不用页首和页面列表的目录页。 */
+  shellUrl: string | null;
   children?: JSX.Element;
 }) {
   const { listing, image } = props.seo;
@@ -99,6 +102,8 @@ function Head(props: {
         sizes="32x32"
         href={`${props.siteHomeUrl}icons/favicon-32.png`}
       />
+      {/* 在样式表前面同步运行：第一次画页面以前页首就插得上。 */}
+      {props.shellUrl !== null && <script src={props.shellUrl} />}
       <link rel="stylesheet" href={props.stylesheet} />
       {props.children}
     </>
@@ -228,7 +233,7 @@ function Content(props: { page: ShellInput }) {
   );
 }
 
-function PageBody(props: { page: ShellInput; siteName: string }) {
+function PageBody(props: { page: ShellInput; siteName: string; isHome: boolean }) {
   const { page } = props;
   const { language, spoiler } = page;
   const label = (key: CommonKey): string => draftText(common[key], language);
@@ -240,8 +245,7 @@ function PageBody(props: { page: ShellInput; siteName: string }) {
       </a>
       <div class="layout">
         <Crumbs page={page} siteName={props.siteName} />
-        <Header page={page} />
-        <PageList pages={page.pages} />
+        <script innerHTML={SHELL_CALL} />
         <main id="main">
           <Scene title={page.title} spoils={spoiler !== undefined} contents={page.contents} />
           {spoiler === undefined ? (
@@ -258,6 +262,15 @@ function PageBody(props: { page: ShellInput; siteName: string }) {
           )}
         </main>
         <footer>
+          {/*
+           * wiki 首页另写一份语言链接：搜索引擎从网站首页到英文 wiki 首页，靠它们走到别的语言。页首插上以后
+           * 样式表把它藏起来，没有脚本或共用文件取不到时显示。
+           */}
+          {props.isHome && (
+            <nav aria-label={label('languages')}>
+              <LanguageLinks languages={page.languages} />
+            </nav>
+          )}
           <p>{label('unofficial')}</p>
           <a href={SOURCE_URL}>{label('source')}</a>{' '}
           <a href={page.licencesUrl}>{label('licences')}</a>
@@ -280,16 +293,32 @@ export function renderPage(input: ShellInput, info: PageInfo): string {
       region={regionOf(info.page)}
       headScript={input.headScriptUrl}
       head={
-        <Head seo={input.seo} siteHomeUrl={input.siteHomeUrl} stylesheet={input.stylesheet}>
+        <Head
+          seo={input.seo}
+          siteHomeUrl={input.siteHomeUrl}
+          stylesheet={input.stylesheet}
+          shellUrl={input.shellUrl}
+        >
           <script type="module" src={input.script} />
           {input.spoiler !== undefined && <SpoilerHead />}
         </Head>
       }
     >
-      <PageBody page={input} siteName={siteName} />
+      <PageBody page={input} siteName={siteName} isHome={info.page === ''} />
     </Document>
   ));
   return withDoctype(page);
+}
+
+/** 一种语言的页首和页面列表，写进共用文件。 */
+export function renderShellParts(
+  input: HeaderInput,
+  info: PageInfo,
+): { readonly header: string; readonly side: string } {
+  return {
+    header: markupIn(info, () => <Header input={input} />),
+    side: markupIn(info, () => <PageList pages={input.pages} />),
+  };
 }
 
 export interface DirectoryInput {
@@ -313,7 +342,14 @@ export function renderDirectory(input: DirectoryInput): string {
       page="directory"
       region={0}
       headScript={input.headScriptUrl}
-      head={<Head seo={input.seo} siteHomeUrl={input.siteHomeUrl} stylesheet={input.stylesheet} />}
+      head={
+        <Head
+          seo={input.seo}
+          siteHomeUrl={input.siteHomeUrl}
+          stylesheet={input.stylesheet}
+          shellUrl={null}
+        />
+      }
     >
       <main class="directory">
         <a href={input.siteHomeUrl}>{draftText(common.home, language)}</a>

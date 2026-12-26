@@ -1,4 +1,5 @@
-// 页首：两个链接，和一行按钮：页面列表、搜索框、外观、语言。
+// 页首：两个链接，和一行按钮：页面列表、搜索框、外观、语言。两个链接写在页面里；按钮那一行和页面列表
+// 写在每种语言一个的共用文件里（shell-file.ts），由脚本插进页面，关掉脚本或那个文件取不到时没有。
 // 三栏都用 popover：不用脚本就能打开、点别处或按 Esc 收起，焦点由浏览器还给按钮。页面列表和按钮在
 // 不同的地方，因为它在宽屏时停在正文左边。不认识 popover 的旧浏览器里，这几栏一直摊开着，页首不停在
 // 顶上，页面列表排到正文后面，见 base.css 末尾。
@@ -9,7 +10,7 @@ import { common } from '../core/draft';
 import { draftText } from '../core/draft-format';
 import { usePage } from '../core/page-context';
 import { pageLanguage } from '../core/pages';
-import type { ShellInput } from '../core/shell';
+import type { HeaderInput, ShellInput } from '../core/shell';
 import { draft } from './draft';
 import { GROUPS } from './groups';
 import type { HeaderIcon } from './header-icons';
@@ -71,7 +72,7 @@ function LanguageButton(props: { language: LanguageCode; icons: string }) {
   );
 }
 
-type PageEntry = ShellInput['pages'][number];
+type PageEntry = HeaderInput['pages'][number];
 
 // 列表里的一页。组名在上面写过一次，「打法：首领」列在「打法」下面时，前面那几个字只留给读屏器和
 // 搜索结果。
@@ -84,11 +85,7 @@ function PageItem(props: { page: PageEntry; group: string }) {
   return (
     <li>
       {/* 这一页没有当前语言时，标题是退回的那种语言。 */}
-      <a
-        href={page.url}
-        lang={pageLanguage(page.page, language)}
-        aria-current={page.current ? 'page' : undefined}
-      >
+      <a href={page.url} lang={pageLanguage(page.page, language)}>
         <span class="mini">{icon !== undefined && <Sprite of={icon} scale={1} />}</span>
         <span>
           {prefix !== '' && <span class="hidden-text">{prefix}</span>}
@@ -106,7 +103,7 @@ function PageItem(props: { page: PageEntry; group: string }) {
 }
 
 /** 全部页面，按首页的分组排。client.ts 从这里取各页的名字。 */
-export function PageList(props: { pages: ShellInput['pages'] }) {
+export function PageList(props: { pages: HeaderInput['pages'] }) {
   const { language } = usePage();
   const grouped = new Set(GROUPS.flatMap(([, pages]) => pages));
   const groups = [
@@ -187,39 +184,36 @@ export function Crumbs(props: { page: ShellInput; siteName: string }) {
 }
 
 /** 停在顶上的一行按钮，和它们打开的几栏。页面列表另放，见 PageList。 */
-export function Header(props: { page: ShellInput }) {
-  const { page } = props;
-  const { language } = page;
+export function Header(props: { input: HeaderInput }) {
+  const { input } = props;
+  const { language } = input;
   return (
     <header>
       <div class="tools">
         <button type="button" class="tool pages-button" popovertarget={PAGE_LIST}>
-          <Icon url={page.iconsUrl} name="menu" />
+          <Icon url={input.iconsUrl} name="menu" />
           <span class="label">{draftText(draft.allPages, language)}</span>
         </button>
-        <Search language={language} dataUrl={page.searchUrl} homeUrl={page.homeUrl} />
+        <Search language={language} dataUrl={input.searchUrl} homeUrl={input.homeUrl} />
         <button type="button" class="tool look-button" popovertarget={LOOK_LIST}>
-          <Icon url={page.iconsUrl} name="palette" />
+          <Icon url={input.iconsUrl} name="palette" />
           <span class="label">{draftText(draft.look, language)}</span>
         </button>
-        <LanguageButton language={language} icons={page.iconsUrl} />
+        <LanguageButton language={language} icons={input.iconsUrl} />
       </div>
       <div class="sheet" id={LOOK_LIST} popover="auto">
         <LookChoices language={language} />
       </div>
       <div class="sheet" id={LANGUAGE_LIST} popover="auto">
-        {page.languagesFromHead ? (
-          // 列表由 languages.ts 按 <head> 里的 hreflang 生成，生成以后它把下面的链接删掉。脚本没有运行或没有
-          // 取到时，读者点这个链接到本语言的 wiki 首页换语言。
-          <>
-            <ul class="languages" data-from-head />
-            <a href={page.homeUrl} data-without-list>
-              {draftText(common.languages, language)}
-            </a>
-          </>
-        ) : (
-          <LanguageLinks languages={page.languages} />
-        )}
+        {/*
+         * 列表由 languages.ts 按 <head> 里的 hreflang 生成，生成以后它把下面的链接删掉。脚本没有运行或没有
+         * 取到时，读者点这个链接到本语言的 wiki 首页换语言。<head> 里的语言不齐全的页面和首页，插入页首时
+         * 就把这两个元素换成写全的列表，见 shell-script.ts。
+         */}
+        <ul class="languages" data-from-head />
+        <a href={input.homeUrl} data-without-list>
+          {draftText(common.languages, language)}
+        </a>
       </div>
     </header>
   );

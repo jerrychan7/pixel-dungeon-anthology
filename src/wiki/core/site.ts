@@ -1,12 +1,12 @@
 // 从取数到 HTML。命令行（cli.ts）和打包插件调用它。这里不写文件。
 
-import { LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
+import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from '@shared/languages';
 import { type Messages, setLanguage } from '@shared/i18n';
 import { pixelLanguage } from '@shared/pixel-font';
 import { pageUrl, type PageUrl, SOURCE_URL } from '@shared/project-url';
 import { PREVIEW_IMAGE } from '@shared/preview-image';
-import { renderDirectory, renderPage } from '../layout/shell';
-import { assembledPage } from '../layout/shell-file';
+import { renderDirectory, renderPage, renderShellParts } from '../layout/shell';
+import { assembledPage, shellScript } from '../layout/shell-file';
 import { stylesheet } from '../layout/style';
 import { headingFont } from '../layout/fonts';
 import { headerIcons } from '../layout/header-icons';
@@ -89,6 +89,11 @@ export interface Site {
   readonly pictures: ReadonlySet<string>;
   /** 死链接等问题，空数组表示没有。 */
   readonly problems: readonly string[];
+}
+
+/** 一种语言的共用文件：页首和页面列表。 */
+export function shellPath(language: LanguageCode): string {
+  return `assets/wiki-shell-${language}.js`;
 }
 
 export function searchPath(language: LanguageCode): string {
@@ -187,6 +192,54 @@ function searchOf(build: Build, code: LanguageCode): string {
   });
 }
 
+function shellOf(build: Build, language: LanguageCode): string {
+  const { options, selected, shared, drafts } = build;
+  openScene();
+  const messages = options.languages.find((one) => one.code === language)?.messages;
+  setLanguage(language, messages);
+  const info = createPageInfo({
+    language,
+    page: '',
+    shared,
+    category: 'layout',
+    drafts,
+    atlas: options.atlas,
+    spoilers: SPOILER_PAGES,
+    sprites: build.sprites,
+  });
+  const all = selected.flatMap((one) => one.pages);
+  const parts = renderShellParts(
+    {
+      language,
+      iconsUrl: `~/${ICONS_FILE}`,
+      searchUrl: `~/${searchPath(language)}`,
+      homeUrl: `~/${pagePath('', language)}`,
+      pages: all
+        .filter((one) => one !== '')
+        .map((one) => ({
+          page: one,
+          title: pageTitle(one, pageLanguage(one, language)),
+          url: `~/${pagePath(one, pageLanguage(one, language))}`,
+          spoiler: SPOILER_PAGES.has(one),
+        })),
+    },
+    info,
+  );
+  const codes = options.languages.map(({ code }) => code);
+  return shellScript({
+    lang: language,
+    game: `wiki/${GAME}/`,
+    ...parts,
+    languages: codes.map((code) => [code, LANGUAGES[code].name] as const),
+    own: Object.fromEntries(
+      all.flatMap((page) => {
+        const own = codes.filter((code) => pageLanguage(page, code) === code);
+        return own.length === codes.length ? [] : [[page === '' ? 'home' : page, own] as const];
+      }),
+    ),
+  });
+}
+
 /** 这一页的标题结尾写的网站名。page 是 null 时是 wiki/ 下的目录页。 */
 export function siteName(page: PageId | null, language: LanguageCode): string {
   return page === null ? seoText('anthology.short', language) : pageTitle('', language);
@@ -246,36 +299,14 @@ function pageSeoOf(
   };
 }
 
-/**
- * 这一页的语言列表能不能交给浏览器生成：hreflang 里的语言和列表里的语言要完全相同。wiki 首页除外，
- * 它留着静态的列表：搜索引擎从网站首页到英文 wiki 首页，靠这些链接走到别的语言。
- */
-function languagesFromHead(page: PageId, seo: PageSeo, own: readonly LanguageCode[]): boolean {
-  if (page === '' || !seo.listing.indexed) {
-    return false;
-  }
-  const listed = new Set(seo.listing.alternates.map(({ language }) => language));
-  return listed.size === own.length && own.every((code) => listed.has(code));
-}
-
 function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
-  const { options, selected } = build;
+  const { options } = build;
   const { body, contents, info } = renderBody(build, category, page, language);
   const path = pagePath(page, language);
   const own = options.languages
     .map(({ code }) => code)
     .filter((code) => pageLanguage(page, code) === code);
   const title = pageTitle(page, language);
-  const pages = selected
-    .flatMap((one) => one.pages)
-    .filter((one) => one !== '')
-    .map((one) => ({
-      page: one,
-      title: pageTitle(one, pageLanguage(one, language)),
-      url: relativeUrl(path, pagePath(one, pageLanguage(one, language))),
-      current: one === page,
-      spoiler: SPOILER_PAGES.has(one),
-    }));
   const seo = pageSeoOf(build, page, language, own);
   const shell = {
     language,
@@ -283,19 +314,16 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
     seo,
     stylesheet: relativeUrl(path, STYLESHEET),
     script: relativeUrl(path, CLIENT_SCRIPT),
-    iconsUrl: relativeUrl(path, ICONS_FILE),
+    shellUrl: relativeUrl(path, shellPath(language)),
     headScriptUrl: relativeUrl(path, HEAD_SCRIPT),
     siteHomeUrl: relativeUrl(path, ''),
     homeUrl: relativeUrl(path, pagePath('', language)),
     licencesUrl: relativeUrl(path, LICENCES),
-    searchUrl: relativeUrl(path, searchPath(language)),
-    pages,
     languages: own.map((code) => ({
       language: code,
       url: relativeUrl(path, pagePath(page, code)),
       current: code === language,
     })),
-    languagesFromHead: languagesFromHead(page, seo, own),
     contents,
     spoiler: spoilerOf(category, page, language),
     body: language === 'en' ? englishGrammar(emphasize(body)) : emphasize(body),
@@ -435,6 +463,8 @@ export interface SiteBuilder {
   page(page: PageId, language: LanguageCode): PageOutput | null;
   directory(language: LanguageCode): PageOutput;
   search(language: LanguageCode): string;
+  /** 这种语言的共用文件。 */
+  shell(language: LanguageCode): string;
   /** 样式表。里面要有全部页面画过的图块，所以先把英文的页面都生成一遍。 */
   stylesheet(): string;
   /** 用到的 wiki 自己的图，src/wiki/interface/ 下的文件名。 */
@@ -472,6 +502,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
   };
 
   // 开发服务器按请求生成页面，取样式表时可能一页都还没生成过。图块和语言无关，生成一种语言的就全了。
+  // 页面列表里的图块在共用文件里，也要生成一个。
   let drawn = false;
   const drawAll = (): void => {
     if (drawn) return;
@@ -485,6 +516,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
         }
       }
     }
+    shellOf(build, 'en');
     drawn = true;
   };
 
@@ -501,6 +533,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
     },
     directory: (language) => directoryPage(build, language),
     search: (language) => searchOf(build, language),
+    shell: (language) => shellOf(build, language),
     pictures: build.pictures,
     generate: () => generateAll(build),
   };
@@ -526,6 +559,7 @@ function generateAll(build: Build): Site {
       }
     }
     files.set(searchPath(code), searchOf(build, code));
+    files.set(shellPath(code), shellOf(build, code));
   }
   pages.push(...options.languages.map(({ code }) => directoryPage(build, code)));
   // 全部页面生成完了，画过哪些图块才知道全。

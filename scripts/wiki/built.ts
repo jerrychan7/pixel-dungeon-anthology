@@ -9,9 +9,21 @@ import { type AtlasManifest, parseAtlasManifest } from '../../src/shared/atlas.t
 import { LANGUAGE_CODES } from '../../src/shared/languages.ts';
 import { ASSET_PATH } from '../../src/ui/asset-path.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
-import { type Route, routes } from '../../src/wiki/core/pages.ts';
+import {
+  isPage,
+  PAGES,
+  pageLanguage,
+  pagePath,
+  type Route,
+  routes,
+} from '../../src/wiki/core/pages.ts';
 import { SPOILER_CALL } from '../../src/wiki/layout/head-script.ts';
-import { assembledPage, SHELL_FILE } from '../../src/wiki/layout/shell-file.ts';
+import {
+  assembledPage,
+  SHELL_CALL,
+  SHELL_FILE,
+  shellOfPage,
+} from '../../src/wiki/layout/shell-file.ts';
 
 /**
  * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 33 MB，最大的一页约 108 KB，页面外壳最大约
@@ -25,6 +37,8 @@ export const LIMITS = {
   font: 80 * 1024,
   /** 讲地牢画面的那两张图，现在每张约 6 KB。 */
   picture: 20 * 1024,
+  /** 每种语言一个的共用文件（页首和页面列表），现在最大约 11 KB。 */
+  shellFile: 12 * 1024,
 } as const;
 
 /** wiki 自己的文件（从部署根起）。 */
@@ -413,6 +427,34 @@ function countOf(html: string, pattern: RegExp): number {
   return [...html.matchAll(pattern)].length;
 }
 
+// 能运行的内联脚本只能是插入页首那一行和含剧透页面里的那一行：脚本写进页面里，每页都要重复下载。
+function scriptProblems(route: Route, html: string): string[] {
+  const problems: string[] = [];
+  const inline = [
+    ...html.matchAll(
+      /<script(?![^>]*\ssrc=)(?![^>]*type="application\/ld\+json")[^>]*>[\s\S]*?<\/script>/g,
+    ),
+  ].map(([tag]) => tag);
+  const allowed = [SHELL_CALL, SPOILER_CALL].map((call) => `<script>${call}</script>`);
+  if (inline.some((tag) => !allowed.includes(tag))) {
+    problems.push('有别的内联脚本');
+  }
+  if (allowed.some((tag) => inline.filter((one) => one === tag).length > 1)) {
+    problems.push('同一行内联调用写了两次');
+  }
+  if (route.page === null) {
+    return problems;
+  }
+  if (!inline.includes(allowed[0] ?? '')) {
+    problems.push('没有插入页首的那一行调用');
+  }
+  const shell = shellOfPage(`${route.path}index.html`, html);
+  if (shell !== undefined && !shell.startsWith(`assets/wiki-shell-${route.language}.`)) {
+    problems.push(`引用的共用文件是 ${shell}，不是本语言的`);
+  }
+  return problems;
+}
+
 function headProblems(route: Route, html: string): string[] {
   const problems: string[] = [];
   const language = /<html lang="([^"]*)"/.exec(html)?.[1];
@@ -421,8 +463,8 @@ function headProblems(route: Route, html: string): string[] {
   }
   const counted = [
     ['样式表', /<link\s+rel="stylesheet"/g, 1],
-    // 每页都有 wiki-head.js。目录页没有搜索，只有这一个。
-    ['脚本', /<script\s[^>]*src=/g, route.page === null ? 1 : 2],
+    // 每页都有 wiki-head.js。别的页面还有共用文件和浏览器脚本；目录页没有页首和搜索。
+    ['脚本', /<script\s[^>]*src=/g, route.page === null ? 1 : 3],
     ['图标', /<link\s+rel="icon"/g, 1],
   ] as const;
   for (const [name, pattern, wanted] of counted) {
@@ -436,13 +478,7 @@ function headProblems(route: Route, html: string): string[] {
   if (left !== null) {
     problems.push(`留下了 Solid 给浏览器用的 ${left[0].trim()}`);
   }
-  // 能运行的内联脚本只能是含剧透页面里那一行调用：脚本写进页面里，每页都要重复下载。
-  const inline = html.matchAll(
-    /<script(?![^>]*\ssrc=)(?![^>]*type="application\/ld\+json")[^>]*>[\s\S]*?<\/script>/g,
-  );
-  if ([...inline].some(([tag]) => tag !== `<script>${SPOILER_CALL}</script>`)) {
-    problems.push('有别的内联脚本');
-  }
+  problems.push(...scriptProblems(route, html));
   // 和不写这个属性的意思一样，页面列表和语言列表每页几十处，写了只是白占字节。
   if (html.includes('aria-current="false"')) {
     problems.push('写了 aria-current="false"');
@@ -455,6 +491,31 @@ function headProblems(route: Route, html: string): string[] {
   return problems;
 }
 
+// 页面列表要有本语言的每一个分类页。
+function pageListProblems(route: Route, shown: string): string[] {
+  const path = `${route.path}index.html`;
+  const side = /<nav class="side"[\s\S]*?<\/nav>/.exec(shown)?.[0] ?? '';
+  const listed = new Set(references(side).map(({ url }) => targetOf(path, url)?.path ?? ''));
+  return Object.keys(PAGES)
+    .filter(isPage)
+    .filter((page) => page !== '' && page !== 'example')
+    .map((page) => `${pagePath(page, pageLanguage(page, route.language))}index.html`)
+    .filter((target) => !listed.has(target))
+    .map((target) => `页面列表里缺 ${target}`);
+}
+
+// 首页插不上页首时靠页脚这一份换语言，搜索引擎也靠它走到别的语言。
+function homeProblems(route: Route, html: string): string[] {
+  if (route.page !== '') {
+    return [];
+  }
+  const footer = /<footer>[\s\S]*?<\/footer>/.exec(html)?.[0] ?? '';
+  const found = countOf(footer, /<a\s[^>]*\sdata-language/g);
+  return found === LANGUAGE_CODES.length
+    ? []
+    : [`页脚的语言列表有 ${found} 个链接，应当是 ${LANGUAGE_CODES.length} 个`];
+}
+
 function pageProblems(site: Site): string[] {
   const expected = new Map(
     routes(LANGUAGE_CODES).map((route) => [`${route.path}index.html`, route]),
@@ -465,7 +526,13 @@ function pageProblems(site: Site): string[] {
   for (const path of site.files) {
     const route = expected.get(path);
     if (route !== undefined) {
-      problems.push(...headProblems(route, site.read(path)).map((one) => `${path}：${one}`));
+      const html = site.read(path);
+      const found = [
+        ...headProblems(route, html),
+        ...homeProblems(route, html),
+        ...(route.page === null ? [] : pageListProblems(route, site.shown(path))),
+      ];
+      problems.push(...found.map((one) => `${path}：${one}`));
     } else if (path.startsWith('wiki/')) {
       problems.push(`多出了 ${path}`);
     }
@@ -530,6 +597,7 @@ function searchProblems(site: Site): string[] {
 
 function limitOf(path: string): number {
   if (path.endsWith('.html')) return LIMITS.page;
+  if (SHELL_FILE.test(path)) return LIMITS.shellFile;
   if (path.startsWith('fonts/')) return LIMITS.font;
   return path.startsWith('assets/wiki-screen-') ? LIMITS.picture : LIMITS.total;
 }

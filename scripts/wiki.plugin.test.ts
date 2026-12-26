@@ -66,6 +66,7 @@ describe('开发服务器', () => {
       ['assets/wiki-icons.svg', 'image/svg+xml'],
       ['assets/wiki-head.js', 'text/javascript'],
       ['assets/wiki-search-ja.json', 'application/json'],
+      ['assets/wiki-shell-ja.js', 'text/javascript'],
       ['fonts/wiki-title-ja.woff2', 'font/woff2'],
       ['fonts/wiki-title-en.woff2', 'font/woff2'],
     ] as const;
