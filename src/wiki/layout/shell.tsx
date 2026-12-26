@@ -120,6 +120,17 @@ export function keepUnits(body: string): string {
   );
 }
 
+// 单元格里只有这样一个数（可带 %、+、-、−、×）时，没有 <bdi> 也不会换行。
+const LONE_NUMBER = /<(td|th)([^>]*)><bdi dir="ltr">([+×−-]?\d+(?:\.\d+)?%?)<\/bdi><\/\1>/g;
+
+/**
+ * 从左往右的语言里，<bdi dir="ltr"> 上的 dir 不起作用，删掉。单元格里只有一个纯数字时整个标签删掉；其余
+ * 的标签留着，样式靠它让 10–20 这样的内容不断行。从右往左的语言里数靠它保持次序，不能用。
+ */
+export function trimIsolates(body: string): string {
+  return body.replaceAll(LONE_NUMBER, '<$1$2>$3</$1>').replaceAll('<bdi dir="ltr"', '<bdi');
+}
+
 // 正文里不属于任何条目的部分（例如一页开头的总则）各自包一层，样式表靠它认出条目前后的零散内容。
 // 整页没有条目时不包。
 export function frameLooseText(body: string): string {
@@ -219,6 +230,8 @@ function Contents(props: { label: string; items: ContentsItems; hasOverview: boo
 // 目录和正文。
 function Content(props: { page: ShellInput }) {
   const { language, contents, body } = props.page;
+  const united = keepUnits(body);
+  const text = LANGUAGES[language].direction === 'ltr' ? trimIsolates(united) : united;
   return (
     <>
       {contents.length > 1 && (
@@ -228,7 +241,7 @@ function Content(props: { page: ShellInput }) {
           hasOverview={body.includes('class="overview"')}
         />
       )}
-      <div class="body" innerHTML={frameLooseText(keepUnits(body))} />
+      <div class="body" innerHTML={frameLooseText(text)} />
     </>
   );
 }

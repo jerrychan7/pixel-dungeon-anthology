@@ -14,10 +14,33 @@ import { layout } from '.';
 import { headingFont } from './fonts';
 import { LOOKS } from './looks';
 import { fold, type SearchEntry, searcher } from './search';
-import { frameLooseText, keepUnits } from './shell';
+import { frameLooseText, keepUnits, trimIsolates } from './shell';
 import { assembledPage } from './shell-file';
 
 testCategory(layout);
+
+describe('从左往右的语言里省掉多余的 <bdi> 和 dir', () => {
+  it('单元格里只有一个纯数字时整个标签删掉', () => {
+    for (const number of ['3', '80%', '+1', '-2', '−2', '×3', '1.5']) {
+      expect(trimIsolates(`<td class="wide"><bdi dir="ltr">${number}</bdi></td>`)).toBe(
+        `<td class="wide">${number}</td>`,
+      );
+    }
+    expect(trimIsolates('<th><bdi dir="ltr">3</bdi></th>')).toBe('<th>3</th>');
+  });
+
+  it('别的地方只删 dir：能断行的内容、单元格里还有别的东西、单元格外面', () => {
+    for (const [from, to] of [
+      ['<td><bdi dir="ltr">10–20</bdi></td>', '<td><bdi>10–20</bdi></td>'],
+      ['<td><bdi dir="ltr">3</bdi> 层</td>', '<td><bdi>3</bdi> 层</td>'],
+      ['<p><bdi dir="ltr">3</bdi></p>', '<p><bdi>3</bdi></p>'],
+      ['<td><bdi dir="ltr" class="wraps">3</bdi></td>', '<td><bdi class="wraps">3</bdi></td>'],
+      ['<bdi dir="auto">a</bdi>', '<bdi dir="auto">a</bdi>'],
+    ] as const) {
+      expect(trimIsolates(from)).toBe(to);
+    }
+  });
+});
 
 describe('按名字搜索', () => {
   const find = searcher([
@@ -120,6 +143,9 @@ describe('生成出的整站', () => {
 
     it('从右往左的语言在根元素上写方向，目录页列出各语言版本', () => {
       expect(page('wiki/original/he/potions/index.html')).toContain('<html lang="he" dir="rtl" ');
+      // 从右往左的语言保留 dir="ltr"，别的语言一处也没有。
+      expect(page('wiki/original/he/potions/index.html')).toContain('<bdi dir="ltr"');
+      expect(page('wiki/original/zh-Hans/potions/index.html')).not.toContain('<bdi dir="ltr"');
       for (const code of ['en', 'zh-Hans', 'he']) {
         expect(page('wiki/ar/index.html')).toContain(`hreflang="${code}" data-language`);
       }
