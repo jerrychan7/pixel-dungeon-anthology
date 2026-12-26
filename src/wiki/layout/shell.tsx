@@ -1,4 +1,4 @@
-// 页面外壳。页首那一行按钮和页面列表由脚本插入，见 shell-file.ts；别的东西除了换外观都不靠脚本。
+// 页面外壳。页首那一行按钮和页面列表由脚本插入，见 shell-file.ts；页面里写着的东西除了换外观都不靠脚本。
 
 import { LANGUAGES, type LanguageCode } from '@shared/languages';
 import { SOURCE_URL } from '@shared/project-url';
