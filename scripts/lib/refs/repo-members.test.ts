@@ -1,6 +1,7 @@
 // 从索引现算成员的测试：索引与钉住提交的内容用手写的替身，不依赖工作区里的 pd.ignore/，也不读移植清单。
 // 和 porting.ignore/ledger.json 逐个对账的用例在 scripts/lib/porting/repo-members.test.ts。
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -482,11 +483,11 @@ describe('从索引现算成员（替身）', () => {
     source.close();
   });
 
-  it('打开索引后列出文件时出错，整个仓库按索引的问题算，不抛出', async () => {
+  it('打开索引后按路径确认缺少节点的文件时出错，整个仓库按索引的问题算，不抛出', async () => {
     standIn();
     const broken: IndexReader = {
       ...handIndex([], new Map()),
-      files: () => {
+      file: () => {
         throw new Error('database is locked');
       },
     };
@@ -714,39 +715,51 @@ describe('从索引现算成员（替身）', () => {
     source.close();
   });
 
-  it('索引里记的哈希按 LF 内容算、钉住提交里的内容是 CRLF 版本时不算对不上；内容真的改了一个字符才算对不上', async () => {
-    const crlf = (path: string): string | null =>
-      (CONTENT.get(path) ?? '').replace(/\n/g, '\r\n') || null;
-    standIn(NODES, hashesOfContent());
-    vi.mocked(gitBlobs).mockImplementation(
-      (_repoPath, _commit, paths) =>
-        new Map(paths.map((path): [string, string | null] => [path, crlf(path)])),
-    );
-    const source = await openMemberSource();
-    const same = await source.repo(location, COMMIT, FILES, FILES);
-    expect(same.unavailable).toBeNull();
-    expect(same.total).toBe(4);
-    source.close();
-    // 内容真的改了一个字符（int f 改成 int g）：和索引里记的对不上。
-    standIn(NODES, hashesOfContent());
-    vi.mocked(gitBlobs).mockImplementation(
-      (_repoPath, _commit, paths) =>
-        new Map(
-          paths.map((path): [string, string | null] => [
-            path,
-            crlf(path)?.replace('int f;', 'int g;') ?? null,
-          ]),
-        ),
-    );
-    const other = await openMemberSource();
-    const changed = await other.repo(location, COMMIT, FILES, ['a/A.java']);
-    expect(changed.unavailable).toBe(
-      `索引里记的文件内容与钉住提交 ${COMMIT} 里的不一致：1 个文件，如 a/A.java`,
-    );
-    expect(changed.reason).toBe('staleIndex');
-    expect(changed.remedy).toBe(STALE_REMEDY);
-    other.close();
-  });
+  it.each(['LF', 'CRLF'])(
+    '索引里记的哈希按 %s 算、钉住提交用 CRLF 时可以核对；内容改了一个字符仍报错',
+    async (ending) => {
+      const crlf = (path: string): string | null =>
+        (CONTENT.get(path) ?? '').replace(/\n/g, '\r\n') || null;
+      const hashes = hashesOfContent();
+      if (ending === 'CRLF')
+        for (const file of FILES)
+          hashes.set(
+            `PD-classes/${file}`,
+            createHash('sha256')
+              .update(crlf(file) ?? '')
+              .digest('hex'),
+          );
+      standIn(NODES, hashes);
+      vi.mocked(gitBlobs).mockImplementation(
+        (_repoPath, _commit, paths) =>
+          new Map(paths.map((path): [string, string | null] => [path, crlf(path)])),
+      );
+      const source = await openMemberSource();
+      const same = await source.repo(location, COMMIT, FILES, FILES);
+      expect(same.unavailable).toBeNull();
+      expect(same.total).toBe(4);
+      source.close();
+      // 内容真的改了一个字符（int f 改成 int g）：和索引里记的对不上。
+      standIn(NODES, hashes);
+      vi.mocked(gitBlobs).mockImplementation(
+        (_repoPath, _commit, paths) =>
+          new Map(
+            paths.map((path): [string, string | null] => [
+              path,
+              crlf(path)?.replace('int f;', 'int g;') ?? null,
+            ]),
+          ),
+      );
+      const other = await openMemberSource();
+      const changed = await other.repo(location, COMMIT, FILES, ['a/A.java']);
+      expect(changed.unavailable).toBe(
+        `索引里记的文件内容与钉住提交 ${COMMIT} 里的不一致：1 个文件，如 a/A.java`,
+      );
+      expect(changed.reason).toBe('staleIndex');
+      expect(changed.remedy).toBe(STALE_REMEDY);
+      other.close();
+    },
+  );
 
   it('匿名类里的方法不是成员，但它的行段随成员表一起给出', async () => {
     // A.java：class X 占第 1–10 行；字段 r（第 2–4 行）和方法 act（第 5–9 行）的初始化式、方法体里各有一个匿名类，

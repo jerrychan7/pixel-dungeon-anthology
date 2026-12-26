@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { listMarkdown, listSource } from './scan.ts';
+import { listMarkdown, listMarkdownUnder, listSource } from './scan.ts';
 
 let root: string;
 /** 仓库根之外的目录，给指向仓库外的链接用。 */
@@ -31,7 +31,7 @@ function write(rel: string, text: string): void {
  * 只有给出的是 root 下的绝对路径，换算回来才是原来的相对路径。
  */
 function relsOf(files: readonly string[]): string[] {
-  return files.map((abs) => relative(root, abs)).sort();
+  return files.map((abs) => relative(root, abs).replaceAll('\\', '/')).sort();
 }
 
 /** README.md、docs/a.md、docs/sub/b.md 三份文档，另有两份名字不是 .md 的文件。 */
@@ -44,6 +44,15 @@ function writeMarkdown(): void {
 }
 
 describe('listMarkdown', () => {
+  it('只读指定子目录时，链接到其他目录的文档、子目录本身是软链的都不收', () => {
+    writeMarkdown();
+    symlinkSync(join(root, 'docs/a.md'), join(root, 'docs/sub/link.md'));
+    symlinkSync(join(root, 'docs/sub'), join(root, 'docs/linked'), 'dir');
+    expect(relsOf(listMarkdownUnder(root, 'docs/sub'))).toEqual(['docs/sub/b.md']);
+    expect(listMarkdownUnder(root, 'docs/linked')).toEqual([]);
+    expect(listMarkdownUnder(root, 'docs/absent')).toEqual([]);
+  });
+
   it('根级只收直接子文件里的 md，docs/ 递归着收，名字不是 .md 的不收', () => {
     writeMarkdown();
     // 根级不往下走：别的目录里的 md，以及名字以 .md 结尾的目录，都不收。

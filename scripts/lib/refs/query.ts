@@ -128,11 +128,15 @@ export function sectionText(text: string, section: DocSection): string {
     .join('\n');
 }
 
-/** 把仓库里的文档与源码注释全部解析一遍。每次现算，不落文件，免得索引和内容对不上。 */
-export function buildIndex(repoRoot: string): IndexData {
+/** 默认解析全部文档与源码注释。统计调研覆盖时只传选中的文档，不读其他文档和源码。 */
+export function buildIndex(
+  repoRoot: string,
+  markdown = listMarkdown(repoRoot),
+  sources = listSource(repoRoot),
+): IndexData {
   const docs: DocInfo[] = [];
   const refs: ResolvedRef[] = [];
-  for (const fileAbs of listMarkdown(repoRoot)) {
+  for (const fileAbs of markdown) {
     const text = readFileSync(fileAbs, 'utf8');
     const info = analyzeMarkdown(text);
     const rel = repoRelOf(repoRoot, fileAbs);
@@ -147,7 +151,7 @@ export function buildIndex(repoRoot: string): IndexData {
     });
     for (const link of info.links) refs.push(resolveRef(rel, link.line, link.col, link.target));
   }
-  for (const fileAbs of listSource(repoRoot)) refs.push(...sourceRefs(repoRoot, fileAbs));
+  for (const fileAbs of sources) refs.push(...sourceRefs(repoRoot, fileAbs));
   refs.sort(byPosition);
   docs.sort((left, right) => (left.rel < right.rel ? -1 : 1));
   return { docs: new Map(docs.map((doc): [string, DocInfo] => [doc.rel, doc])), refs };

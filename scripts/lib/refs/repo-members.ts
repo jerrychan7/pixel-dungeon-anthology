@@ -15,7 +15,7 @@ import {
 } from './index-problems.ts';
 import { fileItemsOf, memberCountOf } from './java-members.ts';
 import { type IndexNode, type IndexReader, openIndex } from './index-reader.ts';
-import { contentHash, headOf, indexPathOf, type RepoLocation, gitBlobs } from './lock.ts';
+import { matchesContentHash, headOf, indexPathOf, type RepoLocation, gitBlobs } from './lock.ts';
 import type { LedgerItem } from './members.ts';
 import type { LineSpan } from './select.ts';
 
@@ -250,7 +250,6 @@ function indexedMembers(
   files: readonly string[],
   index: IndexReader,
 ): RepoMembers {
-  const indexed = new Set(index.files().map((record) => record.path));
   const nodes = index.nodesInFiles(files.map((file) => indexPathOf(location, file)));
   const counts = new Map<string, number>();
   const notIndexed: string[] = [];
@@ -258,14 +257,13 @@ function indexedMembers(
   // 读了内容、并且索引里记的内容哈希和钉住提交里对不上的文件。按读到的先后记，每个文件只核对一次。
   const mismatched: string[] = [];
   for (const file of files) {
-    if (!indexed.has(indexPathOf(location, file))) {
-      notIndexed.push(file);
-      continue;
-    }
-    const list = nodes.get(indexPathOf(location, file)) ?? [];
-    // 在索引里却一个节点都没有，是索引没解析出这个文件：文件清单和索引对不上，按索引旧处理。
+    const path = indexPathOf(location, file);
+    const list = nodes.get(path) ?? [];
+    // 批量查询已找到节点的文件无需再查。没有节点时才按路径区分「不在索引里」和「没解析出节点」，
+    // 不列出整个索引的文件（原版两个仓库还共用一个索引）。
     if (list.length === 0) {
-      noNodes.push(file);
+      if (index.file(path) === null) notIndexed.push(file);
+      else noNodes.push(file);
       continue;
     }
     counts.set(file, memberCountOf(list));
@@ -287,7 +285,7 @@ function indexedMembers(
       for (const [file, content] of loaded) {
         if (content === null) continue;
         const recorded = index.file(indexPathOf(location, file))?.contentHash ?? null;
-        if (recorded !== null && recorded !== contentHash(content)) mismatched.push(file);
+        if (recorded !== null && !matchesContentHash(content, recorded)) mismatched.push(file);
       }
     } catch (error) {
       // 取文件的记录也是查询索引：出错时和取节点出错一样，按索引的问题算。

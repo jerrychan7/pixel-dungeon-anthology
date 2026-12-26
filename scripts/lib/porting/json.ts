@@ -28,11 +28,16 @@ export function readJson(file: string): unknown {
 const ENTRY_FIELDS: readonly string[] = ['repo', 'file', 'name', 'lines', 'reason'];
 
 /** 把 exclude.json 的内容当成排除清单；每一项的形状不对都记进 errors。 */
-export function parseExclude(value: unknown): Parsed<readonly ExcludeEntry[]> {
+export function parseExclude(
+  value: unknown,
+  options?: { validOnly: boolean },
+): Parsed<readonly ExcludeEntry[]> {
   const reader = new Reader();
-  const entries = reader
-    .list(value, '排除清单')
-    .map((entry, index) => parseEntry(entry, reader, `第 ${index + 1} 条`));
+  const entries = reader.list(value, '排除清单').flatMap((entry, index) => {
+    const before = reader.errors.length;
+    const parsed = parseEntry(entry, reader, `第 ${index + 1} 条`);
+    return options?.validOnly === true && before !== reader.errors.length ? [] : [parsed];
+  });
   return { value: entries, errors: reader.errors };
 }
 

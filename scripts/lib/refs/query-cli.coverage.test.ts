@@ -2,7 +2,7 @@
 // 不依赖工作区里的 pd.ignore/。每条输出整行核对，改了一个数、一个标点都会被发现。
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { blobsFromWorkspace, handIndex, treeOfWorkspace, write } from './coverage-fixture.ts';
 import { type IndexNode, openIndex } from './index-reader.ts';
@@ -21,6 +21,7 @@ let out: string[];
 let err: string[];
 
 beforeEach(() => {
+  vi.clearAllMocks();
   root = mkdtempSync(join(tmpdir(), 'refs-coverage-text-'));
   out = [];
   err = [];
@@ -196,7 +197,7 @@ function writeEspd(): void {
   write(root, 'pd.ignore/espd/src/p/D.java', D_JAVA);
   write(
     root,
-    'docs/research/plan.md',
+    'docs/research/espd/plan.md',
     '[A](/pd.ignore/espd/src/p/A.java#f,m) [B](/pd.ignore/espd/src/p/B.java) [D](/pd.ignore/espd/src/p/D.java)\n',
   );
   espdIndex(['src/p/A.java', 'src/p/B.java', 'src/p/D.java', 'src/q/C.java']);
@@ -211,7 +212,7 @@ function espdIndex(
   hashes: ReadonlyMap<string, string | null> = new Map(),
 ): void {
   vi.mocked(openIndex).mockImplementation(async (indexRoot) => {
-    if (!indexRoot.endsWith('/espd')) throw new Error('没有索引');
+    if (basename(indexRoot) !== 'espd') throw new Error('没有索引');
     return handIndex(
       indexed,
       indexed.map((file): readonly [string, readonly IndexNode[]] => [
@@ -228,7 +229,156 @@ const D_LINE =
   'pd.ignore/espd/src/p/D.java  没指到 10 个成员：接口 I L1、枚举 E L3、枚举常量 A L4、枚举常量 B L4、类 C L6–7、常量 K L8、字段 f L9、构造器 C L10–11、方法 run L12–13、方法 one L14';
 // 读不到文件内容时类型没有类声明的行段：类 C 只写起始行，别的成员不变。
 const D_LINE_UNREADABLE = D_LINE.replace('类 C L6–7', '类 C L6');
-const FINAL_HINT = '只统计 docs/research/ 下的引用；移植前要先补调研文档。';
+const FINAL_HINT = '只统计 docs/research/<变体>/ 下指向对应仓库的引用；移植前要先补调研文档。';
+
+describe('coverage 按变体、仓库和范围统计', () => {
+  it.each(['--variant espd', 'espd'])(
+    '%s 和 --scope 在读索引、源码和排除项之前生效',
+    async (selector) => {
+      writeEspd();
+      writeLock({ espd: COMMIT, 'original/PD-classes': COMMIT, 'original/pixel-dungeon': COMMIT });
+      write(root, 'pd.ignore/original/PD-classes/src/p/A.java', X_JAVA);
+      write(root, 'docs/porting/exclude.json', '[');
+      write(
+        root,
+        'docs/porting/espd/exclude.json',
+        JSON.stringify([{ repo: 'espd', file: 'src/q/C.java', reason: '测试' }]),
+      );
+      const index = handIndex(['src/p/A.java'], [['src/p/A.java', xNodes('A')]]);
+      const nodes = vi.spyOn(index, 'nodesInFiles');
+      const records = vi.spyOn(index, 'files');
+      const record = vi.spyOn(index, 'file');
+      vi.mocked(openIndex).mockResolvedValue(index);
+      expect(
+        await runQuery(root, 'coverage', [...selector.split(' '), '--json', '--scope', 'p/A.java']),
+      ).toBe(0);
+      expect(err).toEqual([]);
+      expect(out).toHaveLength(1);
+      expect(JSON.parse(out[0] ?? '')).toMatchObject({
+        missing: [],
+        repos: [
+          { repoKey: 'espd', total: 1, covered: 1, members: { total: 3, pointed: 2, excluded: 0 } },
+        ],
+      });
+      expect(gitTree).toHaveBeenCalledExactlyOnceWith(join(root, ESPD), COMMIT);
+      expect(openIndex).toHaveBeenCalledExactlyOnceWith(join(root, ESPD));
+      expect(nodes).toHaveBeenCalledExactlyOnceWith(['src/p/A.java']);
+      expect(records).not.toHaveBeenCalled();
+      expect(record).toHaveBeenCalledExactlyOnceWith('src/p/A.java');
+      expect(gitBlobs).toHaveBeenCalledExactlyOnceWith(join(root, ESPD), COMMIT, ['src/p/A.java']);
+    },
+  );
+
+  it('原版两仓共用索引，只查入选路径；无节点时区分缺文件和没解析出节点', async () => {
+    writeLock({ 'original/PD-classes': COMMIT, 'original/pixel-dungeon': COMMIT });
+    for (const key of ['PD-classes', 'pixel-dungeon'])
+      for (const file of ['src/p/A.java', 'src/p/B.java', 'src/q/C.java'])
+        write(root, `pd.ignore/original/${key}/${file}`, X_JAVA);
+    const index = handIndex(
+      ['PD-classes/src/p/A.java', 'PD-classes/src/p/B.java', 'pixel-dungeon/src/p/A.java'],
+      [
+        ['PD-classes/src/p/A.java', xNodes('A')],
+        ['pixel-dungeon/src/p/A.java', xNodes('A')],
+      ],
+    );
+    const records = vi.spyOn(index, 'files');
+    const record = vi.spyOn(index, 'file');
+    const nodes = vi.spyOn(index, 'nodesInFiles');
+    vi.mocked(openIndex).mockResolvedValue(index);
+    expect(
+      await runQuery(root, 'coverage', ['--variant', 'original', '--scope', 'src/p', '--json']),
+    ).toBe(0);
+    expect(openIndex).toHaveBeenCalledTimes(1);
+    expect(records).not.toHaveBeenCalled();
+    expect(nodes.mock.calls).toEqual([
+      [['PD-classes/src/p/A.java', 'PD-classes/src/p/B.java']],
+      [['pixel-dungeon/src/p/A.java', 'pixel-dungeon/src/p/B.java']],
+    ]);
+    expect(record.mock.calls).toEqual([
+      ['PD-classes/src/p/B.java'],
+      ['pixel-dungeon/src/p/B.java'],
+    ]);
+    expect(out[0]).toContain('在索引里一个节点都没有，如 src/p/B.java');
+    expect(out[0]).toContain('不在索引里');
+    expect(gitBlobs).not.toHaveBeenCalled();
+  });
+
+  it('--variant original 选两仓；--all 和默认汇总一致，包含参考仓库', async () => {
+    writeLock({
+      'original/PD-classes': COMMIT,
+      'original/pixel-dungeon': COMMIT,
+      'pixel-dungeon-gdx': COMMIT,
+    });
+    for (const key of ['original/PD-classes', 'original/pixel-dungeon', 'pixel-dungeon-gdx'])
+      write(root, `pd.ignore/${key}/src/X.java`, X_JAVA);
+    write(
+      root,
+      'docs/porting/exclude.json',
+      JSON.stringify([{ repo: 'original/PD-classes', file: 'src/X.java', reason: '测试' }]),
+    );
+    vi.mocked(openIndex).mockRejectedValue(new Error('没有索引'));
+    expect(await runQuery(root, 'coverage', ['--variant', 'original', '--json'])).toBe(0);
+    expect(JSON.parse(out[0] ?? '')).toMatchObject({
+      missing: [],
+      repos: [
+        { repoKey: 'original/PD-classes', excludedFiles: ['src/X.java'] },
+        { repoKey: 'original/pixel-dungeon', excludedFiles: [] },
+      ],
+    });
+    expect(openIndex).toHaveBeenCalledExactlyOnceWith(join(root, 'pd.ignore/original'));
+    expect(await runQuery(root, 'coverage', ['--all', '--json'])).toBe(0);
+    expect(await runQuery(root, 'coverage', ['--json'])).toBe(0);
+    expect(out[1]).toEqual(out[2]);
+    expect(out[1]).toContain('pixel-dungeon-gdx');
+  });
+
+  it('完整的 pd.ignore 路径不读其他仓库的文件树，和变体取交集', async () => {
+    writeEspd();
+    writeLock({ espd: COMMIT, 'original/PD-classes': COMMIT });
+    write(root, 'pd.ignore/original/PD-classes/src/p/A.java', X_JAVA);
+    const args = ['--scope', '/pd.ignore/espd/src/p/A.java', '--json'];
+    expect(await runQuery(root, 'coverage', args)).toBe(0);
+    expect(await runQuery(root, 'coverage', ['--variant', 'original', ...args])).toBe(1);
+    expect(gitTree).toHaveBeenCalledExactlyOnceWith(join(root, ESPD), COMMIT);
+    expect(JSON.parse(out[0] ?? '')).toMatchObject({
+      missing: [],
+      repos: [{ repoKey: 'espd', total: 1 }],
+    });
+    expect(JSON.parse(out[1] ?? '')).toEqual({ missing: [], repos: [] });
+  });
+
+  it('按包段汇总匹配的文件，列出其中的缺口', async () => {
+    writeEspd();
+    expect(await runQuery(root, 'coverage', ['--all', '--scope=src.q'])).toBe(0);
+    expect(out[0]).toBe('espd  文件 0/1  成员 0/3');
+    expect(out[1]).toBe('pd.ignore/espd/src/q/C.java');
+  });
+
+  it('范围没有文件时说明原因，退出 1，不开索引；JSON 仍能解析', async () => {
+    writeEspd();
+    expect(await runQuery(root, 'coverage', ['--scope', 'absent', '--json'])).toBe(1);
+    expect(err.join('')).toContain('--scope absent');
+    expect(JSON.parse(out[0] ?? '')).toEqual({ repos: [], missing: [] });
+    expect(openIndex).not.toHaveBeenCalled();
+    expect(gitBlobs).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    'espd --variant espd',
+    'espd --all',
+    '--variant other',
+    '--variant espd --all',
+    '--scope --json',
+    '--scope=..',
+    '--json --json',
+    '--bad',
+  ])('参数错误 %s：退出 2，不读清单', async (args) => {
+    expect(await runQuery(root, 'coverage', args.split(' '))).toBe(2);
+    expect(err).toHaveLength(1);
+    expect(out).toEqual([]);
+    expect(gitTree).not.toHaveBeenCalled();
+  });
+});
 
 describe('coverage 的文字输出：给仓库名', () => {
   it('汇总行、没被引用的文件、还有成员没被指到的文件和每个成员、末句', async () => {
@@ -241,7 +391,7 @@ describe('coverage 的文字输出：给仓库名', () => {
       'pd.ignore/espd/src/p/A.java  没指到 1 个成员：类 X L1',
       'pd.ignore/espd/src/p/B.java  没指到 3 个成员：类 X L1、字段 f L2、方法 m L3',
       D_LINE,
-      '还有 1 个文件没被调研文档引用；被引用的 3 个文件里还有 14 个成员没被指到（只统计 docs/research/ 下的引用）。',
+      '还有 1 个文件没被调研文档引用；被引用的 3 个文件里还有 14 个成员没被指到（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。',
     ]);
   });
 
@@ -249,14 +399,14 @@ describe('coverage 的文字输出：给仓库名', () => {
     writeEspd();
     write(
       root,
-      'docs/research/plan.md',
+      'docs/research/espd/plan.md',
       '[A](/pd.ignore/espd/src/p/A.java#X,f,m) [B](/pd.ignore/espd/src/p/B.java#X,f,m) [C](/pd.ignore/espd/src/q/C.java#X,f,m) [D](/pd.ignore/espd/src/p/D.java#I,E,A,B,C,K,f,run,one)\n',
     );
     expect(await runQuery(root, 'coverage', ['espd'])).toBe(0);
     // 构造器 C 的名字和类 C 相同，#C 把两个都指到了。
     expect(out).toEqual([
       'espd  文件 4/4  成员 19/19',
-      '还有 0 个文件没被调研文档引用；被引用的 4 个文件里还有 0 个成员没被指到（只统计 docs/research/ 下的引用）。',
+      '还有 0 个文件没被调研文档引用；被引用的 4 个文件里还有 0 个成员没被指到（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。',
     ]);
   });
 
@@ -268,7 +418,7 @@ describe('coverage 的文字输出：给仓库名', () => {
     expect(out).toEqual([
       `espd  文件 3/4  成员 算不出来（espd：${join(root, ESPD)} 的索引打不开：坏了）`,
       'pd.ignore/espd/src/q/C.java',
-      '还有 1 个文件没被调研文档引用；成员数算不出来，按 README.md「目录」一节重建索引后再跑：cd pd.ignore/espd && pnpm exec codegraph init --yes --local-only（只统计 docs/research/ 下的引用）。',
+      '还有 1 个文件没被调研文档引用；成员数算不出来，按 README.md「目录」一节重建索引后再跑：cd pd.ignore/espd && pnpm exec codegraph init --yes --local-only（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。',
     ]);
   });
 
@@ -282,7 +432,7 @@ describe('coverage 的文字输出：给仓库名', () => {
       'pd.ignore/espd/src/p/A.java  没指到 1 个成员：类 X L1',
       'pd.ignore/espd/src/p/B.java  没指到 3 个成员：类 X L1、字段 f L2、方法 m L3',
       D_LINE,
-      '还有 1 个文件没被调研文档引用；成员数算不出来，索引不是按钉住的提交建的，先同步索引：pd.ignore/espd && pnpm exec codegraph sync（只统计 docs/research/ 下的引用）。',
+      '还有 1 个文件没被调研文档引用；成员数算不出来，索引不是按钉住的提交建的，先同步索引：pd.ignore/espd && pnpm exec codegraph sync（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。',
     ]);
   });
 
@@ -303,7 +453,7 @@ describe('coverage 的文字输出：给仓库名', () => {
       'pd.ignore/espd/src/p/A.java  没指到 1 个成员：类 X L1',
       'pd.ignore/espd/src/p/B.java  没指到 3 个成员：类 X L1、字段 f L2、方法 m L3',
       D_LINE,
-      '还有 1 个文件没被调研文档引用；成员数算不出来，索引不是按钉住的提交建的，先同步索引：pd.ignore/espd && pnpm exec codegraph sync（只统计 docs/research/ 下的引用）。',
+      '还有 1 个文件没被调研文档引用；成员数算不出来，索引不是按钉住的提交建的，先同步索引：pd.ignore/espd && pnpm exec codegraph sync（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。',
     ]);
   });
 
@@ -327,7 +477,7 @@ describe('coverage 的文字输出：给仓库名', () => {
     expect(out).toEqual([
       'espd  文件 3/4  成员 算不出来（upstream.lock.json 里没有 espd 的提交，成员数算不出来）',
       'pd.ignore/espd/src/q/C.java',
-      '还有 1 个文件没被调研文档引用；成员数算不出来，先在 upstream.lock.json 里记下这个仓库钉住的提交（只统计 docs/research/ 下的引用）。',
+      '还有 1 个文件没被调研文档引用；成员数算不出来，先在 upstream.lock.json 里记下这个仓库钉住的提交（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。',
     ]);
   });
 
@@ -338,7 +488,7 @@ describe('coverage 的文字输出：给仓库名', () => {
     expect(out).toEqual([
       `espd  文件 3/4  成员 算不出来（读不到 espd 钉住提交 ${COMMIT} 的文件树，文件清单按工作区列）`,
       'pd.ignore/espd/src/q/C.java',
-      `还有 1 个文件没被调研文档引用；成员数算不出来，到 pd.ignore/ 下把这个仓库检出到钉住的提交（只统计 docs/research/ 下的引用）。`,
+      `还有 1 个文件没被调研文档引用；成员数算不出来，到 pd.ignore/ 下把这个仓库检出到钉住的提交（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。`,
     ]);
   });
 
@@ -354,7 +504,7 @@ describe('coverage 的文字输出：给仓库名', () => {
       'pd.ignore/espd/src/p/A.java  没指到 1 个成员：类 X L1',
       'pd.ignore/espd/src/p/B.java  没指到 3 个成员：类 X L1、字段 f L2、方法 m L3',
       D_LINE_UNREADABLE,
-      `还有 1 个文件没被调研文档引用；成员数算不出来，到 pd.ignore/ 下把这个仓库检出到钉住的提交（只统计 docs/research/ 下的引用）。`,
+      `还有 1 个文件没被调研文档引用；成员数算不出来，到 pd.ignore/ 下把这个仓库检出到钉住的提交（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。`,
     ]);
   });
 
@@ -373,7 +523,7 @@ describe('coverage 的文字输出：给仓库名', () => {
       'pd.ignore/espd/src/p/B.java  没指到 3 个成员：类 X L1、字段 f L2、方法 m L3',
     );
     expect(out.at(-1)).toBe(
-      `还有 1 个文件没被调研文档引用；成员数算不出来，重新检出解决不了：这些文件不是 UTF-8 编码。不移植它们就整份写进 exclude.json 并写明理由；要移植就先让上游把编码改成 UTF-8，再更新 upstream.lock.json（只统计 docs/research/ 下的引用）。`,
+      `还有 1 个文件没被调研文档引用；成员数算不出来，重新检出解决不了：这些文件不是 UTF-8 编码。不移植它们就整份写进 exclude.json 并写明理由；要移植就先让上游把编码改成 UTF-8，再更新 upstream.lock.json（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。`,
     );
   });
 
@@ -411,9 +561,9 @@ describe('coverage 的文字输出：给仓库名', () => {
   });
 });
 
-describe('coverage 读 docs/porting/exclude.json', () => {
+describe('coverage 只读对应变体的排除项', () => {
   const writeExclude = (entries: unknown): void => {
-    write(root, 'docs/porting/exclude.json', JSON.stringify(entries));
+    write(root, 'docs/porting/espd/exclude.json', JSON.stringify(entries));
   };
   const entry = (file: string, name?: string): object => ({
     repo: 'espd',
@@ -436,7 +586,7 @@ describe('coverage 读 docs/porting/exclude.json', () => {
       'espd  文件 3/4（另有 1 个整份排除）  成员 2/19（另排除 5）',
       'pd.ignore/espd/src/p/B.java  没指到 2 个成员：类 X L1、字段 f L2',
       D_LINE,
-      '还有 0 个文件没被调研文档引用；被引用的 3 个文件里还有 12 个成员没被指到（只统计 docs/research/ 下的引用）。',
+      '还有 0 个文件没被调研文档引用；被引用的 3 个文件里还有 12 个成员没被指到（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。',
     ]);
   });
 
@@ -450,7 +600,7 @@ describe('coverage 读 docs/porting/exclude.json', () => {
 
   it('排除清单不是合法的 JSON：stderr 提醒，当作没有排除项', async () => {
     writeEspd();
-    write(root, 'docs/porting/exclude.json', '[');
+    write(root, 'docs/porting/espd/exclude.json', '[');
     expect(await runQuery(root, 'coverage', ['espd'])).toBe(0);
     expect(err).toHaveLength(1);
     expect(out[0]).toBe('espd  文件 3/4  成员 2/19');
@@ -488,11 +638,11 @@ describe('coverage 的文字输出：不给仓库名', () => {
       write(root, `pd.ignore/${repo}/src/A.java`, X_JAVA);
     // espd 的索引打不开；other 的文件不在索引里；third 在 upstream.lock.json 里没有提交；fourth 读不到文件树。
     vi.mocked(openIndex).mockImplementation(async (indexRoot) => {
-      if (indexRoot.endsWith('/espd')) throw new Error('坏了');
+      if (basename(indexRoot) === 'espd') throw new Error('坏了');
       return handIndex([], []);
     });
     vi.mocked(gitTree).mockImplementation((repoPath) =>
-      repoPath.endsWith('/fourth') ? null : treeOfWorkspace(repoPath),
+      basename(repoPath) === 'fourth' ? null : treeOfWorkspace(repoPath),
     );
     expect(await runQuery(root, 'coverage', [])).toBe(0);
     expect(out).toEqual([
@@ -698,7 +848,7 @@ const D_MISSING: readonly unknown[] = [
 ];
 
 describe('coverage 的 JSON 输出', () => {
-  it('--json 时输出全部仓库，不看仓库名；没指到的成员带 declEndLine，算得出来时 remedy 是 null', async () => {
+  it('--json 也只输出指定仓库；没指到的成员带 declEndLine，算得出来时 remedy 是 null', async () => {
     writeEspd();
     writeLock({ espd: COMMIT, gone: COMMIT });
     expect(await runQuery(root, 'coverage', ['espd', '--json'])).toBe(0);
@@ -707,7 +857,7 @@ describe('coverage 的 JSON 输出', () => {
     const parsed: unknown = JSON.parse(out[0] ?? '');
     // 整个输出逐个键核对：类型的 declEndLine 是左花括号那一行，别的成员是 null。
     expect(parsed).toEqual({
-      missing: [{ repoKey: 'gone', reason: 'directory' }],
+      missing: [],
       repos: [
         {
           repoKey: 'espd',

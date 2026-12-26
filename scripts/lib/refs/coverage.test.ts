@@ -3,13 +3,14 @@
 // 夹具（几个仓库的样子、替身索引）在 coverage-fixture.ts，和 query-cli.test.ts 共用。
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   aggregateCoverage,
   type JavaTree,
   listJavaTrees,
   memberCoverageOf,
+  researchIndex,
   researchLinks,
 } from './coverage.ts';
 import { handIndex, nodesOfX, treeOfWorkspace, write } from './coverage-fixture.ts';
@@ -665,7 +666,7 @@ describe('listJavaTrees', () => {
     write(root, 'pd.ignore/espd/src/ws-only/W.java', 'class X {}\n');
     const pinned = new Set(['src/a/A.java', 'src/pinned-only/P.java']);
     vi.mocked(gitTree).mockImplementation((repoPath) =>
-      join(repoPath).endsWith('/espd') ? [...pinned].sort() : treeOfWorkspace(repoPath),
+      basename(repoPath) === 'espd' ? [...pinned].sort() : treeOfWorkspace(repoPath),
     );
     const espd = listJavaTrees(root, lock()).find((tree) => tree.repoKey === 'espd');
     expect(espd?.files).toEqual(['src/a/A.java', 'src/pinned-only/P.java']);
@@ -676,9 +677,9 @@ describe('listJavaTrees', () => {
     writeRepos();
     const asked: string[] = [];
     vi.mocked(gitTree).mockImplementation((repoPath, commit) => {
-      asked.push(`${join(repoPath).slice(root.length + 1)}@${commit}`);
+      asked.push(`${repoPath.slice(root.length + 1).replaceAll('\\', '/')}@${commit}`);
       // 只有 espd 在提交 cafe 上读得到文件树，里面只有一个文件。
-      return join(repoPath).endsWith('/espd') && commit === 'cafe' ? ['src/only/C.java'] : null;
+      return basename(repoPath) === 'espd' && commit === 'cafe' ? ['src/only/C.java'] : null;
     });
     const trees = listJavaTrees(root, new Map([['espd', { commit: 'cafe' }]]));
     // 只有 espd 在清单里有提交，只去读它的文件树。
@@ -761,7 +762,7 @@ describe('aggregateCoverage', () => {
   /** 索引的替身：每个仓库的文件都有 X.java 那样的一套节点；log 记下打开、查询、关闭的先后。 */
   function indexStandsIn(log: string[] = []): void {
     vi.mocked(openIndex).mockImplementation(async (indexRoot) => {
-      const name = indexRoot.slice(root.length + 1);
+      const name = indexRoot.slice(root.length + 1).replaceAll('\\', '/');
       const paths = treeOfWorkspace(indexRoot).filter((file) => file.endsWith('.java'));
       const reader = handIndex(
         paths,
@@ -785,14 +786,16 @@ describe('aggregateCoverage', () => {
   const run = async (): Promise<ReturnType<typeof aggregateCoverage>> =>
     aggregateCoverage(root, buildIndex(root), listJavaTrees(root, lock()), lock());
 
-  it('只统计 docs/research/ 下的引用，别的文档与 TS 注释里的引用不算', async () => {
+  it('只统计对应变体的文档，不算共享、技术、旧目录、其他变体和 TS 注释里的引用', async () => {
     writeRepos();
     write(
       root,
-      'docs/research/plan.md',
+      'docs/research/espd/plan.md',
       '[A](/pd.ignore/espd/src/a/A.java) [C](/pd.ignore/espd/src/b/C.java#L1-L2)\n',
     );
     write(root, 'docs/plan.md', '[B](/pd.ignore/espd/src/a/B.java)\n');
+    for (const dir of ['', 'technical/', 'shared/', 'original/', 'espd-extra/'])
+      write(root, `docs/research/${dir}extra.md`, '[B](/pd.ignore/espd/src/a/B.java#f)\n');
     write(root, 'src/x.ts', '// 见 [E](../pd.ignore/espd/src/b/E.java)\nconst x = 1;\n');
 
     const coverage = await run();
@@ -813,11 +816,40 @@ describe('aggregateCoverage', () => {
     expect(coverage.missing).toEqual([{ repoKey: 'empty', reason: 'noJava' }]);
   });
 
+  it('只读入选变体的文档，原版两仓共用；不把范围外的链接交给成员查询', () => {
+    const trees = [
+      { repoKey: 'original/PD-classes', files: ['Y.java'] },
+      { repoKey: 'original/pixel-dungeon', files: ['X.java'] },
+      { repoKey: 'espd', files: [] },
+    ];
+    write(root, 'docs/research/espd/other.md', '[X](/pd.ignore/original/pixel-dungeon/X.java#f)');
+    write(root, 'docs/research/technical/note.md', '[Y](/pd.ignore/original/PD-classes/Y.java#m)');
+    write(
+      root,
+      'docs/research/original/sub/game.md',
+      [
+        '[X](/pd.ignore/original/pixel-dungeon/X.java#m)',
+        '[Y](/pd.ignore/original/PD-classes/Y.java#f)',
+        '[Z](/pd.ignore/original/PD-classes/Z.java#m)',
+        '[A](/pd.ignore/espd/A.java#f)',
+      ].join('\n'),
+    );
+    const index = researchIndex(root, trees);
+    expect([...index.docs.keys()]).toEqual(['docs/research/original/sub/game.md']);
+    expect(researchLinks(index, trees)).toEqual(
+      new Map([
+        ['original/PD-classes', new Map([['Y.java', ['f']]])],
+        ['original/pixel-dungeon', new Map([['X.java', ['m']]])],
+        ['espd', new Map()],
+      ]),
+    );
+  });
+
   it('围栏、行内代码、HTML 注释里的链接不算引用；引用式链接的定义和图片算', async () => {
     writeRepos();
     write(
       root,
-      'docs/research/plan.md',
+      'docs/research/espd/plan.md',
       [
         '```md',
         '[A](/pd.ignore/espd/src/a/A.java)',
@@ -850,7 +882,7 @@ describe('aggregateCoverage', () => {
     );
     write(
       root,
-      'docs/research/plan.md',
+      'docs/research/espd/plan.md',
       '[A](/pd.ignore/espd/src/a/A.java) [T](/pd.ignore/espd/test/T.java) [W](/pd.ignore/espd/src/ws-only/W.java) [N](/pd.ignore/nope/X.java#L1)\n',
     );
     const coverage = await run();
@@ -860,7 +892,7 @@ describe('aggregateCoverage', () => {
 
   it('没被指到的文件按路径排，清单的先后不固定也一样', async () => {
     writeRepos();
-    write(root, 'docs/research/plan.md', '[A](/pd.ignore/espd/src/a/A.java)\n');
+    write(root, 'docs/research/espd/plan.md', '[A](/pd.ignore/espd/src/a/A.java)\n');
     const trees = listJavaTrees(root, lock());
     const espd = trees.find((tree) => tree.repoKey === 'espd');
     if (espd === undefined) throw new Error('测试仓库没写出来');
@@ -885,7 +917,7 @@ describe('aggregateCoverage', () => {
     writeRepos();
     write(
       root,
-      'docs/research/plan.md',
+      'docs/research/espd/plan.md',
       '[A](/pd.ignore/espd/src/a/A.java) [C](/pd.ignore/espd/src/b/C.java)\n',
     );
     const trees = listJavaTrees(root, lock());
@@ -910,12 +942,12 @@ describe('aggregateCoverage', () => {
     writeRepos();
     write(
       root,
-      'docs/research/plan.md',
+      'docs/research/espd/plan.md',
       '[A](/pd.ignore/espd/src/a/A.java#f) [A](/pd.ignore/espd/src/a/A.java)\n',
     );
     write(
       root,
-      'docs/research/other.md',
+      'docs/research/espd/other.md',
       '[C](/pd.ignore/espd/src/b/C.java#L1-L2) [B](/pd.ignore/espd/src/a/B.java)\n',
     );
     write(root, 'docs/plan.md', '[E](/pd.ignore/espd/src/b/E.java#m)\n');
@@ -931,7 +963,7 @@ describe('aggregateCoverage', () => {
 
   it('索引打不开时成员数算不出来：原因写明仓库、索引路径和错误，做法是重建索引；文件一级照常算，不报错', async () => {
     writeRepos();
-    write(root, 'docs/research/plan.md', '[A](/pd.ignore/espd/src/a/A.java#f)\n');
+    write(root, 'docs/research/espd/plan.md', '[A](/pd.ignore/espd/src/a/A.java#f)\n');
     vi.mocked(openIndex).mockRejectedValue(new Error('下没有 .codegraph 索引'));
     const coverage = await run();
     expect(coverage.repos[0]).toMatchObject({
@@ -962,7 +994,7 @@ describe('aggregateCoverage', () => {
 
   it('.codegraph 目录在、里面没有 codegraph.db：不开索引就报出来，原因是我们自己的一句话，做法里带着重建索引的命令', async () => {
     writeRepos();
-    write(root, 'docs/research/plan.md', '[A](/pd.ignore/espd/src/a/A.java#f)\n');
+    write(root, 'docs/research/espd/plan.md', '[A](/pd.ignore/espd/src/a/A.java#f)\n');
     mkdirSync(join(root, 'pd.ignore/espd/.codegraph'), { recursive: true });
     // 真的 openIndex（不换成替身）：打开以前先看 .codegraph 目录里有没有 codegraph.db，没有就不去开，也不转述 codegraph 的话。
     const actual = await vi.importActual<typeof import('./index-reader.ts')>('./index-reader.ts');
@@ -985,7 +1017,7 @@ describe('aggregateCoverage', () => {
     writeRepos();
     vi.mocked(openIndex).mockResolvedValue({
       ...handIndex([], []),
-      files: () => {
+      nodesInFiles: () => {
         throw new Error('database is locked');
       },
     });
@@ -1054,12 +1086,17 @@ describe('aggregateCoverage', () => {
     // A.java 按名字指到字段 f；X.java 按行号段指到方法 m（第 3 行整个落在它里面）；C.java 只有文件链接。
     write(
       root,
-      'docs/research/plan.md',
-      '[A](/pd.ignore/espd/src/a/A.java#f) [C](/pd.ignore/espd/src/b/C.java) [X](/pd.ignore/original/pixel-dungeon/X.java#L3-L3)\n',
+      'docs/research/espd/plan.md',
+      '[A](/pd.ignore/espd/src/a/A.java#f) [C](/pd.ignore/espd/src/b/C.java)\n',
+    );
+    write(
+      root,
+      'docs/research/original/plan.md',
+      '[X](/pd.ignore/original/pixel-dungeon/X.java#L3-L3)\n',
     );
     // 原版共用的索引里，文件路径前面多出仓库目录名。
     vi.mocked(openIndex).mockImplementation(async (indexRoot) => {
-      if (indexRoot.endsWith('/espd')) {
+      if (basename(indexRoot) === 'espd') {
         const paths = treeOfWorkspace(indexRoot).filter((file) => file.endsWith('.java'));
         return handIndex(
           paths,
@@ -1181,9 +1218,9 @@ describe('aggregateCoverage', () => {
 
   it('清单里有文件不在索引里，或者在索引里一个节点都没有时，成员总数算不出来，原因里列出文件，做法是同步索引', async () => {
     writeRepos();
-    write(root, 'docs/research/plan.md', '[A](/pd.ignore/espd/src/a/A.java#f)\n');
+    write(root, 'docs/research/espd/plan.md', '[A](/pd.ignore/espd/src/a/A.java#f)\n');
     vi.mocked(openIndex).mockImplementation(async (indexRoot) => {
-      if (!indexRoot.endsWith('/espd')) throw new Error('没有索引');
+      if (basename(indexRoot) !== 'espd') throw new Error('没有索引');
       // D.java、F.java 不在索引里；E.java 在索引里却一个节点都没有。
       const indexed = ['src/a/A.java', 'src/a/B.java', 'src/b/C.java', 'src/b/E.java'];
       return handIndex(

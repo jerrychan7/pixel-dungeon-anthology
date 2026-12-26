@@ -3,7 +3,7 @@
 // 查询结果不落文件；非 --json 时每行一条。
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { loadLock, UPSTREAM_DIR } from './lock.ts';
+import { loadLock, splitUpstreamPath, UPSTREAM_DIR } from './lock.ts';
 import { analyzeMarkdown, anchorList, decode } from './markdown.ts';
 import { itemsMatch, lineItem } from './items.ts';
 import {
@@ -11,6 +11,8 @@ import {
   type Coverage,
   type CoverageRepo,
   listJavaTrees,
+  researchIndex,
+  researchVariants,
   type MemberCoverage,
   type MissingRepo,
   type MissingMember,
@@ -26,9 +28,9 @@ import {
   sectionsOf,
   unusedDocs,
 } from './query.ts';
-import { EXCLUDE_FILE } from '../porting/exclude.ts';
-import { parseExclude, readJson } from '../porting/json.ts';
+import { excludeFile, loadExcludes } from '../porting/exclude.ts';
 import type { ExcludeEntry } from '../porting/types.ts';
+import { parseSelection, reposOf, type Selection, type VariantId } from '../variants.ts';
 
 export const USAGE = [
   '用法：node scripts/check-refs.ts [--strict]                     全量核对',
@@ -38,7 +40,8 @@ export const USAGE = [
   '      node scripts/check-refs.ts section <md 文件[#锚点]|#L起[-L止]>   打印该节（含子节）或这一段行',
   '      node scripts/check-refs.ts find <路径[#片段]> [--json]     引用该目标的所有位置（md 与 TS 注释）',
   '      node scripts/check-refs.ts unused [--json]                 没被引用的文档，以及入口文档有哪些',
-  '      node scripts/check-refs.ts coverage [仓库] [--json]       pd.ignore/ 下各仓库有多少 Java 文件、文件里有多少成员被调研文档指到；给仓库名时列出没被引用的文件和没被指到的成员',
+  '      node scripts/check-refs.ts coverage [仓库 | --variant <id> | --all] [--scope <范围>] [--json]  统计对应变体的调研文档指到的 Java 文件和成员',
+  '      coverage 默认汇总所有仓库；指定仓库、变体或范围时列出明细。--scope 按完整路径段匹配，如 actors/hero、actors.hero、Hero.java。',
   '      node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条',
   '说明：find 的路径按仓库根算；check、outline、section 的路径按当前目录算；--json 用于 find、unused、coverage、explore；--limit 只用于 explore。',
 ].join('\n');
@@ -63,14 +66,37 @@ const LIMIT_COMMANDS: ReadonlySet<string> = new Set(['explore']);
 export interface QueryOptions {
   readonly json: boolean;
   readonly limit: number;
+  readonly selection?: Selection;
 }
 
 export type QueryParse =
   | { readonly ok: true; readonly options: QueryOptions; readonly positional: readonly string[] }
   | { readonly ok: false; readonly message: string };
 
-/** 子命令的选项：--json、--limit N 或 --limit=N。用在不支持它的子命令上时报错，不静默忽略。 */
+/** 只有 coverage 可以按仓库、变体和范围查询。 */
 export function parseQueryArgs(command: string, args: readonly string[]): QueryParse {
+  if (command !== 'coverage') return parseCommonArgs(command, args);
+  try {
+    const { rest, ...selection } = parseSelection(args);
+    const parsed = parseCommonArgs(command, rest);
+    if (!parsed.ok) return parsed;
+    if (rest.filter((arg) => arg === '--json').length > 1)
+      return { ok: false, message: '--json 只能写一次。' };
+    const [repo] = parsed.positional;
+    if (repo !== undefined) {
+      if (repo.startsWith('-')) return { ok: false, message: `不认识的选项：${repo}` };
+      if (repo.trim() === '') return { ok: false, message: '仓库名不能为空。' };
+      if (selection.variant !== undefined || selection.all)
+        return { ok: false, message: '仓库名不能和 --variant 或 --all 一起用。' };
+    }
+    return { ...parsed, options: { ...parsed.options, selection } };
+  } catch (error) {
+    return { ok: false, message: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+/** 子命令的选项：--json、--limit N 或 --limit=N。用在不支持它的子命令上时报错，不静默忽略。 */
+function parseCommonArgs(command: string, args: readonly string[]): QueryParse {
   let json = false;
   let limit = DEFAULT_LIMIT;
   const positional: string[] = [];
@@ -116,7 +142,7 @@ export async function runQuery(
   if (command === 'coverage') {
     // coverage 的仓库名可以不给，所以不查「缺参数」；多出来的位置参数照样是用法不对。
     if (extra.length > 0) return tooManyArgs(command);
-    return printCoverage(repoRoot, parsed.options.json, target);
+    return printCoverage(repoRoot, parsed.options.json, target, parsed.options.selection);
   }
   if (target === undefined) return usageError();
   if (extra.length > 0 && command !== 'explore') {
@@ -284,17 +310,74 @@ function printUnused(repoRoot: string, json: boolean): number {
   return 0;
 }
 
-async function printCoverage(repoRoot: string, json: boolean, repoKey?: string): Promise<number> {
+/** 完整的 pd.ignore/ 路径已经指定仓库，连其他仓库的文件树也不用读。 */
+function selectedRepos(
+  repoKey?: string,
+  variant?: VariantId,
+  scope?: string,
+): ReadonlySet<string> | undefined {
+  const keys =
+    repoKey === undefined ? (variant === undefined ? undefined : reposOf(variant)) : [repoKey];
+  const path = splitUpstreamPath(scope ?? '');
+  if (path !== null)
+    return new Set(keys === undefined || keys.includes(path.repoKey) ? [path.repoKey] : []);
+  return keys === undefined ? undefined : new Set(keys);
+}
+
+async function printCoverage(
+  repoRoot: string,
+  json: boolean,
+  repoKey?: string,
+  selection?: Selection,
+): Promise<number> {
+  const variant = selection?.variant;
+  const scope = selection?.scope;
+  const selected = selectedRepos(repoKey, variant, scope);
   const lock = loadLock(repoRoot);
+  const trees = listJavaTrees(repoRoot, lock, selected, scope);
+  if (repoKey !== undefined && trees.length === 0 && !lock.has(repoKey)) {
+    console.error(`没有这个仓库：${repoKey}。清单里有：${[...lock.keys()].join('、')}`);
+    return 1;
+  }
+  // 范围外的仓库既不读索引，也不能误报为缺失。目录存在但没匹配到范围，不是「没有 Java 文件」。
+  const outside = new Set(
+    trees
+      .filter((tree) => scope !== undefined && tree.files.length === 0)
+      .map((tree) => tree.repoKey),
+  );
+  const included = trees.filter((tree) => !outside.has(tree.repoKey));
+  const selectedLock = new Map(
+    [...lock].filter(([key]) => (selected === undefined || selected.has(key)) && !outside.has(key)),
+  );
   const coverage = await aggregateCoverage(
     repoRoot,
-    buildIndex(repoRoot),
-    listJavaTrees(repoRoot, lock),
-    lock,
-    loadExclusions(repoRoot),
+    researchIndex(repoRoot, included),
+    included,
+    selectedLock,
+    researchVariants(included).flatMap((id) => loadExclusions(repoRoot, id)),
   );
-  if (json) return printJson(coverage);
-  if (repoKey !== undefined) return printRepoCoverage(coverage, repoKey);
+  if (json) printJson(coverage);
+  if (selected !== undefined || scope !== undefined)
+    return printSelectedCoverage(coverage, json, variant, scope);
+  if (!json) printCoverageSummary(repoRoot, coverage);
+  return 0;
+}
+
+function printSelectedCoverage(
+  coverage: Coverage,
+  json: boolean,
+  variant?: VariantId,
+  scope?: string,
+): number {
+  if (!json) for (const repo of coverage.repos) printRepoCoverage(repo);
+  for (const missing of coverage.missing) reportMissing(missing);
+  if (coverage.repos.length > 0) return 0;
+  if (scope !== undefined) console.error(`--scope ${scope} 没有匹配到 Java 文件。`);
+  else if (coverage.missing.length === 0) console.error(`没有找到变体 ${variant} 的仓库。`);
+  return 1;
+}
+
+function printCoverageSummary(repoRoot: string, coverage: Coverage): void {
   // pd.ignore/ 都没有时一个仓库都没有，先说清该去准备什么；这不算错，退出码照常是 0。
   if (!existsSync(join(repoRoot, UPSTREAM_DIR)))
     console.log('没找到 pd.ignore/ 目录，按 README「目录」一节准备上游仓库。');
@@ -307,30 +390,16 @@ async function printCoverage(repoRoot: string, json: boolean, repoKey?: string):
   for (const repo of coverage.repos)
     if (repo.members.unavailable !== null)
       console.log(`${repo.repoKey}：成员数算不出来，${repo.members.remedy}。`);
-  console.log('只统计 docs/research/ 下的引用；移植前要先补调研文档。');
-  return 0;
+  console.log('只统计 docs/research/<变体>/ 下指向对应仓库的引用；移植前要先补调研文档。');
 }
 
-/**
- * docs/porting/exclude.json 的内容。文件不存在时当作没有排除项。读不了或形状不对时在 stderr 上提醒一句，
- * 能认出来的项照常用；逐条的错误由 porting status 报。
- */
-function loadExclusions(repoRoot: string): readonly ExcludeEntry[] {
-  const file = join(repoRoot, EXCLUDE_FILE);
-  if (!existsSync(file)) return [];
-  let problem: string;
-  try {
-    const parsed = parseExclude(readJson(file));
-    if (parsed.errors.length === 0) return parsed.value;
-    console.error(
-      `${EXCLUDE_FILE} 有 ${parsed.errors.length} 处形状不对，用 porting status 查看。`,
-    );
-    return parsed.value;
-  } catch (error) {
-    problem = error instanceof Error ? error.message : String(error);
-  }
-  console.error(`没有读排除清单：${problem}`);
-  return [];
+/** 文件不存在时当作没有排除项。不能用一个变体的排除项替另一个变体免除调研。 */
+function loadExclusions(repoRoot: string, variant: VariantId): readonly ExcludeEntry[] {
+  if (!existsSync(join(repoRoot, excludeFile(variant)))) return [];
+  const errors: string[] = [];
+  const entries = loadExcludes(repoRoot, variant, errors);
+  for (const error of errors) console.error(error);
+  return entries;
 }
 
 /** 一个仓库下面没被引用的 Java 文件最多的几个包，再多只报个数。 */
@@ -365,9 +434,7 @@ function memberCountText(members: MemberCoverage): string {
   return `成员 算不出来（${members.unavailable}）`;
 }
 
-function printRepoCoverage(coverage: Coverage, repoKey: string): number {
-  const repo = coverage.repos.find((item) => item.repoKey === repoKey);
-  if (repo === undefined) return unknownRepo(coverage, repoKey);
+function printRepoCoverage(repo: CoverageRepo): void {
   console.log(`${repo.repoKey}  ${summaryOf(repo)}`);
   for (const file of repo.uncovered) console.log(`pd.ignore/${repo.repoKey}/${file}`);
   for (const partial of repo.members.partial)
@@ -375,32 +442,18 @@ function printRepoCoverage(coverage: Coverage, repoKey: string): number {
       `pd.ignore/${repo.repoKey}/${partial.file}  没指到 ${partial.missing.length} 个成员：${partial.missing.map(memberLabel).join('、')}`,
     );
   console.log(closingSentence(repo));
-  return 0;
 }
 
-/** 给了仓库名但它不在汇总里：目录不存在、目录里没有可算的 Java 文件、或者根本没有这个仓库，各说一句，退出码 1。 */
-function unknownRepo(coverage: Coverage, repoKey: string): number {
-  const missing = coverage.missing.find((item) => item.repoKey === repoKey);
-  if (missing?.reason === 'directory') {
+function reportMissing({ repoKey, reason }: MissingRepo): void {
+  if (reason === 'directory') {
     console.error(`${repoKey} 的目录不存在。按 README「目录」一节准备它。`);
-    return 1;
-  }
-  if (missing?.reason === 'noJava') {
-    console.error(`${repoKey} 的目录存在，但没有 Java 文件可算。`);
-    return 1;
-  }
-  const known = [
-    ...coverage.repos.map((item) => item.repoKey),
-    ...coverage.missing.map((item) => item.repoKey),
-  ];
-  console.error(`没有这个仓库：${repoKey}。清单里有：${known.join('、')}`);
-  return 1;
+  } else console.error(`${repoKey} 的目录存在，但没有 Java 文件可算。`);
 }
 
 /** 给仓库名时的末句：没被引用的文件数，然后是被引用的文件里没被指到的成员数；成员数算不出来时换成该怎么做。 */
 function closingSentence(repo: CoverageRepo): string {
   const head = `还有 ${repo.uncovered.length} 个文件没被调研文档引用；`;
-  const tail = '（只统计 docs/research/ 下的引用）。';
+  const tail = '（只统计 docs/research/<变体>/ 下指向对应仓库的引用）。';
   if (repo.members.total === null) return `${head}成员数算不出来，${repo.members.remedy}${tail}`;
   const missing = repo.members.partial.reduce((sum, partial) => sum + partial.missing.length, 0);
   return `${head}被引用的 ${repo.covered} 个文件里还有 ${missing} 个成员没被指到${tail}`;

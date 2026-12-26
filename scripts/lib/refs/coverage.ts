@@ -1,4 +1,4 @@
-// 调研覆盖按成员统计：每个上游仓库有多少 Java 文件被 docs/research/ 下的文档引用过，这些文件里有多少成员被指到。
+// 调研覆盖按成员统计：每个上游仓库有多少 Java 文件被对应变体的调研文档引用过，这些文件里有多少成员被指到。
 // 成员指类声明、字段、常量、枚举常量、方法；一条链接指到了哪些成员由 select.ts 按「调研」规则算，
 // 见 docs/conventions/references.md 的「调研文档怎样才算指到一个成员」。
 // 成员数据来自 repo-members.ts（各仓库自己的索引现算），不走 porting.ignore/ledger.json。
@@ -6,6 +6,7 @@ import { realpathSync, statSync, type Dirent } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { excludedIdsIn } from '../porting/exclude.ts';
 import type { ExcludeEntry } from '../porting/types.ts';
+import { matchesScope, variantOf, type VariantId } from '../variants.ts';
 import {
   gitTree,
   locateRepo,
@@ -18,7 +19,8 @@ import {
 } from './lock.ts';
 import type { AttributeKind, LedgerItem, TypeKind } from './members.ts';
 import { isTypeItem } from './kinds.ts';
-import { readDir, type IndexData } from './query.ts';
+import { buildIndex, readDir, type IndexData } from './query.ts';
+import { listMarkdownUnder } from './scan.ts';
 import {
   REMEDIES,
   unavailableMembers,
@@ -135,8 +137,6 @@ export interface Coverage {
   readonly missing: readonly MissingRepo[];
 }
 
-/** 只有调研文档里的引用才算「被文档覆盖」；源码注释、草稿、规范里的示例都不算。 */
-const RESEARCH_PREFIX = 'docs/research/';
 // 上游仓库里生成物和工具自己的目录，里面的 Java 不是要对照的源码。
 const JAVA_SKIP_DIRS = new Set([
   '.git',
@@ -156,10 +156,12 @@ const JAVA_SKIP_DIRS = new Set([
 export function listJavaTrees(
   repoRoot: string,
   lock: ReadonlyMap<string, PinnedEntry>,
+  selected?: ReadonlySet<string>,
+  scope?: string,
 ): JavaTree[] {
-  return repoKeys(join(repoRoot, UPSTREAM_DIR)).map((key) =>
-    javaTreeOf(locateRepo(repoRoot, key), lock),
-  );
+  return repoKeys(join(repoRoot, UPSTREAM_DIR))
+    .filter((key) => selected === undefined || selected.has(key))
+    .map((key) => javaTreeOf(locateRepo(repoRoot, key), lock, scope));
 }
 
 /**
@@ -182,13 +184,19 @@ function repoKeys(ignoreRoot: string): string[] {
   return keys.sort();
 }
 
-function javaTreeOf(location: RepoLocation, lock: ReadonlyMap<string, PinnedEntry>): JavaTree {
+function javaTreeOf(
+  location: RepoLocation,
+  lock: ReadonlyMap<string, PinnedEntry>,
+  scope?: string,
+): JavaTree {
   const commit = lock.get(location.repoKey)?.commit;
   const pinned = commit === undefined ? null : gitTree(location.repoPath, commit);
   const files = pinned ?? walkJavaFiles(location.repoPath);
   return {
     repoKey: location.repoKey,
-    files: files.filter(isCountedJava).sort(),
+    files: files
+      .filter((file) => isCountedJava(file) && matchesScope(location.repoKey, file, scope))
+      .sort(),
     fromPinnedTree: pinned !== null,
   };
 }
@@ -232,11 +240,24 @@ function isCountedJava(file: string): boolean {
   return segments[segments.length - 1] !== 'BuildConfig.java';
 }
 
-/**
- * 各仓库的调研链接：键是仓库键（trees 里每个仓库都有），值是「Java 文件 → 指向它的每条链接里 # 后面的原文」。
- * 只算 docs/research/ 下文档里指向这些仓库 Java 文件的引用；没有片段的链接原文是空串。
- * 指向清单外的仓库（upstream.lock.json 里没有的、pd.ignore/ 下没有目录的）的链接不算，也不报。
- */
+/** 原版两个仓库只读一次文档；没有入选文件的变体不读。 */
+export function researchVariants(trees: readonly JavaTree[]): VariantId[] {
+  const variants = new Set<VariantId>();
+  for (const tree of trees) {
+    const variant = variantOf(tree.repoKey);
+    if (variant !== undefined && tree.files.length > 0) variants.add(variant);
+  }
+  return [...variants];
+}
+
+export function researchIndex(repoRoot: string, trees: readonly JavaTree[]): IndexData {
+  const docs = researchVariants(trees).flatMap((id) =>
+    listMarkdownUnder(repoRoot, `docs/research/${id}`),
+  );
+  return buildIndex(repoRoot, docs, []);
+}
+
+/** 只收 docs/research/<变体>/ 指向该变体入选文件的链接，按仓库、文件收集 # 后的片段。 */
 export function researchLinks(
   index: IndexData,
   trees: readonly JavaTree[],
@@ -244,10 +265,12 @@ export function researchLinks(
   const links = new Map<string, Map<string, string[]>>(
     trees.map((tree) => [tree.repoKey, new Map()]),
   );
+  const files = new Map(trees.map((tree) => [tree.repoKey, new Set(tree.files)]));
   for (const ref of index.refs) {
-    if (!ref.sourceRel.startsWith(RESEARCH_PREFIX)) continue;
     const split = ref.repoRel === undefined ? null : splitUpstreamPath(ref.repoRel);
-    if (split === null || !split.filePath.endsWith('.java')) continue;
+    if (split === null || files.get(split.repoKey)?.has(split.filePath) !== true) continue;
+    const variant = variantOf(split.repoKey);
+    if (variant === undefined || !ref.sourceRel.startsWith(`docs/research/${variant}/`)) continue;
     const byFile = links.get(split.repoKey);
     if (byFile === undefined) continue;
     const fragments = byFile.get(split.filePath) ?? [];
@@ -364,8 +387,8 @@ function packageCounts(files: readonly string[]): UncoveredPackage[] {
 }
 
 /**
- * 各仓库的 Java 文件和成员被调研文档引用的情况。文件一级只要 docs/research/ 下有链接指向它就算引用过，只写行号段也算；
- * 成员一级见 memberCoverageOf。exclusions 是 docs/porting/exclude.json 的内容。成员数算不出来的仓库不报错，原因记在 members.unavailable 里，该怎么做记在 members.remedy 里。
+ * 各仓库的 Java 文件和成员被对应变体调研文档引用的情况。只写行号段也算文件被引用过；
+ * 成员一级见 memberCoverageOf。exclusions 是入选变体的排除项。成员数算不出来的仓库不报错，原因记在 members.unavailable 里，该怎么做记在 members.remedy 里。
  */
 export async function aggregateCoverage(
   repoRoot: string,

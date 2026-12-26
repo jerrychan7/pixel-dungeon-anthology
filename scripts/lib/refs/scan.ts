@@ -41,6 +41,15 @@ export function listMarkdown(repoRoot: string): string[] {
   return scan.files;
 }
 
+/** 只读指定子目录里的文档。目录本身或里面的软链若指向别处，不把别处的文档算进来。 */
+export function listMarkdownUnder(repoRoot: string, rel: string): string[] {
+  const scan = newScan(repoRoot);
+  const dir = entryOf(scan, repoRoot, rel);
+  if (dir === undefined || dir.path !== join(repoRoot, rel)) return [];
+  walk({ ...scan, repoRoot: dir.path, realRoot: dir.real }, dir, isMarkdown);
+  return scan.files;
+}
+
 export function listSource(repoRoot: string): string[] {
   const scan = newScan(repoRoot);
   const src = entryOf(scan, repoRoot, 'src');

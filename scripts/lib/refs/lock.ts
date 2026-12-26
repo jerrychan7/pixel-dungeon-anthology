@@ -256,13 +256,20 @@ export function gitShow(repoPath: string, commit: string, filePath: string): str
   }
 }
 
-/**
- * 钉住提交里一个文件内容的哈希：换行统一成 LF 后算 sha256。这个算法只在这里定义，别处要用都调这个函数。
- * 索引里每个文件记的 contentHash 也是这个算法；移植清单的 generate、调研覆盖（repo-members.ts）、
- * scripts/check-refs.ts 报告钉住状态时，都拿它核对索引是不是按钉住的提交建的。
- */
+function rawHash(content: string): string {
+  return createHash('sha256').update(content, 'utf8').digest('hex');
+}
+
+/** 钉住提交里一个文件内容的哈希：换行统一成 LF 后算 sha256。 */
 export function contentHash(content: string): string {
-  return createHash('sha256').update(content.replace(/\r\n/g, '\n'), 'utf8').digest('hex');
+  return rawHash(content.replaceAll('\r\n', '\n'));
+}
+
+/** CodeGraph 也可能按原样记录 CRLF（如 SproutedPixelDungeon）。只认可钉住的原文或把它的换行统一成 LF 后的哈希。 */
+export function matchesContentHash(content: string, recorded: string): boolean {
+  return (
+    rawHash(content) === recorded || (content.includes('\r\n') && contentHash(content) === recorded)
+  );
 }
 
 /**

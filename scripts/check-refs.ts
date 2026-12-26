@@ -8,7 +8,7 @@
 //       node scripts/check-refs.ts section <md 文件[#锚点]|#L起[-L止]>   打印该节文本或这一段行
 //       node scripts/check-refs.ts find <路径[#片段]> [--json]     引用该目标的所有位置（md 与 TS 注释）
 //       node scripts/check-refs.ts unused [--json]                 没被引用的文档，以及入口文档有哪些
-//       node scripts/check-refs.ts coverage [仓库] [--json]         pd.ignore/ 下各仓库有多少 Java 文件、文件里有多少成员被调研文档指到；给仓库名时列出没被引用的文件和没被指到的成员
+//       node scripts/check-refs.ts coverage [仓库 | --variant <id> | --all] [--scope <范围>] [--json]  统计对应变体的调研文档指到的 Java 文件和成员
 //       node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条
 // 查询结果不落文件。非 --json 时每行一条，位置写成 文件:行:列，文档的小节写成 路径#锚点。
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
@@ -33,7 +33,7 @@ import { hasSymbolItems, lineItem, splitItems, symbolItem } from './lib/refs/ite
 import { analyzeMarkdown, cleanLinkTarget, type MdInfo } from './lib/refs/markdown.ts';
 import { analyzeTs } from './lib/refs/ts-comments.ts';
 import {
-  contentHash,
+  matchesContentHash,
   indexPathOf,
   locateRepo,
   type GitObject,
@@ -651,7 +651,7 @@ function javaHashState(ctx: Ctx, pin: PinTarget, commit: string): HashState {
     const { content } = pinnedObject(ctx, pin, commit);
     const hash = index.contentHash(pin.codegraphRel);
     if (content === null || hash === undefined) state = 'unavailable';
-    else state = contentHash(content) === hash ? 'ok' : 'mismatch';
+    else state = matchesContentHash(content, hash) ? 'ok' : 'mismatch';
   }
   ctx.hashCache.set(cacheKey, state);
   return state;
