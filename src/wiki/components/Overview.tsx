@@ -80,10 +80,15 @@ function OneTable(props: { table: OverviewTable }) {
                 <th scope="row">
                   <EntryLink id={id}>
                     {picture}
-                    <span>
-                      {page.title(id)}
-                      {tag !== false && <small>{tag}</small>}
-                    </span>
+                    {/* 有小字时名字和小字要包在一起，和图并排；只有名字时不用。 */}
+                    {tag === false ? (
+                      page.title(id)
+                    ) : (
+                      <span>
+                        {page.title(id)}
+                        <small>{tag}</small>
+                      </span>
+                    )}
                   </EntryLink>
                 </th>
                 {cells.map((cell, i) => (

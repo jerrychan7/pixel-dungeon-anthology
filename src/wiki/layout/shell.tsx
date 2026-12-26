@@ -202,7 +202,7 @@ function Contents(props: { label: string; items: ContentsItems; hasOverview: boo
               <Sprite of={picture} scale={grouped ? 1 : 2} />
             </span>
           )}
-          <span>{title}</span>
+          {title}
         </a>
         {under.length > 0 && <ul>{under.map((item) => entry(item))}</ul>}
       </li>
