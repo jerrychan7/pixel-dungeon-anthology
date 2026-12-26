@@ -3,6 +3,7 @@
 
 import { type Browser, type BrowserContext, chromium, type Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { LANGUAGE_CODES } from '../../src/shared/languages.ts';
 import { LOOKS } from '../../src/wiki/layout/looks.tsx';
 import { browserUnavailable, wantsBundled } from '../lib/test-browser.ts';
 import { openPage, type PageOptions, send, serveWiki, type WikiServer } from './test-server.ts';
@@ -22,8 +23,6 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
   const contexts: BrowserContext[] = [];
   /** 为 true 时 wiki-head.js 取不到。 */
   let missing = false;
-  /** 为 true 时 wiki-client.js 取不到。 */
-  let noClient = false;
   /** 为 true 时页首和页面列表的共用文件取不到。 */
   let noShell = false;
   /** 共用文件晚这么多毫秒才给。 */
@@ -36,8 +35,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
       special(path, html, response) {
         if (
           (missing && path === 'assets/wiki-head.js') ||
-          (noShell && path.startsWith('assets/wiki-shell-')) ||
-          (noClient && path === 'assets/wiki-client.js')
+          (noShell && path.startsWith('assets/wiki-shell-'))
         ) {
           response.writeHead(404).end();
           return true;
@@ -66,7 +64,6 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
   afterEach(async () => {
     hold = null;
     missing = false;
-    noClient = false;
     noShell = false;
     lateShell = 0;
     await Promise.all(contexts.splice(0).map((context) => context.close()));
@@ -284,20 +281,35 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     expect(await button(page).isVisible()).toBe(false);
   });
 
-  it('wiki-client.js 取不到时语言那一栏里是到本语言 wiki 首页的链接', async () => {
-    noClient = true;
-    const page = await open();
-    await page.goto(`${base}${WEAPONS}`);
-    await page.getByRole('button', { name: '语言' }).click();
-    await page.locator('#language-list a').click();
-    await page.getByRole('button', { name: '语言' }).click();
-    expect(await page.locator('#language-list a[data-language][lang="ar"]').isVisible()).toBe(true);
+  it('wiki-client.js 取不到时语言那一栏里仍是全部语言的链接', async () => {
+    const all = await serveWiki({
+      categories: ['equipment'],
+      languages: LANGUAGE_CODES,
+      special(path, _html, response) {
+        if (path !== 'assets/wiki-client.js') return false;
+        response.writeHead(404).end();
+        return true;
+      },
+    });
+    try {
+      const page = await open();
+      await page.goto(`${all.base}${WEAPONS}`);
+      await page.getByRole('button', { name: '语言' }).click();
+      const items = page.locator('#language-list a[data-language]');
+      expect(
+        await items.evaluateAll((links) => links.map((a) => a.getAttribute('hreflang'))),
+      ).toEqual([...LANGUAGE_CODES]);
+      expect(await items.last().isVisible()).toBe(true);
+      await page.locator('#language-list a[lang="ar"]').click();
+      await page.waitForURL(`${all.base}wiki/original/ar/weapons/`);
+    } finally {
+      all.close();
+    }
   });
 
-  it('分类页的语言列表打开时生成，键盘按 Tab 走到第一项', async () => {
+  it('分类页的语言列表用键盘按 Tab 走到第一项', async () => {
     const page = await open();
     await page.goto(`${base}${WEAPONS}#longsword`);
-    await expect.poll(() => page.locator('#language-list ul a').count()).toBe(0);
     const languages = page.getByRole('button', { name: '语言' });
     await languages.press('Enter');
     const items = page.locator('#language-list a');

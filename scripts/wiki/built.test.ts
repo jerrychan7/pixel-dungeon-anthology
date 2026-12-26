@@ -61,7 +61,7 @@ function shellOf(code: LanguageCode): string {
   return `(() => {\n${shellDataLine({
     lang: code,
     game: 'wiki/original/',
-    header: `<header><svg width="18" height="18"><use href="~/${SHAPES}#menu"></use></svg><search data-url="~/${search(code)}"></search><ul class="languages" data-from-head></ul><a href="~/wiki/original/" data-without-list>x</a></header>`,
+    header: `<header><svg width="18" height="18"><use href="~/${SHAPES}#menu"></use></svg><search data-url="~/${search(code)}"></search><ul class="languages"></ul></header>`,
     side: `<nav class="side">${links.join('')}</nav>`,
     languages: LANGUAGE_CODES.map((one) => [one, one]),
     own: {},

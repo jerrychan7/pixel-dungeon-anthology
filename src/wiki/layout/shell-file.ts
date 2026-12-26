@@ -67,27 +67,14 @@ export function shellOfPage(path: string, html: string): string | undefined {
     : new URL(src, `http://x/${path}`).pathname.slice('/'.length);
 }
 
-export interface AssembleOptions {
-  /** 为 true 时语言列表不看 <head>，一律写全，用来查各语言链接指到的页面。 */
-  readonly allLanguages?: boolean;
-}
-
 /** 页面的脚本运行以后的样子：页首和页面列表插在调用那一行的位置。没有那一行的页面原样返回。 */
-export function assemblePage(
-  path: string,
-  html: string,
-  data: ShellData,
-  { allLanguages = false }: AssembleOptions = {},
-): string {
+export function assemblePage(path: string, html: string, data: ShellData): string {
   if (!html.includes(SHELL_TAG)) {
     return html;
   }
   const shell = composeShell(data, {
     page: /<html [^>]*data-page="([^"]*)"/.exec(html)?.[1] ?? '',
     root: '../'.repeat(path.split('/').length - 1),
-    headLanguages: allLanguages
-      ? -1
-      : [...html.matchAll(/<link rel="alternate" hreflang="(?!x-default")/g)].length,
   });
   return html.replace(SHELL_TAG, () => shell);
 }
@@ -97,9 +84,8 @@ export function assembledPage(
   path: string,
   html: string,
   read: (file: string) => string | undefined,
-  options?: AssembleOptions,
 ): string {
   const file = shellOfPage(path, html);
   const script = file === undefined ? undefined : read(file);
-  return script === undefined ? html : assemblePage(path, html, readShellData(script), options);
+  return script === undefined ? html : assemblePage(path, html, readShellData(script));
 }

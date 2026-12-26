@@ -22,7 +22,7 @@ export function send(response: ServerResponse, type: string, body: string): void
 }
 
 /** wiki-client.js 引入的别的脚本。 */
-const MODULES = ['assets/search.js', 'assets/languages.js', 'assets/language-names.js'];
+const MODULES = ['assets/search.js'];
 
 // 浏览器脚本只去掉类型就能运行，引用本目录文件的地方补上扩展名。
 function script(name: string): string {

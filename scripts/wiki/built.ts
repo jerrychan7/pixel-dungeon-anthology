@@ -106,7 +106,7 @@ interface Site {
   readonly files: ReadonlySet<string>;
   /** 文件内容；页面里省掉的结束标签和引号已经补齐。 */
   readonly read: (path: string) => string;
-  /** 页面在脚本插入页首和页面列表以后的样子，语言列表写全。 */
+  /** 页面在脚本插入页首和页面列表以后的样子。 */
   readonly shown: (path: string) => string;
   /** 产物里的图片坐标表，没有时是 null。 */
   readonly atlas: AtlasManifest | null;
@@ -136,9 +136,7 @@ function openSite(directory: string): Site {
   const shown = (path: string): string => {
     const known =
       shownCache.get(path) ??
-      assembledPage(path, read(path), (file) => (files.has(file) ? read(file) : undefined), {
-        allLanguages: true,
-      });
+      assembledPage(path, read(path), (file) => (files.has(file) ? read(file) : undefined));
     shownCache.set(path, known);
     return known;
   };

@@ -189,7 +189,7 @@
 另一种做法是只生成英文页面，脚本换语言。不用它：搜索引擎基本只收英文，打开时先看到英文再跳变。
 
 - **地址决定语言。** 不按浏览器语言自动跳转；打开一个语言的页面不改全站的语言设置；地址里的 `?lang=` 在 wiki 页面上不起作用。首页和游戏按当前语言拼出到 wiki 的链接。
-- 每页写 `<link rel="alternate" hreflang>` 指到全部语言版本，英文页兼作 `x-default`。页首的语言栏在打开时由脚本按它生成，wiki 首页页脚和目录页另写静态的链接，原因见 [wiki 的搜索引擎优化](wiki-seo.md#语言列表)。
+- 每页写 `<link rel="alternate" hreflang>` 指到全部语言版本，英文页兼作 `x-default`。页首的语言栏由脚本插进页面，wiki 首页页脚和目录页另写静态的链接，原因见 [wiki 的搜索引擎优化](wiki-seo.md#语言列表)。
 - 没有某种语言的机制说明时，链到另一种语言的那一页并注明语言。`MECHANICS_LANGUAGES` 里没有的语言退到哪一种写在 `pageLanguage` 里：`zh-Hant` 退到 `zh-Hans`，其余退到 `en`。
 
 ### 生成的步骤
@@ -201,7 +201,7 @@
 
 开发服务器按请求现场生成一页，地址和打包出来的一样，只是文件名里没有哈希。第一次请求时取数，之后 `src/wiki/`、`src/logic/`、`src/content/`、`src/shared/`、`src/render/`、`src/ui/` 或原版图片里有文件改了就扔掉重取，打开着的页面自动刷新。
 
-代码放在新目录 `src/wiki/`。它可以 import `logic`、`content`、`shared`、`platform`，以及 `render` 里只含数据的 `mob-specs.ts`；别的部分不 import 它。浏览器里运行的脚本只做页面打开以后的事，例如插入页首、搜索、换外观、生成语言列表，不引入 `src/logic/`、`src/render/`。实现时把这几条补进[架构骨架](boundaries.md#哪部分可以-import-哪部分)。
+代码放在新目录 `src/wiki/`。它可以 import `logic`、`content`、`shared`、`platform`，以及 `render` 里只含数据的 `mob-specs.ts`；别的部分不 import 它。浏览器里运行的脚本只做页面打开以后的事，例如插入页首、搜索、换外观，不引入 `src/logic/`、`src/render/`。实现时把这几条补进[架构骨架](boundaries.md#哪部分可以-import-哪部分)。
 
 ### 用组件写页面
 
@@ -238,7 +238,7 @@ wiki 改用 SolidJS 写是使用者 2026-12-25 定的：和游戏界面同一种
 页首那一行按钮、外观菜单、语言栏和“全部页面”列表在同一种语言的每一页上几乎一样，所以不写进页面，写进 `assets/wiki-shell-<语言>.哈希.js`（下面叫共用文件）。页面在 `<head>` 里样式表前面用普通的 `<script src>` 引用它，页首的位置只写一行 `window.wikiShell?.()`。脚本在第一次画页面以前同步运行，不会先闪一下没有页首的画面。
 
 - 文件里是一段 JSON 数据和 [shell-script.ts](../../src/wiki/layout/shell-script.ts) 去掉类型后的代码。数据里的 HTML 仍由 `Header`、`PageList` 组件在打包时生成，地址写成 `~/` 开头，插进页面时换成部署根。
-- 随页面不同的几处由代码处理：页面列表里给当前页加 `aria-current`；`<head>` 的 hreflang 里语言齐全时语言列表留空，由 [languages.ts](../../src/wiki/layout/languages.ts) 打开时生成，不齐全时和 wiki 首页上直接写全。
+- 随页面不同的几处由代码处理：页面列表里给当前页加 `aria-current`；语言列表按数据里这一页有的语言写出，当前语言加 `aria-current`。
 - 打包检查在 Node 里用同一个函数 `composeShell` 拼出读者看到的页面再查（[shell-file.ts](../../src/wiki/layout/shell-file.ts)）。
 - 关掉脚本或这个文件取不到时，分类页没有页面列表、搜索、外观菜单和语言栏，只有页首的两个链接、正文和页脚。去别的页面经 wiki 首页正文里的完整列表，换语言经 wiki 首页页脚的语言链接（页首插上时样式表把它藏起来）。
 - 发布新版本以后约十分钟内，浏览器缓存着的旧页面指着已经删掉的旧文件名，这些读者看到的是上一条的样子。

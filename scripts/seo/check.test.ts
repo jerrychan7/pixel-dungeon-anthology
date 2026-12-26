@@ -7,7 +7,6 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, test } from 'vitest';
 import type { LanguageCode } from '../../src/shared/languages.ts';
 import { SITE_URL } from '../../src/shared/project-url.ts';
-import { assembledPage } from '../../src/wiki/layout/shell-file.ts';
 import { insertVersions, readVersions } from '../hub-page.plugin.ts';
 import { fillSite } from '../lib/site-address.ts';
 import { importWiki, loadSite, wikiLanguages } from '../wiki/load.ts';
@@ -601,9 +600,9 @@ describe('弄坏一处', () => {
   });
 });
 
-// 上面那个小网站有不收录的语言，分类页的 hreflang 和语言列表不相同，列表在插入页首时写全。这里另生成
-// 一个两种语言都收录的，分类页的列表留给浏览器脚本按 hreflang 生成，页面文件里只有 wiki 首页写着链接。
-describe('各语言都收录时，分类页的语言列表是空的', () => {
+// 上面那个小网站有不收录的语言。这里另生成一个两种语言都收录的：分类页的语言链接是脚本插进去的，页面
+// 文件里只有 wiki 首页写着链接。
+describe('各语言都收录时', () => {
   const both = new Map<string, Buffer>();
   let against: Expected;
 
@@ -611,13 +610,9 @@ describe('各语言都收录时，分类页的语言列表是空的', () => {
     against = await makeSite(both, TRANSLATED, TRANSLATED);
   }, 180_000);
 
-  test('没有问题，分类页里确实是空列表，wiki 首页是静态列表', async () => {
-    const shown = (file: string): string =>
-      assembledPage(file, textIn(both, file), (name) => textIn(both, name));
-    expect(shown(POTIONS)).toContain('<ul class="languages" data-from-head></ul>');
-    expect(shown(ZH)).toContain('<ul class="languages" data-from-head></ul>');
+  test('没有问题，分类页文件里没有语言链接，wiki 首页是静态列表', async () => {
     expect(textIn(both, POTIONS)).not.toContain('data-language');
-    expect(shown(HOME)).not.toContain('data-from-head');
+    expect(textIn(both, ZH)).not.toContain('data-language');
     expect(textIn(both, HOME)).toContain('data-language');
     expect(await problemsOf(both, against)).toEqual([]);
   });

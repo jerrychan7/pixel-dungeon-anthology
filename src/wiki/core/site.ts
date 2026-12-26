@@ -420,7 +420,7 @@ function linkProblems(
   // 页首和页面列表里的链接在共用文件里，拼进页面以后查。
   const shown = pages.map(({ path, html }) => ({
     path,
-    html: assembledPage(path, html, (file) => files.get(file), { allLanguages: true }),
+    html: assembledPage(path, html, (file) => files.get(file)),
   }));
   return checkLinks(shown, {
     game: `wiki/${GAME}/`,

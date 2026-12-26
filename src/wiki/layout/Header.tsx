@@ -205,15 +205,8 @@ export function Header(props: { input: HeaderInput }) {
         <LookChoices language={language} />
       </div>
       <div class="sheet" id={LANGUAGE_LIST} popover="auto">
-        {/*
-         * 列表由 languages.ts 按 <head> 里的 hreflang 生成，生成以后它把下面的链接删掉。脚本没有运行或没有
-         * 取到时，读者点这个链接到本语言的 wiki 首页换语言。<head> 里的语言不齐全的页面和首页，插入页首时
-         * 就把这两个元素换成写全的列表，见 shell-script.ts。
-         */}
-        <ul class="languages" data-from-head />
-        <a href={input.homeUrl} data-without-list>
-          {draftText(common.languages, language)}
-        </a>
+        {/* 插入页首时填上这一页有的语言，见 shell-script.ts。 */}
+        <ul class="languages" />
       </div>
     </header>
   );

@@ -12,31 +12,25 @@ export interface Where {
   readonly page: string;
   /** 从本页到部署根的地址。 */
   readonly root: string;
-  /** <head> 里 hreflang 指到的语言有几种，不算 x-default。 */
-  readonly headLanguages: number;
 }
 
 /** 一页的页首和页面列表的 HTML。 */
-export function composeShell(data: ShellData, { page, root, headLanguages }: Where): string {
+export function composeShell(data: ShellData, { page, root }: Where): string {
   const pathOf = (code: string): string =>
     data.game + (code === 'en' ? '' : `${code}/`) + (page === 'home' ? '' : `${page}/`);
   const own = data.own[page] ?? data.languages.map(([code]) => code);
 
-  let header = data.header;
-  // <head> 里的语言齐全时列表留空，由 languages.ts 打开时按 hreflang 生成。不齐全时（不收录的页面，或这一页
-  // 只有一部分语言收录）和首页上，在这里按数据填好。首页直接填好，浏览器脚本取不到时它的语言栏也有链接。
-  if (page === 'home' || headLanguages !== own.length) {
-    const items = data.languages
-      .filter(([code]) => own.includes(code))
-      .map(([code, name]) => {
-        const current = code === data.lang ? ' aria-current="page"' : '';
-        return `<li><a href="~/${pathOf(code)}" lang="${code}" hreflang="${code}" data-language${current}>${escapeHtml(name)}</a></li>`;
-      });
-    header = header.replace(
-      /<ul class="languages" data-from-head><\/ul><a [^>]*data-without-list>[^<]*<\/a>/,
-      () => `<ul class="languages">${items.join('')}</ul>`,
-    );
-  }
+  const items = data.languages
+    .filter(([code]) => own.includes(code))
+    .map(([code, name]) => {
+      const current = code === data.lang ? ' aria-current="page"' : '';
+      return `<li><a href="~/${pathOf(code)}" lang="${code}" hreflang="${code}" data-language${current}>${escapeHtml(name)}</a></li>`;
+    });
+  // 页首里的语言列表是空的，这里按数据填上这一页有的语言。
+  const header = data.header.replace(
+    '<ul class="languages"></ul>',
+    () => `<ul class="languages">${items.join('')}</ul>`,
+  );
   const here = `<a href="~/${pathOf(data.lang)}"`;
   const side = data.side.replace(here, () => `${here} aria-current="page"`);
   // 占位写法只出现在属性值开头。
@@ -53,11 +47,8 @@ export function installShell(data: ShellData): void {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const call = document.currentScript as HTMLScriptElement;
     const { page = '' } = document.documentElement.dataset;
-    const headLanguages = document.querySelectorAll(
-      'link[rel="alternate"][hreflang]:not([hreflang="x-default"])',
-    ).length;
     const box = document.createElement('template');
-    box.innerHTML = composeShell(data, { page, root, headLanguages });
+    box.innerHTML = composeShell(data, { page, root });
     call.before(box.content);
     call.remove();
   };
