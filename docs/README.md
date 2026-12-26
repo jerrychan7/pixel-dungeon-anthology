@@ -75,7 +75,7 @@
 | [research/technical/remixed-plugins.md](research/technical/remixed-plugins.md) | Remixed 的插件系统：覆盖规则、脚本在哪些时机被调用、能访问什么、安全限制、接口稳不稳定 |
 | [research/technical/existing-wikis.md](research/technical/existing-wikis.md) | 现有的像素地牢 wiki 和四个同类游戏的 wiki 是什么样的，和我们逐类页面对照，建议、说法不同的地方和各站许可 |
 | [research/technical/seo-libraries.md](research/technical/seo-libraries.md) | 搜索引擎用的标签、结构化数据、站点地图、检查和预览图，哪些用第三方库、哪些自己写，试用结果；改用 SolidJS 组件以后怎样，Astro 这类框架值不值得换；谷歌、必应、Yandex、百度、Naver、Seznam 各有什么要求 |
-| [research/technical/webmcp.md](research/technical/webmcp.md) | 技术调研，提议未定：移植 ESPD 前是否值得给原版接 WebMCP，浏览器和客户端差异，真人辅助、自主游玩与回归验证的收益、风险和试验办法 |
+| [research/technical/webmcp.md](research/technical/webmcp.md) | 技术调研，提议未定：在地牢界面注册 WebMCP 工具，客户端怎样观察、行动和核实结果，怎样接管与验收 |
 | [licenses.md](licenses.md) | 发布物里别人的代码、素材、译文、字体和依赖各用什么许可，发布时要一起给出什么 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
 | [drafts/sharing-code.md](drafts/sharing-code.md) | 草稿，没有定：几个游戏怎样共用代码，讨论过的各种做法和问题、判断的标准、目录和步骤的倾向 |
