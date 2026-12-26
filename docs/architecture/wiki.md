@@ -237,7 +237,7 @@ wiki 改用 SolidJS 写是使用者 2026-12-25 定的：和游戏界面同一种
 
 页首那一行按钮、外观菜单、语言栏和“全部页面”列表在同一种语言的每一页上几乎一样，所以不写进页面，写进 `assets/wiki-shell-<语言>.哈希.js`（下面叫共用文件）。页面在 `<head>` 里样式表前面用普通的 `<script src>` 引用它，页首的位置只写一行 `window.wikiShell?.()`。脚本在第一次画页面以前同步运行，不会先闪一下没有页首的画面。
 
-- 文件里是一段 JSON 数据和 [shell-script.ts](../../src/wiki/layout/shell-script.ts) 去掉类型后的代码。数据里的 HTML 仍由 `Header`、`PageList` 组件在打包时生成，地址写成 `~/` 开头，插进页面时换成部署根。
+- 文件里是一段 JSON 数据和 [shell-script.ts](../../src/wiki/layout/shell-script.ts) 去掉类型、注释、import、export、缩进和空行后的代码。数据里的 HTML 仍由 `Header`、`PageList` 组件在打包时生成，地址写成 `~/` 开头，插进页面时换成部署根。
 - 随页面不同的几处由代码处理：页面列表里给当前页加 `aria-current`；语言列表按数据里这一页有的语言写出，当前语言加 `aria-current`。
 - 打包检查在 Node 里用同一个函数 `composeShell` 拼出读者看到的页面再查（[shell-file.ts](../../src/wiki/layout/shell-file.ts)）。
 - 关掉脚本或这个文件取不到时，分类页没有页面列表、搜索、外观菜单和语言栏，只有页首的两个链接、正文和页脚。去别的页面经 wiki 首页正文里的完整列表，换语言经 wiki 首页页脚的语言链接（页首插上时样式表把它藏起来）。

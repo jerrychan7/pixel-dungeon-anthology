@@ -1,5 +1,6 @@
 // 每种语言一个的脚本 assets/wiki-shell-<语言>.js 里运行的代码：把页首和页面列表插进页面。它和数据拼成一个
-// 文件，拼的时候只去掉类型。打包检查在 Node 里用同一个 composeShell 拼出读者看到的页面。
+// 文件，拼之前由 shell-file.ts 的 runtime() 去掉类型、注释、import、export、缩进和空行。生成页面时查链接和
+// 打包检查都在 Node 里用同一个 composeShell 拼出读者看到的页面。
 // 这个文件不能引入别的模块（引入类型除外）。新写的。
 
 import type { ShellData } from './shell-file.ts';
