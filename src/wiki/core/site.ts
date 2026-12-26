@@ -6,6 +6,7 @@ import { pixelLanguage } from '@shared/pixel-font';
 import { pageUrl, type PageUrl, SOURCE_URL } from '@shared/project-url';
 import { PREVIEW_IMAGE } from '@shared/preview-image';
 import { renderDirectory, renderPage } from '../layout/shell';
+import { assembledPage } from '../layout/shell-file';
 import { stylesheet } from '../layout/style';
 import { headingFont } from '../layout/fonts';
 import { headerIcons } from '../layout/header-icons';
@@ -388,7 +389,12 @@ function linkProblems(
   );
   const generated = new Set(selected.flatMap((one) => one.pages));
   const absent = all.filter((page) => !generated.has(page));
-  return checkLinks(pages, {
+  // 页首和页面列表里的链接在共用文件里，拼进页面以后查。
+  const shown = pages.map(({ path, html }) => ({
+    path,
+    html: assembledPage(path, html, (file) => files.get(file), { allLanguages: true }),
+  }));
+  return checkLinks(shown, {
     game: `wiki/${GAME}/`,
     unfinished: skip,
     absent: new Set(LANGUAGE_CODES.flatMap((code) => absent.map((page) => pagePath(page, code)))),

@@ -11,6 +11,7 @@ import { ASSET_PATH } from '../../src/ui/asset-path.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { type Route, routes } from '../../src/wiki/core/pages.ts';
 import { SPOILER_CALL } from '../../src/wiki/layout/head-script.ts';
+import { assembledPage, SHELL_FILE } from '../../src/wiki/layout/shell-file.ts';
 
 /**
  * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 33 MB，最大的一页约 108 KB，页面外壳最大约
@@ -57,10 +58,13 @@ function imports(script: string): Reference[] {
   return [...found].map(([, url = '']) => ({ url, kind: 'resource' }));
 }
 
-/** 一个文件里写着的全部地址。 */
+/** 一个文件里写着的全部地址。页面按脚本插完页首和页面列表以后的样子查。 */
 function referencesIn(site: Site, path: string): Reference[] {
+  // 共用文件里是页面的数据，里面的文字不当成引入别的脚本；它写的地址在拼好的页面里查。
+  if (SHELL_FILE.test(path)) return [];
   if (path.endsWith('.js')) return imports(site.read(path));
-  return path.endsWith('.html') || path.endsWith('.css') ? references(site.read(path)) : [];
+  if (path.endsWith('.html')) return references(site.shown(path));
+  return path.endsWith('.css') ? references(site.read(path)) : [];
 }
 
 function idsOf(html: string): Set<string> {
@@ -85,6 +89,8 @@ interface Site {
   /** 从部署根起的全部文件。 */
   readonly files: ReadonlySet<string>;
   readonly read: (path: string) => string;
+  /** 页面在脚本插入页首和页面列表以后的样子，语言列表写全。 */
+  readonly shown: (path: string) => string;
   /** 产物里的图片坐标表，没有时是 null。 */
   readonly atlas: AtlasManifest | null;
 }
@@ -104,11 +110,22 @@ function openSite(directory: string): Site {
     cache.set(path, known);
     return known;
   };
+  const shownCache = new Map<string, string>();
+  const shown = (path: string): string => {
+    const known =
+      shownCache.get(path) ??
+      assembledPage(path, read(path), (file) => (files.has(file) ? read(file) : undefined), {
+        allLanguages: true,
+      });
+    shownCache.set(path, known);
+    return known;
+  };
   const manifest = [...files].find((path) => MANIFEST.test(path));
   return {
     directory,
     files,
     read,
+    shown,
     atlas: manifest === undefined ? null : parseAtlasManifest(JSON.parse(read(manifest))),
   };
 }
@@ -356,7 +373,7 @@ function spriteProblems(site: Site): string[] {
   let total = 0;
   for (const path of site.files) {
     if (path.startsWith('wiki/') && path.endsWith('.html')) {
-      const page = pageSprites(site.read(path), style, used);
+      const page = pageSprites(site.shown(path), style, used);
       total += page.written;
       problems.push(...page.problems.map((one) => `${path}：${one}`));
     }

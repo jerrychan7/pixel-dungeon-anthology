@@ -54,7 +54,10 @@ export interface Problem {
 }
 
 export interface Page extends ExpectedPage {
+  /** 文件里写的页面。 */
   readonly document: Document;
+  /** 脚本把页首和页面列表插进去以后的页面，读者看到的是它。没有用共用文件的页面两者相同。 */
+  readonly shown: Document;
 }
 
 export type Report = <R extends RuleName>(

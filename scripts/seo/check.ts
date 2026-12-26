@@ -3,6 +3,7 @@
 // 从生成页面的代码取，所以新页面不用任何人记得就在检查范围里。
 
 import { LANGUAGE_CODES, LANGUAGES } from '../../src/shared/languages.ts';
+import { assembledPage, SHELL_FILE } from '../../src/wiki/layout/shell-file.ts';
 import { type Document, type Element, parseHtml, textOf, upwards } from './html.ts';
 import { type Condition, EXCEPTIONS, type Exception } from './rules.ts';
 import { SITEMAP_FILE } from './sitemap.ts';
@@ -275,8 +276,12 @@ function checkBody(page: Page, report: Report): void {
     report('heading-single', 'empty', file, '<h1> 是空的');
   }
   checkHead(page, report);
+  checkDevAddresses(file, document.source, report);
+}
+
+function checkDevAddresses(file: string, source: string, report: Report): void {
   for (const [condition, pattern] of DEV_ADDRESSES) {
-    if (pattern.test(document.source)) {
+    if (pattern.test(source)) {
       report('dev-address', condition, file, `有开发用的地址 ${pattern.source}`);
     }
   }
@@ -383,7 +388,7 @@ function checkResource(from: string, { condition, url }: Resource, context: Cont
 function checkResources(context: Context): void {
   const { pages, files } = context;
   for (const page of pages) {
-    for (const resource of page.document.elements.flatMap(resourcesOf)) {
+    for (const resource of page.shown.elements.flatMap(resourcesOf)) {
       checkResource(page.file, resource, context);
     }
   }
@@ -395,12 +400,11 @@ function checkResources(context: Context): void {
   }
 }
 
-/** 检查页面里的链接，返回它们指到的页面。 */
-function checkLinks(page: Page, context: Context): string[] {
+/** 查读者看到的页面里的链接。 */
+function checkLinks(page: Page, context: Context): void {
   const { expected, files, byFile, report } = context;
-  const { file, document } = page;
-  const reached: string[] = [];
-  for (const link of named(document, 'a')) {
+  const { file } = page;
+  for (const link of named(page.shown, 'a')) {
     const href = link.attributes.get('href');
     if (href === undefined) continue;
     if (nameOfLink(link) === '') {
@@ -417,7 +421,6 @@ function checkLinks(page: Page, context: Context): string[] {
     }
     const found = byFile.get(target.file);
     if (found === undefined) continue;
-    reached.push(target.file);
     const { hash } = target;
     // 手写的首页和游戏页上的锚点由脚本生成，不查。
     if (
@@ -428,7 +431,17 @@ function checkLinks(page: Page, context: Context): string[] {
       report('links', 'anchor', file, `${href} 指到的锚点不存在`);
     }
   }
-  return reached;
+}
+
+// 页面文件里写着的链接指到哪些页面。脚本插进去的链接不算：搜索引擎不运行脚本时看不到，算上的话
+// 「从首页走得到」这一条总能通过。
+function reachedFrom(page: Page, { expected, byFile }: Context): string[] {
+  return named(page.document, 'a').flatMap((link) => {
+    const href = link.attributes.get('href');
+    const target = href === undefined ? null : targetOf(expected.siteUrl, page.file, href);
+    const file = target?.file ?? '';
+    return byFile.has(file) ? [file] : [];
+  });
 }
 
 // 只沿收录的页面往下走：搜索引擎对不收录的页面里的链接迟早不再看。
@@ -505,9 +518,15 @@ export async function seoProblems(
   const found: Problem[] = [];
   const report: Report = (rule, condition, page, detail) =>
     found.push({ rule, condition, page, detail });
+  const read = (file: string): string | undefined =>
+    files.names.has(file) ? files.read(file).toString('utf8') : undefined;
   const pages = expected.pages
     .filter((one) => files.names.has(one.file))
-    .map((one) => ({ ...one, document: parse(files.read(one.file).toString('utf8')) }));
+    .map((one) => {
+      const html = files.read(one.file).toString('utf8');
+      const shown = assembledPage(one.file, html, read);
+      return { ...one, document: parse(html), shown: parse(shown) };
+    });
   const context: Context = {
     expected,
     files,
@@ -532,7 +551,11 @@ export async function seoProblems(
     checkScripts(page, report);
     checkBody(page, report);
     checkHidden(page, report);
-    graph.set(page.file, checkLinks(page, context));
+    checkLinks(page, context);
+    graph.set(page.file, reachedFrom(page, context));
+  }
+  for (const file of files.names) {
+    if (SHELL_FILE.test(file)) checkDevAddresses(file, read(file) ?? '', report);
   }
   checkUnique(context);
   checkTranslated(context);
@@ -541,8 +564,13 @@ export async function seoProblems(
   checkSitemap(context);
   for (const file of files.names) {
     if (!isPageFile(files, file)) continue;
-    for (const problem of await validate(files.read(file).toString('utf8'))) {
-      report('html-validate', 'structure', file, problem);
+    // 页面文件和脚本插完以后的页面各查一次：重复的 id 要拼起来才看得出。
+    const html = files.read(file).toString('utf8');
+    const shown = assembledPage(file, html, read);
+    for (const source of new Set([html, shown])) {
+      for (const problem of await validate(source)) {
+        report('html-validate', 'structure', file, problem);
+      }
     }
   }
   return applyExceptions(found, exceptions, context);
