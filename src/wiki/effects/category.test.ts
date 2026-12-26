@@ -344,6 +344,7 @@ describe('气体和火的来源', () => {
   ])('放出 %s 的每一处都有一行', (blob, buff) => {
     const call = new RegExp(`Blob\\.seed\\([^;]*\\b${blob}\\)`);
     const files = readdirSync(LOGIC, { recursive: true, encoding: 'utf8' })
+      .map((file) => file.replaceAll('\\', '/'))
       .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
       .filter((file) => call.test(readFileSync(new URL(file, LOGIC), 'utf8')))
       .filter((file) => !NOT_LISTED.has(file));

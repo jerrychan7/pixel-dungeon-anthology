@@ -128,7 +128,7 @@ test('首页的脚本连同它引入的共用模块，不带进规则代码和�
       seen.add(next);
     }
   }
-  const reached = [...seen].map((file) => relative(root, file));
+  const reached = [...seen].map((file) => relative(root, file).replaceAll('\\', '/'));
   expect(reached).toContain('src/shared/i18n.ts');
   expect(reached.filter((file) => /^src\/(logic|render)\//.test(file))).toEqual([]);
 });
