@@ -6,17 +6,17 @@ Pixel Dungeon Anthology: Web Edition brings Pixel Dungeon and its variants to th
 
 ## What it is
 
-- Every Pixel Dungeon variant in one place, playable directly in the browser.
+- Our goal is to make every Pixel Dungeon variant playable in one place, directly in the browser.
 - The game rules are being rewritten from scratch in TypeScript, without relying on the original Java code.
-- We would like to add plugin support and a built-in wiki.
+- The original game has a built-in wiki. We would also like to add plugin support.
 
-The site root is the collection's home page; the original game is at `original/` under it.
+## Play online
 
-The first game being ported is the original Pixel Dungeon 1.9.2a. No source code was ever published for 1.9.2a: what it changed relative to 1.9.1 was taken from the bytecode of the official APK in `upstream/`, with the third-party pixel-dungeon-gdx used only as a reference.
+Web Edition v0.1.0 is live. Visit the [collection home page](https://jerrychan7.github.io/pixel-dungeon-anthology/), [play the original game](https://jerrychan7.github.io/pixel-dungeon-anthology/original/), or [browse the wiki](https://jerrychan7.github.io/pixel-dungeon-anthology/wiki/original/).
 
 ## Status
 
-The project has just started: the development toolchain is set up, but there is nothing to play yet.
+The first release includes the original Pixel Dungeon 1.9.2a with a game interface in 26 languages. No source code was ever published for 1.9.2a: what it changed relative to 1.9.1 was taken from the bytecode of the official APK in `upstream/`, with the third-party pixel-dungeon-gdx used only as a reference.
 
 ## Development
 
