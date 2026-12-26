@@ -80,3 +80,4 @@
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
 | [drafts/sharing-code.md](drafts/sharing-code.md) | 草稿，没有定：几个游戏怎样共用代码，讨论过的各种做法和问题、判断的标准、目录和步骤的倾向 |
 | [drafts/original-vs-espd.md](drafts/original-vs-espd.md) | 草稿，没有定：按功能对照原版和 espd，哪些一样、哪些不同、难点在哪里 |
+| [drafts/espd-research-workflow.md](drafts/espd-research-workflow.md) | 简单发芽源码调研方案：四个试点单元、分批派工、成员分工、独立审核、验收和中断恢复 |
