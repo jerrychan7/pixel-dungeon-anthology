@@ -227,7 +227,9 @@ export function updateTable(
     const { data, terms } = readTable(file);
     const temporary = `${file}.${process.pid}.json`;
     writeFileSync(temporary, `${JSON.stringify({ ...data, terms: change(terms) }, null, 2)}\n`);
-    execFileSync(join(root, 'node_modules/.bin/oxfmt'), [temporary], { stdio: 'pipe' });
+    // Windows 不能直接执行 .bin 里的脚本，用 Node 启动 oxfmt 的命令行入口。
+    const oxfmt = join(root, 'node_modules/oxfmt/bin/oxfmt');
+    execFileSync(process.execPath, [oxfmt, temporary], { stdio: 'pipe' });
     renameSync(temporary, file);
   });
 }
