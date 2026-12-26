@@ -36,7 +36,7 @@ export function hubPage(directory: string): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler: (html, context) =>
-        Object.values(PAGES).some((file) => context.filename === join(root, file))
+        Object.values(PAGES).some((file) => resolve(context.filename) === join(root, file))
           ? insertVersions(html, readVersions(root))
           : html,
     },
