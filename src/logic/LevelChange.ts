@@ -1,4 +1,4 @@
-// 离开一层、换层、进入一层，每一步做什么见 [离开和进入一层](/docs/research/logic-to-view-calls.md#离开和进入一层)。只由 GameInput 调用。
+// 离开一层、换层、进入一层，每一步做什么见 [离开和进入一层](/docs/research/original/logic-to-view-calls.md#离开和进入一层)。只由 GameInput 调用。
 // 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#descend,fall,ascend,returnTo,restore,resurrect) 和 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#TXT_WELCOME,TXT_WELCOME_BACK,TXT_NIGHT_MODE,TXT_CHASM,TXT_WATER,TXT_GRASS,TXT_SECRETS)：create 里换层以后结算的那部分（168-174、238-316 行），以及 [WndStory.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndStory.java#showChapter,ID_SEWERS,ID_PRISON,ID_CAVES,ID_METROPOLIS,ID_HALLS)。
 // 换层的方式和参数在 leaving.ts。
 
@@ -133,7 +133,7 @@ function saveAfterResurrect(): void {
 // 有意和原版不同：原版换层时只写关卡文件，这里把同一时刻的游戏文件也写进去。网页换层途中可能被刷新，
 // 只写关卡文件的话，读档得到新的关卡和旧的英雄，丢在地上的物品多出一份，刚捡的物品没有了。
 // 两次写之间不能有 await，这样它们进浏览器存储的同一个事务。
-// 见 [写进浏览器存储](/docs/research/dungeon-and-badges.md#写进浏览器存储)。
+// 见 [写进浏览器存储](/docs/research/original/dungeon-and-badges.md#写进浏览器存储)。
 function saveBeforeLeaving(): void {
   DungeonSaves.saveLevel();
   const { hero } = Dungeon;

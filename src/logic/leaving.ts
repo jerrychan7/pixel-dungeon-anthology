@@ -1,6 +1,6 @@
 // 换层的方式和参数，由要求换层的规则代码写，LevelChange.ts 读。原版写在过场页的静态字段里：
 // 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#Mode,DESCEND,ASCEND,CONTINUE,RESURRECT,RETURN,FALL,NONE,mode,returnDepth,returnPos,fallIntoPit)。
-// 底层文件会用到它，所以运行时只能 import outside.ts 和 reset.ts。做法见 [离开和进入一层](/docs/research/logic-to-view-calls.md#离开和进入一层)。
+// 底层文件会用到它，所以运行时只能 import outside.ts 和 reset.ts。做法见 [离开和进入一层](/docs/research/original/logic-to-view-calls.md#离开和进入一层)。
 
 import { notify } from '@logic/outside';
 import { onReset } from '@logic/reset';

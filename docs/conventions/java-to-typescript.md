@@ -34,8 +34,8 @@
 
 ## 类和随机数
 
-- **类名会变。** 打包以后类名会被改短，`cl.name` 和 `String(cl)` 不能存进存档，也不能当键，要用登记过的编号，见[存档容器调研](../research/bundle.md)。
+- **类名会变。** 打包以后类名会被改短，`cl.name` 和 `String(cl)` 不能存进存档，也不能当键，要用登记过的编号，见[存档容器调研](../research/original/bundle.md)。
 - **静态字段不能经子类名来写。** Java 里 `子类.字段 = 值` 改的就是父类那一个。TypeScript 会在子类上新建一个同名字段，父类的不变，类型检查也不报错。一律写声明它的那个类的名字。
 - **父类和子类不能有同名的私有静态成员。** Java 允许各有一个，TypeScript 的类型检查会报错。私有常量写成模块顶层的 `const`。
 - **构造函数少传参数不报错。** Java 找不到无参构造时抛异常，有的代码靠这个异常返回 `null`。JavaScript 运行时照样造得出对象。
-- **不经过 `Random` 的随机。** 原版有的地方直接用 `Math.random()` 或 `Collections.shuffle`，都要改用传入的随机数实例，见[随机数调研](../research/random-and-math.md)。
+- **不经过 `Random` 的随机。** 原版有的地方直接用 `Math.random()` 或 `Collections.shuffle`，都要改用传入的随机数实例，见[随机数调研](../research/original/random-and-math.md)。

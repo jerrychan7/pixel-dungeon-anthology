@@ -1,7 +1,7 @@
 // 对应 [Tilemap.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Tilemap.java#Tilemap,texture,tileset,data,mapWidth,mapHeight,size,cellW,cellH,vertices,quads,updated,map,updateVertices,draw)。
 // 原版的 vertices 和 quads 存每一格的顶点，这里换成 grid.uvs，每格只存贴图坐标：
 // 格子画在哪里由行列和格子大小决定，画图接口的实现自己算。
-// 1.9.2a 的改动（getTile）依据官方安装包，第三方代码没有移植，见 [地砖的第二套画法](/docs/research/version-1-9-2a.md#地砖的第二套画法)。
+// 1.9.2a 的改动（getTile）依据官方安装包，第三方代码没有移植，见 [地砖的第二套画法](/docs/research/original/version-1-9-2a.md#地砖的第二套画法)。
 
 import { present } from '@shared/at';
 import { Rect } from '@shared/Rect';

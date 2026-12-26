@@ -1,7 +1,7 @@
 // 对应 [CellSelector.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/CellSelector.java#CellSelector,dragThreshold,onClick,pinching,another,startZoom,startSpan,onTouchDown,onTouchUp,dragging,lastPos,onDrag)。
 // 原版的 listener、enabled、select、cancel 和 Listener 接口是规则，在逻辑那边。这里只算出点了哪一格。
 // 原版把倍数差直接写进设置；这里交给传进来的回调。
-// 浏览器取消触摸时多清一次 dragging，原版没有，见 [触摸和按键调研](/docs/research/input.md#浏览器取消触摸)。
+// 浏览器取消触摸时多清一次 dragging，原版没有，见 [触摸和按键调研](/docs/research/original/input.md#浏览器取消触摸)。
 
 import type { Touch } from '@platform/Touchscreen';
 import { present } from '@shared/at';

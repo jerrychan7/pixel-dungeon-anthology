@@ -11,7 +11,7 @@
   | 命令 | 回答什么 |
   |---|---|
   | `pnpm run coverage` | 我们的代码里哪些语句、分支、函数、行没有被任何测试执行到 |
-  | `pnpm run porting status` | 原版的方法和属性里，哪些已经有测试文件写了覆盖声明 |
+  | `pnpm run porting status --variant <变体>` | 这个变体的方法和属性里，哪些已经有测试文件写了覆盖声明 |
   | `pnpm run untested` | 已经移植过来、却没有被任何测试执行到的原版方法 |
 
   `coverage` 和 `untested` 量的是执行过没有。执行过不等于断言过：结果错了测试未必失败。
@@ -22,13 +22,13 @@
 
   `// 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#ready,actInteract)。`
 
-  一行可以写多个链接，用「、」分隔；写到每个方法和每个属性，也就是指到具体的方法、字段、常量、枚举常量，不写整文件。写进 [exclude.json](../porting/exclude.json) 的条目不写，写了会报错。
+  一行可以写多个链接，用「、」分隔；写到每个方法和每个属性，也就是指到具体的方法、字段、常量、枚举常量，不写整文件。写进该变体排除清单的条目不写，写了会报错。原版用 [exclude.json](../porting/exclude.json)，其他变体用 `docs/porting/<变体>/exclude.json`。
 
-  行首必须是「覆盖：」（冒号全角或半角都行），并且写在文件开头连续的注释里：`pnpm run porting status` 靠这一行统计哪些 Java 方法和属性已经有测试，规则见 [移植清单怎么写](../porting/README.md)。
+  行首必须是「覆盖：」（冒号全角或半角都行），并且写在文件开头连续的注释里：`pnpm run porting status --variant <变体>` 靠这一行统计哪些 Java 方法和属性已经有测试，不给变体时只查原版，规则见 [移植清单怎么写](../porting/README.md)。
 
   里面只写这个测试文件确实验证了的条目，也就是这个方法或属性的行为错了，文件里某条断言会失败。私有的字段和常量测试读不到，按同样的标准判断：它起的作用错了、某条断言会失败，就可以写。只把它改名不会让测试失败，这是正常的，验证的是行为，不是名字。只是被别的方法顺带用到、没有断言依赖的，不写。
 
-- 「覆盖：」里写的每个条目，也要在对应源文件开头的「对应」里声明。只写在测试里的，`pnpm run porting status` 会列出来并退出 1。
+- 「覆盖：」里写的每个条目，也要在对应源文件开头的「对应」里声明。只写在测试里的，`pnpm run porting status --variant <变体>` 会列出来并退出 1。
 - 覆盖只说明「这部分有测试」，不说明重写得和原版一样。重写得对不对，用三层验证：
   1. 单元测试：同一种子、同一输入，算出的状态、数值和事件符合从原版推出来的预期。
   2. 数据表逐项 diff：原版和重写版的怪物表、物品生成表等逐项比对。
@@ -104,7 +104,7 @@ UPDATE_BASELINE=1 pnpm exec vitest run src/logic/original-baseline.test.ts
 
 ## 离开页面时的存档
 
-先 `pnpm run build`，再 `pnpm run check:leave`。[check-page-leave.ts](../../scripts/check-page-leave.ts) 用打包产物在真的 Chrome 和 WebKit 里查两件事：进地牢过几回合后按后退，进度还在；离开时有没写成的内容、别的标签页后来存过档，回到原来的页面不会盖掉它。做法和原因见[离开和回到页面](../research/dungeon-and-badges.md#离开和回到页面)。第二件事只有 Chrome 查得到：Playwright 控制的 WebKit 不从内存里恢复页面，脚本对它报「没有测到」。要对照别的版本时，把它打包出来的目录作为参数传给脚本。改了存档、锁或页面离开时的代码要跑一次。
+先 `pnpm run build`，再 `pnpm run check:leave`。[check-page-leave.ts](../../scripts/check-page-leave.ts) 用打包产物在真的 Chrome 和 WebKit 里查两件事：进地牢过几回合后按后退，进度还在；离开时有没写成的内容、别的标签页后来存过档，回到原来的页面不会盖掉它。做法和原因见[离开和回到页面](../research/original/dungeon-and-badges.md#离开和回到页面)。第二件事只有 Chrome 查得到：Playwright 控制的 WebKit 不从内存里恢复页面，脚本对它报「没有测到」。要对照别的版本时，把它打包出来的目录作为参数传给脚本。改了存档、锁或页面离开时的代码要跑一次。
 
 它不在 CI 和 `pnpm test` 里：CI 只装了 Chromium。WebKit 用本机 `pnpm exec playwright install webkit` 装过的那一份，版本和锁文件里的 Playwright 不一致时用环境变量 `PD_WEBKIT` 指向它目录里的 `pw_run.sh`；都没有时只查 Chrome。Playwright 的 WebKit 不是 Safari 本身，真的 Safari 和 iOS 没有查过。
 

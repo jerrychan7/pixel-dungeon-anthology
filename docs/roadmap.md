@@ -6,16 +6,16 @@
 
 - 先做规范和骨架，再往里填内容。内容多了才知道规范哪里要改，但规范得先有，不然内容一多就乱。
 - 架构设计写在实现之前：先划好边界，再写代码。现在的架构见 [architecture/boundaries.md](architecture/boundaries.md)：只定到包这一层，文件一级的划分和其余细节留到各单元的调研文档里定。
-- 原版从 1.9.1 直接升到 1.9.2a，不同时保留两套。官方没有公开 1.9.2a 的源码，改动取自官方安装包的字节码，改了什么见[调研文档](research/version-1-9-2a.md)。
+- 原版从 1.9.1 直接升到 1.9.2a，不同时保留两套。官方没有公开 1.9.2a 的源码，改动取自官方安装包的字节码，改了什么见[调研文档](research/original/version-1-9-2a.md)。
 - 不做对照器：不改原版的 Java 代码来生成标准答案。
 - 重写得对不对，用三层验证：单元测试（同一种子、同一输入，结果可复现）、数据表逐项 diff、人工或脚本通关。见 [conventions/testing.md](conventions/testing.md)。
 - 规则代码向画面和界面报告哪些事件，不预先定全表，从试点和第一批画面单元里长出来；对外接口里的命令和事件只用普通数据。
 - 内容数据用稳定编号和注册表（见架构文档），为以后的插件留好接法。
 - 文档怎么写、什么进文档什么进提交信息，见 [conventions/documentation.md](conventions/documentation.md)。
 - 批量移植一个单元一个单元地做，每个单元可以单独审；谁写、谁审见 [conventions/workflow.md](conventions/workflow.md#分工)。
-- 移植以调研文档先行——每个单元先写 `docs/research/` 的调研文档，覆盖统计（`pnpm run refs -- coverage`）是硬门槛。
+- 每个单元先在 `docs/research/<变体>/` 写调研文档。用 `pnpm run refs -- coverage --variant <变体>` 核对，单元里除明确排除的条目以外，每个成员都有调研依据才能移植。
 - 原版贴图、音效沿用（GPL-3.0），移植时保留原作者版权与许可证。源文件进版本库，大图和字体在打包时生成，见 [原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
-- 以后移植变体 Remixed，它的情况见[调研](research/variants.md#remixed)。
+- 以后移植变体 Remixed，它的情况见[调研](research/shared/variants.md#remixed)。
 
 ## 步骤
 
@@ -44,6 +44,6 @@
 
 ## 还没定
 
-- 变体之间怎样共用代码（讨论到一半的[草稿](drafts/sharing-code.md)）；下一个移植哪个变体。各变体的情况见 [research/variants.md](research/variants.md)。建议的次序（只是建议）：定共用代码的办法 → 存档按游戏分开并核对版本 → 地图大小跟着关卡走且原版测试全部通过 → espd → Remixed，理由和反对理由见[移植次序](research/variants.md#移植次序)。
+- 变体之间怎样共用代码（讨论到一半的[草稿](drafts/sharing-code.md)）；下一个移植哪个变体。各变体的情况见 [research/shared/variants.md](research/shared/variants.md)。建议的次序（只是建议）：定共用代码的办法 → 存档按游戏分开并核对版本 → 地图大小跟着关卡走且原版测试全部通过 → espd → Remixed，理由和反对理由见[移植次序](research/shared/variants.md#移植次序)。
 - 插件和内置 wiki 的具体形式（插件已定的部分和建议见 [architecture/plugins.md](architecture/plugins.md)）。等游戏本体做完再定。
 - 多语言（做法见 [architecture/i18n.md](architecture/i18n.md)）：四块英文横幅图片是否保留。

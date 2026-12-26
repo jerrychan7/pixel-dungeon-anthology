@@ -1,5 +1,5 @@
 // 对应 [TouchArea.java](/pd.ignore/original/PD-classes/com/watabou/noosa/TouchArea.java#TouchArea,target,touch,onSignal,onTouchDown,onTouchUp,onClick,onDrag,reset,destroy)。
-// 和原版不同的只有一处：浏览器取消的触摸照抬起处理，但不调用 onClick。原版不处理取消，见 [触摸和按键调研](/docs/research/input.md#浏览器取消触摸)。
+// 和原版不同的只有一处：浏览器取消的触摸照抬起处理，但不调用 onClick。原版不处理取消，见 [触摸和按键调研](/docs/research/original/input.md#浏览器取消触摸)。
 
 import { type Touch, Touchscreen } from '@platform/Touchscreen';
 import type { Listener } from '@shared/Signal';

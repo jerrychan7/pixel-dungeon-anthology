@@ -8,12 +8,12 @@
 
 | 部分 | 状态 |
 |---|---|
-| 游戏 | 原版已移植并从 1.9.1 升到 1.9.2a（[改了什么](docs/research/version-1-9-2a.md)）；界面 26 种语言 |
+| 游戏 | 原版已移植并从 1.9.1 升到 1.9.2a（[改了什么](docs/research/original/version-1-9-2a.md)）；界面 26 种语言 |
 | 网站 | 合集首页 `/`，游戏 `/original/`，wiki `/wiki/original/`；能装成应用，游戏断网能玩 |
 | wiki 页面 | 物品、怪物、状态、附魔和刻印、楼层和房间、英雄、徽章、挑战、打法、讲界面的三页（[wiki.md](docs/architecture/wiki.md)、[界面说明](docs/architecture/wiki-interface-guide.md)）。游戏的物品和怪物窗口能链到 wiki |
 | wiki 做法 | 打包时用 Solid 渲染成静态 HTML，浏览器里不带框架；首领、徽章、挑战和打法的两页进去前先提示剧透 |
 | wiki 外观 | 三种，读者能换，默认「走进地牢」，另两种是「夜读」「羊皮纸」（[wiki-looks.md](docs/architecture/wiki-looks.md)） |
-| 存档 | 每个文件带格式版本号（现在是 1）；存档比程序新时弹出不能关的刷新窗口；离开页面时保住进度，有退出按钮。见[格式版本号](docs/research/dungeon-and-badges.md#格式版本号) |
+| 存档 | 每个文件带格式版本号（现在是 1）；存档比程序新时弹出不能关的刷新窗口；离开页面时保住进度，有退出按钮。见[格式版本号](docs/research/original/dungeon-and-badges.md#格式版本号) |
 
 ### 合入了但没推送
 
@@ -57,7 +57,7 @@
 - 不造词，写完整的直白句子。
 - 两种做法都行的小事自己定，做完说一声。发布、打标签、有意改原版规则、重启使用者叫停过的事、删别人的东西，仍要先问。
 - 先用 github.io。网站的网址只写在 [project-url.ts](src/shared/project-url.ts) 一处，方便以后一次换掉。
-- [原版行为的问题清单](docs/research/original-behavior-issues.md)里提给使用者的 19 条不修。
+- [原版行为的问题清单](docs/research/original/original-behavior-issues.md)里提给使用者的 19 条不修。
 - wiki 的翻译我们自己做，语言名后面加星号，说明部分译文未经母语者审校。中文里也叫「Wiki」。
 - 网页版和原版界面冲突时以原版为准。做界面改动前查一下现在的网页做法。
 - 几个游戏怎样共用代码只是[草稿](docs/drafts/sharing-code.md)，没有认可，等使用者重新提起。插件以后主推 JS/TS，Lua 只为兼容 Remixed 已有的插件，试验没有得到同意。
@@ -86,6 +86,6 @@
 
 1. 在旧电脑上先把没推送的 `main` 和开着的分支推上去（要使用者同意），没提交的改动先提交。需要的话把 `plans.ignore/wiki-translate/` 和 `NEXT.md` 拷走。
 2. 克隆 `git@github.com:jerrychan7/pixel-dungeon-anthology.git`，用 `.nvmrc` 里的 Node 版本，跑 `pnpm install`。
-3. 按 [README.md](README.md) 的「目录」一节在 `pd.ignore/` 下准备上游仓库，提交钉在 [upstream.lock.json](upstream.lock.json)，重建 codegraph 索引。
+3. 按[开发指南的「目录」一节](DEV.md#目录)在 `pd.ignore/` 下准备上游仓库，提交钉在 [upstream.lock.json](upstream.lock.json)，重建 codegraph 索引。
 4. 界面测试要用到浏览器，见[界面测试在哪里跑](docs/conventions/ui-testing.md#在哪里跑)。
 5. 跑 `pnpm run typecheck`、`pnpm test`、`pnpm run lint`、`pnpm run fmt:check`，都通过再开始。

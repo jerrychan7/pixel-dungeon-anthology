@@ -1,5 +1,5 @@
 // 放声音的两个类 [Sample.ts](/src/platform/Sample.ts)、[Music.ts](/src/platform/Music.ts) 向运行环境要的能力。
-// 浏览器里的实现是 [web-audio.ts](/src/platform/web-audio.ts)。见[声音调研](/docs/research/audio.md#网页版怎么做)。
+// 浏览器里的实现是 [web-audio.ts](/src/platform/web-audio.ts)。见[声音调研](/docs/research/original/audio.md#网页版怎么做)。
 
 /** 运行环境放不出声音。实现已经自己警告过，调用的一方不用再警告。 */
 export class AudioUnsupportedError extends Error {}

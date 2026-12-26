@@ -11,7 +11,7 @@
 // 坐标都是左上角为原点、向右向下为正。画布上的长度单位是画布自己的像素，不是页面像素。
 // 传进来的对象和数组由调用方反复使用：实现在方法返回以后不能再读它们，要留下的内容自己复制。
 // 只有 Texture 和 TileGrid 这两个对象本身可以留着当缓存的键。
-// 用法、每种画面效果怎样用它表达，见 [场景树调研](/docs/research/noosa-scene-graph.md)。
+// 用法、每种画面效果怎样用它表达，见 [场景树调研](/docs/research/original/noosa-scene-graph.md)。
 // 模块边界、换一种画法要做什么，见 [画图接口和它的实现](/docs/architecture/renderer.md)。
 
 /**

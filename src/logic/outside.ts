@@ -32,7 +32,7 @@ export interface Clock {
   hour(): number;
 }
 
-// 方法都是同步的，各方法的约定见 [存取文件](/docs/research/dungeon-and-badges.md#存取文件)。
+// 方法都是同步的，各方法的约定见 [存取文件](/docs/research/original/dungeon-and-badges.md#存取文件)。
 export interface SaveFiles {
   // 新建空容器。
   newBundle(): Bundle;

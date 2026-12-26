@@ -27,7 +27,7 @@ pnpm run lint     # 静态检查（oxlint、规则代码的 import 检查与引�
 pnpm run fmt      # 按项目配置自动排版
 pnpm run logic-imports # 检查 src/logic/ 的文件怎么互相 import
 pnpm run refs     # 核对文档与源码注释里的引用
-pnpm run refs -- coverage <仓库>     # 列出某仓库里还没被调研文档引用的 Java 文件，和被引用的文件里还没被指到的成员
+pnpm run refs -- coverage --variant original --scope actors/hero # 查原版英雄包的调研缺漏
 pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
 pnpm run preview  # 先打包，再打开产物看：http://127.0.0.1:4173 。站点地图、离线缓存这些只有打包后才有；不想重新打包时用 pnpm exec vite preview
@@ -54,7 +54,22 @@ pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 
 提交时会自动跑 lint（oxlint、规则代码的 import 检查与引用核对）和格式检查，推送前会自动跑类型检查和 `src/` 下在 Node 里跑的测试（`pnpm run test:quick`）。钩子不跑界面测试和 `scripts/` 的测试：合入 `main` 前自己跑一次 `pnpm test`。推送 `main`、开 PR 和发布时 CI 会再跑完整检查，见[检查、发布和回退](docs/operations/releasing.md)。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
 
-查文档用 `pnpm run refs -- find <路径>`、`pnpm run refs -- explore <关键词>`、`pnpm run refs -- unused`、`pnpm run refs -- coverage <仓库>`，详细见 [references.md](docs/conventions/references.md)。
+查文档用 `pnpm run refs -- find <路径>`、`pnpm run refs -- explore <关键词>`、`pnpm run refs -- unused`，详细见 [references.md](docs/conventions/references.md#查询)。
+
+### 按变体查调研和移植进度
+
+正式调研写在 `docs/research/<变体>/`，例如 [original/](docs/research/original/) 对应原版游戏和引擎两个仓库。只统计从这里指到这个变体源码的链接。跨变体比较放 [shared/](docs/research/shared/)，技术调研放 [technical/](docs/research/technical/)，都不代替[移植前的调研](docs/operations/porting-a-unit.md#2-写调研文档)。
+
+```sh
+pnpm run refs -- coverage                          # 所有仓库的调研汇总，含只作参考的 gdx
+pnpm run refs -- coverage original/PD-classes       # 只查原版引擎
+pnpm run refs -- coverage --variant espd --scope Hero.java
+pnpm run porting generate --variant espd           # 生成简单发芽的清单
+pnpm run porting status --variant espd             # 统计移植进度，核对是否先做了调研
+pnpm run porting pending --variant espd --scope actors/hero
+```
+
+`porting` 不指定变体时只看原版；`--all` 查所有要移植的变体，不含 `gdx`。查一个包或文件可加 `--scope`。加了它，`generate` 只预览，`status` 只统计，不会更新清单和进度文件。详见[调研覆盖率](docs/conventions/references.md#按变体查调研覆盖率)和[移植清单](docs/porting/README.md)。
 
 ## 目录
 
@@ -87,7 +102,7 @@ pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 
    索引建在各仓库自己目录下的 `.codegraph/` 里，记的是建索引时文件的内容。以后把某个仓库切到别的提交，例如更新 [`upstream.lock.json`](upstream.lock.json) 之后，要在同一个目录里运行 `pnpm exec codegraph sync`，让索引跟上新的内容。`init` 只管第一次建索引，对已经建好的索引不做任何事。索引坏了就删掉那个 `.codegraph/` 目录，再按上面的命令建一次。
 
-版本库里还有查原版 1.9.2a 用的两样东西：`upstream/` 放官方安装包（许可情况见 [docs/licenses.md](docs/licenses.md#原版-192a-的安装包)），`scripts/apk/` 放反汇编和比较它的脚本（用法见[调研文档](docs/research/version-1-9-2a.md#怎样重跑反汇编和比较)）。
+版本库里还有查原版 1.9.2a 用的两样东西：`upstream/` 放官方安装包（许可情况见 [docs/licenses.md](docs/licenses.md#原版-192a-的安装包)），`scripts/apk/` 放反汇编和比较它的脚本（用法见[调研文档](docs/research/original/version-1-9-2a.md#怎样重跑反汇编和比较)）。
 
 ## 许可证
 

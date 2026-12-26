@@ -47,7 +47,7 @@ function gold(): Item {
 // 上一个死去的英雄留下的一件物品，四个职业、所有局共用一份。
 export class Bones {
   // 和原版不同：内存里不留英雄身上的那个对象，取出时从文件恢复，见
-  // [物品来自内存还是文件](/docs/research/belongings-and-records.md#物品来自内存还是文件)。
+  // [物品来自内存还是文件](/docs/research/original/belongings-and-records.md#物品来自内存还是文件)。
   static leave(): void {
     const bundle = files.newBundle();
     bundle.put(LEVEL, Dungeon.depth);

@@ -1,4 +1,4 @@
-// 1.9.2a 新增的变装状态和喝嬗变之井。原版 1.9.1 里没有对应的 Java，期望的行为见 [变装和嬗变之井](/docs/research/version-1-9-2a.md#变装和嬗变之井)。
+// 1.9.2a 新增的变装状态和喝嬗变之井。原版 1.9.1 里没有对应的 Java，期望的行为见 [变装和嬗变之井](/docs/research/original/version-1-9-2a.md#变装和嬗变之井)。
 
 import { beforeEach, expect, test, vi } from 'vitest';
 import type { GameEvent } from '@logic/GameEvent';

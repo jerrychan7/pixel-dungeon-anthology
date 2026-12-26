@@ -1,5 +1,5 @@
 // 对应 [Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#Badge,L54-L146,meta,description,image)。
-// 写法见 [枚举怎么写](/docs/research/terrain-statistics-subclass.md#枚举怎么写)。徽章的名字会存进存档，不能改。
+// 写法见 [枚举怎么写](/docs/research/original/terrain-statistics-subclass.md#枚举怎么写)。徽章的名字会存进存档，不能改。
 
 import { t } from '@content/i18n';
 

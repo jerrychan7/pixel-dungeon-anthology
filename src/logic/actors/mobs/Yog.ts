@@ -50,7 +50,7 @@ const ROTTING_FIST_IMMUNITIES = classSet(() => [Amok, Sleep, Terror, Poison, Ver
 const BURNING_FIST_IMMUNITIES = classSet(() => [Amok, Sleep, Terror, Burning]);
 
 // 造拳头时加，拳头死时减。和原版一样，开新局、读档都不清零，见
-// [原版的行为问题](/docs/research/bosses.md#原版的行为问题)。
+// [原版的行为问题](/docs/research/original/bosses.md#原版的行为问题)。
 let fistsCount = 0;
 
 onReset(() => {

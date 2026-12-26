@@ -1,4 +1,4 @@
-// 游戏文件坏了的处理，见 [文件坏了](/docs/research/dungeon-and-badges.md#文件坏了)。新写的。
+// 游戏文件坏了的处理，见 [文件坏了](/docs/research/original/dungeon-and-badges.md#文件坏了)。新写的。
 
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import { DungeonSaves } from '@logic/DungeonSaves';

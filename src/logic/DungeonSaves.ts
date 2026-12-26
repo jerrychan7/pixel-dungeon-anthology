@@ -127,7 +127,7 @@ function restoreDropped(bundle: Bundle): void {
 
 export class DungeonSaves {
   // 有没有正在进行的一局。是假时 saveAll 不存档，什么时候改见
-  // [什么时候调用 saveAll](/docs/research/dungeon-and-badges.md#什么时候调用-saveall)。
+  // [什么时候调用 saveAll](/docs/research/original/dungeon-and-badges.md#什么时候调用-saveall)。
   static playing = false;
 
   // 应用的版本号，由应用入口写。只写进存档，读出来不用。
@@ -174,7 +174,7 @@ export class DungeonSaves {
     DungeonSaves.loadGameFile(DungeonSaves.gameFile(cl), true);
   }
 
-  // 次序不能动，见 [读游戏文件](/docs/research/dungeon-and-badges.md#读游戏文件)。
+  // 次序不能动，见 [读游戏文件](/docs/research/original/dungeon-and-badges.md#读游戏文件)。
   // fullLoad 是假时用来看排行榜里的旧记录，不恢复章节、任务和特殊房间，其余照样覆盖当前这一局。
   static loadGameFile(fileName: string, fullLoad = false): void {
     const bundle = DungeonSaves.gameBundle(fileName);

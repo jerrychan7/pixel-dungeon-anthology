@@ -100,7 +100,7 @@ TypeScript 注释里写法一样：
 - 检查范围：`docs/` 下全部 `.md`、仓库根级 `.md`、`src/` 下全部 `.ts` 与 `.tsx` 的注释；查询命令也只看这些文件。源文件开头注释里的「对应 …」和测试文件开头注释里的「覆盖 …」都是引用，都参与核对。`docs/` 和 `src/` 里名为 `node_modules`、`dist`、`coverage`、`.git`、`.codegraph`、`pd.ignore` 的子目录不进去。不查 `scripts/`（那里的注释在示范写法本身）和别的目录。路径先按 URL 解码；按解码后的路径找不到时，按「弯引号与直引号互换、不换行空格换普通空格、删零宽字符」再找一次，按变体找到给警告、不算错误。路径里有括号要写成 `%28`、`%29`。
 - 仓库根取 Git 的顶层目录（`git rev-parse --show-toplevel`），在本仓库的任意子目录里运行都行；不要在 `pd.ignore/` 下的上游仓库里运行，那里会把上游仓库自己当成仓库根。索引以只读方式打开，不建立也不更新索引（SQLite 的 `-shm` 辅助文件可能被读写一次）。
 - 源码文件解析失败时，每个文件报一条解析错误，不再核对该文件里的符号引用，避免把解析失败误报成符号缺失。
-- Java 符号的名字和起止行取自 CodeGraph 的索引（语法树解析，不按行猜）。核对时以只读方式打开对应仓库的索引，并按文件内容哈希（SHA-256，Secure Hash Algorithm 256 位）确认索引里的内容与钉住提交一致；对不上时报错，做法是同步索引（`codegraph sync`）；工作区不在钉住的提交上时，先检出再同步。索引没建时报错，提示按 README「目录」一节建索引；库文件在却打不开、或者索引里没有记录文件内容的哈希时，提示删掉 `.codegraph` 目录再重建。
+- Java 符号的名字和起止行取自 CodeGraph 的索引（语法树解析，不按行猜）。核对时以只读方式打开对应仓库的索引，并按文件内容哈希（SHA-256，Secure Hash Algorithm 256 位）确认索引里的内容与钉住提交一致；对不上时报错，做法是同步索引（`codegraph sync`）；工作区不在钉住的提交上时，先检出再同步。索引没建时报错，按[开发指南的「目录」一节](../../DEV.md#目录)建索引；库文件在却打不开、或者索引里没有记录文件内容的哈希时，提示删掉 `.codegraph` 目录再重建。
 - `node scripts/check-refs.ts [--strict]`：全量核对。报告格式 `文件:行:列  问题   ← 原文`；末尾给汇总（多少份文档、多少条引用、跳过多少外链）。除路径、行号段、符号和标题锚点外，还核对 `docs/` 下每份 `.md` 文档的一级标题，以及 `docs/README.md` 的索引表是否列出 `docs/` 下其余每份 `.md` 文档、每行是否都指向 `docs/` 下的 `.md` 文档，规则见[检查什么](#检查什么)。有错误时退出码 1，接进提交前的钩子；脚本自己出错（例如读不了 `upstream.lock.json`）时退出码 2。
 - `node scripts/check-refs.ts headings <md 文件>`：列出每个标题的层级、原文和生成的锚点；文件路径按当前目录算。
 - 不联网，不落结果文件。加 `--strict` 时，目标仓库缺失算错误；默认只警告。
@@ -110,12 +110,50 @@ TypeScript 注释里写法一样：
 - `node scripts/check-refs.ts check <文件…>`：我改的这几个文件里，引用都对吗？可以一次给多个文件，路径按当前目录算；只收全量核对会检查的文件，也就是 `docs/` 下和仓库根级的 `.md`、`src/` 下的 `.ts` 与 `.tsx`，不收目录。规则、报告格式和退出码与全量核对相同，只是别的文件里的问题不报；`docs/README.md` 的索引表只在给的文件里有它时才核对。给的文件不存在或不在检查范围里时逐个说明，这一次什么都不核对，退出码 1。不能加 `--strict`。它不能代替全量核对：改了标题或移动了文件以后，别的文件里指过来的引用会不会失效，只有全量核对看得出来。
 - `node scripts/check-refs.ts find <路径[#片段]> [--json]`：哪些地方引用了这个目标？路径按仓库根算（开头可带 `/`，在子目录里运行也一样），URL 编码会先解码；片段按项匹配：写名字匹配 `名字` 与 `名字:行段` 两项，写行号段匹配有交集的行段（`L起[-L止]` 的行段和 `名字:起-止` 的行段都算）。列出全部位置，每行是 `文件:行:列  目标`；md 文档里的链接和 TS 注释里的链接都算。它只按写法找，不核对目标和引用是否合法，核对时报错的引用也会列出来。没有引用时退出码 1；目标在工作区里不存在时照样列出，退出码 0，另给一行提示。
 - `node scripts/check-refs.ts unused [--json]`：哪些文档没有被引用？[README.md](../../README.md)、[AGENTS.md](../../AGENTS.md)、[docs/README.md](../README.md)、[docs/roadmap.md](../roadmap.md) 是入口文档，没有入链也不算没被引用。文档链到自己的不算；指向目录的链接把目录下的文档都算作已被引用，但链到文档自己所在目录的不算（`[x](./)` 只是回到这一层），带片段的目录链接按无效引用忽略（核对会报「目录不能带片段」）。路径不分大小写：链接写成 `DOCS/x.md` 也算引用了 `docs/x.md`，大小写写错的链接由核对报错。先每行列一份没被引用的文档，末尾给文档总数和没被引用的份数。
-- `node scripts/check-refs.ts coverage [仓库] [--json]`：`pd.ignore/` 下各仓库有多少 Java 文件、文件里有多少成员被调研文档指到？仓库目录是从别处链过来的软链时照常算。只统计 `docs/research/` 下的引用，别的文档和 TS 注释里的引用不算。统计分两级。文件一级：有一条链接指向这个文件（只写行号段也算），它就算被引用。成员一级：成员指类声明、字段、常量、枚举常量、方法，一个链接算不算指到某个成员，按[调研文档怎样才算指到一个成员](#调研文档怎样才算指到一个成员)判断；成员和它们的行段从各仓库的 CodeGraph 索引现算（原版两个仓库共用 `pd.ignore/original` 的索引，其余六个仓库各用自己目录下的），不读 `porting.ignore/ledger.json`。[exclude.json](../porting/exclude.json) 里写了的成员，如果没被指到，单独计数，不列在「没指到」里，汇总里写成「成员 已指到/总数（另排除 N）」。没被引用、又有不带 `name` 的排除项（整份排除）的文件不列在没被引用的文件里，汇总里写成「文件 已引用/总数（另有 N 个整份排除）」。N 是 0 时不写括号里的话。所以一个仓库里每个成员都有去处时，没被引用的文件数和没指到的成员数都是 0。文件不存在时当作没有排除项；读不了或形状不对时在 stderr 上提醒一句，逐条的错误由 `porting status` 报。Java 文件按 [upstream.lock.json](../../upstream.lock.json) 钉住的提交列，读不到时按工作区列；路径里有 `test`、`androidTest` 目录的文件和 `BuildConfig.java` 不算。指向不在这个清单里的 Java 文件的链接（`test` 目录下的、只在工作区里有的）不算被引用，也不报。`coverage` 对读了内容的文件（有调研链接指到的那些）核对索引里记的文件内容与钉住提交里的是不是同一份：索引里记了内容的哈希、又和钉住提交里算出来的不一样，说明索引不是按钉住的提交建的，行段不可信，这个仓库的成员数按算不出来处理。不给仓库名时按仓库汇总，每个仓库一行 `仓库  文件 已引用/总数  成员 已指到/总数`，下面列出没被引用的 Java 文件最多的 10 个包，再多只报个数；然后是「缺失仓库」一行，列出不进统计的仓库，每个后面注明原因：`upstream.lock.json` 里有、`pd.ignore/` 下没有目录的是「（目录不存在）」，排在前；目录在、但没有可算的 Java 文件的是「（没有可算的 Java 文件）」；没有时写「缺失仓库：无」。`pd.ignore/` 目录不存在时先打一行「没找到 pd.ignore/ 目录，按 README「目录」一节准备上游仓库。」，汇总里没有仓库行，锁里的仓库都列进「缺失仓库」，退出码照常是 0；最后是提示行：成员数算不出来的仓库每个一行「<仓库>：成员数算不出来，<该怎么做>。」（没有这样的仓库时没有这些行），以及「只统计 docs/research/ 下的引用；移植前要先补调研文档。」。给仓库名时先一行同样的汇总，然后列出该仓库没被引用的 Java 文件（路径从 `pd.ignore/` 起）；再列出被引用过、但还有成员没被指到的文件，每个文件一行：路径，后面写「没指到 N 个成员：」，再按起始行列出这些成员，写成「字段 x L22、方法 scale L54–58」（种类的中文名、名字、行或行段；构造器写「构造器」；类声明写注解行到左花括号那一行，只有一行时只写一个行号）；末尾一句「还有 N 个文件没被调研文档引用；被引用的 M 个文件里还有 K 个成员没被指到。」。没有这个仓库时退出码 1。仓库名对应的仓库在 `upstream.lock.json` 里有、`pd.ignore/` 下却没有目录时退出码 1，在 stderr 上写「<仓库> 的目录不存在。按 README「目录」一节准备它。」；目录存在、但没有可算的 Java 文件时也是退出码 1，写「<仓库> 的目录存在，但没有 Java 文件可算。」。某个仓库的成员总数算不出来时（索引没建或打不开，或者打开后查询出错；`upstream.lock.json` 里没有这个仓库钉住的提交；读不到钉住提交的文件树；仓库里有 Java 文件不在索引里；索引里记的文件内容与钉住提交里的对不上；读不到钉住提交里的文件内容），汇总行里写「成员 算不出来（原因）」。原因里写明是哪个仓库，或者哪个仓库的哪个提交；同时有几种时只报一种，索引的问题最优先，其次是读不到内容，最后是索引不是按钉住的提交建的。该怎么做跟着原因走，写在提示行或末句里，一次只说对症的这一句：索引没建、或者 `.codegraph` 目录里没有库文件，是「按 README.md「目录」一节重建索引后再跑：cd <索引目录> && pnpm exec codegraph init --yes --local-only」；库文件在却打不开，或者打开后查询出错，是同一句，中间多一句「先删掉 <索引目录>/.codegraph，再 cd …」（`codegraph init` 对已经建好的索引不做任何事，所以要先删）；仓库里有文件不在索引里、或者索引里记的内容与钉住提交里的对不上，说明索引不是按钉住的提交建的，是「索引不是按钉住的提交建的，先同步索引：<索引目录> && pnpm exec codegraph sync」；这时工作区又不在钉住的提交上，做法换成「先到 pd.ignore/<仓库> 下执行 git checkout <提交>，再同步索引：…」，原因句末尾写明工作区现在在哪个提交；`upstream.lock.json` 里缺提交是「先在 upstream.lock.json 里记下这个仓库钉住的提交」；读不到文件树、或者读不到内容是因为不是一个 git 仓库，都是「到 pd.ignore/ 下把这个仓库检出到钉住的提交」；读不到内容是因为文件不是 UTF-8 编码时，写明重新检出解决不了，不移植的文件整份写进 [exclude.json](../porting/exclude.json) 并写明理由，要移植的先让上游把编码改成 UTF-8。查询命令不报错，退出码仍是 0；给仓库名时没有单独的提示行，提示并进末句：「还有 N 个文件没被调研文档引用；成员数算不出来，<该怎么做>（只统计 docs/research/ 下的引用）。」`--json` 里 `members.total` 是 null、`members.unavailable` 是原因、`members.remedy` 是该怎么做的一句话，索引里有的文件照常算进 `pointed` 和 `partial`。加 `--json` 时不看仓库名，输出全部仓库。
+- `node scripts/check-refs.ts coverage [仓库键 | --variant <变体> | --all] [--scope <范围>] [--json]`：哪些 Java 文件和成员缺少正式调研？见[按变体查调研覆盖率](#按变体查调研覆盖率)。
 - `node scripts/check-refs.ts explore <关键词> [--limit N] [--json]`：文档里哪些小节讲到这个词？关键词按空白切开，可以写几个词，不分大小写。按小节搜：标题里出现一次按正文里出现十次计，正文只算这一节自己的文字（不含子节），围栏、行内代码和 HTML 注释里的字不算；第一个标题之前的内容和没有标题的整份文档也算一节（没有锚点）。分数高的在前，每行是 `文件:标题所在行  文件#锚点  分数  摘录`。`--limit` 限定输出的条数（默认 10），要正整数，写成 `--limit N` 或 `--limit=N`；没有命中时也退出码 0。
 - `node scripts/check-refs.ts outline <md 文件>`：这份文档分哪些小节？每行一个标题，层级减 1 个两空格的缩进，行尾括号里是 `相对仓库根的路径#锚点`；文件路径按当前目录算。文件不存在时退出码 1。
 - `node scripts/check-refs.ts section <md 文件>[#锚点]`：这一小节、或这一段行写了什么？`文件#锚点` 打印这个标题下的内容（含子节）；也可以写 `文件#L起[-L止]`，打印这一段行，止行超出文件时截到文件末尾。文件路径按当前目录算；锚点可以写归一化后的形式或标题原文，URL 编码的会先解码，写法见[标题锚点](#标题锚点)；不带 `#` 时打印整份文件。文件不存在、找不到锚点、起始行超出文件行数时退出码 1，并说明原因。
 
-查询和核对用同一套解析，`find` 列出的位置就是核对时看到的链接。除了 `check`，查询都不核对，坏输入也不报错：解析失败的源码，里面的链接写法不进结果；坏编码的文档照常读（坏字节换成替换字符），里面的链接照样算。查询只读、现算，不建立也不更新索引，不落结果文件。加 `--json` 时输出结构化结果（JSON）：`find` 是 `{ target, targetExists, refs }`，`refs` 每项有 `sourceRel`、`line`、`col`、`raw`、`external`，目标在仓库内时还有 `repoRel`，带片段时还有 `anchor`；`unused` 是 `{ docs, entries, unused }`；`coverage` 是 `{ repos, missing }`，顶层的 `missing` 是不进 `repos` 的仓库，每项有 `repoKey` 和 `reason`（`directory` 是 `upstream.lock.json` 里有、`pd.ignore/` 下没有目录；`noJava` 是目录在、但没有可算的 Java 文件），目录不存在的排在前；`repos` 每项有 `repoKey`、`total`、`covered`，文件一级有 `excludedFiles`（没被引用、但整份排除的文件）、`uncovered` 和 `uncoveredPackages`（`uncoveredPackages` 每项有 `rel`、`files`，列出没被引用的 Java 文件所在的全部包，文件多的在前，一样多按包路径排（文字输出只列前 10 个）），另有 `members`：`total` 是成员总数（算不出来时是 null），`pointed` 是被指到的成员个数，`excluded` 是没被指到、但写进了 exclude.json 的成员个数，`unavailable` 是算不出来的原因（算得出来时是 null），`remedy` 是这时该怎么做的一句话（算得出来时是 null），`partial` 是被引用过、但还有成员没被指到的文件，每项有 `file` 和 `missing`，按文件排。下面说的 `missing` 每项指的就是 `partial` 里的那一项。`uncovered` 和 `partial` 里的 `file` 是仓库内的相对路径，不带 `pd.ignore/<仓库>/`。`missing` 每项有 `id`、`kind`（class、interface、enum、method、field、constant、enumMember 之一）、`name`、`startLine`、`endLine`（类型是整个类的行段）、`declEndLine`（类型是左花括号那一行，别的成员是 null）、`constructor`（方法上是是不是构造器，别的成员上是 false），按起始行排；`explore` 是数组，每项有 `rel`、`anchor`、`title`、`line`、`score`、`snippet`。`--json` 只用于 `find`、`unused`、`coverage`、`explore`，`--limit` 只用于 `explore`，用在别处会报错（退出码 2）。退出码：0 表示查询正常结束，没搜到也是 0；1 表示没找到目标（`find` 没有引用、`coverage` 的仓库名不对、`outline` 和 `section` 的文件、锚点或行号找不到、`check` 核对出错误或者给的文件不能核对）；2 表示用法不对（缺参数、多给了参数、不认识的选项、`--strict` 和查询命令一起用），或者脚本自己出错（例如 `headings` 的文件不存在、`upstream.lock.json` 读不了或不是合法的 JSON）。
+查询和核对用同一套解析，`find` 列出的位置就是核对时看到的链接。除了 `check`，查询都不核对，坏输入也不报错：解析失败的源码，里面的链接写法不进结果；坏编码的文档照常读（坏字节换成替换字符），里面的链接照样算。查询只读、现算，不建立也不更新索引，不落结果文件。加 `--json` 时输出结构化结果（JSON）：`find` 是 `{ target, targetExists, refs }`，`refs` 每项有 `sourceRel`、`line`、`col`、`raw`、`external`，目标在仓库内时还有 `repoRel`，带片段时还有 `anchor`；`unused` 是 `{ docs, entries, unused }`；`coverage` 是 `{ repos, missing }`，顶层的 `missing` 是不进 `repos` 的仓库，每项有 `repoKey` 和 `reason`（`directory` 是 `upstream.lock.json` 里有、`pd.ignore/` 下没有目录；`noJava` 是目录在、但没有可算的 Java 文件），目录不存在的排在前；`repos` 每项有 `repoKey`、`total`、`covered`，文件一级有 `excludedFiles`（没被引用、但整份排除的文件）、`uncovered` 和 `uncoveredPackages`（`uncoveredPackages` 每项有 `rel`、`files`，列出没被引用的 Java 文件所在的全部包，文件多的在前，一样多按包路径排（文字输出只列前 10 个）），另有 `members`：`total` 是成员总数（算不出来时是 null），`pointed` 是被指到的成员个数，`excluded` 是没被指到、但写进了 exclude.json 的成员个数，`unavailable` 是算不出来的原因（算得出来时是 null），`remedy` 是这时该怎么做的一句话（算得出来时是 null），`partial` 是被引用过、但还有成员没被指到的文件，每项有 `file` 和 `missing`，按文件排。下面说的 `missing` 每项指的就是 `partial` 里的那一项。`uncovered` 和 `partial` 里的 `file` 是仓库内的相对路径，不带 `pd.ignore/<仓库>/`。`missing` 每项有 `id`、`kind`（class、interface、enum、method、field、constant、enumMember 之一）、`name`、`startLine`、`endLine`（类型是整个类的行段）、`declEndLine`（类型是左花括号那一行，别的成员是 null）、`constructor`（方法上是是不是构造器，别的成员上是 false），按起始行排；`explore` 是数组，每项有 `rel`、`anchor`、`title`、`line`、`score`、`snippet`。`--json` 只用于 `find`、`unused`、`coverage`、`explore`，`--limit` 只用于 `explore`，用在别处会报错（退出码 2）。退出码：0 表示查询正常结束，没搜到也是 0；1 表示没找到目标（`find` 没有引用、`coverage` 的仓库名不对、指定的范围没有匹配的 Java 文件或指定的仓库都不可用、`outline` 和 `section` 的文件、锚点或行号找不到、`check` 核对出错误或者给的文件不能核对）；2 表示用法不对（缺参数、多给了参数、不认识的选项、`--strict` 和查询命令一起用），或者脚本自己出错（例如 `headings` 的文件不存在、`upstream.lock.json` 读不了或不是合法的 JSON）。
+
+### 按变体查调研覆盖率
+
+```sh
+pnpm run refs -- coverage
+pnpm run refs -- coverage original/PD-classes
+pnpm run refs -- coverage --variant original --scope actors/hero
+pnpm run refs -- coverage --variant espd --scope Hero.java --json
+pnpm run refs -- coverage --all --scope actors.hero
+```
+
+**选仓库。** 不带参数和 `--all` 都汇总全部仓库，包括只作参考的 `gdx`。要看明细，给一个仓库键（[upstream.lock.json](../../upstream.lock.json) 里的名字），或用 `--variant` 选一个变体。仓库键、`--variant`、`--all` 三选一。变体名和仓库键的对应关系见 [variants.ts](../../scripts/lib/variants.ts)：
+
+| 变体名，也是 `docs/research/` 下的目录名 | 仓库键 |
+|---|---|
+| `original` | `original/pixel-dungeon`、`original/PD-classes` |
+| `espd` | `espd` |
+| `sprouted` | `SproutedPixelDungeon` |
+| `shattered` | `shattered-pixel-dungeon` |
+| `yapd` | `YetAnotherPixelDungeon` |
+| `remixed` | `remixed-dungeon` |
+| `gdx` | `pixel-dungeon-gdx`，不参加移植进度统计 |
+
+**缩小范围。** `--scope` 可以单用，也可以和上面任一种选法一起用。按 `pd.ignore/<仓库键>/<仓库内路径>` 中连续、完整的路径段匹配，区分大小写，允许反斜线。可以写包名 `actors.hero`、目录 `actors/hero`、文件名 `Hero.java` 或带仓库键的路径。`hero` 不匹配 `heroes`，`Hero.java` 不匹配 `AntiHero.java`；不用通配符。只统计匹配的文件和其中的成员。不给仓库键或变体名时，同一范围可能命中多个游戏。
+
+**哪些链接计数。** 只读 `docs/research/<变体>/` 下指向该变体仓库的链接。比如原版调研里引用了简单发芽的 `Hero.java` 作比较，这条链接不算任何一方的覆盖。`research/` 根目录、`shared/`、`technical/`、其他文档和 TS 注释里的链接也不算。它们仍参加全量引用核对，仍可用 `find` 查询。链接只要指到文件，哪怕只有行号段，文件就算被引用；能不能指到类声明、字段、常量、枚举常量或方法，另按[成员规则](#调研文档怎样才算指到一个成员)判断。
+
+**统计依据。** 仓库目录是软链接也能统计。Java 文件按钉住提交的文件树列，读不到时按工作区列。路径里有 `test`、`androidTest` 目录的文件和 `BuildConfig.java` 不算，指向清单外文件的链接也不算。成员和行段从上游的 CodeGraph 索引现算，不读移植清单。原版两个仓库共用 `pd.ignore/original` 的索引，其余仓库各用自己的索引。读文件内容时核对索引记录的哈希与钉住提交是否一致。
+
+排除项按变体读取：原版用 [exclude.json](../porting/exclude.json)，其他用 `docs/porting/<变体>/exclude.json`。文件不存在当作没有排除项，读不了或形状不对会在 stderr 提醒。没被指到且已排除的成员另计，不列在「没指到」里。没被引用且整份排除的文件也另计，不列在未引用清单里。总数仍包含排除项。
+
+**怎样读结果。**
+
+- 汇总每个仓库一行 `仓库  文件 已引用/总数（另有 N 个整份排除）  成员 已指到/总数（另排除 N）`，N 为 0 时省略括号。每个仓库列未引用文件最多的 10 个包，剩下的只报包数。最后列缺失仓库，先列目录不存在的，再列没有可算的 Java 文件的。即使没有 `pd.ignore/`，汇总也正常结束。
+- 给仓库键、`--variant` 或 `--scope` 时按仓库列明细：汇总后列未引用的文件，再列已引用但还有成员没被指到的文件，每个文件一行，按起始行列出缺漏，例如「字段 x L22、方法 scale L54–58」。末尾分别报未引用文件数和已引用文件里没指到的成员数。两项都为 0、仓库齐全且成员数都能算出时，才算查完了这个范围。
+- 缺索引、查索引出错、索引缺文件或内容与钉住提交不符、缺钉住的提交、读不了文件树或文件内容时，汇总显示「成员 算不出来（原因）」，另给处理办法。按提示检查[仓库和索引](../../DEV.md#目录)再重跑；这不等于没有缺漏。
+- `--json` 的字段见[查询](#查询)。和文字输出一样，仓库键、变体和范围也限制 JSON 结果。原来用 `coverage <仓库键> --json` 取所有仓库的脚本要改用 `coverage --all --json`。
+- `coverage` 是查询，列出缺漏不等于命令失败。指定的仓库不存在、所选仓库都没有可算的文件或 `--scope` 没有匹配的文件时退出 1。选项互斥、重复、缺值或变体名不对时退出 2。移植后检查已移植、已验证的条目用 [porting status](../porting/README.md#统计覆盖率)，它默认只看原版；检查其他变体要加 `--variant <变体>`。
 
 ### 按小节查询：md-graph
 
@@ -157,7 +195,7 @@ TypeScript 注释里写法一样：
 
 不计入的链接：落在所有成员的行段之外的（package、import、成员之间的空行和注释），比方法大的（横跨几个方法的、整个类的）。这些链接仍然可以写，用来交代一片代码大概是干什么的，只是不算讲到了其中哪个成员。
 
-要落到成员一级，是因为一个 Java 文件只要有一条链接就算有调研，门槛就形同虚设；横跨很多成员的链接只说明这一片大概是干什么的，没有讲清其中每一个。写进 [exclude.json](../porting/exclude.json) 的成员不移植，不需要调研链接；`coverage` 把它们单独计数，不列在「没指到」里。
+要落到成员一级，是因为一个 Java 文件只要有一条链接就算有调研，门槛就形同虚设；横跨很多成员的链接只说明这一片大概是干什么的，没有讲清其中每一个。写进[对应变体排除清单](#按变体查调研覆盖率)的成员不移植，不需要调研链接；`coverage` 把它们单独计数，不列在「没指到」里。
 
 ## 书写习惯
 

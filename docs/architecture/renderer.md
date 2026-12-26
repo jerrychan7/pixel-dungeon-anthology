@@ -42,7 +42,7 @@ Node 里没有 WebGL。画出来对不对由 `scripts/renderer-check/` 下的页
 
 ## WebGL2 怎样实现每种画面效果
 
-下面说的是 `src/render/webgl2/` 现在的做法。每种游戏效果怎样用接口表达，见[画图接口怎么用](../research/noosa-scene-graph.md#画图接口怎么用)。
+下面说的是 `src/render/webgl2/` 现在的做法。每种游戏效果怎样用接口表达，见[画图接口怎么用](../research/original/noosa-scene-graph.md#画图接口怎么用)。
 
 ### 合批
 

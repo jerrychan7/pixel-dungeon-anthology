@@ -1,6 +1,6 @@
 # 插件系统怎么做
 
-状态：定下来的只有[「已定」一节](#已定)的几条。其余内容是建议，或者还没定。代码里还没有插件系统。Remixed 的插件系统见 [Remixed Dungeon 的插件系统](../research/remixed-plugins.md)。
+状态：定下来的只有[「已定」一节](#已定)的几条。其余内容是建议，或者还没定。代码里还没有插件系统。Remixed 的插件系统见 [Remixed Dungeon 的插件系统](../research/technical/remixed-plugins.md)。
 
 本文的两个说法：
 
@@ -89,14 +89,14 @@
 1. 定几个变体怎样共用代码。
 2. 存档按游戏分开，并核对版本。
 3. 地图大小改成跟着关卡走，原版的测试全部通过。
-4. 移植下一个变体。建议 espd，也可以先做 YAPD（Yet Another Pixel Dungeon），两者的理由和反对理由见[移植次序](../research/variants.md#移植次序)。
+4. 移植下一个变体。建议 espd，也可以先做 YAPD（Yet Another Pixel Dungeon），两者的理由和反对理由见[移植次序](../research/shared/variants.md#移植次序)。
 5. 移植 Remixed，同时做核心接口和 Lua 兼容层。
 
 这个次序里插件接口排得靠后，理由是现在只有原版一个例子，提前抽象容易抽错。
 
 ## 兼容层的优先次序
 
-以下是建议。依据是[第三方插件的情况](../research/remixed-plugins.md#第三方插件的情况)。
+以下是建议。依据是[第三方插件的情况](../research/technical/remixed-plugins.md#第三方插件的情况)。
 
 不为第三方插件单独立一项大工作。移植 Remixed 自带内容时，保住插件的文件格式和 `RPD` 公用库，再拿现有插件当验收样本：
 

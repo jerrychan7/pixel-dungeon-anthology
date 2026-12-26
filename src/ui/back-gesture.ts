@@ -2,7 +2,7 @@
 //
 // 安卓上按返回不发按键事件，只有浏览器的 CloseWatcher 能收到。收到以后在 window 上发出 Esc 的
 // keydown 和 keyup，之后走的就是键盘 Esc 的代码，关哪个窗口、回哪一页都不用在这里再写。
-// 为什么不用浏览器的历史记录见 docs/research/input.md。
+// 为什么不用浏览器的历史记录见 docs/research/original/input.md。
 //
 // 浏览器没有 CloseWatcher、或者不认 <dialog> 的 closedby 时什么也不做。Chrome 和 Edge 126 到 133
 // 有前者没有后者：那里对话框自己的 CloseWatcher 不会因为 closedby="none" 停用，网页建的这个可能和它

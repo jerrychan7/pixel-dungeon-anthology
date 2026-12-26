@@ -1,4 +1,4 @@
-// 各种存档文件写进存储以后都带格式版本号，见 [格式版本号](/docs/research/dungeon-and-badges.md#格式版本号)。
+// 各种存档文件写进存储以后都带格式版本号，见 [格式版本号](/docs/research/original/dungeon-and-badges.md#格式版本号)。
 // 要同时用逻辑和平台服务，所以放在这里。
 
 import { expect, test } from 'vitest';

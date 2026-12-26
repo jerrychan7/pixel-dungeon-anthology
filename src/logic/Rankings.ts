@@ -96,7 +96,7 @@ function score(win: boolean): number {
 }
 
 // 文件不存在时当成没有。整个文件读不出来时先另存一份，再当成没有，见
-// [文件坏了](/docs/research/dungeon-and-badges.md#文件坏了)。
+// [文件坏了](/docs/research/original/dungeon-and-badges.md#文件坏了)。
 function readFile(): Bundle | null {
   try {
     return files.read(Rankings.RANKINGS_FILE);

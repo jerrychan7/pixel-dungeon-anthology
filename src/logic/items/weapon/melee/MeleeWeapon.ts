@@ -26,7 +26,7 @@ export abstract class MeleeWeapon extends Weapon {
   }
 
   // 照原版用单精度算。双精度下战锤会从 24 变成 25，见
-  // [容易写错的地方](/docs/research/weapons-and-armor.md#容易写错的地方)。
+  // [容易写错的地方](/docs/research/original/weapons-and-armor.md#容易写错的地方)。
   protected max0(): number {
     const base = this.tier * this.tier - this.tier + 10;
     return Math.trunc(

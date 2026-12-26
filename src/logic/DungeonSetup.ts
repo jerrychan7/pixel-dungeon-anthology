@@ -66,7 +66,7 @@ function levelAt(depth: number): Level {
 }
 
 export class DungeonSetup {
-  // 次序不能动，后面的步骤依赖前面的，见 [开新局](/docs/research/dungeon-and-badges.md#开新局)。
+  // 次序不能动，后面的步骤依赖前面的，见 [开新局](/docs/research/original/dungeon-and-badges.md#开新局)。
   static init(heroClass: HeroClass, challenges: number): void {
     Dungeon.challenges = challenges;
 

@@ -1,6 +1,6 @@
 // 存档是比现在的代码新的版本写的时显示的窗口，只能刷新页面。新写的。
 // 显示它时页面上别的东西全部拆掉（见 App.tsx），没有能操作的游戏页面、快捷键和窗口。
-// 为什么这样做见 [格式版本号](/docs/research/dungeon-and-badges.md#格式版本号)。
+// 为什么这样做见 [格式版本号](/docs/research/original/dungeon-and-badges.md#格式版本号)。
 
 import { reloadForNewVersion } from '@platform/refresh';
 import { createSignal, onSettled, Show } from 'solid-js';

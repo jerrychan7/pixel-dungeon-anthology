@@ -12,7 +12,7 @@ import { gameOutput } from './game-output';
 // 和 Badges.ts 里的文件名一致。
 const BADGES_FILE = 'badges.dat';
 
-// 徽章文件坏了时先另存一份，再从空的开始，见 [文件坏了](/docs/research/dungeon-and-badges.md#文件坏了)。
+// 徽章文件坏了时先另存一份，再从空的开始，见 [文件坏了](/docs/research/original/dungeon-and-badges.md#文件坏了)。
 function loadBadges(saves: SaveStorage): void {
   try {
     Badges.loadGlobal();

@@ -1,6 +1,6 @@
 # 游戏逻辑的代码怎么写
 
-`src/logic/` 下的文件都照这里写。哪个目录可以 import 哪个目录见[架构骨架](boundaries.md)，枚举见[枚举怎么写](../research/terrain-statistics-subclass.md#枚举怎么写)，事件和对外方法的完整签名见[逻辑怎样调用画面、界面和平台](../research/logic-to-view-calls.md#建议的接口)。调研文档里的写法和本文不同时，以本文为准。
+`src/logic/` 下的文件都照这里写。哪个目录可以 import 哪个目录见[架构骨架](boundaries.md)，枚举见[枚举怎么写](../research/original/terrain-statistics-subclass.md#枚举怎么写)，事件和对外方法的完整签名见[逻辑怎样调用画面、界面和平台](../research/original/logic-to-view-calls.md#建议的接口)。调研文档里的写法和本文不同时，以本文为准。
 
 ## 循环 import
 
@@ -228,7 +228,7 @@ protected override fx(cell: number, callback: () => void): void {
 
 - 后面的规则在执行的那一刻读 `curAction`、`enemy`，不提前存下来。原版在等待之前就算好的，例如投掷要花的时间，照样提前算。
 - 编号在一次页面运行里只增不减。两张表都不进存档。
-- 离开和进入一层分成 `closeLevel()`、`changeLevel()`、`enterLevel()` 三步，由界面依次调用，每一步做什么见[离开和进入一层](../research/logic-to-view-calls.md#离开和进入一层)。代码在 `src/logic/LevelChange.ts`，`GameInput.ts` 只转调。
+- 离开和进入一层分成 `closeLevel()`、`changeLevel()`、`enterLevel()` 三步，由界面依次调用，每一步做什么见[离开和进入一层](../research/original/logic-to-view-calls.md#离开和进入一层)。代码在 `src/logic/LevelChange.ts`，`GameInput.ts` 只转调。
   - `closeLevel()` 调用 `clearWaits()` 和 `clearQuestions()` 清空两张表，里面的函数不执行。从这时到 `enterLevel()`，`notify` 什么也不发，由 `notify` 自己统一拦下，规则代码不用判断。
   - `changeLevel()`、`startGame()`、`loadGame()` 开头两步相同：`Generator.reset()`、`Actor.fixTime()`。最后一步也相同：给还没有 `CharSprite` 的角色补上。清空文字日志由界面做。
   - `enterLevel()` 做落地结算。它是规则，写在逻辑里，例如坠落受伤的 `Chasm.heroLand`。到这以后第一次 `process()` 返回之前，玩家的操作不起作用。
@@ -470,7 +470,7 @@ export const files: SaveFiles;
 
 - 规则代码写 `import { Random } from '@logic/outside'`，然后 `Random.Int(8)`，和原版一样。不能用 `Math.random`。
 - 画面另有自己的随机数实例，不和逻辑共用。
-- `SaveFiles` 的读、写、删都是同步的：平台服务在启动时把存档全部读进内存，怎样写进浏览器见[写进浏览器存储](../research/dungeon-and-badges.md#写进浏览器存储)。新建空容器用 `files.newBundle()`。
+- `SaveFiles` 的读、写、删都是同步的：平台服务在启动时把存档全部读进内存，怎样写进浏览器见[写进浏览器存储](../research/original/dungeon-and-badges.md#写进浏览器存储)。新建空容器用 `files.newBundle()`。
 - 开局选的职业、挑战和版本号是 `DungeonSetup.init` 等方法的参数，不从 `outside` 取。
 
 ## 全局状态
@@ -507,7 +507,7 @@ beforeEach(() => {
   ```
 
   - 静态字段和模块顶层会变的变量都算，设回刚加载时的值。正式运行时不执行。
-  - 要登记的文件，以[开新局不会重置的静态状态](../research/dungeon-and-badges.md#开新局不会重置的静态状态)为准，再加上开新局会重置的 `Dungeon`、`Actor`、`Statistics`、`Journal`、`Badges`、`Item`、`QuickSlot`、`LevelGrid`。至少还有 `Generator`、`Bones`、`Rankings`、`GamesInProgress`、`Room`、`Chasm` 的 `jumpConfirmed`、`IronKey` 的 `curDepthQuantity`、`Yog` 和 `King` 的计数。
+  - 要登记的文件，以[开新局不会重置的静态状态](../research/original/dungeon-and-badges.md#开新局不会重置的静态状态)为准，再加上开新局会重置的 `Dungeon`、`Actor`、`Statistics`、`Journal`、`Badges`、`Item`、`QuickSlot`、`LevelGrid`。至少还有 `Generator`、`Bones`、`Rankings`、`GamesInProgress`、`Room`、`Chasm` 的 `jumpConfirmed`、`IronKey` 的 `curDepthQuantity`、`Yog` 和 `King` 的计数。
   - 四个任务类重置全部静态字段，包括原版的 `reset()` 不清的，例如 `ImpQuest.completed`。
   - `classes.ts`（登记表和每个 `classSet` 建好的集合）、`class-ids.ts`、各父类收下的表、`item-refs.ts`、`waits.ts`、`questions.ts`、`CharSprite` 的计数，也都这样清空。
 - 不同测试文件互不影响，靠的是 Vitest 给每个测试文件一份单独的模块。`vite.config.ts` 里明写 `isolate: true`。

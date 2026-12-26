@@ -1,5 +1,5 @@
 // 逻辑发给画面和界面的事件，只有普通数据，全部只读。每种事件的意思和约定见
-// [建议的接口](/docs/research/logic-to-view-calls.md#建议的接口)。
+// [建议的接口](/docs/research/original/logic-to-view-calls.md#建议的接口)。
 
 export type WaitId = number;
 export type CharRef = number;

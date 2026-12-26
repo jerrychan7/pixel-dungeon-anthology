@@ -1,4 +1,4 @@
-// 给界面查询用，不改变任何东西，不取随机数，返回普通数据。各组查询在 queries/ 下。约定见 [两边各实现什么](/docs/research/logic-to-view-calls.md#两边各实现什么)。
+// 给界面查询用，不改变任何东西，不取随机数，返回普通数据。各组查询在 queries/ 下。约定见 [两边各实现什么](/docs/research/original/logic-to-view-calls.md#两边各实现什么)。
 
 import { t } from '@logic/i18n';
 import type { Badge } from '@content/Badge';

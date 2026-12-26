@@ -1,5 +1,5 @@
 // 向玩家提的问题，规则见 [向玩家提问](/docs/architecture/logic-core.md#向玩家提问) 和
-// [请玩家选的问题和回答](/docs/research/logic-to-view-calls.md#请玩家选的问题和回答)。
+// [请玩家选的问题和回答](/docs/research/original/logic-to-view-calls.md#请玩家选的问题和回答)。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#Mode)。
 // 1.9.2a 的改动见 [WndBag.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndBag.java#wandClass)：选法杖时可以只许选一种。
 

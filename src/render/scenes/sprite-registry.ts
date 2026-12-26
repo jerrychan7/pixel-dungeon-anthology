@@ -1,4 +1,4 @@
-// 画面用的四张表：角色、物品堆、植物、气体，见 [找到事件说的那个对象](/docs/research/game-scene.md#找到事件说的那个对象)。
+// 画面用的四张表：角色、物品堆、植物、气体，见 [找到事件说的那个对象](/docs/research/original/game-scene.md#找到事件说的那个对象)。
 // 全新编写，不对应 Java。表跟着一个地牢画面，离开这一层时随画面一起丢掉。
 
 import type { Char } from '@logic/actors/Char';

@@ -1,4 +1,4 @@
-# 移植的手工补充
+# 原版移植的手工补充
 
 [移植清单](README.md)和覆盖率只统计一个条目有没有被「对应」或「覆盖：」声明过。数字说不清的东西记在这里，边移植边补。四节固定不变；还没有内容的那一节写着「还没有记录」。
 
@@ -20,14 +20,14 @@
 - 引擎里有用处、网页版由别处代替的几个成员：
   - [Scene.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Scene.java#keyListener,onBackPressed,onMenuPressed)：场景收到返回键和菜单键时调用，各个场景会覆盖。网页版由界面处理这两个键，决定关窗口、换页面还是打开菜单。
   - [Keys.java](/pd.ignore/original/PD-classes/com/watabou/input/Keys.java#VOLUME_UP,VOLUME_DOWN)：`Game` 用它们放过音量键，让系统处理。浏览器不把音量键交给页面处理。
-  - [Camera.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Camera.java#invW2,invH2)：把屏幕像素换算成 OpenGL 的坐标，`Camera` 和 [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#updateMatrix) 的镜头都用。网页版的镜头矩阵用屏幕像素，换算由 [Renderer.ts](/src/render/Renderer.ts) 的实现做，见[引擎的场景树调研](../research/noosa-scene-graph.md)。
+  - [Camera.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Camera.java#invW2,invH2)：把屏幕像素换算成 OpenGL 的坐标，`Camera` 和 [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#updateMatrix) 的镜头都用。网页版的镜头矩阵用屏幕像素，换算由 [Renderer.ts](/src/render/Renderer.ts) 的实现做，见[引擎的场景树调研](../research/original/noosa-scene-graph.md)。
   - [SmartTexture.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/SmartTexture.java#bitmap,reload)、[TextureCache.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/TextureCache.java#reload)：把图片上传到显存，和安卓重建画布以后重新上传。由 [Renderer.ts](/src/render/Renderer.ts) 的实现代替；原版从 `bitmap` 字段读像素的地方，改用 [Bitmap.ts](/src/render/textures/Bitmap.ts)。
   - [TextureCache.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/TextureCache.java#context,bitmapOptions,getBitmap)：从安卓的资源里读图片并解码。图片由浏览器载入和解码，在进场景之前做完，[TextureCache.ts](/src/render/textures/TextureCache.ts) 只登记载入好的贴图。
   - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#instance)：安卓的应用对象，原版靠它读写文件、取资源、换场景、退出。网页版读写文件和取资源由平台服务代替，换场景由 [scene-loop.ts](/src/render/scene-loop.ts) 代替，打开链接和退出归界面。
   - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#version)：标题页显示它，存档时写进去。网页版由应用入口在启动时传入。
   - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#view,onCreate,onDestroy)：安卓的画布，和启动、退出时的通知。画布、尺寸和屏幕密度由 [game-host.ts](/src/platform/game-host.ts) 代替；退出时，由它返回的函数停下每帧的循环，由 `scene-loop.ts` 的 `destroy` 销毁场景。
   - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#onSurfaceCreated)：打开混合和裁剪，重新上传全部贴图。由 [Renderer.ts](/src/render/Renderer.ts) 的实现代替。
-- 引擎里整个文件不移植的，理由见[引擎的场景树调研](../research/noosa-scene-graph.md#不移植的类)：
+- 引擎里整个文件不移植的，理由见[引擎的场景树调研](../research/original/noosa-scene-graph.md#不移植的类)：
   - [NinePatch.java](/pd.ignore/original/PD-classes/com/watabou/noosa/NinePatch.java)、[BitmapTextMultiline.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapTextMultiline.java)：只用在界面里，换成 HTML 和 CSS。
   - [BitmaskEmitter.java](/pd.ignore/original/PD-classes/com/watabou/noosa/particles/BitmaskEmitter.java)：按图片里不透明的像素出粒子，只用在界面里。状态栏头像的滴血在 [status-particles.tsx](/src/ui/hud/status-particles.tsx) 用 CSS 做，起点是固定的几个点；选职业页的光点在 [StartScene.tsx](/src/ui/pages/StartScene.tsx)。
   - [CameraScrollTweener.java](/pd.ignore/original/PD-classes/com/watabou/noosa/tweeners/CameraScrollTweener.java)、[Delayer.java](/pd.ignore/original/PD-classes/com/watabou/noosa/tweeners/Delayer.java)、[BitmapFilm.java](/pd.ignore/original/PD-classes/com/watabou/utils/BitmapFilm.java)、[Atlas.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/Atlas.java)：原版游戏代码没有使用处。

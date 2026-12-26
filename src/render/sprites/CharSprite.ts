@@ -3,7 +3,7 @@
 // 这是画图的那一半，逻辑的那一半是 src/logic/actors/CharSprite.ts，只发事件。
 // 和原版不同的地方：
 // - 动作的回调换成等待编号，放完、被顶掉或者精灵移除时调用 GameScene.finish。
-//   编号存在哪里见 [精灵和特效的调研](/docs/research/sprites-and-effects.md)。
+//   编号存在哪里见 [精灵和特效的调研](/docs/research/original/sprites-and-effects.md)。
 // - move 不调用 onMotionComplete，逻辑自己调用。
 // - place 先结束并移除移动补间。
 // - 两个监听方法叫 onAnimComplete、onTweenComplete。

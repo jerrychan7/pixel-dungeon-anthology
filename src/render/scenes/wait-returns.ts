@@ -1,4 +1,4 @@
-// 决定等待编号什么时候交还给逻辑，规则见 [什么时候交还等待编号](/docs/research/game-scene.md#什么时候交还等待编号)。
+// 决定等待编号什么时候交还给逻辑，规则见 [什么时候交还等待编号](/docs/research/original/game-scene.md#什么时候交还等待编号)。
 // 精灵和特效放完、被顶掉或者不用放时都只调用 finish，不用自己判断时机。
 
 import type { GameEvent, WaitId } from '@logic/GameEvent';

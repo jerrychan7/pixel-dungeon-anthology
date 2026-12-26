@@ -1,5 +1,5 @@
 // 存档文件。启动时把全部文件读进内存，之后读、写、删都在内存里同步完成，再写进浏览器存储。
-// 做法和原因见 [存取文件](/docs/research/dungeon-and-badges.md#存取文件)。
+// 做法和原因见 [存取文件](/docs/research/original/dungeon-and-badges.md#存取文件)。
 // 这个文件不碰浏览器的接口，真正的存取由构造时传入的 SaveBackend 做，浏览器里用的是 IndexedDbBackend.ts。
 
 import { Signal } from '@shared/Signal';
@@ -31,7 +31,7 @@ export interface SaveBackend {
 }
 
 // 存档格式的版本号，整数。write 把它写进每个存档文件的最外层，见
-// [格式版本号](/docs/research/dungeon-and-badges.md#格式版本号)。
+// [格式版本号](/docs/research/original/dungeon-and-badges.md#格式版本号)。
 // 新代码不能再正确读出旧文件时加一。把旧内容改成新格式的步骤写在读文件的地方，也就是 SaveStorage.read。
 export const SAVE_FORMAT_VERSION = 1;
 export const SAVE_FORMAT_KEY = 'saveFormat';

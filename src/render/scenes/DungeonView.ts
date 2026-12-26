@@ -1,4 +1,4 @@
-// 界面和地牢画面之间的约定，只有类型，见 [给 HTML 界面用的入口](/docs/research/game-scene.md#给-html-界面用的入口)。
+// 界面和地牢画面之间的约定，只有类型，见 [给 HTML 界面用的入口](/docs/research/original/game-scene.md#给-html-界面用的入口)。
 // 由同目录的 GameScene 实现。
 
 import type { CharRef, GameEvent } from '@logic/GameEvent';

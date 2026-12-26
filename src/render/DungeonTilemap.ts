@@ -1,7 +1,7 @@
 // 对应 [DungeonTilemap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/DungeonTilemap.java#DungeonTilemap,SIZE,screenToTile,overlapsPoint,discover,tileToWorld,tileCenterToWorld,tile,overlapsScreenPoint)。
 // 原版的构造自己读 Dungeon.level，这里由调用方传进来：换算函数被几十个文件用到，它们不用因此载入整个逻辑。
 // 原版的 tile 是静态方法，靠静态字段 instance 找到当前的地砖；这里是实例方法，没有 instance。
-// 1.9.2a 的改动（PT、getTile）依据官方安装包，第三方代码没有移植，见 [地砖的第二套画法](/docs/research/version-1-9-2a.md#地砖的第二套画法)。
+// 1.9.2a 的改动（PT、getTile）依据官方安装包，第三方代码没有移植，见 [地砖的第二套画法](/docs/research/original/version-1-9-2a.md#地砖的第二套画法)。
 
 import type { Level } from '@logic/levels/Level';
 import { LevelGrid } from '@logic/levels/LevelGrid';
